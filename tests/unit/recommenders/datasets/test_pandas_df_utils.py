@@ -365,3 +365,34 @@ def test_lru_cache_df():
     assert "CacheInfo(hits=0, misses=0, maxsize=2, currsize=0)" == str(
         cached_func.cache_info()
     )
+
+
+def test_lru_cache_df_preserves_values_and_index():
+    @lru_cache_df(maxsize=2)
+    def cached_copy(df):
+        return df.copy()
+
+    df = pd.DataFrame({"item": [2**53], "score": [0.5]})
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    pd.testing.assert_frame_equal(cached_copy(df.copy()), df)
+    assert cached_copy.cache_info().hits == 1
+
+    # Adjacent large integers can look identical when cast to float.
+    df.loc[0, "item"] += 1
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    reindexed = df.rename(index={0: 10})
+    pd.testing.assert_frame_equal(cached_copy(reindexed), reindexed)
+    assert cached_copy.cache_info().misses == 3
+
+
+def test_lru_cache_df_accepts_array_cells():
+    @lru_cache_df(maxsize=1)
+    def feature_sum(df):
+        return df["features"].iloc[0].sum()
+
+    vector = np.array([1, 2])
+    df = pd.DataFrame({"features": [vector]})
+    assert feature_sum(df=df) == 3
+    vector[0] = 4
+    assert feature_sum(df=df) == 6
+    assert feature_sum.cache_info().currsize == 0

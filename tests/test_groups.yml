@@ -152,6 +152,8 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_columns
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_same_base_dtype
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df_preserves_values_and_index
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df_accepts_array_cells
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_split_pandas_data
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_min_rating_filter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_filter_k_core_custom_columns
