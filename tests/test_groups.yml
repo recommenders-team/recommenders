@@ -174,10 +174,12 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_get_top_k_items
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_get_top_k_items_largek
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_counts_users_with_zero_ideal_gain
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_vs_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_precision_at_k
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ranking_metrics_by_threshold
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_recall_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_auc
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_logloss
