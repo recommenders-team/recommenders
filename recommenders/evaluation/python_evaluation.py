@@ -658,7 +658,7 @@ def ndcg_at_k(
     Returns:
         float: nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.
     """
-    df_hit, _, _ = merge_ranking_true_pred(
+    df_hit, _, n_users = merge_ranking_true_pred(
         rating_true=rating_true,
         rating_pred=rating_pred,
         col_user=col_user,
@@ -672,22 +672,10 @@ def ndcg_at_k(
     if df_hit.shape[0] == 0:
         return 0.0
 
-    # Only users present in both rating_true and rating_pred are evaluated, which is
-    # consistent with the other ranking metrics (see merge_ranking_true_pred).
-    rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
-    df_dcg = df_hit.merge(rating_pred, on=[col_user, col_item]).merge(
-        rating_true_common,
-        on=[col_user, col_item],
-        how="outer",
-        suffixes=("_left", None),
-    )
-
     if score_type == "binary":
-        df_dcg["rel"] = 1
-    elif score_type == "raw":
-        df_dcg["rel"] = df_dcg[col_rating]
-    elif score_type == "exp":
-        df_dcg["rel"] = 2 ** df_dcg[col_rating] - 1
+        relevance = None
+    elif score_type in ("raw", "exp"):
+        relevance = score_type
     else:
         raise ValueError("score_type must be one of 'binary', 'raw', 'exp'")
 
@@ -698,31 +686,105 @@ def ndcg_at_k(
     else:
         raise ValueError("discfun_type must be one of 'loge', 'log2'")
 
-    # Calculate the actual discounted gain for each record
-    df_dcg["dcg"] = df_dcg["rel"] / discfun(1 + df_dcg["rank"])
+    rating_true_for_hits = rating_true[rating_true[col_user].isin(df_hit[col_user])]
+    rating_pred_for_hits = rating_pred[rating_pred[col_user].isin(df_hit[col_user])]
+    ranking_columns = [col_user, col_item]
+    if (
+        rating_true_for_hits.duplicated(ranking_columns).any()
+        or rating_pred_for_hits.duplicated(ranking_columns).any()
+    ):
+        # Keep the existing many-to-many behavior for inputs with duplicate
+        # user-item pairs.
+        rating_true_common = rating_true[
+            rating_true[col_user].isin(rating_pred[col_user])
+        ]
+        df_dcg = df_hit.merge(rating_pred, on=ranking_columns).merge(
+            rating_true_common,
+            on=ranking_columns,
+            how="outer",
+            suffixes=("_left", None),
+        )
+        if score_type == "binary":
+            df_dcg["rel"] = 1
+        elif score_type == "raw":
+            df_dcg["rel"] = df_dcg[col_rating]
+        else:
+            df_dcg["rel"] = 2 ** df_dcg[col_rating] - 1
 
-    # Calculate the ideal discounted gain for each record
-    df_idcg = df_dcg.sort_values([col_user, col_rating], ascending=False)
-    df_idcg["irank"] = df_idcg.groupby(col_user, as_index=False, sort=False)[
-        col_rating
-    ].rank("first", ascending=False)
-    df_idcg["idcg"] = df_idcg["rel"] / discfun(1 + df_idcg["irank"])
+        df_dcg["dcg"] = df_dcg["rel"] / discfun(1 + df_dcg["rank"])
+        df_idcg = df_dcg.sort_values([col_user, col_rating], ascending=False)
+        df_idcg["irank"] = df_idcg.groupby(col_user, as_index=False, sort=False)[
+            col_rating
+        ].rank("first", ascending=False)
+        df_idcg["idcg"] = df_idcg["rel"] / discfun(1 + df_idcg["irank"])
+        df_user = df_dcg.groupby(col_user, as_index=False, sort=False).agg(
+            {"dcg": "sum"}
+        )
+        df_user = df_user.merge(
+            df_idcg.groupby(col_user, as_index=False, sort=False)
+            .head(k)
+            .groupby(col_user, as_index=False, sort=False)
+            .agg({"idcg": "sum"}),
+            on=col_user,
+        )
+        ideal_gain = df_user["idcg"]
+        return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).mean()
 
-    # Calculate the actual DCG for each user
-    df_user = df_dcg.groupby(col_user, as_index=False, sort=False).agg({"dcg": "sum"})
+    if relevance is None:
+        # Binary relevance gives every true item unit gain, so ideal DCG depends only
+        # on the number of true items. Reuse the hit ranks instead of joining and
+        # sorting the full true and predicted data frames.
+        dcg = (
+            (1 / discfun(1 + df_hit["rank"]))
+            .groupby(df_hit[col_user], sort=False, observed=True)
+            .sum()
+        )
+        actual = (
+            rating_true_for_hits.groupby(col_user, sort=False, observed=True)
+            .size()
+            .reindex(dcg.index)
+        )
+        ideal_count = actual if k is None else actual.clip(upper=k)
+        discounts = 1 / discfun(np.arange(2, ideal_count.max() + 2))
+        ideal_gain = pd.Series(
+            np.cumsum(discounts)[ideal_count.to_numpy() - 1], index=dcg.index
+        )
+    else:
+        # Only hit items contribute to DCG. The ideal ranking needs only the true
+        # items for users who had at least one hit.
+        actual = df_hit.merge(
+            rating_true_for_hits[[col_user, col_item, col_rating]],
+            on=[col_user, col_item],
+        )
+        gains = (
+            actual[col_rating] if relevance == "raw" else 2 ** actual[col_rating] - 1
+        )
+        dcg = (
+            (gains / discfun(1 + actual["rank"]))
+            .groupby(actual[col_user], sort=False, observed=True)
+            .sum()
+        )
 
-    # Calculate the ideal DCG for each user
-    df_user = df_user.merge(
-        df_idcg.groupby(col_user, as_index=False, sort=False)
-        .head(k)
-        .groupby(col_user, as_index=False, sort=False)
-        .agg({"idcg": "sum"}),
-        on=col_user,
-    )
+        ideal_items = rating_true_for_hits[[col_user, col_rating]].sort_values(
+            [col_user, col_rating], ascending=False
+        )
+        ideal_items = ideal_items.groupby(col_user, sort=False, observed=True).head(k)
+        ideal_rank = (
+            ideal_items.groupby(col_user, sort=False, observed=True).cumcount() + 1
+        )
+        ideal_gains = (
+            ideal_items[col_rating]
+            if relevance == "raw"
+            else 2 ** ideal_items[col_rating] - 1
+        )
+        ideal_gain = (
+            (ideal_gains / discfun(1 + ideal_rank))
+            .groupby(ideal_items[col_user], sort=False, observed=True)
+            .sum()
+        )
 
-    # Count users with zero ideal gain in the mean with a score of zero.
-    ideal_gain = df_user["idcg"]
-    return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).mean()
+    # Users with no hits contribute zero, as do users with zero ideal gain.
+    return dcg.div(ideal_gain).mask(ideal_gain.eq(0), 0.0).sum() / n_users
 
 
 @lru_cache_df(maxsize=1)
