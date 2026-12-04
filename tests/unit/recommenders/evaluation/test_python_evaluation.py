@@ -503,15 +503,14 @@ def test_python_ranking_metrics_by_threshold(rating_true, rating_pred):
             metric(rating_true, rating_pred, relevancy_method="top_k", k=10), TOL
         )
 
-    # threshold=13 keeps only pred >= 13 (top-2 per user); all are true hits.
-    # precision: 2/2 per user → 1.0
-    # recall: (2/3 + 2/5 + 2/10) / 3 = 19/45
+    # At threshold 13, users 1, 2, and 3 have 1, 0, and 1 hits, respectively.
+    # Precision divides each hit count by k. Recall uses the 3, 5, and 10 true items.
     assert precision_at_k(
         rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=13
-    ) == pytest.approx(1.0, TOL)
+    ) == pytest.approx((1 / 10 + 0 / 10 + 1 / 10) / 3, TOL)
     assert recall_at_k(
         rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=13
-    ) == pytest.approx(19 / 45, TOL)
+    ) == pytest.approx((1 / 3 + 0 / 5 + 1 / 10) / 3, TOL)
 
 
 def test_python_auc(rating_true_binary, rating_pred_binary):
