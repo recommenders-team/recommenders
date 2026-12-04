@@ -382,7 +382,18 @@ def test_lru_cache_df_preserves_values_and_index():
     pd.testing.assert_frame_equal(cached_copy(df), df)
     reindexed = df.rename(index={0: 10})
     pd.testing.assert_frame_equal(cached_copy(reindexed), reindexed)
-    assert cached_copy.cache_info().misses == 3
+
+    df.rename(columns={"item": "item_id"}, inplace=True)
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    df["item_id"] = df["item_id"].astype("uint64")
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+
+    # pandas can hash the number 1 and the string "1" alike in object columns.
+    mixed = pd.DataFrame({"item": pd.Series([1, "other"], dtype=object)})
+    pd.testing.assert_frame_equal(cached_copy(mixed), mixed)
+    mixed.loc[0, "item"] = "1"
+    pd.testing.assert_frame_equal(cached_copy(mixed), mixed)
+    assert cached_copy.cache_info().misses == 7
 
 
 def test_lru_cache_df_accepts_array_cells():

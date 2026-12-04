@@ -463,9 +463,13 @@ def lru_cache_df(maxsize, typed=False):
         """Return PandaHash object if input is a DataFrame otherwise return input unchanged"""
         return PandasHash(val) if isinstance(val, pd.DataFrame) else val
 
-    def from_pandas_hash(val):
-        """Extract DataFrame if input is PandaHash object otherwise return input unchanged"""
-        return val.pandas_object if isinstance(val, PandasHash) else val
+    def unwrap_and_snapshot(val):
+        if not isinstance(val, PandasHash):
+            return val
+        obj = val.pandas_object
+        # Cache misses store a copy so later caller edits cannot change the key.
+        val.pandas_object = obj.copy()
+        return obj
 
     def decorating_function(user_function):
         @wraps(user_function)
@@ -479,9 +483,8 @@ def lru_cache_df(maxsize, typed=False):
 
         @lru_cache(maxsize=maxsize, typed=typed)
         def cached_wrapper(*args, **kwargs):
-            # get DataFrames from PandaHash objects in args and kwargs
-            args = tuple([from_pandas_hash(a) for a in args])
-            kwargs = {k: from_pandas_hash(v) for k, v in kwargs.items()}
+            args = tuple(unwrap_and_snapshot(a) for a in args)
+            kwargs = {k: unwrap_and_snapshot(v) for k, v in kwargs.items()}
             return user_function(*args, **kwargs)
 
         # retain lru_cache attributes
