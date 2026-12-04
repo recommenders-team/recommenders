@@ -313,8 +313,9 @@ def test_python_ndcg_at_k_counts_users_with_zero_ideal_gain(score_type):
 @pytest.mark.parametrize("score_type", ["binary", "raw", "exp"])
 @pytest.mark.parametrize("discfun_type", ["loge", "log2"])
 @pytest.mark.parametrize("categorical_users", [False, True])
+@pytest.mark.parametrize("duplicate_predictions", [False, True])
 def test_python_ndcg_at_k_uses_only_hit_ranks_and_counts_missed_users(
-    score_type, discfun_type, categorical_users
+    score_type, discfun_type, categorical_users, duplicate_predictions
 ):
     rating_true = pd.DataFrame(
         {
@@ -325,13 +326,16 @@ def test_python_ndcg_at_k_uses_only_hit_ranks_and_counts_missed_users(
     )
     rating_pred = pd.DataFrame(
         {
-            DEFAULT_USER_COL: [1, 1, 1, 2, 2],
-            DEFAULT_ITEM_COL: [99, 10, 11, 98, 97],
-            DEFAULT_PREDICTION_COL: [4, 3, 2, 4, 3],
+            DEFAULT_USER_COL: [1, 1, 1, 2, 2, 4],
+            DEFAULT_ITEM_COL: [99, 10, 11, 98, 97, 40],
+            DEFAULT_PREDICTION_COL: [4, 3, 2, 4, 3, 4],
         }
     )
+    if duplicate_predictions:
+        # Repeat a miss below the cutoff to exercise the duplicate calculation.
+        rating_pred.loc[len(rating_pred)] = [1, 99, 1]
     if categorical_users:
-        user_dtype = pd.CategoricalDtype(categories=[1, 2, 3])
+        user_dtype = pd.CategoricalDtype(categories=[1, 2, 3, 4])
         rating_true[DEFAULT_USER_COL] = rating_true[DEFAULT_USER_COL].astype(user_dtype)
         rating_pred[DEFAULT_USER_COL] = rating_pred[DEFAULT_USER_COL].astype(user_dtype)
 

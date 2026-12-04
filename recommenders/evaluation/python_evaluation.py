@@ -621,6 +621,7 @@ def r_precision_at_k(
 
 def _ndcg_at_k_with_duplicate_items(
     df_hit,
+    n_users,
     rating_true,
     rating_pred,
     col_user,
@@ -630,7 +631,7 @@ def _ndcg_at_k_with_duplicate_items(
     score_type,
     discfun,
 ):
-    """Preserve the existing nDCG calculation for duplicate user-item rows."""
+    """Preserve the existing gain calculation for duplicate user-item rows."""
     ranking_columns = [col_user, col_item]
     rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
     df_dcg = df_hit.merge(rating_pred, on=ranking_columns).merge(
@@ -661,7 +662,7 @@ def _ndcg_at_k_with_duplicate_items(
         on=col_user,
     )
     ideal_gain = df_user["idcg"]
-    return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).mean()
+    return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).sum() / n_users
 
 
 def ndcg_at_k(
@@ -703,6 +704,7 @@ def ndcg_at_k(
     Returns:
         float: nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.
     """
+    # Average over users present in both inputs, as for the other ranking metrics.
     df_hit, df_hit_count, n_users = merge_ranking_true_pred(
         rating_true=rating_true,
         rating_pred=rating_pred,
@@ -737,6 +739,7 @@ def ndcg_at_k(
     ):
         return _ndcg_at_k_with_duplicate_items(
             df_hit,
+            n_users,
             rating_true,
             rating_pred,
             col_user,
