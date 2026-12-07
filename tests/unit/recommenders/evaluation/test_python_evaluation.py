@@ -764,6 +764,25 @@ def test_serendipity(diversity_data):
     ) == pytest.approx(0.43408, TOL)
 
 
+def test_diversity_and_serendipity_with_copy_on_write(diversity_data):
+    # pandas 3 always uses copy on write
+    train_df, reco_df, _ = diversity_data
+    kwargs = dict(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=None,
+        item_sim_measure="item_cooccurrence_count",
+        col_user="UserId",
+        col_item="ItemId",
+        col_sim="sim",
+    )
+    with pd.option_context("mode.copy_on_write", True):
+        assert diversity(col_relevance=None, **kwargs) == pytest.approx(0.43096, TOL)
+        assert serendipity(col_relevance="Relevance", **kwargs) == pytest.approx(
+            0.43408, TOL
+        )
+
+
 def test_user_diversity_item_feature_vector(diversity_data):
     train_df, reco_df, item_feature_df = diversity_data
     actual = user_diversity(
