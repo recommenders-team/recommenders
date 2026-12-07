@@ -303,6 +303,50 @@ def test_ndcg_exponential_gain_does_not_overflow_integer_ratings(
     )
 
 
+def test_python_ndcg_at_k_ignores_users_without_predictions():
+    # User 3 is in the ground truth but has no predictions. Like the other ranking
+    # metrics, nDCG must be averaged over the users present in both data frames.
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2, 3],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3, 5],
+            DEFAULT_RATING_COL: [5, 4, 3, 5, 4],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8, 0.7, 0.6],
+        }
+    )
+    assert precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+    assert ndcg_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+
+
+@pytest.mark.parametrize("score_type", ["raw", "exp"])
+def test_python_ndcg_at_k_counts_users_with_zero_ideal_gain(score_type):
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 2],
+            DEFAULT_ITEM_COL: [10, 20],
+            DEFAULT_RATING_COL: [3, 0],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 2],
+            DEFAULT_ITEM_COL: [10, 20],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8],
+        }
+    )
+
+    assert ndcg_at_k(rating_true, rating_pred, k=1, score_type=score_type) == 0.5
+    assert ndcg_at_k(
+        rating_true.iloc[1:], rating_pred.iloc[1:], k=1, score_type=score_type
+    ) == 0.0
+
+
 def test_python_map(rating_true, rating_pred, rating_nohit):
     assert (
         map(
