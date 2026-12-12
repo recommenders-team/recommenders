@@ -508,3 +508,117 @@ def test_user_frequencies(header):
     # run this method once so that user frequencies are calculated
     model.get_popularity_based_topk(items=False)
     assert model.user_frequencies[0] == 2
+
+
+def _make_frame(header, users, items):
+    return pd.DataFrame(
+        {
+            header["col_user"]: users,
+            header["col_item"]: items,
+            header["col_rating"]: [1.0] * len(users),
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "replacement_users, replacement_items",
+    [
+        (["u2", "u2"], ["c", "d"]),  # new users and new items
+        (["u1", "u1"], ["c", "d"]),  # new items only
+        (["u2", "u2"], ["a", "b"]),  # new users only
+        (["u1"], ["a"]),  # shrinking catalog
+        (["u1", "u1"], ["a", "b"]),  # same catalog
+    ],
+)
+def test_refit_matches_fresh_model(header, replacement_users, replacement_items):
+    first = _make_frame(header, ["u1", "u1"], ["a", "b"])
+    replacement = _make_frame(header, replacement_users, replacement_items)
+
+    model = SAR(**header)
+    model.fit(first)
+    model.fit(replacement)
+
+    fresh = SAR(**header)
+    fresh.fit(replacement)
+
+    assert model.user2index == fresh.user2index
+    assert model.item2index == fresh.item2index
+    assert model.index2user == fresh.index2user
+    assert model.index2item == fresh.index2item
+    assert model.n_users == fresh.n_users
+    assert model.n_items == fresh.n_items
+    assert model.user_affinity.shape == fresh.user_affinity.shape
+    np.testing.assert_array_equal(
+        model.user_affinity.toarray(), fresh.user_affinity.toarray()
+    )
+    np.testing.assert_array_equal(
+        np.asarray(model.item_similarity), np.asarray(fresh.item_similarity)
+    )
+
+
+def test_set_index_is_kept_across_fits(header):
+    # an index explicitly set by the user (e.g. covering train and test data)
+    # must not be overwritten by `fit`
+    catalog = _make_frame(header, ["u1", "u1", "u2"], ["a", "b", "c"])
+    train = _make_frame(header, ["u1", "u1"], ["a", "b"])
+
+    model = SAR(**header)
+    model.set_index(catalog)
+    model.fit(train)
+    model.fit(train)
+
+    assert model.n_users == 2
+    assert model.n_items == 3
+    assert model.user_affinity.shape == (2, 3)
+
+
+@pytest.mark.parametrize("explicit_index", [False, True])
+def test_refit_resets_user_frequencies(header, explicit_index):
+    first = _make_frame(header, ["u1", "u2", "u3"], ["a", "a", "a"])
+    replacement = _make_frame(header, ["u1", "u1"], ["a", "b"])
+
+    def new_model():
+        model = SAR(**header)
+        if explicit_index:
+            model.set_index(pd.concat([first, replacement]))
+        return model
+
+    model = new_model()
+    model.fit(first)
+    model.get_popularity_based_topk(top_k=1, items=False)
+    model.fit(replacement)
+
+    fresh = new_model()
+    fresh.fit(replacement)
+
+    assert_frame_equal(
+        model.get_popularity_based_topk(top_k=3, items=False),
+        fresh.get_popularity_based_topk(top_k=3, items=False),
+    )
+
+
+def _make_timed_frame(header, user, items, timestamp):
+    frame = _make_frame(header, [user] * len(items), items)
+    frame[header["col_timestamp"]] = timestamp
+    return frame
+
+
+@pytest.mark.parametrize("time_now", [None, 500 * 86400])
+@pytest.mark.parametrize("second_timestamp", [10 * 86400, 2000 * 86400])
+def test_refit_time_decay_matches_fresh_model(header, time_now, second_timestamp):
+    # the reference time for time decay must come from the constructor argument
+    # (or the data being fitted), not from a previous call to `fit`
+    first = _make_timed_frame(header, "u1", ["a", "b"], 1000 * 86400)
+    replacement = _make_timed_frame(header, "u2", ["c", "d"], second_timestamp)
+
+    model = SAR(timedecay_formula=True, time_now=time_now, **header)
+    model.fit(first)
+    model.fit(replacement)
+
+    fresh = SAR(timedecay_formula=True, time_now=time_now, **header)
+    fresh.fit(replacement)
+
+    assert model.time_now == fresh.time_now
+    np.testing.assert_allclose(
+        model.user_affinity.toarray(), fresh.user_affinity.toarray()
+    )
