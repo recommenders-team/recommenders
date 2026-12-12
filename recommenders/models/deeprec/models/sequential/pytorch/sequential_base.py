@@ -353,6 +353,9 @@ class SequentialBaseModel(nn.Module, abc.ABC):
                     reg = reg + self.layer_l1 * p.abs().sum()
         return reg
 
+    def _build_optimizer(self, learning_rate: float) -> torch.optim.Optimizer:
+        return torch.optim.Adam(self.parameters(), lr=learning_rate)
+
     def fit(
         self,
         train_file: str,
@@ -408,7 +411,7 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         if pairwise_metrics is not None:
             self.pairwise_metrics = pairwise_metrics
 
-        self.optimizer = torch.optim.Adam(self.parameters(), lr=learning_rate)
+        self.optimizer = self._build_optimizer(learning_rate)
         best_metric, self.best_epoch = 0, 0
 
         for epoch in range(1, epochs + 1):

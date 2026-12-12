@@ -236,3 +236,21 @@ def test_caser_fit_eval_and_load_model(synthetic_caser, tmp_path):
     model.predict(test_file, out_file, batch_size=100)
     with open(out_file) as f:
         assert len(f.read().split()) == 8 * 5
+
+
+def test_caser_optimizer_adds_eps_before_bias_correction(synthetic_caser):
+    model = _build_model(synthetic_caser)
+    optimizer = model._build_optimizer(0.1)
+    weight = model.item_conv.vertical.weight
+    expected = weight.detach().clone()
+    grad = torch.full_like(weight, 1e-8)
+    m, v = torch.zeros_like(weight), torch.zeros_like(weight)
+    for step in (1, 2):
+        weight.grad = grad.clone()
+        optimizer.step()
+        m = 0.9 * m + 0.1 * grad
+        v = 0.999 * v + 0.001 * grad**2
+        lr = 0.1 * (1 - 0.999**step) ** 0.5 / (1 - 0.9**step)
+        expected -= lr * m / (v.sqrt() + 1e-8)
+    assert torch.allclose(weight, expected, rtol=1e-4)
+

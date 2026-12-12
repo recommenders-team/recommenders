@@ -12,6 +12,9 @@ item embedding.
 
 from __future__ import annotations
 
+import itertools
+import math
+
 import torch
 import torch.nn as nn
 
@@ -155,3 +158,16 @@ class CaserModel(SequentialBaseModel):
         item_out = self.item_conv(self.item_history_embedding)
         cate_out = self.cate_conv(self.cate_history_embedding)
         return torch.cat([item_out, cate_out, self.target_item_embedding], dim=1)
+
+    def _build_optimizer(self, learning_rate: float) -> torch.optim.Optimizer:
+        """Adam that adds ``epsilon`` before the bias correction of the second moment."""
+        optimizer = super()._build_optimizer(learning_rate)
+        steps = itertools.count(1)
+
+        def rescale_eps(optimizer, args, kwargs):
+            step = next(steps)
+            for group in optimizer.param_groups:
+                group["eps"] = 1e-8 / math.sqrt(1 - group["betas"][1] ** step)
+
+        optimizer.register_step_pre_hook(rescale_eps)
+        return optimizer
