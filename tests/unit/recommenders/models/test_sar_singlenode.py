@@ -570,3 +570,55 @@ def test_set_index_is_kept_across_fits(header):
     assert model.n_users == 2
     assert model.n_items == 3
     assert model.user_affinity.shape == (2, 3)
+
+
+@pytest.mark.parametrize("explicit_index", [False, True])
+def test_refit_resets_user_frequencies(header, explicit_index):
+    first = _make_frame(header, ["u1", "u2", "u3"], ["a", "a", "a"])
+    replacement = _make_frame(header, ["u1", "u1"], ["a", "b"])
+
+    def new_model():
+        model = SAR(**header)
+        if explicit_index:
+            model.set_index(pd.concat([first, replacement]))
+        return model
+
+    model = new_model()
+    model.fit(first)
+    model.get_popularity_based_topk(top_k=1, items=False)
+    model.fit(replacement)
+
+    fresh = new_model()
+    fresh.fit(replacement)
+
+    assert_frame_equal(
+        model.get_popularity_based_topk(top_k=3, items=False),
+        fresh.get_popularity_based_topk(top_k=3, items=False),
+    )
+
+
+def _make_timed_frame(header, user, items, timestamp):
+    frame = _make_frame(header, [user] * len(items), items)
+    frame[header["col_timestamp"]] = timestamp
+    return frame
+
+
+@pytest.mark.parametrize("time_now", [None, 500 * 86400])
+@pytest.mark.parametrize("second_timestamp", [10 * 86400, 2000 * 86400])
+def test_refit_time_decay_matches_fresh_model(header, time_now, second_timestamp):
+    # the reference time for time decay must come from the constructor argument
+    # (or the data being fitted), not from a previous call to `fit`
+    first = _make_timed_frame(header, "u1", ["a", "b"], 1000 * 86400)
+    replacement = _make_timed_frame(header, "u2", ["c", "d"], second_timestamp)
+
+    model = SAR(timedecay_formula=True, time_now=time_now, **header)
+    model.fit(first)
+    model.fit(replacement)
+
+    fresh = SAR(timedecay_formula=True, time_now=time_now, **header)
+    fresh.fit(replacement)
+
+    assert model.time_now == fresh.time_now
+    np.testing.assert_allclose(
+        model.user_affinity.toarray(), fresh.user_affinity.toarray()
+    )
