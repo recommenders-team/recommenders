@@ -253,4 +253,3 @@ def test_caser_optimizer_adds_eps_before_bias_correction(synthetic_caser):
         lr = 0.1 * (1 - 0.999**step) ** 0.5 / (1 - 0.9**step)
         expected -= lr * m / (v.sqrt() + 1e-8)
     assert torch.allclose(weight, expected, rtol=1e-4)
-
