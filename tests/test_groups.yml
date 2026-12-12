@@ -56,6 +56,7 @@ nightly:
     - tests/smoke/recommenders/models/test_deeprec_model.py::test_model_dkn_item2item
     - tests/functional/examples/test_notebooks_gpu.py::test_dkn_quickstart_functional
     - tests/functional/examples/test_notebooks_gpu.py::test_slirec_quickstart_functional
+    - tests/functional/examples/test_notebooks_gpu.py::test_caser_quickstart_functional
 
   group_gpu_002:
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
