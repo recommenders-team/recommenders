@@ -308,7 +308,7 @@ def test_slirec_quickstart_functional(
             os.path.join("tests", "resources", "deeprec", "slirec"),
             10,
             400,
-            {"auc": 0.6805},  # No logloss check as Caser uses a ranking loss
+            {"auc": 0.6836, "ndcg@10": 0.587},  # No logloss check due to the ranking loss
             42,
         )
     ],
@@ -336,7 +336,8 @@ def test_caser_quickstart_functional(
     )
     results = read_notebook(output_notebook)
 
-    assert results["auc"] == pytest.approx(expected_values["auc"], rel=TOL, abs=ABS_TOL)
+    for key, value in expected_values.items():
+        assert results[key] == pytest.approx(value, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.gpu
