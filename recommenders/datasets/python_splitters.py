@@ -85,11 +85,11 @@ def _do_stratification(
         )
 
     if is_random:
-        np.random.seed(seed)
+        rng = np.random.RandomState(seed)
         order = pd.DataFrame(
             {
                 "group": data[split_by_column].array,
-                "random": np.random.rand(data.shape[0]),
+                "random": rng.rand(data.shape[0]),
             }
         )
         data = data.iloc[order.sort_values(["group", "random"]).index]
@@ -243,7 +243,7 @@ def numpy_stratified_split(X, ratio=0.75, seed=42):
         - Xtst: The test set user/item affinity matrix.
     """
 
-    np.random.seed(seed)  # set the random seed
+    rng = np.random.RandomState(seed)
     test_ratio = 1 - ratio
 
     # initialize train and test set matrices
@@ -261,7 +261,7 @@ def numpy_stratified_split(X, ratio=0.75, seed=42):
         idx = np.asarray(np.where(Xtr[u] != 0))[0].tolist()
 
         # extract a random subset of size n from the set of rated movies without repetition
-        idx_tst = np.random.choice(idx, tst[u], replace=False)
+        idx_tst = rng.choice(idx, tst[u], replace=False)
         idx_train = list(set(idx).difference(set(idx_tst)))
 
         # change the selected rated movies to unrated in the train set

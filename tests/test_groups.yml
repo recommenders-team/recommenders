@@ -158,6 +158,8 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_chrono_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitter
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitters_preserve_global_random_state
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_numpy_stratified_splitter_preserves_seeded_allocation
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_int_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_float_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_split_columns.py::test_stratified_split_preserves_all_input_columns
