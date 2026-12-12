@@ -222,9 +222,7 @@ def test_caser_fit_eval_and_load_model(synthetic_caser, tmp_path):
         "auc",
         "logloss",
         "mean_mrr",
-        "ndcg@2",
-        "ndcg@4",
-        "ndcg@6",
+        "ndcg@10",
         "group_auc",
     ]:
         assert key in res
