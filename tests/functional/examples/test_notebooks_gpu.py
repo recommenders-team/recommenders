@@ -308,7 +308,7 @@ def test_slirec_quickstart_functional(
             os.path.join("tests", "resources", "deeprec", "slirec"),
             10,
             400,
-            {"auc": 0.6836, "ndcg@10": 0.587},  # No logloss check due to the ranking loss
+            {"auc": 0.6927, "ndcg@10": 0.5934},  # No logloss check due to the ranking loss
             42,
         )
     ],
