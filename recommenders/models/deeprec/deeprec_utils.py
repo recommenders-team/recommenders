@@ -65,10 +65,6 @@ def check_type(config):
         "user_embedding_dim",
         "max_seq_length",
         "hidden_size",
-        "T",
-        "L",
-        "n_v",
-        "n_h",
         "kernel_size",
         "min_seq_length",
         "attention_size",
@@ -163,23 +159,6 @@ def check_nn_config(f_config):
             "item_vocab",
             "cate_vocab",
             "hidden_size",
-        ]
-    elif f_config["model_type"] in ["caser", "CASER", "Caser"]:
-        required_parameters = [
-            "item_embedding_dim",
-            "cate_embedding_dim",
-            "user_embedding_dim",
-            "max_seq_length",
-            "loss",
-            "method",
-            "user_vocab",
-            "item_vocab",
-            "cate_vocab",
-            "T",
-            "L",
-            "n_v",
-            "n_h",
-            "min_seq_length",
         ]
     elif f_config["model_type"] in ["asvd", "ASVD", "a2svd", "A2SVD"]:
         required_parameters = [
@@ -352,7 +331,6 @@ def create_hparams(flags):
         "need_sample": True,
         "embedding_dropout": 0.0,
         "EARLY_STOP": 100,
-        # caser,
         "min_seq_length": 1,
         # sum
         "slots": 5,

@@ -3,9 +3,8 @@
 
 """PyTorch port of Caser (Convolutional Sequence Embedding Recommendation).
 
-Reproduces ``_build_seq_graph`` / ``_add_cnn`` from the TF-1.x ``CaserModel`` in
-``recommenders/models/deeprec/models/sequential/caser.py`` as a standalone
-``nn.Module`` built on :class:`SequentialBaseModel`. The history embeddings of the
+Reproduces ``_build_seq_graph`` / ``_add_cnn`` from the TF-1.x ``CaserModel`` as a
+standalone ``nn.Module`` built on :class:`SequentialBaseModel`. The history embeddings of the
 items and of the categories are each passed through a *vertical* convolution (one
 filter spanning the whole embedding axis) and ``L`` *horizontal* convolutions (filter
 heights ``1..L`` along the time axis, followed by max pooling over time). The pooled
