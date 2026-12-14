@@ -327,9 +327,7 @@ def test_slirec_fit_and_eval_smoke(synthetic_slirec):
         "auc",
         "logloss",
         "mean_mrr",
-        "ndcg@2",
-        "ndcg@4",
-        "ndcg@6",
+        "ndcg@10",
         "group_auc",
     ]:
         assert key in res

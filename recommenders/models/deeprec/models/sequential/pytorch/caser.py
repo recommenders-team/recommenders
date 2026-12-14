@@ -1,18 +1,19 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
-"""PyTorch port of Caser (Convolutional Sequence Embedding Recommendation).
+"""Caser (Convolutional Sequence Embedding Recommendation) in PyTorch.
 
-Reproduces ``_build_seq_graph`` / ``_add_cnn`` from the TF-1.x ``CaserModel`` in
-``recommenders/models/deeprec/models/sequential/caser.py`` as a standalone
-``nn.Module`` built on :class:`SequentialBaseModel`. The history embeddings of the
-items and of the categories are each passed through a *vertical* convolution (one
-filter spanning the whole embedding axis) and ``L`` *horizontal* convolutions (filter
-heights ``1..L`` along the time axis, followed by max pooling over time). The pooled
-features of both parts are concatenated with the target item embedding.
+The history embeddings of the items and of the categories are each passed through a
+*vertical* convolution (one filter spanning the whole embedding axis) and ``L``
+*horizontal* convolutions (filter heights ``1..L`` along the time axis, followed by max
+pooling over time). The pooled features of both parts are concatenated with the target
+item embedding.
 """
 
 from __future__ import annotations
+
+import itertools
+import math
 
 import torch
 import torch.nn as nn
@@ -27,17 +28,16 @@ __all__ = ["CaserModel"]
 class CaserConv(nn.Module):
     """Vertical + horizontal convolutions over one history embedding matrix.
 
-    Mirrors the TF ``_add_cnn``: ``conv1d`` layers with ``valid`` padding and ReLU,
-    Glorot-uniform kernels and zero biases (the TF ``conv1d`` defaults).
+    ``conv1d`` layers with ``valid`` padding and ReLU, Glorot-uniform kernels and zero
+    biases.
     """
 
     def __init__(
         self, max_seq_length: int, embedding_dim: int, n_v: int, n_h: int, L: int
     ) -> None:
         super().__init__()
-        # Vertical: TF convolves the transposed ``[B, E, T]`` input, i.e. the filter
-        # slides over the embedding axis with ``T`` input channels. In PyTorch's
-        # ``[B, C, L]`` layout this is ``[B, T, E]`` with kernel size ``E``.
+        # Vertical: the ``T`` time steps are the input channels and the kernel spans
+        # the whole embedding axis, so the input stays ``[B, T, E]``.
         self.vertical = nn.Conv1d(max_seq_length, n_v, kernel_size=embedding_dim)
         # Horizontal: filters of height ``h`` slide over time with ``E`` channels.
         self.horizontal = nn.ModuleList(
@@ -112,7 +112,7 @@ class CaserModel(SequentialBaseModel):
             enable_BN (bool): Whether to use batch normalization in the MLP head.
             init_method (str): Weight init scheme (``tnormal`` by default). It applies
                 to the embeddings and the MLP head; the convolutions use Glorot
-                uniform as in the TF implementation.
+                uniform.
             init_value (float): Std/scale for weight initialization.
             seed (int): Random seed.
         """
@@ -158,3 +158,16 @@ class CaserModel(SequentialBaseModel):
         item_out = self.item_conv(self.item_history_embedding)
         cate_out = self.cate_conv(self.cate_history_embedding)
         return torch.cat([item_out, cate_out, self.target_item_embedding], dim=1)
+
+    def _build_optimizer(self, learning_rate: float) -> torch.optim.Optimizer:
+        """Adam that adds ``epsilon`` before the bias correction of the second moment."""
+        optimizer = super()._build_optimizer(learning_rate)
+        steps = itertools.count(1)
+
+        def rescale_eps(optimizer, args, kwargs):
+            step = next(steps)
+            for group in optimizer.param_groups:
+                group["eps"] = 1e-8 / math.sqrt(1 - group["betas"][1] ** step)
+
+        optimizer.register_step_pre_hook(rescale_eps)
+        return optimizer

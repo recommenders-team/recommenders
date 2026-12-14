@@ -248,6 +248,9 @@ def notebooks():
         "slirec_quickstart": os.path.join(
             folder_notebooks, "00_quick_start", "slirec_amazon.ipynb"
         ),
+        "caser_quickstart": os.path.join(
+            folder_notebooks, "00_quick_start", "caser_amazon.ipynb"
+        ),
         "nrms_quickstart": os.path.join(
             folder_notebooks, "00_quick_start", "nrms_MIND.ipynb"
         ),

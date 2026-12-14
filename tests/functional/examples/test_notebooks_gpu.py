@@ -302,6 +302,47 @@ def test_slirec_quickstart_functional(
 @pytest.mark.gpu
 @pytest.mark.notebooks
 @pytest.mark.parametrize(
+    "data_path, epochs, batch_size, expected_values, seed",
+    [
+        (
+            os.path.join("tests", "resources", "deeprec", "slirec"),
+            10,
+            400,
+            {"auc": 0.6927, "ndcg@10": 0.5934},  # No logloss check due to the ranking loss
+            42,
+        )
+    ],
+)
+def test_caser_quickstart_functional(
+    notebooks,
+    output_notebook,
+    kernel_name,
+    data_path,
+    epochs,
+    batch_size,
+    expected_values,
+    seed,
+):
+    notebook_path = notebooks["caser_quickstart"]
+
+    params = {
+        "data_path": data_path,
+        "EPOCHS": epochs,
+        "BATCH_SIZE": batch_size,
+        "RANDOM_SEED": seed,
+    }
+    execute_notebook(
+        notebook_path, output_notebook, kernel_name=kernel_name, parameters=params
+    )
+    results = read_notebook(output_notebook)
+
+    for key, value in expected_values.items():
+        assert results[key] == pytest.approx(value, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
+@pytest.mark.parametrize(
     "epochs, batch_size, seed, MIND_type, expected_values",
     [
         (
