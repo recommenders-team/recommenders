@@ -310,6 +310,60 @@ def test_python_ndcg_at_k_counts_users_with_zero_ideal_gain(score_type):
     ) == 0.0
 
 
+@pytest.mark.parametrize("score_type", ["binary", "raw", "exp"])
+@pytest.mark.parametrize("discfun_type", ["loge", "log2"])
+@pytest.mark.parametrize("categorical_users", [False, True])
+@pytest.mark.parametrize("duplicate_predictions", [False, True])
+def test_python_ndcg_at_k_uses_only_hit_ranks_and_counts_missed_users(
+    score_type, discfun_type, categorical_users, duplicate_predictions
+):
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1, 2, 2, 3],
+            DEFAULT_ITEM_COL: [10, 11, 12, 20, 21, 30],
+            DEFAULT_RATING_COL: [3, 2, 1, 0, 0, 4],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1, 2, 2, 4],
+            DEFAULT_ITEM_COL: [99, 10, 11, 98, 97, 40],
+            DEFAULT_PREDICTION_COL: [4, 3, 2, 4, 3, 4],
+        }
+    )
+    if duplicate_predictions:
+        # Repeat a miss below the cutoff to exercise the duplicate calculation.
+        rating_pred.loc[len(rating_pred)] = [1, 99, 1]
+    if categorical_users:
+        user_dtype = pd.CategoricalDtype(categories=[1, 2, 3, 4])
+        rating_true[DEFAULT_USER_COL] = rating_true[DEFAULT_USER_COL].astype(user_dtype)
+        rating_pred[DEFAULT_USER_COL] = rating_pred[DEFAULT_USER_COL].astype(user_dtype)
+
+    log = np.log if discfun_type == "loge" else np.log2
+
+    def gain(rating):
+        if score_type == "binary":
+            return 1
+        if score_type == "raw":
+            return rating
+        return 2**rating - 1
+
+    dcg = gain(3) / log(3)
+    idcg = gain(3) / log(2) + gain(2) / log(3)
+
+    for relevancy_method, threshold in [("top_k", 0), ("by_threshold", 2)]:
+        actual = ndcg_at_k(
+            rating_true,
+            rating_pred,
+            k=2,
+            relevancy_method=relevancy_method,
+            threshold=threshold,
+            score_type=score_type,
+            discfun_type=discfun_type,
+        )
+        assert actual == pytest.approx((dcg / idcg) / 2, TOL)
+
+
 def test_python_map(rating_true, rating_pred, rating_nohit):
     assert (
         map(
