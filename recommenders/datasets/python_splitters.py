@@ -85,29 +85,29 @@ def _do_stratification(
         )
 
     if is_random:
-        np.random.seed(seed)
-        data["random"] = np.random.rand(data.shape[0])
-        order_by = "random"
+        rng = np.random.RandomState(seed)
+        order = pd.DataFrame(
+            {
+                "group": data[split_by_column].array,
+                "random": rng.rand(data.shape[0]),
+            }
+        )
+        data = data.iloc[order.sort_values(["group", "random"]).index]
     else:
-        order_by = col_timestamp
-
-    data = data.sort_values([split_by_column, order_by])
+        data = data.sort_values([split_by_column, col_timestamp])
 
     groups = data.groupby(split_by_column)
 
-    data["count"] = groups[split_by_column].transform("count")
-    data["rank"] = groups.cumcount() + 1
-
-    if is_random:
-        data = data.drop("random", axis=1)
+    counts = groups[split_by_column].transform("count")
+    ranks = groups.cumcount() + 1
 
     splits = []
     prev_threshold = None
     for threshold in np.cumsum(ratio):
-        condition = data["rank"] <= round(threshold * data["count"])
+        condition = ranks <= round(threshold * counts)
         if prev_threshold is not None:
-            condition &= data["rank"] > round(prev_threshold * data["count"])
-        splits.append(data[condition].drop(["rank", "count"], axis=1))
+            condition &= ranks > round(prev_threshold * counts)
+        splits.append(data[condition])
         prev_threshold = threshold
 
     return splits
@@ -135,7 +135,6 @@ def python_chrono_split(
             training data set; if it is a list of float numbers, the splitter splits
             data into several portions corresponding to the split ratios. If a list is
             provided and the ratios are not summed to 1, they will be normalized.
-        seed (int): Seed.
         min_rating (int): minimum number of ratings for user or item.
         filter_by (str): either "user" or "item", depending on which of the two is to
             filter with min_rating.
@@ -244,8 +243,8 @@ def numpy_stratified_split(X, ratio=0.75, seed=42):
         - Xtst: The test set user/item affinity matrix.
     """
 
-    np.random.seed(seed)  # set the random seed
-    test_cut = int((1 - ratio) * 100)  # percentage of ratings to go in the test set
+    rng = np.random.RandomState(seed)
+    test_ratio = 1 - ratio
 
     # initialize train and test set matrices
     Xtr = X.copy()
@@ -255,14 +254,14 @@ def numpy_stratified_split(X, ratio=0.75, seed=42):
     rated = np.sum(Xtr != 0, axis=1)
 
     # for each user, cut down a test_size% for the test set
-    tst = np.around((rated * test_cut) / 100).astype(int)
+    tst = np.around(rated * test_ratio).astype(int)
 
     for u in range(X.shape[0]):
         # For each user obtain the index of rated movies
         idx = np.asarray(np.where(Xtr[u] != 0))[0].tolist()
 
         # extract a random subset of size n from the set of rated movies without repetition
-        idx_tst = np.random.choice(idx, tst[u], replace=False)
+        idx_tst = rng.choice(idx, tst[u], replace=False)
         idx_train = list(set(idx).difference(set(idx_tst)))
 
         # change the selected rated movies to unrated in the train set
