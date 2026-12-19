@@ -600,9 +600,10 @@ def test_slirec_device_round_trip_restores_cpu_predictions(synthetic_slirec, tmp
     assert tuple(model.state_dict()) == keys
 
 
-@pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires a CUDA device")
 @pytest.mark.parametrize("move", ["cpu", "to"])
 def test_slirec_device_cuda_to_cpu(synthetic_slirec, tmp_path, move):
+    if not torch.cuda.is_available():
+        pytest.skip("Requires a CUDA device")
     model = _build_model(synthetic_slirec, enable_BN=False, user_dropout=False)
     assert model.item_lookup.weight.device.type == "cuda"
     checkpoint = tmp_path / "model.pt"
