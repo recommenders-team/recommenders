@@ -164,22 +164,26 @@ class SARSingleNode:
 
         Args:
             df (pandas.DataFrame): DataFrame of users and items
-            decay_column (str): column to decay
+            decay_column (str | list[str]): column(s) to decay
 
         Returns:
-            pandas.DataFrame: with column decayed
+            pandas.DataFrame: with column(s) decayed
         """
 
         # if time_now is None use the latest time
         if self.time_now is None:
             self.time_now = df[self.col_timestamp].max()
 
-        # apply time decay to each rating
-        df[decay_column] *= exponential_decay(
+        decay = exponential_decay(
             value=df[self.col_timestamp],
             max_val=self.time_now,
             half_life=self.time_decay_half_life,
         )
+
+        # apply time decay to each rating
+        columns = [decay_column] if isinstance(decay_column, str) else decay_column
+        for column in columns:
+            df[column] *= decay
 
         # group time decayed ratings by user-item and take the sum as the user-item affinity
         return df.groupby([self.col_user, self.col_item]).sum().reset_index()
@@ -263,9 +267,16 @@ class SARSingleNode:
         # copy the DataFrame to avoid modification of the input
         temp_df = df[select_columns].copy()
 
+        decay_columns = [self.col_rating]
+        if self.normalize:
+            # The unit weights must be decayed per event, together with the ratings,
+            # because aggregating repeated user-item events also sums their timestamps.
+            temp_df[self.col_unity_rating] = 1.0
+            decay_columns.append(self.col_unity_rating)
+
         if self.time_decay_flag:
             logger.info("Calculating time-decayed affinities")
-            temp_df = self.compute_time_decay(df=temp_df, decay_column=self.col_rating)
+            temp_df = self.compute_time_decay(df=temp_df, decay_column=decay_columns)
 
         logger.info("Creating index columns")
         # add mapping of user and item ids to indices
@@ -280,11 +291,6 @@ class SARSingleNode:
             self.rating_min = temp_df[self.col_rating].min()
             self.rating_max = temp_df[self.col_rating].max()
             logger.info("Calculating normalization factors")
-            temp_df[self.col_unity_rating] = 1.0
-            if self.time_decay_flag:
-                temp_df = self.compute_time_decay(
-                    df=temp_df, decay_column=self.col_unity_rating
-                )
             self.unity_user_affinity = self.compute_affinity_matrix(
                 df=temp_df, rating_col=self.col_unity_rating
             )

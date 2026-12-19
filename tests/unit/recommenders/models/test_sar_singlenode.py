@@ -747,3 +747,54 @@ def test_remove_seen_is_opt_in(fitted_sar_remove_seen):
     )
     model.recommend_k_items(users, top_k=10, remove_seen=True)
     pd.testing.assert_frame_equal(users, original_users)
+
+
+def test_get_normalized_scores_repeated_interactions(header):
+    # User 1 interacted with item 1 twice; with time decay, each event is decayed
+    # separately, so the normalization weights must be decayed per event too.
+    day = 24 * 60 * 60
+    time_now = 1_700_000_000
+    train = pd.DataFrame(
+        {
+            header["col_user"]: [1, 1, 1, 2, 2, 3, 3],
+            header["col_item"]: [1, 1, 2, 1, 3, 2, 3],
+            header["col_rating"]: [5.0, 3.0, 4.0, 2.0, 5.0, 1.0, 4.0],
+            header["col_timestamp"]: [
+                time_now - 60 * day,
+                time_now - 30 * day,
+                time_now,
+                time_now - 10 * day,
+                time_now - 5 * day,
+                time_now - 20 * day,
+                time_now,
+            ],
+        }
+    )
+
+    model = SAR(**header, timedecay_formula=True, normalize=True)
+    model.fit(train)
+
+    decay = 0.5 ** ((time_now - train[header["col_timestamp"]]) / (30 * day))
+    expected_affinity = (
+        train.assign(decay=decay)
+        .groupby([header["col_user"], header["col_item"]])["decay"]
+        .sum()
+    )
+    unity_user_affinity = model.unity_user_affinity.toarray()
+    for (user, item), value in expected_affinity.items():
+        assert np.isclose(
+            unity_user_affinity[model.user2index[user], model.item2index[item]],
+            value,
+        )
+
+    # The affinity-weighted similarity sums of the unit weights are the bounds used to
+    # rescale the scores, so the normalized scores change with them.
+    actual = model.score(train)
+    expected = np.array(
+        [
+            [3.36258872, 3.97541923, 2.01436159],
+            [2.79903276, 1.95464504, 4.32412797],
+            [1.53998657, 1.85819732, 3.56049888],
+        ]
+    )
+    assert np.allclose(expected, actual)
