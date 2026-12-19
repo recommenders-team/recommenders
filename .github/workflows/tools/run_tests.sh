@@ -77,7 +77,8 @@ echo 'Generating Docker run args ...'
 docker_args=()
 if [[ ${test_group} == *gpu* ]]; then
     check_gpu='nvidia-smi'
-    docker_args+=(--gpus all)
+    # torch.cuda.is_available() initializes CUDA in the parent pytest process, and then every pytest --forked child fails to use the GPU.
+    docker_args+=(--gpus all --env PYTORCH_NVML_BASED_CUDA_CHECK=1)
 else
     check_gpu='true'
 fi
