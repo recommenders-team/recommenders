@@ -411,8 +411,7 @@ def has_same_base_dtype(df_1, df_2, columns=None):
 class PandasHash:
     """Wrapper class to allow pandas objects (DataFrames or Series) to be hashable"""
 
-    # reserve space just for a single pandas object
-    __slots__ = "pandas_object"
+    __slots__ = ("pandas_object", "_hash")
 
     def __init__(self, pandas_object):
         """Initialize class
@@ -424,32 +423,26 @@ class PandasHash:
         if not isinstance(pandas_object, (pd.DataFrame, pd.Series)):
             raise TypeError("Can only wrap pandas DataFrame or Series objects")
         self.pandas_object = pandas_object
+        row_hashes = pd.util.hash_pandas_object(pandas_object).to_numpy(copy=False)
+        name = pandas_object.name if isinstance(pandas_object, pd.Series) else None
+        self._hash = hash((name, row_hashes.tobytes()))
 
     def __eq__(self, other):
-        """Overwrite equality comparison
+        """Check the pandas objects for equality when their hashes match."""
+        if not isinstance(other, PandasHash):
+            return NotImplemented
 
-        Args:
-            other (pandas.DataFrame|pandas.Series): pandas object to compare
-
-        Returns:
-            bool: whether other object is the same as this one
-        """
-
-        return hash(self) == hash(other)
+        obj = self.pandas_object
+        other_obj = other.pandas_object
+        return (
+            self._hash == other._hash
+            and obj.equals(other_obj)
+            and (not isinstance(obj, pd.Series) or (obj.name,) == (other_obj.name,))
+        )
 
     def __hash__(self):
-        """Overwrite hash operator for use with pandas objects
-
-        Returns:
-            int: hashed value of object
-        """
-
-        hashable = tuple(self.pandas_object.values.tobytes())
-        if isinstance(self.pandas_object, pd.DataFrame):
-            hashable += tuple(self.pandas_object.columns)
-        else:
-            hashable += tuple(self.pandas_object.name)
-        return hash(hashable)
+        """Return the hash computed when the object was wrapped."""
+        return self._hash
 
 
 def lru_cache_df(maxsize, typed=False):
@@ -457,6 +450,7 @@ def lru_cache_df(maxsize, typed=False):
 
     Decorator to wrap a function with a memoizing callable that saves up to the maxsize most recent calls. It can
     save time when an expensive or I/O bound function is periodically called with the same arguments.
+    DataFrames that pandas cannot hash, such as those with array-valued cells, bypass the cache.
 
     Inspired in the `lru_cache function <https://docs.python.org/3/library/functools.html#functools.lru_cache>`_.
 
@@ -469,23 +463,28 @@ def lru_cache_df(maxsize, typed=False):
         """Return PandaHash object if input is a DataFrame otherwise return input unchanged"""
         return PandasHash(val) if isinstance(val, pd.DataFrame) else val
 
-    def from_pandas_hash(val):
-        """Extract DataFrame if input is PandaHash object otherwise return input unchanged"""
-        return val.pandas_object if isinstance(val, PandasHash) else val
+    def unwrap_and_snapshot(val):
+        if not isinstance(val, PandasHash):
+            return val
+        obj = val.pandas_object
+        # Cache misses store a copy so later caller edits cannot change the key.
+        val.pandas_object = obj.copy()
+        return obj
 
     def decorating_function(user_function):
         @wraps(user_function)
         def wrapper(*args, **kwargs):
-            # convert DataFrames in args and kwargs to PandaHash objects
-            args = tuple([to_pandas_hash(a) for a in args])
-            kwargs = {k: to_pandas_hash(v) for k, v in kwargs.items()}
-            return cached_wrapper(*args, **kwargs)
+            try:
+                hash_args = tuple(to_pandas_hash(a) for a in args)
+                hash_kwargs = {k: to_pandas_hash(v) for k, v in kwargs.items()}
+            except (TypeError, ValueError):
+                return user_function(*args, **kwargs)
+            return cached_wrapper(*hash_args, **hash_kwargs)
 
         @lru_cache(maxsize=maxsize, typed=typed)
         def cached_wrapper(*args, **kwargs):
-            # get DataFrames from PandaHash objects in args and kwargs
-            args = tuple([from_pandas_hash(a) for a in args])
-            kwargs = {k: from_pandas_hash(v) for k, v in kwargs.items()}
+            args = tuple(unwrap_and_snapshot(a) for a in args)
+            kwargs = {k: unwrap_and_snapshot(v) for k, v in kwargs.items()}
             return user_function(*args, **kwargs)
 
         # retain lru_cache attributes
