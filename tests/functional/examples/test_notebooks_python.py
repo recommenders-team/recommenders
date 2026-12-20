@@ -23,7 +23,7 @@ ABS_TOL = 0.05
                 "recall": 0.104350,
             },
         ),
-        # It needs a machine with more than 28 GB of memory.
+        # It needs a machine with at least 48 GB of memory.
         # (
         #     "10m",
         #     {
