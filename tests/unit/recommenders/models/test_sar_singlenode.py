@@ -508,3 +508,293 @@ def test_user_frequencies(header):
     # run this method once so that user frequencies are calculated
     model.get_popularity_based_topk(items=False)
     assert model.user_frequencies[0] == 2
+
+
+def _make_frame(header, users, items):
+    return pd.DataFrame(
+        {
+            header["col_user"]: users,
+            header["col_item"]: items,
+            header["col_rating"]: [1.0] * len(users),
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    "replacement_users, replacement_items",
+    [
+        (["u2", "u2"], ["c", "d"]),  # new users and new items
+        (["u1", "u1"], ["c", "d"]),  # new items only
+        (["u2", "u2"], ["a", "b"]),  # new users only
+        (["u1"], ["a"]),  # shrinking catalog
+        (["u1", "u1"], ["a", "b"]),  # same catalog
+    ],
+)
+def test_refit_matches_fresh_model(header, replacement_users, replacement_items):
+    first = _make_frame(header, ["u1", "u1"], ["a", "b"])
+    replacement = _make_frame(header, replacement_users, replacement_items)
+
+    model = SAR(**header)
+    model.fit(first)
+    model.fit(replacement)
+
+    fresh = SAR(**header)
+    fresh.fit(replacement)
+
+    assert model.user2index == fresh.user2index
+    assert model.item2index == fresh.item2index
+    assert model.index2user == fresh.index2user
+    assert model.index2item == fresh.index2item
+    assert model.n_users == fresh.n_users
+    assert model.n_items == fresh.n_items
+    assert model.user_affinity.shape == fresh.user_affinity.shape
+    np.testing.assert_array_equal(
+        model.user_affinity.toarray(), fresh.user_affinity.toarray()
+    )
+    np.testing.assert_array_equal(
+        np.asarray(model.item_similarity), np.asarray(fresh.item_similarity)
+    )
+
+
+def test_set_index_is_kept_across_fits(header):
+    # an index explicitly set by the user (e.g. covering train and test data)
+    # must not be overwritten by `fit`
+    catalog = _make_frame(header, ["u1", "u1", "u2"], ["a", "b", "c"])
+    train = _make_frame(header, ["u1", "u1"], ["a", "b"])
+
+    model = SAR(**header)
+    model.set_index(catalog)
+    model.fit(train)
+    model.fit(train)
+
+    assert model.n_users == 2
+    assert model.n_items == 3
+    assert model.user_affinity.shape == (2, 3)
+
+
+@pytest.mark.parametrize("explicit_index", [False, True])
+def test_refit_resets_user_frequencies(header, explicit_index):
+    first = _make_frame(header, ["u1", "u2", "u3"], ["a", "a", "a"])
+    replacement = _make_frame(header, ["u1", "u1"], ["a", "b"])
+
+    def new_model():
+        model = SAR(**header)
+        if explicit_index:
+            model.set_index(pd.concat([first, replacement]))
+        return model
+
+    model = new_model()
+    model.fit(first)
+    model.get_popularity_based_topk(top_k=1, items=False)
+    model.fit(replacement)
+
+    fresh = new_model()
+    fresh.fit(replacement)
+
+    assert_frame_equal(
+        model.get_popularity_based_topk(top_k=3, items=False),
+        fresh.get_popularity_based_topk(top_k=3, items=False),
+    )
+
+
+def _make_timed_frame(header, user, items, timestamp):
+    frame = _make_frame(header, [user] * len(items), items)
+    frame[header["col_timestamp"]] = timestamp
+    return frame
+
+
+@pytest.mark.parametrize("time_now", [None, 500 * 86400])
+@pytest.mark.parametrize("second_timestamp", [10 * 86400, 2000 * 86400])
+def test_refit_time_decay_matches_fresh_model(header, time_now, second_timestamp):
+    # the reference time for time decay must come from the constructor argument
+    # (or the data being fitted), not from a previous call to `fit`
+    first = _make_timed_frame(header, "u1", ["a", "b"], 1000 * 86400)
+    replacement = _make_timed_frame(header, "u2", ["c", "d"], second_timestamp)
+
+    model = SAR(timedecay_formula=True, time_now=time_now, **header)
+    model.fit(first)
+    model.fit(replacement)
+
+    fresh = SAR(timedecay_formula=True, time_now=time_now, **header)
+    fresh.fit(replacement)
+
+    assert model.time_now == fresh.time_now
+    np.testing.assert_allclose(
+        model.user_affinity.toarray(), fresh.user_affinity.toarray()
+    )
+
+
+@pytest.fixture(
+    params=[
+        {},
+        {
+            "col_user": "person",
+            "col_item": "product",
+            "col_rating": "weight",
+            "col_prediction": "score",
+        },
+    ],
+    ids=["default_columns", "custom_columns"],
+)
+def fitted_sar_remove_seen(request):
+    model = SAR(**request.param)
+    train = pd.DataFrame(
+        {
+            model.col_user: [
+                "first",
+                "second",
+                "second",
+                "complete",
+                "complete",
+                "complete",
+                "complete",
+            ],
+            model.col_item: [41, 41, 7, 41, 7, 93, 18],
+            model.col_rating: [2.0, 1.0, 3.0, 1.0, 1.0, 1.0, 1.0],
+        }
+    )
+    model.fit(train)
+    return model
+
+
+def test_score_remove_seen_respects_requested_user_order(fitted_sar_remove_seen):
+    model = fitted_sar_remove_seen
+    users = pd.DataFrame({model.col_user: ["second", "first", "second"]})
+    unmasked = model.score(users)
+
+    masked = np.asarray(model.score(users, remove_seen=True))
+
+    expected_mask = np.zeros_like(unmasked, dtype=bool)
+    expected_mask[0, [model.item2index[41], model.item2index[7]]] = True
+    expected_mask[1, model.item2index[41]] = True
+    assert masked.shape == (2, 4)
+    np.testing.assert_array_equal(np.isneginf(masked), expected_mask)
+    np.testing.assert_array_equal(masked[~expected_mask], unmasked[~expected_mask])
+
+
+def test_score_remove_seen_does_not_change_later_scores(fitted_sar_remove_seen):
+    model = fitted_sar_remove_seen
+    users = pd.DataFrame({model.col_user: ["second", "first"]})
+    before = model.score(users)
+    affinity = model.user_affinity.copy()
+    similarity = model.item_similarity.copy()
+
+    first_masked = model.score(users, remove_seen=True)
+    second_masked = model.score(users, remove_seen=True)
+
+    np.testing.assert_array_equal(first_masked, second_masked)
+    np.testing.assert_array_equal(model.score(users), before)
+    assert (model.user_affinity != affinity).nnz == 0
+    np.testing.assert_array_equal(model.item_similarity, similarity)
+
+
+@pytest.mark.parametrize("top_k", [1, 3, 10])
+@pytest.mark.parametrize("sort_top_k", [False, True])
+def test_recommend_remove_seen_returns_only_available_candidates(
+    fitted_sar_remove_seen, top_k, sort_top_k
+):
+    model = fitted_sar_remove_seen
+    users = pd.DataFrame({model.col_user: ["second", "complete", "first", "second"]})
+    unseen = {"first": {7, 93, 18}, "second": {93, 18}, "complete": set()}
+
+    recommendations = model.recommend_k_items(
+        users, top_k=top_k, sort_top_k=sort_top_k, remove_seen=True
+    )
+
+    assert np.isfinite(recommendations[model.col_prediction]).all()
+    assert not recommendations.duplicated([model.col_user, model.col_item]).any()
+    for user, candidates in unseen.items():
+        rows = recommendations[recommendations[model.col_user] == user]
+        assert len(rows) == min(top_k, len(candidates))
+        assert set(rows[model.col_item]) <= candidates
+        if top_k >= len(candidates):
+            assert set(rows[model.col_item]) == candidates
+        if sort_top_k:
+            assert rows[model.col_prediction].is_monotonic_decreasing
+
+
+def test_recommend_remove_seen_returns_empty_for_fully_seen_catalog(
+    fitted_sar_remove_seen,
+):
+    model = fitted_sar_remove_seen
+    users = pd.DataFrame({model.col_user: ["complete"]})
+
+    recommendations = model.recommend_k_items(users, top_k=10, remove_seen=True)
+
+    assert recommendations.empty
+    assert list(recommendations.columns) == [
+        model.col_user,
+        model.col_item,
+        model.col_prediction,
+    ]
+
+
+def test_remove_seen_is_opt_in(fitted_sar_remove_seen):
+    model = fitted_sar_remove_seen
+    users = pd.DataFrame({model.col_user: ["complete"]})
+    original_users = users.copy(deep=True)
+
+    default = model.recommend_k_items(users, top_k=10, sort_top_k=True)
+    explicit = model.recommend_k_items(
+        users, top_k=10, sort_top_k=True, remove_seen=False
+    )
+
+    pd.testing.assert_frame_equal(default, explicit)
+    assert set(default[model.col_item]) == set(model.item2index)
+    assert np.isfinite(default[model.col_prediction]).all()
+    np.testing.assert_array_equal(
+        model.score(users), model.score(users, remove_seen=False)
+    )
+    model.recommend_k_items(users, top_k=10, remove_seen=True)
+    pd.testing.assert_frame_equal(users, original_users)
+
+
+def test_get_normalized_scores_repeated_interactions(header):
+    # User 1 interacted with item 1 twice; with time decay, each event is decayed
+    # separately, so the normalization weights must be decayed per event too.
+    day = 24 * 60 * 60
+    time_now = 1_700_000_000
+    train = pd.DataFrame(
+        {
+            header["col_user"]: [1, 1, 1, 2, 2, 3, 3],
+            header["col_item"]: [1, 1, 2, 1, 3, 2, 3],
+            header["col_rating"]: [5.0, 3.0, 4.0, 2.0, 5.0, 1.0, 4.0],
+            header["col_timestamp"]: [
+                time_now - 60 * day,
+                time_now - 30 * day,
+                time_now,
+                time_now - 10 * day,
+                time_now - 5 * day,
+                time_now - 20 * day,
+                time_now,
+            ],
+        }
+    )
+
+    model = SAR(**header, timedecay_formula=True, normalize=True)
+    model.fit(train)
+
+    decay = 0.5 ** ((time_now - train[header["col_timestamp"]]) / (30 * day))
+    expected_affinity = (
+        train.assign(decay=decay)
+        .groupby([header["col_user"], header["col_item"]])["decay"]
+        .sum()
+    )
+    unity_user_affinity = model.unity_user_affinity.toarray()
+    for (user, item), value in expected_affinity.items():
+        assert np.isclose(
+            unity_user_affinity[model.user2index[user], model.item2index[item]],
+            value,
+        )
+
+    # The affinity-weighted similarity sums of the unit weights are the bounds used to
+    # rescale the scores, so the normalized scores change with them.
+    actual = model.score(train)
+    expected = np.array(
+        [
+            [3.36258872, 3.97541923, 2.01436159],
+            [2.79903276, 1.95464504, 4.32412797],
+            [1.53998657, 1.85819732, 3.56049888],
+        ]
+    )
+    assert np.allclose(expected, actual)

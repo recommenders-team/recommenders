@@ -231,8 +231,6 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         self.iterator = SequentialDataset(
             user_vocab, item_vocab, cate_vocab, max_seq_length
         )
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
         self._build_embedding()
 
         # Training/eval defaults; fit()/run_eval() override these.
@@ -264,7 +262,12 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             self.init_method,
             self.init_value,
         )
-        self.to(self.device)
+        self.to("cuda" if torch.cuda.is_available() else "cpu")
+
+    @property
+    def device(self) -> torch.device:
+        """Device of the model parameters, including after native module moves."""
+        return self.item_lookup.weight.device
 
     def _build_embedding(self) -> None:
         self.user_vocab_length = len(load_dict(self.user_vocab))
@@ -312,14 +315,15 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         return out
 
     def _softmax_loss(self, logit: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
+        """Group-averaged positive log loss, without materializing probabilities."""
         group = self.train_num_ngs + 1
         logits = logit.view(-1, group)
         labels = labels.view(-1, group)
-        softmax_pred = torch.softmax(logits, dim=-1)
-        pos_softmax = torch.where(
-            labels == 1.0, softmax_pred, torch.ones_like(softmax_pred)
+        log_probabilities = torch.log_softmax(logits, dim=-1)
+        positive_log_probabilities = torch.where(
+            labels == 1.0, log_probabilities, torch.zeros_like(log_probabilities)
         )
-        return -group * torch.mean(torch.log(pos_softmax))
+        return -group * torch.mean(positive_log_probabilities)
 
     def _regular_loss(self, batch: dict) -> torch.Tensor:
         reg = torch.zeros((), device=self.device)
