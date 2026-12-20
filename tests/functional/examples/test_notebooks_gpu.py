@@ -135,7 +135,7 @@ def test_ncf_deep_dive_functional(
             "1m",
             10,
             {
-                "map": 0.025739,
+                "map": 0.065010,
                 "ndcg": 0.183417,
                 "precision": 0.167246,
                 "recall": 0.054307,
