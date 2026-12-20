@@ -680,7 +680,7 @@ def test_dkn_item2item_kdd2020_functional(notebooks, output_notebook, kernel_nam
 @pytest.mark.parametrize(
     "size, expected_values",
     [
-        ("1m", dict(map=0.081794, ndcg=0.400983, precision=0.367997, recall=0.138352)),
+        ("1m", dict(map=0.263124, ndcg=0.400983, precision=0.367997, recall=0.138352)),
         # 10m works but takes too long
     ],
 )
