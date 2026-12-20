@@ -23,7 +23,7 @@ ABS_TOL = 0.05
                 "recall": 0.104350,
             },
         ),
-        # The kernel dies on a 28 GB machine (DeadKernelError).
+        # It needs a machine with more than 28 GB of memory.
         # (
         #     "10m",
         #     {
