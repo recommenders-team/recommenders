@@ -920,3 +920,18 @@ def test_serendipity_item_feature_vector(diversity_data):
         col_sim="sim",
         col_relevance="Relevance",
     ) == pytest.approx(0.4028, TOL)
+
+
+@pytest.mark.parametrize("metric, expected", [(diversity, 0.5), (serendipity, 0.4028)])
+def test_item_feature_vector_custom_similarity_column(diversity_data, metric, expected):
+    train_df, reco_df, item_feature_df = diversity_data
+    assert metric(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=item_feature_df,
+        item_sim_measure="item_feature_vector",
+        col_user="UserId",
+        col_item="ItemId",
+        col_sim="custom_similarity",
+        col_relevance="Relevance",
+    ) == pytest.approx(expected, TOL)
