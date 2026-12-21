@@ -11,8 +11,10 @@
 import calendar
 import datetime
 import os
+import pickle
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -593,3 +595,21 @@ def deeprec_config_path():
         .parents[1]
         .joinpath("recommenders", "models", "deeprec", "config")
     )
+
+
+@pytest.fixture
+def mismatched_vocab_sequences(tmp_path):
+    """Sequence data whose items are all unknown to the item vocabulary."""
+    paths = {}
+    for name in ("user_vocab", "item_vocab", "cate_vocab"):
+        paths[name] = str(tmp_path / f"{name}.pkl")
+        with open(paths[name], "wb") as f:
+            pickle.dump({"default": 0}, f)
+    data = tmp_path / "train_data"
+    data.write_text(
+        "".join(
+            f"1\tuser_a\tbook_{i}\tfiction\t200\tbook_x\tfiction\t100\n"
+            for i in range(5)
+        )
+    )
+    return SimpleNamespace(**paths, data=str(data), max_seq_length=3, batch_size=5)

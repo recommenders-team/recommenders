@@ -271,6 +271,11 @@ class SequentialDataset:
             instance_cnt = len(label_list)
             if instance_cnt < 5:
                 return None
+            if len(set(item_list)) < 2:
+                raise ValueError(
+                    "Negative sampling needs at least two distinct items in a batch. "
+                    "Check that the item vocabulary matches the training file."
+                )
 
             label_list_all = []
             item_list_all = []
