@@ -231,8 +231,6 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         self.iterator = SequentialDataset(
             user_vocab, item_vocab, cate_vocab, max_seq_length
         )
-        self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
         self._build_embedding()
 
         # Training/eval defaults; fit()/run_eval() override these.
@@ -264,7 +262,12 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             self.init_method,
             self.init_value,
         )
-        self.to(self.device)
+        self.to("cuda" if torch.cuda.is_available() else "cpu")
+
+    @property
+    def device(self) -> torch.device:
+        """Device of the model parameters, including after native module moves."""
+        return self.item_lookup.weight.device
 
     def _build_embedding(self) -> None:
         self.user_vocab_length = len(load_dict(self.user_vocab))
@@ -312,14 +315,15 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         return out
 
     def _softmax_loss(self, logit: torch.Tensor, labels: torch.Tensor) -> torch.Tensor:
+        """Group-averaged positive log loss, without materializing probabilities."""
         group = self.train_num_ngs + 1
         logits = logit.view(-1, group)
         labels = labels.view(-1, group)
-        softmax_pred = torch.softmax(logits, dim=-1)
-        pos_softmax = torch.where(
-            labels == 1.0, softmax_pred, torch.ones_like(softmax_pred)
+        log_probabilities = torch.log_softmax(logits, dim=-1)
+        positive_log_probabilities = torch.where(
+            labels == 1.0, log_probabilities, torch.zeros_like(log_probabilities)
         )
-        return -group * torch.mean(torch.log(pos_softmax))
+        return -group * torch.mean(positive_log_probabilities)
 
     def _regular_loss(self, batch: dict) -> torch.Tensor:
         reg = torch.zeros((), device=self.device)
@@ -391,6 +395,7 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             is_clip_norm (bool): Enable per-parameter gradient-norm clipping.
             max_grad_norm (float): Clip value when ``is_clip_norm`` is set.
             eval_metric (str): Validation metric driving early stopping / best model.
+                ``logloss`` and ``rmse`` are minimized; other metrics are maximized.
             metrics (list[str]): Pointwise metrics. Defaults to ``["auc", "logloss"]``.
             pairwise_metrics (list[str]): Group metrics. Defaults to
                 ``["mean_mrr", "ndcg@2;4;6", "group_auc"]``.
@@ -409,7 +414,9 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             self.pairwise_metrics = pairwise_metrics
 
         self.optimizer = torch.optim.Adam(self.parameters(), lr=learning_rate)
-        best_metric, self.best_epoch = 0, 0
+        lower_is_better = eval_metric in ("logloss", "rmse")
+        best_metric = float("inf") if lower_is_better else -float("inf")
+        self.best_epoch = 0
 
         for epoch in range(1, epochs + 1):
             self.train()
@@ -444,8 +451,10 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             valid_res = self.run_eval(valid_file, valid_num_ngs, batch_size=batch_size)
             print("eval valid at epoch {0}: {1}".format(epoch, valid_res))
 
-            if valid_res[eval_metric] > best_metric:
-                best_metric = valid_res[eval_metric]
+            score = valid_res[eval_metric]
+            improved = score < best_metric if lower_is_better else score > best_metric
+            if improved:
+                best_metric = score
                 self.best_epoch = epoch
                 if save_model and model_dir:
                     os.makedirs(model_dir, exist_ok=True)
@@ -473,7 +482,8 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         Args:
             filename (str): Evaluation file, grouped as ``1 + num_ngs`` consecutive rows.
             num_ngs (int): Negatives per positive in ``filename``.
-            batch_size (int): Batch size; defaults to the value used in ``fit``.
+            batch_size (int): Inference batch size; defaults to the value used in
+                ``fit``. Ranking groups may span inference batches.
             metrics, pairwise_metrics (list[str]): Override the reported metrics.
         """
         batch_size = batch_size if batch_size is not None else self.batch_size
@@ -482,7 +492,7 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             pairwise_metrics if pairwise_metrics is not None else self.pairwise_metrics
         )
         self.eval()
-        preds, labels, group_preds, group_labels = [], [], [], []
+        preds, labels = [], []
         group = num_ngs + 1
         for np_batch in self.iterator.load_data_from_file(
             filename,
@@ -498,8 +508,10 @@ class SequentialBaseModel(nn.Module, abc.ABC):
             step_labels = np_batch["labels"]
             preds.extend(np.reshape(pred, -1))
             labels.extend(np.reshape(step_labels, -1))
-            group_preds.extend(np.reshape(pred, (-1, group)))
-            group_labels.extend(np.reshape(step_labels, (-1, group)))
+
+        # Group in file order after collecting batches, which can split a group.
+        group_preds = np.reshape(preds, (-1, group))
+        group_labels = np.reshape(labels, (-1, group))
 
         res = cal_metric(labels, preds, metrics)
         res_pairwise = cal_metric(group_labels, group_preds, pairwise_metrics)

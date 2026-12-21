@@ -1,8 +1,10 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
+import copy
 import os
 import pickle
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -20,6 +22,7 @@ try:
     from recommenders.models.deeprec.models.sequential.pytorch.sequential_base import (
         Attention,
         FcnNet,
+        SequentialBaseModel,
     )
     from recommenders.models.deeprec.models.sequential.pytorch.sli_rec import (
         AttentionFcn,
@@ -207,11 +210,184 @@ def test_attention_fcn_masks_padded_positions():
     assert torch.allclose(out[:, 3:], torch.zeros(b, t - 3, h), atol=1e-5)
 
 
+@pytest.mark.parametrize("dtype", ["float16", "bfloat16", "float32", "float64"])
+@pytest.mark.parametrize("valid_steps", [0, 3, 5])
+def test_attention_mask_is_representable_in_score_dtype(dtype, valid_steps):
+    if dtype == "float16":
+        try:
+            probe = torch.ones(2, 2, dtype=torch.float16, requires_grad=True)
+            torch.nn.functional.linear(probe, probe).sum().backward()
+        except RuntimeError:
+            pytest.skip(
+                "This PyTorch version has no CPU float16 linear/backward kernel"
+            )
+    torch.manual_seed(19)
+    attention = AttentionFcn(
+        4, 4, [8, 4], ["relu", "relu"], [0.0, 0.0], False, False, "tnormal", 0.01
+    ).eval()
+    reference = copy.deepcopy(attention)
+    dtype = getattr(torch, dtype)
+    attention.to(dtype=dtype)
+    query = torch.randn(2, 4).to(dtype).requires_grad_()
+    history = torch.randn(2, 5, 4).to(dtype).requires_grad_()
+    mask = torch.arange(5).unsqueeze(0).expand(2, -1) < valid_steps
+
+    output = attention(query, history, mask)
+    expected = reference(query.detach().float(), history.detach().float(), mask)
+    torch.testing.assert_close(output.float(), expected, rtol=0.02, atol=0.002)
+    assert torch.isfinite(output).all()
+    if 0 < valid_steps < 5:
+        assert torch.count_nonzero(output[:, valid_steps:]) == 0
+    output.square().sum().backward()
+    for value in [query, history, *attention.parameters()]:
+        assert value.grad is not None and torch.isfinite(value.grad).all()
+
+
+@pytest.mark.parametrize("dtype", ["float16", "bfloat16"])
+def test_slirec_cpu_autocast_forward_and_training_step(synthetic_slirec, dtype):
+    try:
+        with torch.autocast("cpu", dtype=getattr(torch, dtype)):
+            probe = torch.nn.functional.linear(torch.ones(2, 2), torch.ones(2, 2))
+    except RuntimeError:
+        pytest.skip(
+            "This PyTorch version does not support the requested CPU autocast dtype"
+        )
+    if probe.dtype != getattr(torch, dtype):
+        pytest.skip(
+            "This PyTorch version does not enable the requested CPU autocast dtype"
+        )
+    model = _build_model(synthetic_slirec, enable_BN=False, user_dropout=False).to(
+        "cpu"
+    )
+    np_batch = next(
+        batch
+        for batch in model.iterator.load_data_from_file(
+            os.path.join(synthetic_slirec["dir"], "test_data"),
+            batch_size=10,
+            batch_num_ngs=0,
+        )
+        if batch
+    )
+    batch = {key: value.cpu() for key, value in model._to_tensors(np_batch).items()}
+    with torch.no_grad():
+        expected = model(batch)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+    before = model.logit_fcn.out.bias.detach().clone()
+    with torch.autocast("cpu", dtype=getattr(torch, dtype)):
+        output = model(batch)
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(
+            output, batch["labels"]
+        )
+    torch.testing.assert_close(output.float(), expected, rtol=0.02, atol=0.002)
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert all(
+        parameter.grad is None or torch.isfinite(parameter.grad).all()
+        for parameter in model.parameters()
+    )
+    optimizer.step()
+    assert not torch.equal(model.logit_fcn.out.bias, before)
+    assert all(torch.isfinite(parameter).all() for parameter in model.parameters())
+
+
 def test_fcn_net_output_shape_2d_and_3d():
     net = FcnNet(12, [8, 4], ["relu", "relu"], [0.0, 0.0], True, True, "tnormal", 0.01)
     net.eval()
     assert net(torch.randn(7, 12)).shape == (7, 1)
     assert net(torch.randn(7, 5, 12)).shape == (7, 5, 1)
+
+
+@pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+@pytest.mark.parametrize("gap", [20.0, 1000.0])
+def test_pairwise_loss_and_gradients_remain_finite(dtype, gap):
+    dtype = getattr(torch, dtype)
+    if dtype == torch.float16:
+        try:
+            probe = torch.ones(1, 2, dtype=dtype, requires_grad=True)
+            torch.log_softmax(probe, dim=-1).sum().backward()
+        except RuntimeError:
+            pytest.skip(
+                "This PyTorch version has no CPU float16 log-softmax/backward kernel"
+            )
+    logits = torch.tensor(
+        [[-gap, gap, 0.0], [gap, 0.0, -gap]], dtype=dtype, requires_grad=True
+    )
+    labels = torch.tensor([[1.0, 0.0, 0.0], [0.0, 0.0, 1.0]], dtype=dtype)
+    reference_logits = logits.detach().double().requires_grad_()
+    expected = torch.nn.functional.cross_entropy(reference_logits, torch.tensor([0, 2]))
+    loss = SequentialBaseModel._softmax_loss(
+        SimpleNamespace(train_num_ngs=2), logits, labels
+    )
+    tolerance = 0.002 if dtype == torch.float16 else 1e-6
+    torch.testing.assert_close(loss.double(), expected, rtol=tolerance, atol=tolerance)
+    loss.backward()
+    expected.backward()
+    assert torch.isfinite(logits.grad).all()
+    torch.testing.assert_close(
+        logits.grad.double(), reference_logits.grad, rtol=tolerance, atol=tolerance
+    )
+
+
+@pytest.mark.parametrize(
+    "labels",
+    [[[1, 0, 0], [0, 1, 0]], [[1, 1, 0], [0, 0, 0]], [[0.5, -1, 1], [0, 1, 0]]],
+)
+@pytest.mark.parametrize("dtype", ["float32", "float64"])
+def test_pairwise_loss_preserves_positive_mask_and_group_reduction(labels, dtype):
+    dtype = getattr(torch, dtype)
+    logits = torch.tensor(
+        [[0.2, 0.8, -1.2], [-0.5, 1.4, 0.1]], dtype=dtype, requires_grad=True
+    )
+    labels = torch.tensor(labels, dtype=dtype)
+    probabilities = torch.softmax(logits, dim=-1)
+    expected = (
+        -3
+        * torch.where(labels == 1.0, probabilities, torch.ones_like(probabilities))
+        .log()
+        .mean()
+    )
+    actual = SequentialBaseModel._softmax_loss(
+        SimpleNamespace(train_num_ngs=2), logits, labels
+    )
+    torch.testing.assert_close(actual, expected)
+    expected_gradient = torch.autograd.grad(expected, logits, retain_graph=True)[0]
+    actual_gradient = torch.autograd.grad(actual, logits)[0]
+    torch.testing.assert_close(actual_gradient, expected_gradient)
+
+
+def test_pairwise_loss_supports_real_slirec_optimization(synthetic_slirec):
+    model = _build_model(
+        synthetic_slirec, enable_BN=False, user_dropout=False, init_value=2.0
+    ).to("cpu")
+    model.train_num_ngs = 4
+    np_batch = next(
+        batch
+        for batch in model.iterator.load_data_from_file(
+            os.path.join(synthetic_slirec["dir"], "test_data"),
+            batch_size=10,
+            batch_num_ngs=0,
+        )
+        if batch
+    )
+    batch = model._to_tensors(np_batch)
+    logits = model(batch)
+    # A valid training group whose positive currently has the lowest model score.
+    grouped = logits.view(-1, 5)
+    labels = torch.zeros_like(grouped)
+    labels.scatter_(1, grouped.argmin(dim=1, keepdim=True), 1.0)
+    expected = torch.nn.functional.cross_entropy(grouped, labels.argmax(dim=1))
+    optimizer = torch.optim.SGD(model.parameters(), lr=1e-6)
+    before = model.logit_fcn.out.weight.detach().clone()
+    loss = model._softmax_loss(logits, labels)
+    torch.testing.assert_close(loss, expected)
+    loss.backward()
+    assert all(
+        parameter.grad is None or torch.isfinite(parameter.grad).all()
+        for parameter in model.parameters()
+    )
+    optimizer.step()
+    assert not torch.equal(model.logit_fcn.out.weight, before)
+    assert all(torch.isfinite(parameter).all() for parameter in model.parameters())
 
 
 # --------------------------- Dataset ---------------------------
@@ -333,3 +509,279 @@ def test_slirec_fit_and_eval_smoke(synthetic_slirec):
         "group_auc",
     ]:
         assert key in res
+
+
+@pytest.mark.parametrize("num_ngs", [1, 2, 4])
+@pytest.mark.parametrize("batch_size", [1, 3, 8, 16, 32, 100])
+def test_slirec_cross_batch_ranking_groups(
+    synthetic_slirec, tmp_path, num_ngs, batch_size
+):
+    # Keep the positive and the requested number of negatives from every group.
+    # In particular, the last inference batch need not contain a complete group.
+    with open(os.path.join(synthetic_slirec["dir"], "test_data")) as source:
+        lines = source.readlines()
+    filename = tmp_path / "groups.tsv"
+    filename.write_text(
+        "".join(line for index, line in enumerate(lines) if index % 5 <= num_ngs)
+    )
+    model = _build_model(synthetic_slirec, max_seq_length=8, init_value=0.2)
+    expected = model.run_eval(str(filename), num_ngs=num_ngs, batch_size=100)
+    actual = model.run_eval(str(filename), num_ngs=num_ngs, batch_size=batch_size)
+    assert actual == expected
+    assert len(actual) == 7  # Pointwise metrics and all five ranking metrics.
+
+
+@pytest.mark.parametrize("batch_size", [8, 16])
+def test_slirec_cross_batch_validation_during_fit(synthetic_slirec, batch_size):
+    model = _build_model(
+        synthetic_slirec,
+        max_seq_length=8,
+        init_value=0.1,
+        enable_BN=False,
+        user_dropout=False,
+    )
+    original = model.item_lookup.weight.detach().clone()
+    model.fit(
+        os.path.join(synthetic_slirec["dir"], "train_data"),
+        os.path.join(synthetic_slirec["dir"], "valid_data"),
+        epochs=1,
+        batch_size=batch_size,
+        train_num_ngs=4,
+        valid_num_ngs=4,
+    )
+    assert not torch.equal(model.item_lookup.weight, original)
+    assert model.best_epoch == 1
+    filename = os.path.join(synthetic_slirec["dir"], "test_data")
+    assert model.run_eval(filename, num_ngs=4) == model.run_eval(
+        filename, num_ngs=4, batch_size=100
+    )
+
+
+def test_slirec_cross_batch_groups_after_history_filter(synthetic_slirec):
+    model = _build_model(synthetic_slirec, max_seq_length=8, init_value=0.2)
+    model.min_seq_length = 4
+    filename = os.path.join(synthetic_slirec["dir"], "test_data")
+    # The fixture assigns the same history length to every member of a group,
+    # so filtering removes complete groups without changing their boundaries.
+    expected = model.run_eval(filename, num_ngs=4, batch_size=100)
+    assert model.run_eval(filename, num_ngs=4, batch_size=8) == expected
+
+
+def test_slirec_cross_batch_incomplete_file_still_rejected(synthetic_slirec, tmp_path):
+    with open(os.path.join(synthetic_slirec["dir"], "test_data")) as source:
+        lines = source.readlines()
+    filename = tmp_path / "incomplete.tsv"
+    filename.write_text("".join(lines[:-1]))
+    model = _build_model(synthetic_slirec, max_seq_length=8)
+    with pytest.raises(ValueError, match="reshape"):
+        model.run_eval(str(filename), num_ngs=4, batch_size=8)
+
+
+def _device_batch(model, paths):
+    return next(
+        batch
+        for batch in model.iterator.load_data_from_file(
+            os.path.join(paths["dir"], "test_data"),
+            batch_size=10,
+            batch_num_ngs=0,
+        )
+        if batch
+    )
+
+
+@pytest.mark.parametrize("move", ["to", "to_empty"])
+def test_slirec_device_follows_native_moves(synthetic_slirec, move):
+    model = _build_model(synthetic_slirec)
+    getattr(model, move)(device="meta")
+    assert model.device == model.item_lookup.weight.device == torch.device("meta")
+
+
+def test_slirec_migrated_batch_runs_native_forward(synthetic_slirec):
+    model = _build_model(synthetic_slirec, enable_BN=False, user_dropout=False)
+    arrays = _device_batch(model, synthetic_slirec)
+    model.to("meta")
+    batch = model._to_tensors(arrays)
+    # Meta executes the real operators and detects mixed-device inputs without
+    # requiring CUDA. It checks placement and shapes, not numerical values.
+    output = model(batch)
+    assert output.shape == (len(arrays["labels"]), 1)
+    assert output.device == torch.device("meta")
+    assert all(tensor.device == output.device for tensor in batch.values())
+    assert batch["items"].dtype == torch.long
+    assert batch["labels"].dtype == torch.float32
+
+
+def test_slirec_migrated_regularizer_uses_model_device(synthetic_slirec):
+    model = _build_model(synthetic_slirec).to("meta")
+    assert model._regular_loss({}).device == torch.device("meta")
+    model.layer_l2 = 0.01
+    assert model._regular_loss({}).device == torch.device("meta")
+
+
+def _check_cpu_inference_and_training(model, paths, checkpoint, prediction_path):
+    model.load_model(str(checkpoint))
+    model.eval()
+    batch = model._to_tensors(_device_batch(model, paths))
+    assert model.device == torch.device("cpu")
+    assert all(tensor.device.type == "cpu" for tensor in batch.values())
+    with torch.no_grad():
+        expected = torch.sigmoid(model(batch)).numpy().reshape(-1)
+    model.predict(
+        os.path.join(paths["dir"], "test_data"), str(prediction_path), batch_size=10
+    )
+    actual = np.loadtxt(prediction_path)
+    np.testing.assert_allclose(actual[: len(expected)], expected, rtol=1e-6)
+    assert np.isfinite(actual).all()
+    model.embed_l2 = model.layer_l2 = 0.01
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+    optimizer.zero_grad(set_to_none=True)
+    before = model.logit_fcn.out.bias.detach().clone()
+    loss = torch.nn.functional.binary_cross_entropy_with_logits(
+        model(batch), batch["labels"]
+    ) + model._regular_loss(batch)
+    loss.backward()
+    assert torch.isfinite(loss)
+    assert all(
+        parameter.grad is None or torch.isfinite(parameter.grad).all()
+        for parameter in model.parameters()
+    )
+    optimizer.step()
+    assert not torch.equal(model.logit_fcn.out.bias, before)
+    return actual
+
+
+def test_slirec_device_round_trip_restores_cpu_predictions(synthetic_slirec, tmp_path):
+    model = _build_model(synthetic_slirec, enable_BN=False, user_dropout=False).cpu()
+    checkpoint = tmp_path / "model.pt"
+    torch.save(model.state_dict(), checkpoint)
+    expected = _check_cpu_inference_and_training(
+        model, synthetic_slirec, checkpoint, tmp_path / "before.txt"
+    )
+    keys = tuple(model.state_dict())
+    model.to("meta").to_empty(device="cpu")
+    actual = _check_cpu_inference_and_training(
+        model, synthetic_slirec, checkpoint, tmp_path / "after.txt"
+    )
+    np.testing.assert_array_equal(actual, expected)
+    assert tuple(model.state_dict()) == keys
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires a CUDA device")
+@pytest.mark.parametrize("move", ["cpu", "to"])
+def test_slirec_device_cuda_to_cpu(synthetic_slirec, tmp_path, move):
+    model = _build_model(synthetic_slirec, enable_BN=False, user_dropout=False)
+    assert model.item_lookup.weight.device.type == "cuda"
+    checkpoint = tmp_path / "model.pt"
+    torch.save(model.state_dict(), checkpoint)
+    model.cpu() if move == "cpu" else model.to("cpu")
+    _check_cpu_inference_and_training(
+        model, synthetic_slirec, checkpoint, tmp_path / "predictions.txt"
+    )
+
+
+@pytest.mark.parametrize(
+    "metric, scores, best_epoch, epochs_seen",
+    [
+        ("logloss", [0.6, 0.4, 0.5, 0.3], 2, 3),
+        ("rmse", [0.6, 0.4, 0.5, 0.3], 2, 3),
+        ("auc", [0.2, 0.8, 0.7, 0.9], 2, 3),
+        ("ndcg@2", [0.0, 0.5, 0.4, 0.8], 2, 3),
+        ("f1", [0.0, 0.0, 0.0], 1, 2),
+        ("logloss", [0.0, 0.0, 0.0], 1, 2),
+        ("auc", [0.5, float("nan"), 0.8], 1, 2),
+        ("rmse", [0.5, 0.4, float("nan"), 0.3], 2, 3),
+    ],
+)
+def test_slirec_checkpoint_direction_and_patience(
+    synthetic_slirec, tmp_path, monkeypatch, metric, scores, best_epoch, epochs_seen
+):
+    model = _build_model(
+        synthetic_slirec, max_seq_length=8, enable_BN=False, user_dropout=False
+    )
+    observed_states = []
+
+    def evaluate(*args, **kwargs):
+        observed_states.append(
+            {name: value.detach().clone() for name, value in model.state_dict().items()}
+        )
+        return {metric: scores[len(observed_states) - 1]}
+
+    # Prescribed metric trajectories isolate checkpoint and patience semantics;
+    # the public training loop still performs real forward/backward/Adam steps.
+    monkeypatch.setattr(model, "run_eval", evaluate)
+    model.fit(
+        os.path.join(synthetic_slirec["dir"], "train_data"),
+        os.path.join(synthetic_slirec["dir"], "valid_data"),
+        epochs=len(scores),
+        batch_size=60,
+        train_num_ngs=4,
+        valid_num_ngs=4,
+        eval_metric=metric,
+        early_stop=1,
+        save_model=True,
+        model_dir=str(tmp_path),
+    )
+    assert model.best_epoch == best_epoch
+    assert len(observed_states) == epochs_seen
+    saved = torch.load(tmp_path / "best_model", weights_only=True)
+    for name, expected in observed_states[best_epoch - 1].items():
+        torch.testing.assert_close(saved[name], expected)
+
+
+@pytest.mark.parametrize("metric", ["logloss", "rmse", "auc"])
+def test_slirec_checkpoint_matches_actual_validation_optimum(
+    synthetic_slirec, tmp_path, monkeypatch, metric
+):
+    model = _build_model(
+        synthetic_slirec,
+        max_seq_length=8,
+        init_value=0.1,
+        enable_BN=False,
+        user_dropout=False,
+    )
+    observed = []
+    states = []
+    original_eval = model.run_eval
+
+    def record_actual_evaluation(*args, **kwargs):
+        result = original_eval(*args, **kwargs)
+        observed.append(result[metric])
+        states.append(
+            {name: value.detach().clone() for name, value in model.state_dict().items()}
+        )
+        return result
+
+    monkeypatch.setattr(model, "run_eval", record_actual_evaluation)
+    model.fit(
+        os.path.join(synthetic_slirec["dir"], "train_data"),
+        os.path.join(synthetic_slirec["dir"], "valid_data"),
+        epochs=3,
+        batch_size=60,
+        learning_rate=0.005,
+        train_num_ngs=4,
+        valid_num_ngs=4,
+        eval_metric=metric,
+        metrics=["auc", "logloss", "rmse"],
+        early_stop=0,
+        save_model=True,
+        model_dir=str(tmp_path),
+    )
+    assert len(set(observed)) > 1  # exercise an actual choice between checkpoints
+    optimum = np.argmax(observed) if metric == "auc" else np.argmin(observed)
+    assert model.best_epoch == optimum + 1
+    restored = _build_model(
+        synthetic_slirec,
+        max_seq_length=8,
+        init_value=0.1,
+        enable_BN=False,
+        user_dropout=False,
+    ).load_model(str(tmp_path))
+    for name, expected in states[optimum].items():
+        torch.testing.assert_close(restored.state_dict()[name], expected)
+    result = restored.run_eval(
+        os.path.join(synthetic_slirec["dir"], "valid_data"),
+        num_ngs=4,
+        batch_size=60,
+        metrics=["auc", "logloss", "rmse"],
+    )
+    assert result[metric] == observed[optimum]

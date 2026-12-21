@@ -158,6 +158,8 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_chrono_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitter
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitters_preserve_global_random_state
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_numpy_stratified_splitter_preserves_seeded_allocation
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_int_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_float_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_split_columns.py::test_stratified_split_preserves_all_input_columns
@@ -175,6 +177,8 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_get_top_k_items_largek
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_counts_users_with_zero_ideal_gain
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_ndcg_exponential_gain_does_not_overflow_integer_ratings
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_ignores_users_without_predictions
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_vs_map_at_k
@@ -218,12 +222,20 @@ pr_gate:
     - tests/unit/recommenders/models/test_newsrec_utils.py::test_word_tokenize_lowercases_and_keeps_punctuation
     - tests/unit/recommenders/models/test_newsrec_utils.py::test_get_mind_data_set
     - tests/unit/recommenders/models/test_deeprec_utils.py::test_load_dict
+    - tests/unit/recommenders/models/test_deeprec_utils.py::test_cal_metric_logloss_with_ragged_groups
+    - tests/unit/recommenders/models/test_deeprec_utils.py::test_cal_metric_logloss_with_flat_inputs
     - tests/unit/recommenders/models/test_cornac_utils.py::test_predict
     - tests/unit/recommenders/models/test_cornac_utils.py::test_recommend_k_items
+    - tests/unit/recommenders/models/test_lightgbm_utils.py
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_init
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_fit
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict_all_items
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_respects_requested_user_order
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_does_not_change_later_scores
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_only_available_candidates
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_empty_for_fully_seen_catalog
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_remove_seen_is_opt_in
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_sar_item_similarity
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_user_affinity
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_k_items
@@ -437,6 +449,7 @@ pr_gate:
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
     - tests/unit/recommenders/models/test_deeprec_model.py::test_nextitnet_component_definition
     - tests/unit/recommenders/models/test_sli_rec.py
+    - tests/unit/recommenders/models/test_caser.py
     - tests/unit/recommenders/models/test_xdeepfm.py
     - tests/unit/recommenders/models/test_fcn_net.py
     - tests/unit/recommenders/models/test_ffm_dataset.py
@@ -478,4 +491,8 @@ experimental:
     - tests/unit/recommenders/models/test_geoimc.py::test_imcproblem
     - tests/unit/recommenders/models/test_geoimc.py::test_inferer_init
     - tests/unit/recommenders/models/test_geoimc.py::test_inferer_infer
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_factorized_reference
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_uses_updated_middle_factor
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_accepts_direct_embeddings
     - tests/unit/examples/test_notebooks_python.py::test_rlrmc_quickstart_runs
+    - tests/unit/recommenders/models/test_rlrmc.py

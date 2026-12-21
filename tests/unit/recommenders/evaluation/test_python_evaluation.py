@@ -266,6 +266,64 @@ def test_python_ndcg_at_k(rating_true, rating_pred, rating_nohit):
     ) == pytest.approx(0.785, TOL)
 
 
+@pytest.mark.parametrize(
+    "dtype, high_rating", [(np.int8, 8), (np.int16, 16), (np.int32, 32), (np.int64, 64)]
+)
+@pytest.mark.parametrize("perfect_order", [False, True])
+def test_ndcg_exponential_gain_does_not_overflow_integer_ratings(
+    dtype, high_rating, perfect_order
+):
+    truth = pd.DataFrame(
+        {
+            "userID": [1, 1],
+            "itemID": [1, 2],
+            "rating": np.array([high_rating, 1], dtype=dtype),
+        }
+    )
+    predictions = pd.DataFrame(
+        {
+            "userID": [1, 1],
+            "itemID": [1, 2],
+            "prediction": [1.0, 0.0] if perfect_order else [0.0, 1.0],
+        }
+    )
+    high_gain = float(2**high_rating - 1)
+    discount = np.log2(3)
+    expected = (
+        1.0
+        if perfect_order
+        else (1 + high_gain / discount) / (high_gain + 1 / discount)
+    )
+    result = ndcg_at_k(truth, predictions, k=2, score_type="exp", discfun_type="log2")
+    assert 0 <= result <= 1
+    assert result == pytest.approx(expected)
+    float_truth = truth.astype({"rating": float})
+    assert result == pytest.approx(
+        ndcg_at_k(float_truth, predictions, k=2, score_type="exp", discfun_type="log2")
+    )
+
+
+def test_python_ndcg_at_k_ignores_users_without_predictions():
+    # User 3 is in the ground truth but has no predictions. Like the other ranking
+    # metrics, nDCG must be averaged over the users present in both data frames.
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2, 3],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3, 5],
+            DEFAULT_RATING_COL: [5, 4, 3, 5, 4],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8, 0.7, 0.6],
+        }
+    )
+    assert precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+    assert ndcg_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+
+
 @pytest.mark.parametrize("score_type", ["raw", "exp"])
 def test_python_ndcg_at_k_counts_users_with_zero_ideal_gain(score_type):
     rating_true = pd.DataFrame(
@@ -740,6 +798,25 @@ def test_serendipity(diversity_data):
         col_sim="sim",
         col_relevance="Relevance",
     ) == pytest.approx(0.43408, TOL)
+
+
+def test_diversity_and_serendipity_with_copy_on_write(diversity_data):
+    # pandas 3 always uses copy on write
+    train_df, reco_df, _ = diversity_data
+    kwargs = dict(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=None,
+        item_sim_measure="item_cooccurrence_count",
+        col_user="UserId",
+        col_item="ItemId",
+        col_sim="sim",
+    )
+    with pd.option_context("mode.copy_on_write", True):
+        assert diversity(col_relevance=None, **kwargs) == pytest.approx(0.43096, TOL)
+        assert serendipity(col_relevance="Relevance", **kwargs) == pytest.approx(
+            0.43408, TOL
+        )
 
 
 def test_user_diversity_item_feature_vector(diversity_data):

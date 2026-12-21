@@ -672,8 +672,14 @@ def ndcg_at_k(
     if df_hit.shape[0] == 0:
         return 0.0
 
+    # Only users present in both rating_true and rating_pred are evaluated, which is
+    # consistent with the other ranking metrics (see merge_ranking_true_pred).
+    rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
     df_dcg = df_hit.merge(rating_pred, on=[col_user, col_item]).merge(
-        rating_true, on=[col_user, col_item], how="outer", suffixes=("_left", None)
+        rating_true_common,
+        on=[col_user, col_item],
+        how="outer",
+        suffixes=("_left", None),
     )
 
     if score_type == "binary":
@@ -681,7 +687,7 @@ def ndcg_at_k(
     elif score_type == "raw":
         df_dcg["rel"] = df_dcg[col_rating]
     elif score_type == "exp":
-        df_dcg["rel"] = 2 ** df_dcg[col_rating] - 1
+        df_dcg["rel"] = 2.0 ** df_dcg[col_rating].astype(float) - 1
     else:
         raise ValueError("score_type must be one of 'binary', 'raw', 'exp'")
 
@@ -1271,7 +1277,7 @@ def _get_intralist_similarity(
     # e.g. i1 and i2 have never occurred together.
 
     item_pair_sim = pairs.merge(similarity_df, on=["i1", "i2"], how="left")
-    item_pair_sim[col_sim].fillna(0, inplace=True)
+    item_pair_sim[col_sim] = item_pair_sim[col_sim].fillna(0)
     item_pair_sim = item_pair_sim.loc[
         item_pair_sim["i1"] != item_pair_sim["i2"]
     ].reset_index(drop=True)
@@ -1386,7 +1392,7 @@ def diversity(
         col_item,
         col_sim,
     )
-    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"})[0]
+    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"}).iloc[0]
     return avg_diversity
 
 
@@ -1473,7 +1479,7 @@ def novelty(train_df, reco_df, col_user=DEFAULT_USER_COL, col_item=DEFAULT_ITEM_
     reco_item_novelty["product"] = (
         reco_item_novelty["count"] * reco_item_novelty["item_novelty"]
     )
-    avg_novelty = reco_item_novelty.agg({"product": "sum"})[0] / n_recommendations
+    avg_novelty = reco_item_novelty.agg({"product": "sum"}).iloc[0] / n_recommendations
 
     return avg_novelty
 
@@ -1549,7 +1555,7 @@ def user_item_serendipity(
     reco_train_user_item_sim = reco_train_user_item.merge(
         df_cosine_similarity, on=["i1", "i2"], how="left"
     )
-    reco_train_user_item_sim[col_sim].fillna(0, inplace=True)
+    reco_train_user_item_sim[col_sim] = reco_train_user_item_sim[col_sim].fillna(0)
 
     reco_user_item_avg_sim = (
         reco_train_user_item_sim.groupby([col_user, col_item])
@@ -1677,7 +1683,7 @@ def serendipity(
         col_sim,
         col_relevance,
     )
-    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"})[0]
+    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"}).iloc[0]
     return avg_serendipity
 
 
@@ -1752,6 +1758,6 @@ def distributional_coverage(
     df_entropy["p(i)"] = df_entropy["count"] / count_row_reco
     df_entropy["entropy(i)"] = df_entropy["p(i)"] * np.log2(df_entropy["p(i)"])
 
-    d_coverage = -df_entropy.agg({"entropy(i)": "sum"})[0]
+    d_coverage = -df_entropy.agg({"entropy(i)": "sum"}).iloc[0]
 
     return d_coverage
