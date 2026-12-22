@@ -354,7 +354,7 @@ def load_item_df(
 
     with download_path(local_cache_path) as path:
         filepath = os.path.join(path, "ml-{}.zip".format(size))
-        _, item_datapath = _maybe_download_and_extract(size, filepath)
+        _, item_datapath, _ = _maybe_download_and_extract(size, filepath)
         item_df = _load_item_df(
             size, item_datapath, movie_col, title_col, genres_col, year_col
         )
