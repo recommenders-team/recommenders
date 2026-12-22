@@ -2,6 +2,8 @@
 # Licensed under the MIT License.
 
 import random
+from collections import defaultdict
+
 import numpy as np
 from tqdm import tqdm
 import torch
@@ -350,7 +352,12 @@ class LayerNormalization(nn.Module):
         mean = x.mean(dim=-1, keepdim=True)
         variance = x.var(dim=-1, keepdim=True, unbiased=False)
         normalized = (x - mean) / ((variance + self.epsilon) ** 0.5)
-        output = self.gamma * normalized + self.beta
+        # Trimmed scoring batches use the original positions at the right edge.
+        width = x.size(-2)
+        gamma, beta = self.gamma, self.beta
+        if width < self.seq_max_len:
+            gamma, beta = gamma[-width:], beta[-width:]
+        output = gamma * normalized + beta
         return output
 
 
@@ -483,11 +490,12 @@ class SASREC(nn.Module):
                 if module.bias is not None:
                     nn.init.zeros_(module.bias)
 
-    def embedding(self, input_seq):
+    def embedding(self, input_seq, position_offset=0):
         """Compute the sequence and positional embeddings.
 
         Args:
-            input_seq (torch.Tensor): Input sequence
+            input_seq (torch.Tensor): Input sequence.
+            position_offset (int): Number of original positions before the input.
 
         Returns:
             torch.Tensor, torch.Tensor:
@@ -497,7 +505,9 @@ class SASREC(nn.Module):
         seq_embeddings = self.item_embedding_layer(input_seq)
         seq_embeddings = seq_embeddings * (self.embedding_dim ** 0.5)
 
-        positional_seq = torch.arange(input_seq.size(1), device=input_seq.device).unsqueeze(0)
+        positional_seq = torch.arange(
+            position_offset, position_offset + input_seq.size(1), device=input_seq.device
+        ).unsqueeze(0)
         positional_seq = positional_seq.expand(input_seq.size(0), -1)
         positional_embeddings = self.positional_embedding_layer(positional_seq)
 
@@ -561,6 +571,62 @@ class SASREC(nn.Module):
 
         return pos_logits, neg_logits, istarget
 
+    @torch.no_grad()
+    def encode_history(self, input_seq, batch_size=2048):
+        """Return the last-position representation of each history in input order.
+
+        Histories with similar lengths share a scoring batch. Unused leading
+        positions are trimmed while retaining the original learned positions.
+
+        Args:
+            input_seq (torch.Tensor or numpy.ndarray): Item indices left-padded
+                with zeros to shape ``(num_users, seq_max_len)``.
+            batch_size (int): Maximum number of histories encoded at once.
+
+        Returns:
+            torch.Tensor: History representations of shape ``(num_users, embedding_dim)`` on
+            the model device, for scoring candidate items against the item embeddings.
+        """
+        if batch_size < 1:
+            raise ValueError("batch_size must be positive")
+        self.eval()
+        item_weights = self.item_embedding_layer.weight
+        input_seq = torch.as_tensor(input_seq, dtype=torch.long)
+        if input_seq.ndim != 2 or input_seq.size(1) != self.seq_max_len:
+            raise ValueError("input_seq must have shape (num_users, seq_max_len)")
+
+        # Find the first item rather than counting items, so internal zeros do
+        # not cause a real item to be trimmed. Empty histories need one slot.
+        occupied = input_seq != 0
+        lengths = self.seq_max_len - occupied.int().argmax(dim=1)
+        lengths.masked_fill_(~occupied.any(dim=1), 1)
+        bucket_size = 8
+        widths = ((lengths + bucket_size - 1) // bucket_size * bucket_size).clamp(
+            max=self.seq_max_len
+        )
+        buckets = defaultdict(list)
+        for row, width in enumerate(widths.tolist()):
+            buckets[width].append(row)
+
+        result = item_weights.new_empty((len(input_seq), self.embedding_dim))
+        for width, rows in buckets.items():
+            for start in range(0, len(rows), batch_size):
+                indices = torch.as_tensor(
+                    rows[start : start + batch_size], device=input_seq.device
+                )
+                seq = input_seq[:, -width:].index_select(0, indices)
+                seq = seq.to(item_weights.device)
+                mask = (seq != 0).float().unsqueeze(-1)
+                items, positions = self.embedding(
+                    seq, position_offset=self.seq_max_len - width
+                )
+                hidden = self.encoder(
+                    (items + positions) * mask, training=False, mask=mask
+                )
+                last = self.layer_normalization(hidden[:, -1:])[:, 0]
+                result.index_copy_(0, indices.to(result.device), last)
+        return result
+
     def predict(self, inputs):
         """Returns the logits for the test items.
 
@@ -572,37 +638,13 @@ class SASREC(nn.Module):
         Returns:
             torch.Tensor: Output tensor of shape (batch, num_candidates).
         """
-        self.eval()
-        device = next(self.parameters()).device
         with torch.no_grad():
-            input_seq = inputs["input_seq"]
-            candidate = inputs["candidate"]
-
-            # Convert numpy arrays to tensors if necessary
-            if not isinstance(input_seq, torch.Tensor):
-                input_seq = torch.LongTensor(input_seq).to(device)
-            if not isinstance(candidate, torch.Tensor):
-                candidate = torch.LongTensor(candidate).to(device)
-
-            mask = (input_seq != 0).float().unsqueeze(-1)
-            seq_embeddings, positional_embeddings = self.embedding(input_seq)
-            seq_embeddings = seq_embeddings + positional_embeddings
-            seq_embeddings = seq_embeddings * mask
-            seq_attention = seq_embeddings
-            seq_attention = self.encoder(seq_attention, training=False, mask=mask)
-            seq_attention = self.layer_normalization(seq_attention)  # (b, s, d)
-
-            # Take only the last position embedding for each sequence
-            seq_emb = seq_attention[:, -1, :]  # (b, d)
-
-            # Get candidate embeddings
-            candidate_emb = self.item_embedding_layer(candidate)  # (b, num_cand, d)
-
-            # Compute logits via batched dot product
-            # (b, num_cand, d) * (b, 1, d) -> (b, num_cand, d) -> sum -> (b, num_cand)
-            test_logits = (candidate_emb * seq_emb.unsqueeze(1)).sum(dim=-1)
-
-        return test_logits
+            seq_emb = self.encode_history(inputs["input_seq"])
+            candidate = torch.as_tensor(
+                inputs["candidate"], dtype=torch.long, device=seq_emb.device
+            )
+            candidate_emb = self.item_embedding_layer(candidate)
+            return (candidate_emb * seq_emb.unsqueeze(1)).sum(dim=-1)
 
     def loss_function(self, pos_logits, neg_logits, istarget):
         """Losses are calculated separately for the positive and negative
