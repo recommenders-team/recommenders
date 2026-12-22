@@ -11,7 +11,7 @@ from functools import lru_cache
 logger = logging.getLogger(__name__)
 
 
-WIKIDATA_API_URL = "https://www.wikidata.org/w/api.php"
+API_URL_WIKIPEDIA = "https://www.wikidata.org/w/api.php"
 API_URL_WIKIDATA = "https://query.wikidata.org/sparql"
 SESSION = None
 
@@ -94,7 +94,7 @@ def find_wikidata_id(name, limit=1, session=None):
     }
 
     try:
-        response = session.get(WIKIDATA_API_URL, params=params)
+        response = session.get(API_URL_WIKIPEDIA, params=params)
         response.raise_for_status()
         response_json = response.json()
         
