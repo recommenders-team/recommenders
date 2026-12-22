@@ -532,6 +532,7 @@ def _load_user_df(
     header = {
         0: user_col,
     }
+    dtype = {}
 
     # 100k has the gender and age columns order swapped
     if age_col is not None:
@@ -551,6 +552,7 @@ def _load_user_df(
 
     if zip_code_col is not None:
         header[4] = zip_code_col
+        dtype[zip_code_col] = str
 
     usecols = sorted(header.keys())
     user_header = [header[k] for k in usecols]
@@ -561,6 +563,7 @@ def _load_user_df(
         engine="python",
         names=user_header,
         usecols=usecols,
+        dtype=dtype,
         header=0 if DATA_FORMAT[size].item_has_header else None,
         encoding="ISO-8859-1",
     )
