@@ -205,6 +205,9 @@ def load_pandas_df(
 
     Download the dataset from http://files.grouplens.org/datasets/movielens, unzip, and load.
     To load movie information only, you can use load_item_df function.
+    To load user information only, you can use load_user_df function.
+    The user columns (age, gender, occupation and zip code) are only available for sizes "100k" and "1m",
+    other sizes raise a ValueError, and the 'MOCK_DATA_FORMAT' sizes ignore them.
 
     Args:
         size (str): Size of the data to load. One of ("100k", "1m", "10m", "20m", "mock100").
@@ -242,6 +245,14 @@ def load_pandas_df(
             title_col='Title',
             genres_col='Genres',
             year_col='Year'
+        )
+
+        # To load the user's age, gender, occupation and zip code along with the ratings data,
+        df = load_pandas_df('1m', ('UserId', 'ItemId', 'Rating', 'Timestamp'),
+            age_col='Age',
+            gender_col='Gender',
+            occupation_col='Occupation',
+            zip_code_col='ZipCode'
         )
     """
     size = size.lower()
@@ -441,7 +452,7 @@ def load_user_df(
     Args:
         size (str, optional): Size of the data to load. One of ("100k", "1m", "10m", "20m"). Defaults to "100k".
         local_cache_path (str, optional): Path (directory or a zip file) to cache the downloaded zip file.
-            If None, all the intermediate files will be sotred in a temporary directory and removed after use.
+            If None, all the intermediate files will be stored in a temporary directory and removed after use.
         user_col (str): User id column name. Defaults to DEFAULT_USER_COL.
         age_col (str): User age column name. If None, the column will not be loaded.
         gender_col (str): User gender column name (M/F only). If None, the column will not be loaded.
@@ -449,7 +460,7 @@ def load_user_df(
         zip_code_col (str): User zip code column name. If None, the column will not be loaded.
 
     Returns:
-        pandas.DatFrame: User information data.
+        pandas.DataFrame: User information data, or None if no user column is requested.
     """
     size = size.lower()
 
@@ -537,6 +548,9 @@ def load_spark_df(
     Download the dataset from http://files.grouplens.org/datasets/movielens, unzip, and load as `pyspark.sql.DataFrame`.
 
     To load movie information only, you can use `load_item_df` function.
+    To load user information only, you can use `load_user_df` function.
+    The user columns (age, gender, occupation and zip code) are only available for sizes "100k" and "1m",
+    other sizes raise a ValueError, and the 'MOCK_DATA_FORMAT' sizes ignore them.
 
     Args:
         spark (pyspark.SparkSession): Spark session.
@@ -586,6 +600,14 @@ def load_spark_df(
             title_col='Title',
             genres_col='Genres',
             year_col='Year'
+        )
+
+        # To load the user's age, gender, occupation and zip code along with the ratings data:
+        spark_df = load_spark_df(spark, '1m', ('UserId', 'ItemId', 'Rating', 'Timestamp'),
+            age_col='Age',
+            gender_col='Gender',
+            occupation_col='Occupation',
+            zip_code_col='ZipCode'
         )
 
         # On DataBricks, pass the dbutils argument as follows:
