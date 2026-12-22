@@ -111,14 +111,30 @@ MOVIELENS_BACKUP_URL = (
 
 # 10m and 20m data do not have user data
 DATA_FORMAT = {
-    "100k": _DataFormat("\t", "ml-100k/u.data", False, "|", "ml-100k/u.item", "ml-100k/u.user", False),
+    "100k": _DataFormat(
+        "\t", "ml-100k/u.data", False, "|", "ml-100k/u.item", "ml-100k/u.user", False
+    ),
     "1m": _DataFormat(
-        "::", "ml-1m/ratings.dat", False, "::", "ml-1m/movies.dat", "ml-1m/users.dat", False
+        "::",
+        "ml-1m/ratings.dat",
+        False,
+        "::",
+        "ml-1m/movies.dat",
+        "ml-1m/users.dat",
+        False,
     ),
     "10m": _DataFormat(
-        "::", "ml-10M100K/ratings.dat", False, "::", "ml-10M100K/movies.dat", None, False
+        "::",
+        "ml-10M100K/ratings.dat",
+        False,
+        "::",
+        "ml-10M100K/movies.dat",
+        None,
+        False,
     ),
-    "20m": _DataFormat(",", "ml-20m/ratings.csv", True, ",", "ml-20m/movies.csv", None, True),
+    "20m": _DataFormat(
+        ",", "ml-20m/ratings.csv", True, ",", "ml-20m/movies.csv", None, True
+    ),
 }
 
 # Fake data for testing only
@@ -283,11 +299,19 @@ def load_pandas_df(
 
     with download_path(local_cache_path) as path:
         filepath = os.path.join(path, "ml-{}.zip".format(size))
-        datapath, item_datapath, user_datapath = _maybe_download_and_extract(size, filepath)
+        datapath, item_datapath, user_datapath = _maybe_download_and_extract(
+            size, filepath
+        )
 
         # Load user features such as age, gender, occupation, or zip code
         user_df = _load_user_df(
-            size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col
+            size,
+            user_datapath,
+            user_col,
+            age_col,
+            gender_col,
+            occupation_col,
+            zip_code_col,
         )
 
         # Load movie features such as title, genres, and release year
@@ -471,19 +495,29 @@ def load_user_df(
         filepath = os.path.join(path, "ml-{}.zip".format(size))
         _, _, user_datapath = _maybe_download_and_extract(size, filepath)
         user_df = _load_user_df(
-            size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col
+            size,
+            user_datapath,
+            user_col,
+            age_col,
+            gender_col,
+            occupation_col,
+            zip_code_col,
         )
 
     return user_df
 
 
-def _load_user_df(size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col):
+def _load_user_df(
+    size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col
+):
     """Loads user info"""
     if all(c is None for c in [age_col, gender_col, occupation_col, zip_code_col]):
         return None
 
     if DATA_FORMAT[size].user_path is None:
-        raise ValueError(f"Movielens {size} does not support user info. Do not request user info columns.")
+        raise ValueError(
+            f"Movielens {size} does not support user info. Do not request user info columns."
+        )
 
     header = {
         0: user_col,
@@ -491,13 +525,13 @@ def _load_user_df(size, user_datapath, user_col, age_col, gender_col, occupation
 
     # 100k has the gender and age columns order swapped
     if age_col is not None:
-        if size == '100k':
+        if size == "100k":
             header[1] = age_col
         else:
             header[2] = age_col
 
     if gender_col is not None:
-        if size == '100k':
+        if size == "100k":
             header[2] = gender_col
         else:
             header[1] = gender_col
@@ -522,7 +556,7 @@ def _load_user_df(size, user_datapath, user_col, age_col, gender_col, occupation
     )
 
     # 100k has the labels, but the rest do not
-    if size != '100k' and occupation_col is not None:
+    if size != "100k" and occupation_col is not None:
         user_df[occupation_col] = user_df[occupation_col].map(lambda x: OCCUPATIONS[x])
 
     return user_df
@@ -637,7 +671,9 @@ def load_spark_df(
 
     with download_path(local_cache_path) as path:
         filepath = os.path.join(path, "ml-{}.zip".format(size))
-        datapath, item_datapath, user_datapath = _maybe_download_and_extract(size, filepath)
+        datapath, item_datapath, user_datapath = _maybe_download_and_extract(
+            size, filepath
+        )
         spark_datapath = "file:///" + datapath  # shorten form of file://localhost/
 
         # Load movie features such as title, genres, and release year.
@@ -652,7 +688,13 @@ def load_spark_df(
         # Since the file size is small, we directly load as pd.DataFrame from the driver node
         # and then convert into pyspark.sql.DataFrame
         user_pd_df = _load_user_df(
-            size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col,
+            size,
+            user_datapath,
+            user_col,
+            age_col,
+            gender_col,
+            occupation_col,
+            zip_code_col,
         )
         user_df = spark.createDataFrame(user_pd_df) if user_pd_df is not None else None
 
@@ -751,7 +793,9 @@ def _maybe_download_and_extract(size, dest_path):
         _, user_filename = os.path.split(DATA_FORMAT[size].user_path)
         user_path = os.path.join(dirs, user_filename)
 
-    if not all(p is None or os.path.exists(p) for p in [rating_path, item_path, user_path]):
+    if not all(
+        p is None or os.path.exists(p) for p in [rating_path, item_path, user_path]
+    ):
         download_movielens(size, dest_path)
         extract_movielens(size, rating_path, item_path, dest_path, user_path)
 

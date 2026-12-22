@@ -358,10 +358,7 @@ def test_load_user_df_without_occupation(size, num_users, age_example, tmp):
     assert df["age"][0] == age_example
 
 
-@pytest.mark.parametrize(
-    "size",
-    ["10m", "20m"]
-)
+@pytest.mark.parametrize("size", ["10m", "20m"])
 def test_load_user_df_error(
     size,
     tmp,
@@ -371,6 +368,7 @@ def test_load_user_df_error(
 
     with pytest.raises(ValueError, match=".*does not support user info.*"):
         load_user_df(size, tmp, "user", "age")
+
 
 @pytest.mark.parametrize(
     "size, num_samples, age_example, gender_example, occupation_example, zip_code_example",
@@ -407,7 +405,6 @@ def test_load_pandas_df_user_info(
     assert (user["gender"] == gender_example).all()
     assert (user["occupation"] == occupation_example).all()
     assert (user["zip_code"] == zip_code_example).all()
-
 
 
 @pytest.mark.spark
@@ -625,8 +622,7 @@ def test_load_spark_df_user_info(
     assert user.filter(col("age") == age_example).count() == num_user_ratings
     assert user.filter(col("gender") == gender_example).count() == num_user_ratings
     assert (
-        user.filter(col("occupation") == occupation_example).count()
-        == num_user_ratings
+        user.filter(col("occupation") == occupation_example).count() == num_user_ratings
     )
     assert user.filter(col("zip_code") == zip_code_example).count() == num_user_ratings
     del df
