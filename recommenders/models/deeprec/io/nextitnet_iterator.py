@@ -5,6 +5,7 @@ import tensorflow as tf
 import numpy as np
 import random
 
+from recommenders.models.deeprec.io.sequential_dataset import select_negative_pool
 from recommenders.models.deeprec.io.sequential_iterator import SequentialIterator
 from recommenders.models.deeprec.deeprec_utils import load_dict
 
@@ -82,6 +83,7 @@ class NextItNetIterator(SequentialIterator):
         time_from_first_action_list,
         time_to_now_list,
         batch_num_ngs,
+        lines,
     ):
         """Convert data into numpy arrays that are good for further model operation.
         Note: This is different from `sequential_iterator`.
@@ -98,6 +100,7 @@ class NextItNetIterator(SequentialIterator):
             time_from_first_action_list (list): A list of timestamp from the first opertion.
             time_to_now_list (list): A list of timestamp to the current time.
             batch_num_ngs (int): The number of negative sampling while training in mini-batch.
+            lines (list): The parsed lines of the whole file.
 
         Returns:
             dict: A dictionary, contains multiple numpy arrays that are convenient for further operation.
@@ -106,11 +109,9 @@ class NextItNetIterator(SequentialIterator):
             instance_cnt = len(label_list)
             if instance_cnt < 5:
                 return
-            if len(set(item_list)) < 2:
-                raise ValueError(
-                    "Negative sampling needs at least two distinct items in a batch. "
-                    "Check that the item vocabulary matches the training file."
-                )
+            negative_items, negative_cates = select_negative_pool(
+                item_list, item_cate_list, lines
+            )
 
             label_list_all = []
             item_list_all = []
@@ -192,12 +193,12 @@ class NextItNetIterator(SequentialIterator):
                     negative_item_cate_list = []
                     count_inner = 1
                     while count_inner <= max_seq_length_batch:
-                        random_value = random.randint(0, instance_cnt - 1)
-                        negative_item = item_list[random_value]
+                        random_value = random.randint(0, len(negative_items) - 1)
+                        negative_item = negative_items[random_value]
                         if negative_item == positive_item[count_inner - 1]:
                             continue
                         negative_item_list.append(negative_item)
-                        negative_item_cate_list.append(item_cate_list[random_value])
+                        negative_item_cate_list.append(negative_cates[random_value])
                         count_inner += 1
 
                     label_list_all.append([0] * max_seq_length_batch)

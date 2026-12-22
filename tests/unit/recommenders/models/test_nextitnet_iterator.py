@@ -22,3 +22,17 @@ def test_load_data_from_file_rejects_a_batch_with_one_distinct_item(
 
     with pytest.raises(ValueError, match="two distinct items"):
         next(batches)
+
+
+@pytest.mark.gpu
+def test_load_data_from_file_draws_negatives_from_the_file_for_a_one_item_batch(
+    skewed_sequences,
+):
+    iterator = NextItNetIterator(skewed_sequences, tf.Graph())
+
+    batches = list(iterator.load_data_from_file(skewed_sequences.data, batch_num_ngs=1))
+
+    assert len(batches) == 2
+    for batch in batches:
+        items = batch[iterator.items]
+        assert (items[0::2] != items[1::2]).all()

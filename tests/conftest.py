@@ -597,19 +597,38 @@ def deeprec_config_path():
     )
 
 
-@pytest.fixture
-def mismatched_vocab_sequences(tmp_path):
-    """Sequence data whose items are all unknown to the item vocabulary."""
+def _write_sequences(path, item_vocab, targets):
+    vocabs = {
+        "user_vocab": {"default": 0},
+        "item_vocab": item_vocab,
+        "cate_vocab": {"default": 0},
+    }
     paths = {}
-    for name in ("user_vocab", "item_vocab", "cate_vocab"):
-        paths[name] = str(tmp_path / f"{name}.pkl")
+    for name, vocab in vocabs.items():
+        paths[name] = str(path / f"{name}.pkl")
         with open(paths[name], "wb") as f:
-            pickle.dump({"default": 0}, f)
-    data = tmp_path / "train_data"
+            pickle.dump(vocab, f)
+    data = path / "train_data"
     data.write_text(
         "".join(
-            f"1\tuser_a\tbook_{i}\tfiction\t200\tbook_x\tfiction\t100\n"
-            for i in range(5)
+            f"1\tuser_a\t{target}\tfiction\t200\tbook_x\tfiction\t100\n"
+            for target in targets
         )
     )
     return SimpleNamespace(**paths, data=str(data), max_seq_length=3, batch_size=5)
+
+
+@pytest.fixture
+def mismatched_vocab_sequences(tmp_path):
+    """Sequence data whose items are all unknown to the item vocabulary."""
+    return _write_sequences(tmp_path, {"default": 0}, [f"book_{i}" for i in range(5)])
+
+
+@pytest.fixture
+def skewed_sequences(tmp_path):
+    """Sequence data where one of the two batches holds a single distinct item."""
+    return _write_sequences(
+        tmp_path,
+        {"default": 0, "book_hot": 1, "book_rare": 2},
+        ["book_hot"] * 9 + ["book_rare"],
+    )
