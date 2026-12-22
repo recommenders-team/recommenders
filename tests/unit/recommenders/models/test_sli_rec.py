@@ -487,6 +487,84 @@ def test_slirec_forward_shapes(synthetic_slirec):
     assert logit.shape == (n, 1)
 
 
+@pytest.mark.parametrize("batch_num_ngs", [0, 2])
+@pytest.mark.parametrize(
+    "maximum, history_length", [(5, 1), (5, 2), (5, 5), (5, 7), (1, 1), (1, 3)]
+)
+def test_slirec_fusion_uses_latest_observed_time(
+    synthetic_slirec, tmp_path, maximum, history_length, batch_num_ngs
+):
+    model = _build_model(
+        synthetic_slirec, max_seq_length=maximum, enable_BN=False, user_dropout=False
+    ).eval()
+    start, day = 1300000000, 86400
+    latest = start + (history_length - 1) * day
+    items = ",".join(f"I{i + 1}" for i in range(history_length))
+    categories = ",".join(["C1"] * history_length)
+    timestamps = ",".join(str(start + i * day) for i in range(history_length))
+    data = tmp_path / "recency.tsv"
+    data.write_text(
+        "\n".join(
+            f"1\tU1\tI{target}\tC1\t{latest + 3 * day}\t"
+            f"{items}\t{categories}\t{timestamps}"
+            for target in range(1, 9)
+        )
+        + "\n"
+    )
+    batch = model._to_tensors(
+        next(
+            model.iterator.load_data_from_file(
+                str(data), batch_size=8, batch_num_ngs=batch_num_ngs
+            )
+        )
+    )
+    observed = []
+    hook = model.fcn_alpha.register_forward_pre_hook(
+        lambda module, args: observed.append(args[0].detach().clone())
+    )
+    with torch.no_grad():
+        model(batch)
+    hook.remove()
+    assert len(observed) == 1
+    assert observed[0].shape[0] == 8 * (batch_num_ngs + 1)
+    torch.testing.assert_close(
+        observed[0][:, -1],
+        torch.full_like(observed[0][:, -1], np.log(3.0)),
+    )
+
+
+def test_slirec_fusion_ignores_padding_with_mixed_histories(
+    synthetic_slirec,
+):
+    model = _build_model(
+        synthetic_slirec, max_seq_length=5, enable_BN=False, user_dropout=False
+    ).eval()
+    batch = model._to_tensors(
+        next(
+            model.iterator.load_data_from_file(
+                os.path.join(synthetic_slirec["dir"], "test_data"), batch_size=4
+            )
+        )
+    )
+    lengths = [1, 1, 3, 5]
+    batch["mask"].zero_()
+    batch["time_to_now"] = torch.full((4, 5), 123.0, device=model.device)
+    for row, length in enumerate(lengths):
+        batch["mask"][row, :length] = 1
+        batch["time_to_now"][row, :length] = torch.arange(
+            length, 0, -1, dtype=torch.float32, device=model.device
+        )
+    observed = []
+    hook = model.fcn_alpha.register_forward_pre_hook(
+        lambda module, args: observed.append(args[0].detach().clone())
+    )
+    with torch.no_grad():
+        output = model(batch)
+    hook.remove()
+    assert torch.isfinite(output).all()
+    torch.testing.assert_close(observed[0][:, -1], torch.ones(4, device=model.device))
+
+
 def test_slirec_fit_and_eval_smoke(synthetic_slirec):
     model = _build_model(synthetic_slirec)
     d = synthetic_slirec["dir"]
