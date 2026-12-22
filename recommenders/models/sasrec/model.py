@@ -598,12 +598,12 @@ class SASREC(nn.Module):
         # Find the first item rather than counting items, so internal zeros do
         # not cause a real item to be trimmed. Empty histories need one slot.
         occupied = input_seq != 0
-        lengths = self.seq_max_len - occupied.int().argmax(dim=1)
-        lengths.masked_fill_(~occupied.any(dim=1), 1)
+        suffix_lengths = self.seq_max_len - occupied.int().argmax(dim=1)
+        suffix_lengths.masked_fill_(~occupied.any(dim=1), 1)
         bucket_size = 8
-        widths = ((lengths + bucket_size - 1) // bucket_size * bucket_size).clamp(
-            max=self.seq_max_len
-        )
+        widths = (
+            (suffix_lengths + bucket_size - 1) // bucket_size * bucket_size
+        ).clamp(max=self.seq_max_len)
         buckets = defaultdict(list)
         for row, width in enumerate(widths.tolist()):
             buckets[width].append(row)
