@@ -11,7 +11,8 @@ from functools import lru_cache
 logger = logging.getLogger(__name__)
 
 
-WIKIDATA_API_URL = "https://www.wikidata.org/w/api.php" 
+WIKIDATA_API_URL = "https://www.wikidata.org/w/api.php"
+API_URL_WIKIDATA = "https://query.wikidata.org/sparql"
 SESSION = None
 
 
