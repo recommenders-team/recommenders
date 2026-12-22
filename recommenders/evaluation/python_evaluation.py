@@ -4,6 +4,7 @@
 import numpy as np
 import pandas as pd
 from functools import wraps
+from scipy import sparse
 from sklearn.metrics import (
     mean_squared_error,
     mean_absolute_error,
@@ -1162,42 +1163,28 @@ def _get_cooccurrence_similarity(
 
     The item indexes in the result are such that i1 <= i2.
     """
-    pairs = _get_pairwise_items(train_df, col_user, col_item)
-    pairs_count = pd.DataFrame(
-        {"count": pairs.groupby(["i1", "i2"]).size()}
-    ).reset_index()
-    item_count = pd.DataFrame(
-        {"count": train_df.groupby([col_item]).size()}
-    ).reset_index()
-    item_count["item_sqrt_count"] = item_count["count"] ** 0.5
-    item_co_occur = pairs_count.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i1"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
+    # Missing users match each other, as in a pandas merge. Missing items are ignored.
+    user_codes, _ = pd.factorize(train_df[col_user], use_na_sentinel=False)
+    item_codes, items = pd.factorize(train_df[col_item], sort=True)
+    known = item_codes >= 0
+    user_codes, item_codes = user_codes[known], item_codes[known]
 
-    item_co_occur.columns = ["i1", "i2", "count", "i1_sqrt_count"]
+    user_item = sparse.coo_matrix(
+        (np.ones(len(item_codes), dtype=np.int64), (user_codes, item_codes)),
+        shape=(len(train_df), len(items)),
+    ).tocsr()
+    cooccurrence = sparse.triu(user_item.T @ user_item, format="csr")
+    cooccurrence.sort_indices()
+    cooccurrence = cooccurrence.tocoo()
 
-    item_co_occur = item_co_occur.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i2"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
-    item_co_occur.columns = [
-        "i1",
-        "i2",
-        "count",
-        "i1_sqrt_count",
-        "i2_sqrt_count",
-    ]
-
-    item_co_occur[col_sim] = item_co_occur["count"] / (
-        item_co_occur["i1_sqrt_count"] * item_co_occur["i2_sqrt_count"]
-    )
-    df_cosine_similarity = (
-        item_co_occur[["i1", "i2", col_sim]]
-        .sort_values(["i1", "i2"])
-        .reset_index(drop=True)
+    i1, i2 = cooccurrence.row, cooccurrence.col
+    item_sqrt_count = np.bincount(item_codes, minlength=len(items)) ** 0.5
+    df_cosine_similarity = pd.DataFrame(
+        {
+            "i1": items.take(i1),
+            "i2": items.take(i2),
+            col_sim: cooccurrence.data / (item_sqrt_count[i1] * item_sqrt_count[i2]),
+        }
     )
 
     return df_cosine_similarity
