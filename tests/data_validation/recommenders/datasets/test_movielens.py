@@ -112,6 +112,105 @@ def test_load_pandas_df_mock_100__with_custom_param__succeed():
     assert df.loc[0, DEFAULT_TITLE_COL].startswith("title_")
 
 
+FAKE_MOVIELENS_FILES = {
+    "100k": {
+        "u.data": "1\t5\t4\t881250949\n1\t6\t3\t881250950\n2\t5\t5\t881250951\n",
+        "u.item": "",
+        "u.user": "1|31|F|writer|01002\n2|25|M|artist|10001\n",
+    },
+    "1m": {
+        "ratings.dat": "1::5::4::978300760\n1::6::3::978300761\n2::5::5::978300762\n",
+        "movies.dat": "",
+        "users.dat": "1::F::25::12::01002\n2::M::18::0::10001\n",
+    },
+}
+
+
+@pytest.fixture
+def fake_movielens_cache(tmp_path):
+    """Writes tiny MovieLens datafiles to a cache folder so the loaders do not download."""
+
+    def write(size):
+        for name, content in FAKE_MOVIELENS_FILES[size].items():
+            (tmp_path / name).write_text(content)
+        return str(tmp_path)
+
+    return write
+
+
+@pytest.mark.parametrize(
+    "size, expected_users",
+    [
+        ("100k", [(1, 31, "F", "writer", "01002"), (2, 25, "M", "artist", "10001")]),
+        ("1m", [(1, 25, "F", "Programmer", "01002"), (2, 18, "M", "Other", "10001")]),
+    ],
+)
+def test_load_user_df_fake_files__all_columns__match_the_files(
+    size, expected_users, fake_movielens_cache
+):
+    columns = ["user", "age", "gender", "occupation", "zip_code"]
+    df = load_user_df(
+        size,
+        local_cache_path=fake_movielens_cache(size),
+        user_col="user",
+        age_col="age",
+        gender_col="gender",
+        occupation_col="occupation",
+        zip_code_col="zip_code",
+    )
+    assert list(df[columns].itertuples(index=False, name=None)) == expected_users
+
+
+@pytest.mark.parametrize(
+    "size, expected_ages",
+    [("100k", [31, 25]), ("1m", [25, 18])],
+)
+def test_load_user_df_fake_files__without_occupation__keeps_the_other_columns(
+    size, expected_ages, fake_movielens_cache
+):
+    df = load_user_df(
+        size,
+        local_cache_path=fake_movielens_cache(size),
+        user_col="user",
+        age_col="age",
+    )
+    assert list(df.columns) == ["user", "age"]
+    assert df["age"].tolist() == expected_ages
+
+
+@pytest.mark.parametrize(
+    "size, expected_ages",
+    [("100k", [31, 31, 25]), ("1m", [25, 25, 18])],
+)
+def test_load_pandas_df_fake_files__user_columns__merged_on_each_rating(
+    size, expected_ages, fake_movielens_cache
+):
+    df = load_pandas_df(
+        size,
+        header=("user", "item", "rating"),
+        local_cache_path=fake_movielens_cache(size),
+        age_col="age",
+        zip_code_col="zip_code",
+    )
+    assert df["item"].tolist() == [5, 6, 5]
+    assert df["age"].tolist() == expected_ages
+    assert df["zip_code"].tolist() == ["01002", "01002", "10001"]
+
+
+@pytest.mark.parametrize("size", ["100k", "1m", "10m", "20m"])
+def test_load_user_df__no_user_column__returns_none_without_download(size, tmp_path):
+    assert load_user_df(size, local_cache_path=str(tmp_path)) is None
+    assert load_user_df(size, str(tmp_path), "user") is None
+    assert os.listdir(tmp_path) == []
+
+
+@pytest.mark.parametrize("size", ["10m", "20m"])
+def test_load_user_df__size_without_user_info__raises_without_download(size, tmp_path):
+    with pytest.raises(ValueError, match=".*does not support user info.*"):
+        load_user_df(size, str(tmp_path), "user", "age")
+    assert os.listdir(tmp_path) == []
+
+
 @pytest.mark.parametrize("size", ["100k", "1m", "10m", "20m"])
 def test_download_and_extract_movielens(size, tmp):
     """Test movielens data download and extract"""
