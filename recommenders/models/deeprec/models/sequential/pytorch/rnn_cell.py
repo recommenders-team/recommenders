@@ -213,7 +213,9 @@ def time4lstm_scan(
 
     # Keep one step for all-padding batches so backward still produces zero
     # input and parameter gradients. Empty batches retain the full-width path.
-    steps = min(t, max(1, int(seq_len.max().item()))) if b else t
+    steps = (
+        min(t, max(1, int(seq_len.max().item()))) if b and not seq_len.is_meta else t
+    )
 
     outputs = []
     for step in range(steps):
