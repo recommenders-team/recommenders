@@ -710,7 +710,10 @@ def _get_schema(header, schema):
 
 
 def _maybe_download_and_extract(size, dest_path):
-    """Downloads and extracts MovieLens rating and item datafiles if they don’t already exist"""
+    """Downloads and extracts MovieLens rating, item and user datafiles if they don’t already exist.
+
+    The user path is None for the sizes without a user datafile.
+    """
     dirs, _ = os.path.split(dest_path)
     if not os.path.exists(dirs):
         os.makedirs(dirs)
@@ -728,7 +731,7 @@ def _maybe_download_and_extract(size, dest_path):
 
     if not all(p is None or os.path.exists(p) for p in [rating_path, item_path, user_path]):
         download_movielens(size, dest_path)
-        extract_movielens(size, rating_path, item_path, user_path, dest_path)
+        extract_movielens(size, rating_path, item_path, dest_path, user_path)
 
     return rating_path, item_path, user_path
 
@@ -762,25 +765,26 @@ def download_movielens(size, dest_path):
         maybe_download(backup_url, file, work_directory=dirs)
 
 
-def extract_movielens(size, rating_path, item_path, user_path, zip_path):
-    """Extract MovieLens rating and item datafiles from the MovieLens raw zip file.
+def extract_movielens(size, rating_path, item_path, zip_path, user_path=None):
+    """Extract MovieLens rating, item and user datafiles from the MovieLens raw zip file.
 
-    To extract all files instead of just rating and item datafiles,
+    To extract all files instead of just these datafiles,
     use ZipFile's extractall(path) instead.
 
     Args:
         size (str): Size of the data to load. One of ("100k", "1m", "10m", "20m").
         rating_path (str): Destination path for rating datafile
         item_path (str): Destination path for item datafile
-        user_path (str): Destination path for user datafile
         zip_path (str): zipfile path
+        user_path (str): Destination path for user datafile. If None, the user datafile is not extracted.
+            Only "100k" and "1m" have a user datafile.
     """
     with ZipFile(zip_path, "r") as z:
         with z.open(DATA_FORMAT[size].path) as zf, open(rating_path, "wb") as f:
             shutil.copyfileobj(zf, f)
         with z.open(DATA_FORMAT[size].item_path) as zf, open(item_path, "wb") as f:
             shutil.copyfileobj(zf, f)
-        if DATA_FORMAT[size].user_path is not None:
+        if user_path is not None:
             with z.open(DATA_FORMAT[size].user_path) as zf, open(user_path, "wb") as f:
                 shutil.copyfileobj(zf, f)
 
