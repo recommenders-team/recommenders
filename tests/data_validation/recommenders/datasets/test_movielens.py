@@ -372,6 +372,44 @@ def test_load_user_df_error(
     with pytest.raises(ValueError, match=".*does not support user info.*"):
         load_user_df(size, tmp, "user", "age")
 
+@pytest.mark.parametrize(
+    "size, num_samples, age_example, gender_example, occupation_example, zip_code_example",
+    [
+        ("100k", 100000, 24, "M", "technician", "85711"),
+        ("1m", 1000209, 1, "F", "K-12 student", "48067"),
+    ],
+)
+def test_load_pandas_df_user_info(
+    size,
+    num_samples,
+    age_example,
+    gender_example,
+    occupation_example,
+    zip_code_example,
+    tmp,
+):
+    df = load_pandas_df(
+        size,
+        local_cache_path=tmp,
+        title_col="Title",
+        age_col="age",
+        gender_col="gender",
+        occupation_col="occupation",
+        zip_code_col="zip_code",
+    )
+    assert len(df) == num_samples
+    # user, item, rating, timestamp, title and 4 user feature columns
+    assert len(df.columns) == 9
+    assert not df.isna().any().any()
+
+    user = df[df[DEFAULT_USER_COL] == 1]
+    assert (user["age"] == age_example).all()
+    assert (user["gender"] == gender_example).all()
+    assert (user["occupation"] == occupation_example).all()
+    assert (user["zip_code"] == zip_code_example).all()
+
+
+
 @pytest.mark.spark
 @pytest.mark.parametrize("keep_genre_col", [True, False])
 @pytest.mark.parametrize("keep_title_col", [True, False])
@@ -545,5 +583,51 @@ def test_load_spark_df(
     assert df.count() == num_samples
     # user, item, rating and timestamp
     assert len(df.columns) == 4
+    del df
+    gc.collect()
+
+
+@pytest.mark.spark
+@pytest.mark.parametrize(
+    "size, num_samples, age_example, gender_example, occupation_example, zip_code_example",
+    [
+        ("100k", 100000, 24, "M", "technician", "85711"),
+        ("1m", 1000209, 1, "F", "K-12 student", "48067"),
+    ],
+)
+def test_load_spark_df_user_info(
+    size,
+    num_samples,
+    age_example,
+    gender_example,
+    occupation_example,
+    zip_code_example,
+    tmp,
+    spark,
+):
+    df = load_spark_df(
+        spark,
+        size,
+        local_cache_path=tmp,
+        title_col="Title",
+        age_col="age",
+        gender_col="gender",
+        occupation_col="occupation",
+        zip_code_col="zip_code",
+    )
+    assert df.count() == num_samples
+    # user, item, rating, timestamp, title and 4 user feature columns
+    assert len(df.columns) == 9
+
+    user = df.filter(col(DEFAULT_USER_COL) == 1)
+    num_user_ratings = user.count()
+    assert num_user_ratings > 0
+    assert user.filter(col("age") == age_example).count() == num_user_ratings
+    assert user.filter(col("gender") == gender_example).count() == num_user_ratings
+    assert (
+        user.filter(col("occupation") == occupation_example).count()
+        == num_user_ratings
+    )
+    assert user.filter(col("zip_code") == zip_code_example).count() == num_user_ratings
     del df
     gc.collect()
