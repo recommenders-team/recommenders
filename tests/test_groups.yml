@@ -144,6 +144,20 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_query_entity_description
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_search_wikidata_correct
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_search_wikidata_incorrect
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_reviews_preprocessing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_meta_preprocessing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_create_instance
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_processing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating_no_history_expanding
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating_does_not_mix_user_histories
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_create_vocab
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_negative_sampling_offline
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_negative_sampling_offline_not_enough_items
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_get_sampled_data
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_download_and_extract
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_get_review_data
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_preprocessing
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_wrong_bytes
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_maybe
