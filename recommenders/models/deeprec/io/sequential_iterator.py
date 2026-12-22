@@ -6,6 +6,7 @@ import numpy as np
 import random
 
 from recommenders.models.deeprec.io.iterator import BaseIterator
+from recommenders.models.deeprec.io.sequential_dataset import select_negative_pool
 from recommenders.models.deeprec.deeprec_utils import load_dict
 
 
@@ -243,6 +244,7 @@ class SequentialIterator(BaseIterator):
                     time_from_first_action_list,
                     time_to_now_list,
                     batch_num_ngs,
+                    lines,
                 )
                 batch_input = self.gen_feed_dict(res)
                 yield batch_input if batch_input else None
@@ -270,6 +272,7 @@ class SequentialIterator(BaseIterator):
                 time_from_first_action_list,
                 time_to_now_list,
                 batch_num_ngs,
+                lines,
             )
             batch_input = self.gen_feed_dict(res)
             yield batch_input if batch_input else None
@@ -287,6 +290,7 @@ class SequentialIterator(BaseIterator):
         time_from_first_action_list,
         time_to_now_list,
         batch_num_ngs,
+        lines,
     ):
         """Convert data into numpy arrays that are good for further model operation.
 
@@ -302,6 +306,7 @@ class SequentialIterator(BaseIterator):
             time_from_first_action_list (list): A list of timestamp from the first operation.
             time_to_now_list (list): A list of timestamp to the current time.
             batch_num_ngs (int): The number of negative sampling while training in mini-batch.
+            lines (list): The parsed lines of the whole file.
 
         Returns:
             dict: A dictionary, containing multiple numpy arrays that are convenient for further operation.
@@ -310,6 +315,9 @@ class SequentialIterator(BaseIterator):
             instance_cnt = len(label_list)
             if instance_cnt < 5:
                 return
+            negative_items, negative_cates = select_negative_pool(
+                item_list, item_cate_list, lines
+            )
 
             label_list_all = []
             item_list_all = []
@@ -373,13 +381,13 @@ class SequentialIterator(BaseIterator):
                 item_cate_list_all.append(item_cate_list[i])
                 count = 0
                 while batch_num_ngs:
-                    random_value = random.randint(0, instance_cnt - 1)
-                    negative_item = item_list[random_value]
+                    random_value = random.randint(0, len(negative_items) - 1)
+                    negative_item = negative_items[random_value]
                     if negative_item == positive_item:
                         continue
                     label_list_all.append(0)
                     item_list_all.append(negative_item)
-                    item_cate_list_all.append(item_cate_list[random_value])
+                    item_cate_list_all.append(negative_cates[random_value])
                     count += 1
                     if count == batch_num_ngs:
                         break
