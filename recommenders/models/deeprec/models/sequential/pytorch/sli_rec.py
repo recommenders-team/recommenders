@@ -72,9 +72,9 @@ class AttentionFcn(nn.Module):
             [att_inputs, queries, att_inputs - queries, att_inputs * queries], dim=-1
         )
         scores = self.fcn(feat).squeeze(-1)
-        scores = torch.where(
-            mask == 1.0, scores, torch.full_like(scores, _MASK_PADDING)
-        )
+        # Preserve the finite TF sentinel, bounded by the score dtype (e.g. fp16).
+        padding = max(_MASK_PADDING, torch.finfo(scores.dtype).min)
+        scores = torch.where(mask == 1.0, scores, torch.full_like(scores, padding))
         att_weights = torch.softmax(scores, dim=-1)
         return user_embedding * att_weights.unsqueeze(-1)
 
@@ -225,13 +225,16 @@ class SLiRecModel(SequentialBaseModel):
             self.target_item_embedding, rnn_outputs, mask
         ).sum(dim=1)
 
+        # The loader left-aligns history, so its final column may be padding.
+        latest_time = batch["time_to_now"].gather(1, seq_len.unsqueeze(1) - 1)
+
         # Alpha ensemble.
         concat_all = torch.cat(
             [
                 self.target_item_embedding,
                 att_fea1,
                 att_fea2,
-                batch["time_to_now"][:, -1:],
+                latest_time,
             ],
             dim=1,
         )
