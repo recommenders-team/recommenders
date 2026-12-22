@@ -132,11 +132,12 @@ def test_download_and_extract_movielens(size, tmp):
 
 
 @pytest.mark.parametrize(
-    "size, num_samples, num_movies, movie_example, title_example, genres_example, year_example",
+    "size, num_samples, num_cached_files, num_movies, movie_example, title_example, genres_example, year_example",
     [
         (
             "100k",
             100000,
+            4,
             1682,
             1,
             "Toy Story (1995)",
@@ -146,6 +147,7 @@ def test_download_and_extract_movielens(size, tmp):
         (
             "1m",
             1000209,
+            4,
             3883,
             1,
             "Toy Story (1995)",
@@ -155,6 +157,7 @@ def test_download_and_extract_movielens(size, tmp):
         (
             "10m",
             10000054,
+            3,
             10681,
             1,
             "Toy Story (1995)",
@@ -164,6 +167,7 @@ def test_download_and_extract_movielens(size, tmp):
         (
             "20m",
             20000263,
+            3,
             27278,
             1,
             "Toy Story (1995)",
@@ -175,6 +179,7 @@ def test_download_and_extract_movielens(size, tmp):
 def test_load_pandas_df(
     size,
     num_samples,
+    num_cached_files,
     num_movies,
     movie_example,
     title_example,
@@ -188,8 +193,8 @@ def test_load_pandas_df(
     df = load_pandas_df(size=size, local_cache_path=tmp, header=header)
     assert len(df) == num_samples
     assert len(df.columns) == len(header)
-    # Test if raw-zip file, rating file, and item file are cached
-    assert len(os.listdir(tmp)) == 3
+    # Test if raw-zip file and the extracted data files are cached
+    assert len(os.listdir(tmp)) == num_cached_files
 
     # Test title, genres, and released year load
     header = ["a", "b", "c", "d", "e"]
@@ -430,11 +435,12 @@ def test_load_spark_df_mock_100__with_custom_param__succeed(spark):
 
 @pytest.mark.spark
 @pytest.mark.parametrize(
-    "size, num_samples, num_movies, movie_example, title_example, genres_example, year_example",
+    "size, num_samples, num_cached_files, num_movies, movie_example, title_example, genres_example, year_example",
     [
         (
             "100k",
             100000,
+            4,
             1682,
             1,
             "Toy Story (1995)",
@@ -444,6 +450,7 @@ def test_load_spark_df_mock_100__with_custom_param__succeed(spark):
         (
             "1m",
             1000209,
+            4,
             3883,
             1,
             "Toy Story (1995)",
@@ -453,6 +460,7 @@ def test_load_spark_df_mock_100__with_custom_param__succeed(spark):
         (
             "10m",
             10000054,
+            3,
             10681,
             1,
             "Toy Story (1995)",
@@ -462,6 +470,7 @@ def test_load_spark_df_mock_100__with_custom_param__succeed(spark):
         (
             "20m",
             20000263,
+            3,
             27278,
             1,
             "Toy Story (1995)",
@@ -473,6 +482,7 @@ def test_load_spark_df_mock_100__with_custom_param__succeed(spark):
 def test_load_spark_df(
     size,
     num_samples,
+    num_cached_files,
     num_movies,
     movie_example,
     title_example,
@@ -498,8 +508,8 @@ def test_load_spark_df(
         assert df.count() == num_samples
         # Test if schema is used when both schema and header are provided
         assert len(df.columns) == len(schema)
-        # Test if raw-zip file, rating file, and item file are cached
-        assert len(os.listdir(tmp)) == 3
+        # Test if raw-zip file and the extracted data files are cached
+        assert len(os.listdir(tmp)) == num_cached_files
 
     # Test title, genres, and released year load
     header = ["a", "b", "c", "d", "e"]
