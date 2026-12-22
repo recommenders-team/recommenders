@@ -390,3 +390,63 @@ def test_ssept(model_parameters):
     assert pos_logits.shape == (batch_size * seq_len, 1)
     assert neg_logits.shape == (batch_size * seq_len, 1)
     assert istarget.shape == (batch_size * seq_len,)
+
+
+@pytest.mark.parametrize("device", ["cpu", pytest.param("cuda", marks=pytest.mark.gpu)])
+def test_bucketed_history_encoding_matches_dense_scoring(device):
+    torch = pytest.importorskip("torch")
+    if device == "cuda" and not torch.cuda.is_available():
+        pytest.skip("CUDA is unavailable")
+
+    torch.manual_seed(42)
+    model = SASREC(
+        item_num=30,
+        seq_max_len=19,
+        num_blocks=2,
+        embedding_dim=8,
+        attention_dim=8,
+        attention_num_heads=2,
+        conv_dims=[8, 8],
+    )
+    model.to(device).eval()
+    histories = torch.zeros((5, 19), dtype=torch.long, device=device)
+    histories[0] = torch.arange(1, 20, device=device)
+    histories[1, -3:] = torch.tensor([1, 2, 3], device=device)
+    histories[2, -11] = 5
+    histories[2, -2:] = torch.tensor([6, 7], device=device)
+    histories[4, -1] = 2
+
+    with torch.no_grad():
+        # A trained checkpoint can have different affine parameters at each position.
+        norms = [model.layer_normalization] + [
+            layer.layer_normalization for layer in model.encoder.enc_layers
+        ]
+        for norm in norms:
+            norm.gamma.normal_(1, 0.2)
+            norm.beta.normal_(0, 0.2)
+
+        mask = (histories != 0).float().unsqueeze(-1)
+        items, positions = model.embedding(histories)
+        dense = model.encoder((items + positions) * mask, training=False, mask=mask)
+        expected = model.layer_normalization(dense)[:, -1, :]
+
+    widths = []
+    hook = model.item_embedding_layer.register_forward_pre_hook(
+        lambda _, args: widths.append(args[0].shape[1])
+    )
+    try:
+        encoded = model.encode_history(histories, batch_size=2)
+    finally:
+        hook.remove()
+    assert sorted(widths) == [8, 8, 16, 19]
+    torch.testing.assert_close(encoded, expected)
+    assert not encoded.requires_grad
+    assert model.encode_history(histories[:0]).shape == (0, 8)
+
+    candidates = torch.arange(1, 21, device=device).reshape(5, 4)
+    with torch.no_grad():
+        expected_logits = (model.item_embedding_layer(candidates) * expected[:, None]).sum(-1)
+    logits = model.predict(
+        {"input_seq": histories.cpu().numpy(), "candidate": candidates.cpu().numpy()}
+    )
+    torch.testing.assert_close(logits, expected_logits)

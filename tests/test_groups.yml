@@ -108,6 +108,7 @@ nightly:
 
   group_gpu_007:
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
+    - tests/unit/recommenders/models/test_sasrec_model.py::test_bucketed_history_encoding_matches_dense_scoring
     - tests/smoke/examples/test_notebooks_gpu.py::test_naml_smoke
     - tests/functional/examples/test_notebooks_gpu.py::test_benchmark_movielens_gpu
     - tests/functional/examples/test_notebooks_gpu.py::test_naml_quickstart_functional
@@ -442,6 +443,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_newsrec_model.py::test_lstur_rejects_an_unknown_combine
     - tests/unit/recommenders/models/test_newsrec_model.py::test_user_tables_keep_a_row_for_the_last_user
     - tests/unit/recommenders/models/test_newsrec_model.py::test_model_rejects_a_malicious_dictionary
+    - tests/unit/recommenders/models/test_sasrec_model.py::test_bucketed_history_encoding_matches_dense_scoring
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_prepare_data # FIXME: it takes too long to run
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_sampler # FIXME: it takes too long to run
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_sasrec # FIXME: it takes too long to run
