@@ -10,8 +10,6 @@ nightly:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_download_and_extract_movielens
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_item_df
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df
-    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_without_occupation
-    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_error
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_user_info
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df
     - tests/data_validation/recommenders/datasets/test_mind.py::test_mind_url
@@ -142,6 +140,11 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_mock_movielens_data__no_name_collision
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_mock_100__with_default_param__succeed
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_mock_100__with_custom_param__succeed
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_fake_files__all_columns__match_the_files
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_fake_files__without_occupation__keeps_the_other_columns
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_fake_files__user_columns__merged_on_each_rating
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df__no_user_column__returns_none_without_download
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df__size_without_user_info__raises_without_download
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_find_wikidata_id_correct
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_find_wikidata_id_incorrect
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_query_entity_links
