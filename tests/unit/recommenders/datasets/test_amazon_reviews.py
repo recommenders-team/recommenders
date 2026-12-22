@@ -324,8 +324,9 @@ def test_get_review_data(tmp_path, mock_download):
     output = get_review_data(str(tmp_path / "reviews.json"))
 
     assert read_rows(output) == [["A", "B00", "1"]]
-    assert len(mock_download) == 1
-    assert mock_download[0].endswith("/categoryFiles/reviews.json.gz")
+    assert mock_download == [
+        "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews.json.gz"
+    ]
 
 
 @pytest.mark.parametrize("is_history_expanding", [True, False])
