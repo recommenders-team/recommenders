@@ -511,7 +511,7 @@ def _load_user_df(size, user_datapath, user_col, age_col, gender_col, occupation
     )
 
     # 100k has the labels, but the rest do not
-    if size != '100k':
+    if size != '100k' and occupation_col is not None:
         user_df[occupation_col] = user_df[occupation_col].map(lambda x: OCCUPATIONS[x])
 
     return user_df
