@@ -9,6 +9,10 @@ nightly:
   group_cpu_001:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_download_and_extract_movielens
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_item_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_without_occupation
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_error
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_user_info
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df
     - tests/data_validation/recommenders/datasets/test_mind.py::test_mind_url
     - tests/data_validation/recommenders/datasets/test_mind.py::test_download_mind_demo
@@ -115,6 +119,7 @@ nightly:
 
   group_spark:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df_user_info
     - tests/data_validation/recommenders/datasets/test_criteo.py::test_criteo_load_spark_df_sample
     - tests/data_validation/recommenders/datasets/test_criteo.py::test_criteo_load_spark_df_full
     - tests/smoke/examples/test_notebooks_pyspark.py::test_mmlspark_lightgbm_criteo_smoke
