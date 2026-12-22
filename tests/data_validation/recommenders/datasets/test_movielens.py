@@ -308,7 +308,7 @@ def test_load_user_df(
     zip_code_example,
     tmp,
 ):
-    """Test movielens item data load (not rating data)"""
+    """Test movielens user data load (not rating data)"""
     df = load_user_df(
         size,
         local_cache_path=tmp,
@@ -316,12 +316,12 @@ def test_load_user_df(
         occupation_col="occupation",
     )
     assert len(df) == num_users
-    # user_col and title_col should be loaded
+    # user_col and occupation_col should be loaded
     assert len(df.columns) == 2
     assert df["user"][0] == user_example
     assert df["occupation"][0] == occupation_example
 
-    # Test title and genres
+    # Test age, gender, occupation and zip code
     df = load_user_df(
         size,
         local_cache_path=tmp,
