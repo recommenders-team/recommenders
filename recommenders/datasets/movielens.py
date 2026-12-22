@@ -491,6 +491,11 @@ def load_user_df(
     if size not in DATA_FORMAT:
         raise ValueError(f"Size: {size}. " + ERROR_MOVIE_LENS_SIZE)
 
+    if all(c is None for c in [age_col, gender_col, occupation_col, zip_code_col]):
+        return None
+
+    _check_user_info_supported(size)
+
     with download_path(local_cache_path) as path:
         filepath = os.path.join(path, "ml-{}.zip".format(size))
         _, _, user_datapath = _maybe_download_and_extract(size, filepath)
@@ -507,6 +512,14 @@ def load_user_df(
     return user_df
 
 
+def _check_user_info_supported(size):
+    """Raises a ValueError if the size has no user datafile."""
+    if DATA_FORMAT[size].user_path is None:
+        raise ValueError(
+            f"Movielens {size} does not support user info. Do not request user info columns."
+        )
+
+
 def _load_user_df(
     size, user_datapath, user_col, age_col, gender_col, occupation_col, zip_code_col
 ):
@@ -514,10 +527,7 @@ def _load_user_df(
     if all(c is None for c in [age_col, gender_col, occupation_col, zip_code_col]):
         return None
 
-    if DATA_FORMAT[size].user_path is None:
-        raise ValueError(
-            f"Movielens {size} does not support user info. Do not request user info columns."
-        )
+    _check_user_info_supported(size)
 
     header = {
         0: user_col,
