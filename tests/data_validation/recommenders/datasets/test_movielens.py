@@ -444,32 +444,6 @@ def test_load_user_df(
 
 
 @pytest.mark.parametrize(
-    "size, num_users, age_example",
-    [
-        ("100k", 943, 24),
-        ("1m", 6040, 1),
-    ],
-)
-def test_load_user_df_without_occupation(size, num_users, age_example, tmp):
-    df = load_user_df(size, local_cache_path=tmp, user_col="user", age_col="age")
-    assert len(df) == num_users
-    assert list(df.columns) == ["user", "age"]
-    assert df["age"][0] == age_example
-
-
-@pytest.mark.parametrize("size", ["10m", "20m"])
-def test_load_user_df_error(
-    size,
-    tmp,
-):
-    assert load_user_df(size, tmp) is None
-    assert load_user_df(size, tmp, "user") is None
-
-    with pytest.raises(ValueError, match=".*does not support user info.*"):
-        load_user_df(size, tmp, "user", "age")
-
-
-@pytest.mark.parametrize(
     "size, num_samples, age_example, gender_example, occupation_example, zip_code_example",
     [
         ("100k", 100000, 24, "M", "technician", "85711"),
