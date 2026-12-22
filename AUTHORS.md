@@ -143,6 +143,8 @@ To contributors: please add your name to the list when you submit a patch to the
    * Diversity metrics evaluation sample notebook
 * **[Yassine Khelifi](https://github.com/datashinobi)**
    * SAR notebook quickstart
+* **[Yershat Kuanysh](https://github.com/Yershat)**
+   * Added Two-Tower (dual-encoder) retrieval model for candidate retrieval
 * **[Zhenhui Xu](https://github.com/motefly)**
    * Reco utils of LightGBM
    * LightGBM notebook quickstart
