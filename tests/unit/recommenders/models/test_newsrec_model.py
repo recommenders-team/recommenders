@@ -1,6 +1,7 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
+import copy
 import os
 import pickle
 
@@ -422,8 +423,6 @@ def test_model_rejects_a_malicious_dictionary(mind_files, tmp_path, name, key):
 @pytest.mark.parametrize("query_scale", [10.0, 100.0])
 def test_additive_attention_masked_shift_matches_removed_positions(dtype, query_scale):
     """Padding cannot attenuate valid content or its backward signal."""
-    import copy
-
     attention = AdditiveAttention(1, 1).to(dtype=dtype)
     with torch.no_grad():
         attention.projection.weight.fill_(1)
@@ -470,8 +469,6 @@ def test_additive_attention_masked_shift_preserves_uniform_masks(dtype, all_vali
 @pytest.mark.parametrize("combine", ["ini", "con"])
 def test_lstur_masked_shift_matches_unpadded_training(mind_files, dtype, combine):
     """Native LSTUR updates agree when only masked title padding is removed."""
-    import copy
-
     model = LSTURModel(
         mind_files["embedding"],
         mind_files["word_dict"],
