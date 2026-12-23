@@ -247,6 +247,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_respects_requested_user_order
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_does_not_change_later_scores
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_only_available_candidates
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_with_non_positive_ratings
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_empty_for_fully_seen_catalog
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_remove_seen_is_opt_in
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_sar_item_similarity
