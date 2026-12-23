@@ -14,6 +14,7 @@ try:
         track_model_metrics,
         similar_users,
         similar_items,
+        prepare_test_df,
     )
 except ModuleNotFoundError:
     pass
@@ -212,7 +213,6 @@ def test_prepare_test_df():
 @pytest.mark.parametrize("selection", ["all", "slice", "repeated", "boolean", "empty"])
 def test_prepare_test_df_explicit_mapping_values(id_kind, reordered, selection):
     """External evaluation IDs depend on mapping values, not insertion order."""
-    from recommenders.models.lightfm.lightfm_utils import prepare_test_df
 
     if id_kind == "string":
         users, items = ["user_z", "user_a", "user_m"], ["item_q", "item_c", "item_n"]

@@ -209,8 +209,8 @@ def prepare_test_df(test_idx, uids, iids, uid_map, iid_map, weights):
 
     test_df = pd.DataFrame(
         {
-            "userID": pd.Series(test_uids).map(users_by_index),
-            "itemID": pd.Series(test_iids).map(items_by_index),
+            "userID": pd.Series(users_by_index).loc[test_uids].to_numpy(),
+            "itemID": pd.Series(items_by_index).loc[test_iids].to_numpy(),
             "rating": ratings,
         }
     )
