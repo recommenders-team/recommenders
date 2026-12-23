@@ -1,6 +1,7 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
+import ast
 import os
 import shutil
 import pandas as pd
@@ -24,7 +25,7 @@ def get_review_data(reviews_file):
     Args:
         reviews_file (str): Filename for downloaded reviews dataset.
     """
-    reviews_name = reviews_file.split("/")[-1]  # *.json (for url)
+    reviews_name = os.path.basename(reviews_file)  # *.json (for url)
     download_and_extract(reviews_name, reviews_file)
     reviews_output = _reviews_preprocessing(reviews_file)
     return reviews_output
@@ -144,10 +145,22 @@ def _negative_sampling_offline(
 
     global item2cate
 
-    # valid negative sampling
-    logger.info("start valid negative sampling")
     with open(valid_file, "r") as f:
         valid_lines = f.readlines()
+    with open(test_file, "r") as f:
+        test_lines = f.readlines()
+
+    # The negatives of each line are distinct and different from the positive item
+    num_items = len(set(items_with_popular))
+    for lines, neg_nums in ((valid_lines, valid_neg_nums), (test_lines, test_neg_nums)):
+        if lines and num_items <= neg_nums:
+            raise ValueError(
+                f"Cannot sample {neg_nums} negatives per positive from {num_items} "
+                "distinct items. Increase the sample rate or reduce the number of negatives."
+            )
+
+    # valid negative sampling
+    logger.info("start valid negative sampling")
     write_valid = open(valid_file, "w")
     for line in valid_lines:
         write_valid.write(line)
@@ -168,8 +181,6 @@ def _negative_sampling_offline(
 
     # test negative sampling
     logger.info("start test negative sampling")
-    with open(test_file, "r") as f:
-        test_lines = f.readlines()
     write_test = open(test_file, "w")
     for line in test_lines:
         write_test.write(line)
@@ -270,86 +281,55 @@ def _data_generating_no_history_expanding(
     Each user's behavior sequence will only produce one line in train file.
     Like, user's behavior sequence: 12345, and this function will write into train file: 12345
     """
-    f_input = open(input_file, "r")
-    f_train = open(train_file, "w")
-    f_valid = open(valid_file, "w")
-    f_test = open(test_file, "w")
     logger.info("data generating...")
+    with open(input_file, "r") as f_input, open(train_file, "w") as f_train, open(
+        valid_file, "w"
+    ) as f_valid, open(test_file, "w") as f_test:
+        output_files = {"train": f_train, "valid": f_valid, "test": f_test}
 
-    last_user_id = None
-    last_movie_id = None
-    last_category = None
-    last_datetime = None
-    last_tfile = None
-    for line in f_input:
-        line_split = line.strip().split("\t")
-        tfile = line_split[0]
-        label = int(line_split[1])
-        user_id = line_split[2]
-        movie_id = line_split[3]
-        date_time = line_split[4]
-        category = line_split[5]
-
-        if last_tfile == "train":
-            fo = f_train
-        elif last_tfile == "valid":
-            fo = f_valid
-        elif last_tfile == "test":
-            fo = f_test
-        if user_id != last_user_id or tfile == "valid" or tfile == "test":
-            if last_user_id is not None:
-                history_clk_num = len(
-                    movie_id_list  # noqa: F821 undefined name 'movie_id_list'
-                )
-                cat_str = ""
-                mid_str = ""
-                dt_str = ""
-                for c1 in cate_list[:-1]:  # noqa: F821 undefined name 'cate_list'
-                    cat_str += c1 + ","
-                for mid in movie_id_list[  # noqa: F821 undefined name 'movie_id_list'
-                    :-1
-                ]:
-                    mid_str += mid + ","
-                for dt_time in dt_list[:-1]:  # noqa: F821 undefined name 'dt_list'
-                    dt_str += dt_time + ","
-                if len(cat_str) > 0:
-                    cat_str = cat_str[:-1]
-                if len(mid_str) > 0:
-                    mid_str = mid_str[:-1]
-                if len(dt_str) > 0:
-                    dt_str = dt_str[:-1]
-                if history_clk_num > min_sequence:
-                    fo.write(
-                        line_split[1]
-                        + "\t"
-                        + last_user_id
-                        + "\t"
-                        + last_movie_id
-                        + "\t"
-                        + last_category
-                        + "\t"
-                        + last_datetime
-                        + "\t"
-                        + mid_str
-                        + "\t"
-                        + cat_str
-                        + "\t"
-                        + dt_str
-                        + "\n"
+        def write_last_event():
+            # The last event is the target and the previous ones are its history
+            if len(movie_id_list) > min_sequence:
+                output_files[last_tfile].write(
+                    "\t".join(
+                        [
+                            last_label,
+                            last_user_id,
+                            movie_id_list[-1],
+                            cate_list[-1],
+                            dt_list[-1],
+                            ",".join(movie_id_list[:-1]),
+                            ",".join(cate_list[:-1]),
+                            ",".join(dt_list[:-1]),
+                        ]
                     )
-            if tfile == "train" or last_user_id is None:
+                    + "\n"
+                )
+
+        last_user_id = None
+        last_tfile = None
+        last_label = None
+        movie_id_list = []
+        cate_list = []
+        dt_list = []
+        for line in f_input:
+            tfile, label, user_id, movie_id, date_time, category = line.strip().split(
+                "\t"
+            )
+            if user_id != last_user_id or tfile in ("valid", "test"):
+                write_last_event()
+            if user_id != last_user_id:
                 movie_id_list = []
                 cate_list = []
                 dt_list = []
-        last_user_id = user_id
-        last_movie_id = movie_id
-        last_category = category
-        last_datetime = date_time
-        last_tfile = tfile
-        if label:
+            last_user_id = user_id
+            last_tfile = tfile
+            last_label = label
             movie_id_list.append(movie_id)
             cate_list.append(category)
             dt_list.append(date_time)
+        # There is no next line to trigger the writing of the last user's last event
+        write_last_event()
 
 
 def _create_item2cate(instance_file):
@@ -388,7 +368,7 @@ def _meta_preprocessing(meta_readfile):
     meta_r = open(meta_readfile, "r")
     meta_w = open(meta_writefile, "w")
     for line in meta_r:
-        line_new = eval(line)
+        line_new = ast.literal_eval(line)
         meta_w.write(line_new["asin"] + "\t" + line_new["categories"][0][-1] + "\n")
     meta_r.close()
     meta_w.close()
@@ -401,7 +381,7 @@ def _reviews_preprocessing(reviews_readfile):
     reviews_r = open(reviews_readfile, "r")
     reviews_w = open(reviews_writefile, "w")
     for line in reviews_r:
-        line_new = eval(line.strip())
+        line_new = ast.literal_eval(line.strip())
         reviews_w.write(
             str(line_new["reviewerID"])
             + "\t"
@@ -527,7 +507,7 @@ def _download_reviews(name, dest_path):
     """
 
     url = (
-        "http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/"
+        "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/"
         + name
         + ".gz"
     )
