@@ -409,7 +409,11 @@ def merge_ranking_true_pred(
 
     # Make sure the prediction and true data frames have the same set of users
     common_users = set(rating_true[col_user]).intersection(set(rating_pred[col_user]))
-    rating_true_common = rating_true[rating_true[col_user].isin(common_users)]
+    # A user-item pair that appears more than once in the true data (e.g. a repeated
+    # purchase) is a single relevant item, as in Spark's RankingMetrics.
+    rating_true_common = rating_true[
+        rating_true[col_user].isin(common_users)
+    ].drop_duplicates(subset=[col_user, col_item])
     rating_pred_common = rating_pred[rating_pred[col_user].isin(common_users)]
     n_users = len(common_users)
 
@@ -674,7 +678,12 @@ def ndcg_at_k(
 
     # Only users present in both rating_true and rating_pred are evaluated, which is
     # consistent with the other ranking metrics (see merge_ranking_true_pred).
-    rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
+    # A repeated user-item pair counts once, with its highest rating.
+    rating_true_common = (
+        rating_true[rating_true[col_user].isin(rating_pred[col_user])]
+        .sort_values(col_rating, ascending=False)
+        .drop_duplicates(subset=[col_user, col_item])
+    )
     df_dcg = df_hit.merge(rating_pred, on=[col_user, col_item]).merge(
         rating_true_common,
         on=[col_user, col_item],

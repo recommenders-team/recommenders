@@ -544,6 +544,60 @@ def test_python_r_precision_counts_failing_users():
     )
 
 
+def test_python_ranking_metrics_count_repeated_true_items_once():
+    # User 1 bought item 10 three times and item 11 once. Item 10 is still a single
+    # relevant item, so the hit at rank 1 must be counted once.
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1, 1],
+            DEFAULT_ITEM_COL: [10, 10, 10, 11],
+            DEFAULT_RATING_COL: [1, 1, 1, 1],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1],
+            DEFAULT_ITEM_COL: [10, 12],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8],
+        }
+    )
+
+    assert precision_at_k(rating_true, rating_pred, k=1) == pytest.approx(1.0, TOL)
+    assert precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(0.5, TOL)
+    assert recall_at_k(rating_true, rating_pred, k=2) == pytest.approx(0.5, TOL)
+    assert r_precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(0.5, TOL)
+    assert map(rating_true, rating_pred, k=2) == pytest.approx(0.5, TOL)
+    assert map_at_k(rating_true, rating_pred, k=2) == pytest.approx(0.5, TOL)
+    assert ndcg_at_k(rating_true, rating_pred, k=2) == pytest.approx(
+        (1 / np.log(2)) / (1 / np.log(2) + 1 / np.log(3)), TOL
+    )
+
+
+@pytest.mark.parametrize("score_type", ["raw", "exp"])
+def test_python_ndcg_at_k_uses_highest_rating_of_repeated_true_items(score_type):
+    # User 1 rated item 10 twice (2 and 5). It counts once, with the higher rating.
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1],
+            DEFAULT_ITEM_COL: [10, 10, 11],
+            DEFAULT_RATING_COL: [2, 5, 3],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1],
+            DEFAULT_ITEM_COL: [10, 12],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8],
+        }
+    )
+
+    assert ndcg_at_k(
+        rating_true, rating_pred, k=2, score_type=score_type
+    ) == pytest.approx(
+        ndcg_at_k(rating_true.iloc[1:], rating_pred, k=2, score_type=score_type), TOL
+    )
+
+
 def test_python_ranking_metrics_by_threshold(rating_true, rating_pred):
     metrics = [precision_at_k, recall_at_k, ndcg_at_k, map_at_k, map]
 

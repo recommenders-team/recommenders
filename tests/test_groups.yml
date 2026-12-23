@@ -196,6 +196,8 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_vs_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_precision_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ranking_metrics_by_threshold
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ranking_metrics_count_repeated_true_items_once
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_uses_highest_rating_of_repeated_true_items
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_recall_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_auc
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_logloss
