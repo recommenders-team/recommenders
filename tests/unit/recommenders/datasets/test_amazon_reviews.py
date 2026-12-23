@@ -25,6 +25,9 @@ from recommenders.datasets.amazon_reviews import (
     get_review_data,
 )
 
+REVIEWS_URL = (
+    "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews.json.gz"
+)
 ITEMS = [f"B{i:02d}" for i in range(12)]
 ITEM_WITHOUT_META = ITEMS[-1]
 CATEGORIES = {
@@ -130,6 +133,18 @@ def test_meta_preprocessing(raw_files):
         for item, category in CATEGORIES.items()
         if item != ITEM_WITHOUT_META
     ]
+
+
+@pytest.mark.parametrize("preprocess", [_reviews_preprocessing, _meta_preprocessing])
+def test_preprocessing_does_not_execute_code(tmp_path, preprocess):
+    marker = tmp_path / "executed"
+    raw_file = tmp_path / "raw.json"
+    raw_file.write_text(f"open({str(marker)!r}, 'w')\n")
+
+    with pytest.raises(ValueError):
+        preprocess(str(raw_file))
+
+    assert not marker.exists()
 
 
 def test_create_instance(raw_files):
@@ -316,7 +331,7 @@ def test_download_and_extract(tmp_path, mock_download):
 
     # The second call uses the existing file
     assert len(mock_download) == 1
-    assert mock_download[0].endswith("/categoryFiles/reviews.json.gz")
+    assert mock_download[0] == REVIEWS_URL
 
 
 def test_get_review_data(tmp_path, mock_download):
@@ -325,7 +340,7 @@ def test_get_review_data(tmp_path, mock_download):
 
     assert read_rows(output) == [["A", "B00", "1"]]
     assert len(mock_download) == 1
-    assert mock_download[0].endswith("/categoryFiles/reviews.json.gz")
+    assert mock_download[0] == REVIEWS_URL
 
 
 @pytest.mark.parametrize("is_history_expanding", [True, False])

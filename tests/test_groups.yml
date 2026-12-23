@@ -146,6 +146,7 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_search_wikidata_incorrect
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_reviews_preprocessing
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_meta_preprocessing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_preprocessing_does_not_execute_code
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_create_instance
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_processing
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating
