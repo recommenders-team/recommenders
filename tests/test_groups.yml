@@ -496,6 +496,7 @@ experimental:
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_fitting
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_sim_users
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_sim_items
+    - tests/unit/recommenders/models/test_lightfm_utils.py::test_prepare_test_df_explicit_mapping_values
     - tests/functional/examples/test_notebooks_python.py::test_lightfm_functional
     - tests/unit/recommenders/models/test_geoimc.py::test_imcproblem
     - tests/unit/recommenders/models/test_geoimc.py::test_dataptr
