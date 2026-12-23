@@ -391,7 +391,10 @@ class SARSingleNode:
         # remove items in the train set so recommended items are always novel
         if remove_seen:
             logger.info("Removing seen items")
-            test_scores += self.user_affinity[user_ids, :] * -np.inf
+            # Every stored rating marks a seen item, also when it is zero or negative
+            seen = self.user_affinity[user_ids, :]
+            seen.data = np.ones_like(seen.data) * -np.inf
+            test_scores += seen
 
         return test_scores
 

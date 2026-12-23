@@ -713,6 +713,31 @@ def test_recommend_remove_seen_returns_only_available_candidates(
             assert rows[model.col_prediction].is_monotonic_decreasing
 
 
+@pytest.mark.parametrize("rating", [0.0, -1.0])
+def test_recommend_remove_seen_with_non_positive_ratings(header, rating):
+    # User 1 has seen items 1 and 2, and rated item 2 with zero or a negative value.
+    train = pd.DataFrame(
+        [
+            (1, 1, 1.0),
+            (1, 2, rating),
+            (2, 1, 1.0),
+            (2, 2, 1.0),
+            (2, 3, 1.0),
+            (3, 1, 1.0),
+            (3, 4, 1.0),
+        ],
+        columns=[header["col_user"], header["col_item"], header["col_rating"]],
+    )
+    model = SAR(**header)
+    model.fit(train)
+    users = pd.DataFrame({header["col_user"]: [1]})
+
+    recommendations = model.recommend_k_items(users, top_k=2, remove_seen=True)
+
+    assert set(recommendations[header["col_item"]]) == {3, 4}
+    assert np.isfinite(recommendations[DEFAULT_PREDICTION_COL]).all()
+
+
 def test_recommend_remove_seen_returns_empty_for_fully_seen_catalog(
     fitted_sar_remove_seen,
 ):
