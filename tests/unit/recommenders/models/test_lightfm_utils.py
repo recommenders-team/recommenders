@@ -6,6 +6,7 @@ import pytest
 import itertools
 import numpy as np
 import pandas as pd
+from scipy import sparse
 
 try:
     from lightfm.data import Dataset
@@ -212,8 +213,6 @@ def test_prepare_test_df():
 @pytest.mark.parametrize("count", [0, 1, 3, 5])
 def test_similar_entities_exclude_query_with_ties(entity, feature_kind, count):
     """Return other entities even when the query is tied with several candidates."""
-    from scipy import sparse
-
     if feature_kind == "distinct":
         features = sparse.eye(6, dtype=np.float32, format="csr")
     elif feature_kind == "shared":
