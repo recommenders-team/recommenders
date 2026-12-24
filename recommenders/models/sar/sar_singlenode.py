@@ -372,6 +372,9 @@ class SARSingleNode:
 
         if self.normalize:
             counts = self.unity_user_affinity[user_ids, :].dot(self.item_similarity)
+            # the co-occurrence similarity is sparse, and so are the counts
+            if isinstance(counts, sparse.spmatrix):
+                counts = counts.toarray()
             user_min_scores = (
                 np.tile(counts.min(axis=1)[:, np.newaxis], test_scores.shape[1])
                 * self.rating_min
@@ -489,6 +492,12 @@ class SARSingleNode:
         # calculate raw scores with a matrix multiplication
         test_scores = pseudo_affinity.dot(self.item_similarity)
 
+        # ensure we're working with a dense ndarray, that can contain -inf
+        if isinstance(test_scores, sparse.spmatrix):
+            test_scores = test_scores.toarray()
+        if np.issubdtype(test_scores.dtype, np.integer):
+            test_scores = test_scores.astype(np.float64)
+
         # remove items in the seed set so recommended items are novel
         test_scores[user_ids, item_ids] = -np.inf
 
@@ -522,6 +531,9 @@ class SARSingleNode:
         """
         user_idx = self.user2index[user]
         similarities = self.user_affinity[user_idx].dot(self.user_affinity.T).toarray()
+        # an array of integers cannot contain -inf
+        if np.issubdtype(similarities.dtype, np.integer):
+            similarities = similarities.astype(np.float64)
         similarities[0, user_idx] = -np.inf
 
         top_items, top_scores = get_top_k_scored_items(
