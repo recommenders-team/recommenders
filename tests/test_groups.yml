@@ -165,6 +165,7 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_same_base_dtype
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_split_pandas_data
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_split_normalized_ratios_with_rounding_error
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_min_rating_filter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_filter_k_core_custom_columns
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_splitter
