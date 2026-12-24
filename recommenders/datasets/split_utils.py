@@ -150,7 +150,7 @@ def split_pandas_data_with_ratios(data, ratios, seed=42, shuffle=False):
     Returns:
         list: List of pd.DataFrame split by the given specifications.
     """
-    if math.fsum(ratios) != 1.0:
+    if not math.isclose(math.fsum(ratios), 1.0):
         raise ValueError("The ratios have to sum to 1")
 
     split_index = np.cumsum(ratios).tolist()[:-1]
