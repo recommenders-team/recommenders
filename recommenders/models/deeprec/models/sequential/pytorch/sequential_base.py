@@ -185,6 +185,9 @@ class SequentialBaseModel(nn.Module, abc.ABC):
     head with the correct RNG order.
     """
 
+    # Names of the parameters that ``layer_l2`` and ``layer_l1`` leave out.
+    unregularized_params: tuple[str, ...] = ()
+
     def __init__(
         self,
         user_vocab: str,
@@ -348,8 +351,8 @@ class SequentialBaseModel(nn.Module, abc.ABC):
                 for m in (self.user_lookup, self.item_lookup, self.cate_lookup)
                 for p in m.parameters()
             )
-            for p in self.parameters():
-                if id(p) in emb_params:
+            for name, p in self.named_parameters():
+                if id(p) in emb_params or name in self.unregularized_params:
                     continue
                 if self.layer_l2 > 0:
                     reg = reg + self.layer_l2 * 0.5 * p.pow(2).sum()
