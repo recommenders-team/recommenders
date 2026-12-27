@@ -702,6 +702,33 @@ def test_slirec_fusion_ignores_padding_with_mixed_histories(
     torch.testing.assert_close(observed[0][:, -1], torch.ones(4, device=model.device))
 
 
+def test_slirec_empty_history_keeps_other_predictions(synthetic_slirec):
+    model = _build_model(
+        synthetic_slirec, init_value=0.2, enable_BN=False, user_dropout=False
+    ).eval()
+    batch = model._to_tensors(
+        next(
+            model.iterator.load_data_from_file(
+                os.path.join(synthetic_slirec["dir"], "test_data"), batch_size=8
+            )
+        )
+    )
+    with torch.no_grad():
+        expected = model(batch)
+        for key in [
+            "mask",
+            "item_history",
+            "item_cate_history",
+            "time_from_first_action",
+            "time_to_now",
+        ]:
+            batch[key][3].zero_()
+        actual = model(batch)
+    others = [row for row in range(8) if row != 3]
+    assert torch.isfinite(actual).all()
+    torch.testing.assert_close(actual[others], expected[others])
+
+
 def test_slirec_fit_and_eval_smoke(synthetic_slirec):
     model = _build_model(synthetic_slirec)
     d = synthetic_slirec["dir"]
