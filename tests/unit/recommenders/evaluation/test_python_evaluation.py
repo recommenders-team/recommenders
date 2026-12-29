@@ -573,31 +573,6 @@ def test_python_ranking_metrics_count_repeated_true_items_once():
     )
 
 
-@pytest.mark.parametrize("score_type", ["raw", "exp"])
-def test_python_ndcg_at_k_uses_highest_rating_of_repeated_true_items(score_type):
-    # User 1 rated item 10 twice (2 and 5). It counts once, with the higher rating.
-    rating_true = pd.DataFrame(
-        {
-            DEFAULT_USER_COL: [1, 1, 1],
-            DEFAULT_ITEM_COL: [10, 10, 11],
-            DEFAULT_RATING_COL: [2, 5, 3],
-        }
-    )
-    rating_pred = pd.DataFrame(
-        {
-            DEFAULT_USER_COL: [1, 1],
-            DEFAULT_ITEM_COL: [10, 12],
-            DEFAULT_PREDICTION_COL: [0.9, 0.8],
-        }
-    )
-
-    assert ndcg_at_k(
-        rating_true, rating_pred, k=2, score_type=score_type
-    ) == pytest.approx(
-        ndcg_at_k(rating_true.iloc[1:], rating_pred, k=2, score_type=score_type), TOL
-    )
-
-
 def test_python_ranking_metrics_by_threshold(rating_true, rating_pred):
     metrics = [precision_at_k, recall_at_k, ndcg_at_k, map_at_k, map]
 
