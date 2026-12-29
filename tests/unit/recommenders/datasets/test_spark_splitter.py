@@ -210,3 +210,21 @@ def test_timestamp_splitter(spark_dataset):
     max_split1 = splits[1].agg(F.max(DEFAULT_TIMESTAMP_COL)).first()[0]
     min_split2 = splits[2].agg(F.min(DEFAULT_TIMESTAMP_COL)).first()[0]
     assert max_split1 <= min_split2
+
+
+@pytest.mark.spark
+def test_splitters_keep_boundary_rows(spark):
+    # np.cumsum([0.7, 0.2, 0.1]) is [0.7, 0.8999999999999999, 0.9999999999999999]
+    data = spark.createDataFrame(
+        pd.DataFrame(
+            {
+                DEFAULT_USER_COL: np.repeat(np.arange(10), 10),
+                DEFAULT_ITEM_COL: np.tile(np.arange(10), 10),
+                DEFAULT_TIMESTAMP_COL: np.arange(100),
+            }
+        )
+    )
+
+    for splitter in [spark_chrono_split, spark_stratified_split, spark_timestamp_split]:
+        splits = splitter(data, ratio=[0.7, 0.2, 0.1])
+        assert [split.count() for split in splits] == [70, 20, 10]
