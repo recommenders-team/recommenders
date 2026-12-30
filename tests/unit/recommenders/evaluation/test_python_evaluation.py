@@ -372,7 +372,7 @@ def test_python_ndcg_at_k_uses_only_hit_ranks_and_counts_missed_users(
         }
     )
     if duplicate_predictions:
-        # Repeat a miss below the cutoff to exercise the duplicate calculation.
+        # Repeat a miss below the cutoff, which must not change the score.
         rating_pred.loc[len(rating_pred)] = [1, 99, 1]
     if categorical_users:
         user_dtype = pd.CategoricalDtype(categories=[1, 2, 3, 4])
@@ -402,6 +402,29 @@ def test_python_ndcg_at_k_uses_only_hit_ranks_and_counts_missed_users(
             discfun_type=discfun_type,
         )
         assert actual == pytest.approx((dcg / idcg) / 2, TOL)
+
+
+@pytest.mark.parametrize("score_type", ["binary", "raw", "exp"])
+def test_python_ndcg_at_k_counts_repeated_pairs_once(score_type):
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1],
+            DEFAULT_ITEM_COL: [10, 10, 11],
+            DEFAULT_RATING_COL: [1, 1, 1],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1],
+            DEFAULT_ITEM_COL: [10, 10, 12],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8, 0.7],
+        }
+    )
+
+    expected = (1 / np.log(2)) / (1 / np.log(2) + 1 / np.log(3))
+    assert ndcg_at_k(
+        rating_true, rating_pred, k=3, score_type=score_type
+    ) == pytest.approx(expected, TOL)
 
 
 def test_python_map(rating_true, rating_pred, rating_nohit):

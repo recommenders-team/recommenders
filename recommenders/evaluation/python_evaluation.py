@@ -620,52 +620,6 @@ def r_precision_at_k(
     return r_precision.sum() / n_users
 
 
-def _ndcg_at_k_with_duplicate_items(
-    df_hit,
-    n_users,
-    rating_true,
-    rating_pred,
-    col_user,
-    col_item,
-    col_rating,
-    k,
-    score_type,
-    discfun,
-):
-    """Preserve the existing gain calculation for duplicate user-item rows."""
-    ranking_columns = [col_user, col_item]
-    rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
-    df_dcg = df_hit.merge(rating_pred, on=ranking_columns).merge(
-        rating_true_common,
-        on=ranking_columns,
-        how="outer",
-        suffixes=("_left", None),
-    )
-    if score_type == "binary":
-        df_dcg["rel"] = 1
-    elif score_type == "raw":
-        df_dcg["rel"] = df_dcg[col_rating]
-    else:
-        df_dcg["rel"] = 2.0 ** df_dcg[col_rating].astype(float) - 1
-
-    df_dcg["dcg"] = df_dcg["rel"] / discfun(1 + df_dcg["rank"])
-    df_idcg = df_dcg.sort_values([col_user, col_rating], ascending=False)
-    df_idcg["irank"] = df_idcg.groupby(col_user, as_index=False, sort=False)[
-        col_rating
-    ].rank("first", ascending=False)
-    df_idcg["idcg"] = df_idcg["rel"] / discfun(1 + df_idcg["irank"])
-    df_user = df_dcg.groupby(col_user, as_index=False, sort=False).agg({"dcg": "sum"})
-    df_user = df_user.merge(
-        df_idcg.groupby(col_user, as_index=False, sort=False)
-        .head(k)
-        .groupby(col_user, as_index=False, sort=False)
-        .agg({"idcg": "sum"}),
-        on=col_user,
-    )
-    ideal_gain = df_user["idcg"]
-    return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).sum() / n_users
-
-
 def ndcg_at_k(
     rating_true,
     rating_pred,
@@ -706,7 +660,7 @@ def ndcg_at_k(
         float: nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.
     """
     # Average over users present in both inputs, as for the other ranking metrics.
-    df_hit, df_hit_count, n_users = merge_ranking_true_pred(
+    df_hit, _, n_users = merge_ranking_true_pred(
         rating_true=rating_true,
         rating_pred=rating_pred,
         col_user=col_user,
@@ -731,25 +685,11 @@ def ndcg_at_k(
     else:
         raise ValueError("discfun_type must be one of 'loge', 'log2'")
 
-    rating_true_for_hits = rating_true[rating_true[col_user].isin(df_hit[col_user])]
-    rating_pred_for_hits = rating_pred[rating_pred[col_user].isin(df_hit[col_user])]
-    ranking_columns = [col_user, col_item]
-    if (
-        rating_true_for_hits.duplicated(ranking_columns).any()
-        or rating_pred_for_hits.duplicated(ranking_columns).any()
-    ):
-        return _ndcg_at_k_with_duplicate_items(
-            df_hit,
-            n_users,
-            rating_true,
-            rating_pred,
-            col_user,
-            col_item,
-            col_rating,
-            k,
-            score_type,
-            discfun,
-        )
+    # A repeated user-item pair counts once, at its best rank.
+    df_hit = df_hit.drop_duplicates([col_user, col_item])
+    rating_true_for_hits = rating_true[
+        rating_true[col_user].isin(df_hit[col_user])
+    ].drop_duplicates([col_user, col_item])
 
     if binary_relevance:
         # Binary relevance gives every true item unit gain, so ideal DCG depends only
@@ -760,7 +700,11 @@ def ndcg_at_k(
             .groupby(df_hit[col_user], sort=False, observed=True)
             .sum()
         )
-        actual = df_hit_count.set_index(col_user)["actual"].reindex(dcg.index)
+        actual = (
+            rating_true_for_hits.groupby(col_user, sort=False, observed=True)
+            .size()
+            .reindex(dcg.index)
+        )
         ideal_count = actual if k is None else actual.clip(upper=k)
         discounts = 1 / discfun(np.arange(2, ideal_count.max() + 2))
         ideal_gain = pd.Series(
