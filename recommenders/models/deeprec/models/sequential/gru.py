@@ -2,11 +2,12 @@
 # Licensed under the MIT License.
 
 import tensorflow as tf
-from keras.layers.legacy_rnn.rnn_cell_impl import GRUCell, LSTMCell
+from tensorflow.compat.v1.nn import dynamic_rnn
+from tensorflow.compat.v1.nn.rnn_cell import GRUCell, LSTMCell
+
 from recommenders.models.deeprec.models.sequential.sequential_base_model import (
     SequentialBaseModel,
 )
-from tensorflow.compat.v1.nn import dynamic_rnn
 
 __all__ = ["GRUModel"]
 
@@ -16,9 +17,9 @@ class GRUModel(SequentialBaseModel):
 
     :Citation:
 
-        Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Dzmitry Bahdanau, 
-        Fethi Bougares, Holger Schwenk, and Yoshua Bengio. Learning Phrase 
-        Representations using RNN Encoder-Decoder for Statistical Machine Translation. 
+        Kyunghyun Cho, Bart van Merrienboer, Caglar Gulcehre, Dzmitry Bahdanau,
+        Fethi Bougares, Holger Schwenk, and Yoshua Bengio. Learning Phrase
+        Representations using RNN Encoder-Decoder for Statistical Machine Translation.
         arXiv preprint arXiv:1406.1078. 2014.
     """
 

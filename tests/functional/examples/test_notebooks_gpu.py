@@ -334,6 +334,26 @@ def test_slirec_quickstart_functional(
 
 @pytest.mark.gpu
 @pytest.mark.notebooks
+def test_a2svd_quickstart_functional(notebooks, output_notebook, kernel_name):
+    execute_notebook(
+        notebooks["a2svd_quickstart"],
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters={
+            "data_path": "tests/resources/deeprec/slirec",
+            "EPOCHS": 10,
+            "BATCH_SIZE": 400,
+            "RANDOM_SEED": 42,
+        },
+    )
+    results = read_notebook(output_notebook)
+    assert results["auc"] == pytest.approx(0.6839, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.6796, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg@10"] == pytest.approx(0.5851, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
 @pytest.mark.parametrize(
     "epochs, batch_size, seed, MIND_type, expected_values",
     [

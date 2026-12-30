@@ -248,6 +248,9 @@ def notebooks():
         "wide_deep": os.path.join(
             folder_notebooks, "00_quick_start", "wide_deep_movielens.ipynb"
         ),
+        "a2svd_quickstart": os.path.join(
+            folder_notebooks, "00_quick_start", "a2svd_amazon.ipynb"
+        ),
         "slirec_quickstart": os.path.join(
             folder_notebooks, "00_quick_start", "slirec_amazon.ipynb"
         ),

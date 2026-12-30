@@ -91,7 +91,7 @@ LightGCN
 
 A2SVD
 ******************************
-.. automodule:: recommenders.models.deeprec.models.sequential.asvd
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.a2svd
     :members:
     :special-members: __init__
 

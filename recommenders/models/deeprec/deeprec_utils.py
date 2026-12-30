@@ -181,17 +181,6 @@ def check_nn_config(f_config):
             "n_h",
             "min_seq_length",
         ]
-    elif f_config["model_type"] in ["asvd", "ASVD", "a2svd", "A2SVD"]:
-        required_parameters = [
-            "item_embedding_dim",
-            "cate_embedding_dim",
-            "max_seq_length",
-            "loss",
-            "method",
-            "user_vocab",
-            "item_vocab",
-            "cate_vocab",
-        ]
     elif f_config["model_type"] in ["slirec", "sli_rec", "SLI_REC", "Sli_rec"]:
         required_parameters = [
             "item_embedding_dim",
