@@ -6,15 +6,10 @@ Licensed under the MIT License.
 
 
 [![Documentation status](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml/badge.svg)](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml)
-Documentation status
 [![License](https://img.shields.io/github/license/recommenders-team/recommenders.svg)](https://github.com/recommenders-team/recommenders/blob/main/LICENSE)
 [![Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![PyPI Version](https://img.shields.io/pypi/v/recommenders.svg?logo=pypi&logoColor=white)](https://pypi.org/project/recommenders)
 [![Python Versions](https://img.shields.io/pypi/pyversions/recommenders.svg?logo=python&logoColor=white)](https://pypi.org/project/recommenders)
-
-[![AzureML - Databricks](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_databricks.yml/badge.svg?branch=main)](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_databricks.yml)
-[![AzureML - Spark](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_spark.yml/badge.svg?branch=main)](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_spark.yml)
-[![AzureML - Python](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_python.yml/badge.svg?branch=main)](https://github.com/recommenders-team/recommenders/actions/workflows/azureml_python.yml)
 
 [<img align="left" width="300" src="https://raw.githubusercontent.com/recommenders-team/artwork/main/mix/join_recommenders_slack.svg">](https://join.slack.com/t/lfaifoundation/shared_invite/zt-2iyl7zyya-g5rOO5K518CBoevyi28W6w)
 
