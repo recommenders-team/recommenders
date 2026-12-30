@@ -78,6 +78,33 @@ def test_predict_all_items(train_test_dummy_timestamp, header):
     assert preds[DEFAULT_PREDICTION_COL].dtype == trainset[header["col_rating"]].dtype
 
 
+@pytest.mark.parametrize("normalize", [False, True])
+@pytest.mark.parametrize(
+    "pairs",
+    [
+        [(3, 1), (1, 3), (2, 2), (1, 1)],  # users in a different order than in training
+        [(3, 1), (3, 2)],  # only one of the users
+        [(3, 1), (2, 99), (3, 99)],  # some of the users and an unseen item
+    ],
+)
+def test_predict_matches_user_scores(header, normalize, pairs):
+    train = pd.DataFrame(
+        [(1, 1, 5.0), (1, 2, 3.0), (2, 2, 4.0), (2, 3, 1.0), (3, 3, 2.0), (3, 4, 5.0)],
+        columns=[header["col_user"], header["col_item"], header["col_rating"]],
+    )
+    model = SAR(normalize=normalize, **header)
+    model.fit(train)
+    test = pd.DataFrame(pairs, columns=[header["col_user"], header["col_item"]])
+
+    # all users in training order, so that row i holds the scores of user i
+    scores = model.score(train)
+    expected = [
+        scores[model.user2index[user], model.item2index[item]] if item != 99 else 0.0
+        for user, item in pairs
+    ]
+    np.testing.assert_allclose(model.predict(test)[DEFAULT_PREDICTION_COL], expected)
+
+
 def _expected_lexicographers_mi(sar_settings, threshold):
     """Element-wise C_ij * log2(n_items * C_ij / (C_ii * C_jj)) from the stored
     co-occurrence counts, with 0 for item pairs that never co-occur."""
