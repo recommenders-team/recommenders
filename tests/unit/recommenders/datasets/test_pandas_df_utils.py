@@ -140,6 +140,59 @@ def test_negative_feedback_sampler_does_not_bias_toward_low_item_ids(seed):
     assert negatives["itemID"].mean() > 22
 
 
+@pytest.mark.parametrize("seed", [0, 1, 5])
+def test_negative_feedback_sampler_excludes_observed_pairs(seed):
+    df = pd.DataFrame({"user": [1, 2, 3, 4], "movie": ["a", "b", "c", "d"]})
+    history = pd.DataFrame(
+        {
+            "user": [1, 1, 1, 2, 2, 2, 3, 5],
+            "movie": ["b", "b", "c", "a", "c", "d", "x", "d"],
+        }
+    )
+    sampled = negative_feedback_sampler(
+        df,
+        col_user="user",
+        col_item="movie",
+        n_neg_per_user=2,
+        seed=seed,
+        user_item_filter_df=history,
+    )
+    positives = sampled.loc[sampled.feedback == 1, ["user", "movie"]]
+    pd.testing.assert_frame_equal(positives.reset_index(drop=True), df)
+
+    negatives = sampled.loc[sampled.feedback == 0, ["user", "movie"]]
+    assert negatives.merge(history).empty
+    assert negatives.merge(df).empty
+    assert not negatives.duplicated().any()
+    assert set(negatives.movie) <= set(df.movie)
+    # Only d remains for user 1. User 2 has already rated every movie.
+    assert negatives.groupby("user").size().to_dict() == {1: 1, 3: 2, 4: 2}
+
+
+def test_negative_feedback_sampler_fills_request_with_long_history():
+    # User 1 has one row in df but has already seen 800 of the 1,000 items.
+    df = pd.DataFrame({"userID": [1] + [2] * 999, "itemID": range(1000)})
+    history = pd.DataFrame({"userID": 1, "itemID": range(800)})
+    sampled = negative_feedback_sampler(
+        df, n_neg_per_user=100, user_item_filter_df=history
+    )
+    negatives = sampled.loc[(sampled.userID == 1) & (sampled.feedback == 0), "itemID"]
+    assert len(negatives) == negatives.nunique() == 100
+    assert negatives.between(800, 999).all()
+
+
+def test_negative_feedback_sampler_exclusions_preserve_ratio():
+    df = pd.DataFrame({"userID": [1, 2, 2, 2, 2], "itemID": [1, 2, 3, 4, 5]})
+    history = pd.DataFrame({"userID": [1, 1], "itemID": [1, 2]})
+    sampled = negative_feedback_sampler(df, user_item_filter_df=history)
+    # The ratio depends only on rows in df, even when history overlaps df.
+    assert len(sampled[(sampled.userID == 1) & (sampled.feedback == 0)]) == 1
+    pd.testing.assert_frame_equal(
+        negative_feedback_sampler(df, user_item_filter_df=history.iloc[:0]),
+        negative_feedback_sampler(df),
+    )
+
+
 def test_filter_by():
     user_df = pd.DataFrame(
         {"user_id": [1, 9, 3, 5, 5, 1], "item_id": [1, 6, 7, 6, 8, 9]}
