@@ -651,9 +651,10 @@ def ndcg_at_k(
         threshold (float): minimum prediction score for an item to be considered relevant
             when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
             are dropped before the top-k cutoff is applied (optional).
-        score_type (str): type of relevance scores ['binary', 'raw', 'exp']. With the default option 'binary', the
-            relevance score is reduced to either 1 (hit) or 0 (miss). Option 'raw' uses the raw relevance score.
-            Option 'exp' uses (2 ** RAW_RELEVANCE - 1) as the relevance score
+        score_type (str): type of relevance gain ['binary', 'raw', 'exp']. 'binary' (default) gives every true item a
+            gain of 1. 'raw' uses the rating as the gain (Järvelin and Kekäläinen, 2002,
+            https://doi.org/10.1145/582415.582418). 'exp' uses 2 ** rating - 1, which weights high ratings more
+            (Burges et al., 2005, https://doi.org/10.1145/1102351.1102363).
         discfun_type (str): type of discount function ['loge', 'log2'] used to calculate DCG.
 
     Returns:
