@@ -971,7 +971,7 @@ def _check_column_dtypes_diversity_serendipity(func):
             reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,
                 col_relevance (optional). Assumed to not contain any duplicate user-item pairs.
             item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-                It contains two columns: col_item and features (a feature vector).
+                It contains the item ID and vector columns named by col_item and col_item_features.
             item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
                 Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
             col_item_features (str): item feature column name.
@@ -1023,6 +1023,7 @@ def _check_column_dtypes_diversity_serendipity(func):
             reco_df=reco_df,
             item_feature_df=item_feature_df,
             item_sim_measure=item_sim_measure,
+            col_item_features=col_item_features,
             col_user=col_user,
             col_item=col_item,
             col_sim=col_sim,
@@ -1303,7 +1304,7 @@ def user_diversity(
         reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item, col_relevance (optional).
             Assumed to not contain any duplicate user-item pairs.
         item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-            It contains two columns: col_item and features (a feature vector).
+            It contains the item ID and vector columns named by col_item and col_item_features.
         item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
             Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
         col_item_features (str): item feature column name.
@@ -1357,7 +1358,7 @@ def diversity(
         reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item, col_relevance (optional).
             Assumed to not contain any duplicate user-item pairs.
         item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-            It contains two columns: col_item and features (a feature vector).
+            It contains the item ID and vector columns named by col_item and col_item_features.
         item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
             Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
         col_item_features (str): item feature column name.
@@ -1502,7 +1503,7 @@ def user_item_serendipity(
         reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,
               col_relevance (optional). Assumed to not contain any duplicate user-item pairs.
         item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-            It contains two columns: col_item and features (a feature vector).
+            It contains the item ID and vector columns named by col_item and col_item_features.
         item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
             Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
         col_item_features (str): item feature column name.
@@ -1591,7 +1592,7 @@ def user_serendipity(
         reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,
               col_relevance (optional). Assumed to not contain any duplicate user-item pairs.
         item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-            It contains two columns: col_item and features (a feature vector).
+            It contains the item ID and vector columns named by col_item and col_item_features.
         item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
             Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
         col_item_features (str): item feature column name.
@@ -1647,7 +1648,7 @@ def serendipity(
         reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,
               col_relevance (optional). Assumed to not contain any duplicate user-item pairs.
         item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.
-            It contains two columns: col_item and features (a feature vector).
+            It contains the item ID and vector columns named by col_item and col_item_features.
         item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.
             Available measures include item_cooccurrence_count (default choice) and item_feature_vector.
         col_item_features (str): item feature column name.

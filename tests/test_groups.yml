@@ -233,6 +233,7 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_serendipity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_serendipity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_item_feature_vector_custom_similarity_column
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_item_feature_vector_custom_feature_column
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_matches_pairwise_count
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_ignores_missing_items
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_memory_does_not_scale_with_user_pairs
