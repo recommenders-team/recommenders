@@ -430,6 +430,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_neumf_save_load
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_regular_save_load
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_predict
+    - tests/unit/recommenders/models/test_ncf_singlenode.py::test_predict_after_load
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_wide_model
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_deep_model
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_wide_deep_model
