@@ -24,6 +24,8 @@ nightly:
     - tests/data_validation/examples/test_wikidata.py::test_wikidata_runs
     - tests/data_validation/examples/test_wikidata.py::test_wikidata_values
     - tests/smoke/examples/test_notebooks_python.py::test_lightgbm_quickstart_smoke
+    - tests/smoke/examples/test_notebooks_python.py::test_lightgbm_movielens_smoke
+    - tests/functional/examples/test_notebooks_python.py::test_lightgbm_movielens_functional
     - tests/smoke/examples/test_notebooks_python.py::test_cornac_bpr_smoke
     - tests/functional/examples/test_notebooks_python.py::test_cornac_bpr_functional
 
@@ -159,6 +161,9 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_download_utils.py::test_download_path
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler_does_not_bias_toward_low_item_ids
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler_excludes_observed_pairs
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler_fills_request_with_long_history
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler_exclusions_preserve_ratio
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_filter_by
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_csv_to_libffm
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_columns
@@ -343,6 +348,7 @@ pr_gate:
     - tests/unit/recommenders/utils/test_notebook_utils.py::test_notebook_execution_value_error_fails
     # - tests/unit/examples/test_notebooks_python.py::test_surprise_deep_dive_runs  # Put back in core deps when #2224 is fixed
     - tests/unit/examples/test_notebooks_python.py::test_lightgbm
+    - tests/unit/examples/test_notebooks_python.py::test_lightgbm_movielens
     - tests/unit/examples/test_notebooks_python.py::test_cornac_deep_dive_runs
     - tests/unit/examples/test_notebooks_python.py::test_sar_single_node_runs
     - tests/unit/examples/test_notebooks_python.py::test_vw_deep_dive_runs

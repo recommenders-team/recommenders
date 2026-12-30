@@ -127,8 +127,8 @@ def test_lightgbm_movielens_smoke(notebooks, output_notebook, kernel_name):
     )
     results = read_notebook(output_notebook)
 
-    assert results["map_at_10"] == pytest.approx(0.1408, rel=TOL, abs=ABS_TOL)
-    assert results["ndcg_at_10"] == pytest.approx(0.2442, rel=TOL, abs=ABS_TOL)
+    assert results["map_at_10"] == pytest.approx(0.1998, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg_at_10"] == pytest.approx(0.3086, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks

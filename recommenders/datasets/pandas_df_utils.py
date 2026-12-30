@@ -266,6 +266,7 @@ def negative_feedback_sampler(
     pos_value=1,
     neg_value=0,
     seed=42,
+    user_item_filter_df=None,
 ):
     """Utility function to sample negative feedback from user-item interaction dataset.
     This negative sampling function will take the user-item interaction data to create
@@ -293,6 +294,9 @@ def negative_feedback_sampler(
         pos_value (float): value of positive feedback.
         neg_value (float): value of negative feedback.
         seed (int): seed for the random state of the sampling function.
+        user_item_filter_df (pandas.DataFrame, optional): Additional user-item pairs
+            to exclude from negative sampling, using the same column names as df.
+            Only df determines the candidate items, positive rows and sampling ratio.
 
     Returns:
         pandas.DataFrame: Data with negative feedback.
@@ -319,6 +323,13 @@ def negative_feedback_sampler(
     # Get all of the users and items.
     items = df[col_item].unique()
     rng = np.random.default_rng(seed=seed)
+    excluded = {}
+    if user_item_filter_df is not None:
+        excluded = (
+            user_item_filter_df.groupby(col_user, observed=True)[col_item]
+            .unique()
+            .to_dict()
+        )
 
     def sample_items(user_df):
         # Sample negative items for the data frame restricted to a specific user
@@ -328,14 +339,15 @@ def negative_feedback_sampler(
             if n_neg_per_user is not None
             else max(round(n_u * ratio_neg_per_user), 1)
         )
-        # Draw (n_u + neg_sample_size) items and keep neg_sample_size of these
-        # that are not already in user_df. This requires a set difference from items_sample
-        # instead of items, which is more efficient when len(items) is large.
-        sample_size = min(n_u + neg_sample_size, len(items))
+        seen = user_df[col_item]
+        if user_df.name in excluded:
+            seen = pd.Index(seen).union(excluded[user_df.name], sort=False)
+
+        # Draw enough items to fill the request even if every seen item is drawn.
+        # Filter the sample in draw order to avoid favoring low item IDs.
+        sample_size = min(len(seen) + neg_sample_size, len(items))
         items_sample = rng.choice(items, sample_size, replace=False)
-        new_items = items_sample[~np.isin(items_sample, user_df[col_item])][
-            :neg_sample_size
-        ]
+        new_items = items_sample[~np.isin(items_sample, seen)][:neg_sample_size]
         new_df = pd.DataFrame(
             data={
                 col_user: user_df.name,
