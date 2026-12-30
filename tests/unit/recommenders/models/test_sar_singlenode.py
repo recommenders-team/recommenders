@@ -482,6 +482,39 @@ def test_get_topk_most_similar_users(header):
     assert_frame_equal(expected, similar_users)
 
 
+@pytest.mark.parametrize("similarity_type", ["jaccard", "cooccurrence", "lift"])
+def test_top_k_methods_with_integer_ratings(header, similarity_type):
+    train = pd.DataFrame(
+        {
+            header["col_user"]: [1, 1, 2, 2, 3, 3, 3, 3, 4, 4],
+            header["col_item"]: [1, 2, 1, 2, 3, 4, 5, 6, 1, 2],
+            header["col_rating"]: [3, 4, 3, 4, 3, 2, 1, 5, 5, 1],
+        }
+    )
+    float_train = train.astype({header["col_rating"]: float})
+    model = SAR(similarity_type=similarity_type, **header)
+    model.fit(train)
+    float_model = SAR(similarity_type=similarity_type, **header)
+    float_model.fit(float_train)
+
+    similar_users = model.get_topk_most_similar_users(user=1, top_k=2)
+    expected = pd.DataFrame(dict(UserId=[2, 4], prediction=[25.0, 19.0]))
+    assert_frame_equal(expected, similar_users)
+
+    # Two items of user 3, with their ratings and without
+    seeds, float_seeds = train.iloc[4:6], float_train.iloc[4:6]
+    for columns in (
+        [header["col_item"], header["col_rating"]],
+        [header["col_item"]],
+    ):
+        similar_items = model.get_item_based_topk(seeds[columns], top_k=2)
+        assert set(similar_items[header["col_item"]]) == {5, 6}
+        assert_frame_equal(
+            float_model.get_item_based_topk(float_seeds[columns], top_k=2),
+            similar_items,
+        )
+
+
 def test_item_frequencies(header):
     model = SAR(**header)
     train = pd.DataFrame(
@@ -747,6 +780,40 @@ def test_remove_seen_is_opt_in(fitted_sar_remove_seen):
     )
     model.recommend_k_items(users, top_k=10, remove_seen=True)
     pd.testing.assert_frame_equal(users, original_users)
+
+
+@pytest.mark.parametrize("dtype", [np.int64, np.float64])
+def test_get_normalized_scores_cooccurrence(header, dtype):
+    train = pd.DataFrame(
+        {
+            header["col_user"]: [1, 1, 2, 2, 3, 3],
+            header["col_item"]: [1, 2, 2, 3, 1, 2],
+            header["col_rating"]: np.array([5, 1, 4, 2, 3, 3], dtype=dtype),
+        }
+    )
+    model = SAR(similarity_type="cooccurrence", normalize=True, **header)
+    model.fit(train)
+    users = pd.DataFrame({header["col_user"]: [1, 2, 3]})
+
+    ratings = np.array([[5, 1, 0], [0, 4, 2], [3, 3, 0]])
+    cooccurrence = np.array([[2, 2, 0], [2, 3, 1], [0, 1, 1]])
+    scores = ratings @ cooccurrence
+    counts = (ratings > 0) @ cooccurrence
+    # Lowest and highest scores of each user, if they gave the same rating to
+    # all their items: the lowest rating (1) and the highest one (5)
+    low = 1 * counts.min(axis=1, keepdims=True)
+    high = 5 * counts.max(axis=1, keepdims=True)
+    expected = 1 + (5 - 1) * (scores - low) / (high - low)
+    np.testing.assert_allclose(model.score(users), expected)
+
+    recommendations = model.recommend_k_items(users, top_k=1, remove_seen=True)
+    assert recommendations[header["col_user"]].tolist() == [1, 2, 3]
+    assert recommendations[header["col_item"]].tolist() == [3, 1, 3]
+
+    test = pd.DataFrame({header["col_user"]: [1, 2], header["col_item"]: [3, 1]})
+    np.testing.assert_allclose(
+        model.predict(test)[model.col_prediction], [expected[0, 2], expected[1, 0]]
+    )
 
 
 def test_get_normalized_scores_repeated_interactions(header):
