@@ -12,6 +12,7 @@ from recommenders.utils.python_utils import (
     inclusion_index,
     jaccard,
     lift,
+    mutual_information,
     lexicographers_mutual_information,
     get_top_k_scored_items,
     binarize,
@@ -136,6 +137,22 @@ def test_python_lexicographers_mutual_information(cooccurrence1):
         lmi = lexicographers_mutual_information(cooccurrence)
         assert type(lmi) == np.ndarray
         assert lmi == pytest.approx(expected, TOL)
+
+
+def test_python_mutual_information(cooccurrence1):
+    # log2(n_items * C_ij / (C_ii * C_jj)), and 0 for pairs that never co-occur
+    expected = np.array(
+        [
+            [1.58496, 0.0, 0.58496],
+            [0.0, 0.58496, -0.41504],
+            [0.58496, -0.41504, 0.58496],
+        ]
+    )
+    for cooccurrence in (cooccurrence1, sparse.csr_matrix(cooccurrence1)):
+        mi = mutual_information(cooccurrence)
+        assert type(mi) == np.ndarray
+        assert np.all(np.isfinite(mi))
+        assert mi == pytest.approx(expected, TOL)
 
 
 def test_exponential_decay():

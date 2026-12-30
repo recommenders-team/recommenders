@@ -104,10 +104,12 @@ def mutual_information(cooccurrence):
 
     """
 
+    c = sparse.coo_matrix(cooccurrence)
+    c.eliminate_zeros()
+    diag = c.diagonal()
     with np.errstate(invalid="ignore", divide="ignore"):
-        result = np.log2(cooccurrence.shape[0] * lift(cooccurrence))
-
-    return np.array(result) if isinstance(result, np.ndarray) else result.toarray()
+        data = np.log2(c.shape[0] * c.data / (diag[c.row] * diag[c.col]))
+    return sparse.csr_matrix((data, (c.row, c.col)), shape=c.shape).toarray()
 
 
 def lexicographers_mutual_information(cooccurrence):
