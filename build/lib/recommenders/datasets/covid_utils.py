@@ -72,11 +72,8 @@ def remove_nan(df, cols):
 
     """
     for col in cols:
-        # Convert any empty string cells to nan
-        df[col].replace("", np.nan, inplace=True)
-
-        # Remove NaN rows
-        df = df[df[col].notna()]
+        # Remove rows that are NaN or an empty string in this column
+        df = df[df[col].replace("", np.nan).notna()]
 
     return df
 

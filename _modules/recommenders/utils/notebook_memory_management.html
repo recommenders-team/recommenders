@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -344,10 +344,10 @@ document.write(`
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">division</span>  <span class="c1"># 1/2 == 0.5, as in Py3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">absolute_import</span>  <span class="c1"># avoid hiding global modules with locals</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">print_function</span>  <span class="c1"># force use of print(&quot;hello&quot;)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">print_function</span>  <span class="c1"># force use of print("hello")</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">unicode_literals</span><span class="p">,</span>
-<span class="p">)</span>  <span class="c1"># force unadorned strings &quot;&quot; to be Unicode without prepending u&quot;&quot;</span>
+<span class="p">)</span>  <span class="c1"># force unadorned strings "" to be Unicode without prepending u""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">memory_profiler</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_ipython</span>
@@ -362,39 +362,39 @@ document.write(`
 <span class="n">keep_watching</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">watching_memory</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">input_cells</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s2">&quot;In&quot;</span><span class="p">]</span>
+    <span class="n">input_cells</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="n">user_ns</span><span class="p">[</span><span class="s2">"In"</span><span class="p">]</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">&quot;Not running on notebook&quot;</span><span class="p">)</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"Not running on notebook"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="start_watching_memory">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_memory_management.start_watching_memory">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">start_watching_memory</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Register memory profiling tools to IPython instance.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Register memory profiling tools to IPython instance."""</span>
     <span class="k">global</span> <span class="n">watching_memory</span>
     <span class="n">watching_memory</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="n">ip</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span>
-    <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">&quot;post_run_cell&quot;</span><span class="p">,</span> <span class="n">watch_memory</span><span class="p">)</span>
-    <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">&quot;pre_run_cell&quot;</span><span class="p">,</span> <span class="n">pre_run_cell</span><span class="p">)</span></div>
+    <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"post_run_cell"</span><span class="p">,</span> <span class="n">watch_memory</span><span class="p">)</span>
+    <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="s2">"pre_run_cell"</span><span class="p">,</span> <span class="n">pre_run_cell</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="stop_watching_memory">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_memory_management.stop_watching_memory">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">stop_watching_memory</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Unregister memory profiling tools from IPython instance.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Unregister memory profiling tools from IPython instance."""</span>
     <span class="k">global</span> <span class="n">watching_memory</span>
     <span class="n">watching_memory</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">ip</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">&quot;post_run_cell&quot;</span><span class="p">,</span> <span class="n">watch_memory</span><span class="p">)</span>
+        <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"post_run_cell"</span><span class="p">,</span> <span class="n">watch_memory</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR: problem when unregistering&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR: problem when unregistering"</span><span class="p">)</span>
         <span class="k">pass</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">&quot;pre_run_cell&quot;</span><span class="p">,</span> <span class="n">pre_run_cell</span><span class="p">)</span>
+        <span class="n">ip</span><span class="o">.</span><span class="n">events</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"pre_run_cell"</span><span class="p">,</span> <span class="n">pre_run_cell</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR: problem when unregistering&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"ERROR: problem when unregistering"</span><span class="p">)</span>
         <span class="k">pass</span></div>
 
 
@@ -402,7 +402,7 @@ document.write(`
 <div class="viewcode-block" id="watch_memory">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_memory_management.watch_memory">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">watch_memory</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Bring in the global memory usage value from the previous iteration&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Bring in the global memory usage value from the previous iteration"""</span>
     <span class="k">global</span> <span class="n">previous_call_memory_usage</span><span class="p">,</span> <span class="n">keep_watching</span><span class="p">,</span> <span class="n">watching_memory</span><span class="p">,</span> <span class="n">input_cells</span>
     <span class="n">new_memory_usage</span> <span class="o">=</span> <span class="n">memory_profiler</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">memory_delta</span> <span class="o">=</span> <span class="n">new_memory_usage</span> <span class="o">-</span> <span class="n">previous_call_memory_usage</span>
@@ -411,13 +411,13 @@ document.write(`
     <span class="c1"># calculate time delta using global t1 (from the pre-run event) and current time</span>
     <span class="n">time_delta_secs</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">t1</span>
     <span class="n">num_commands</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">input_cells</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
-    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">&quot;In [</span><span class="si">{}</span><span class="s2">]&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">num_commands</span><span class="p">)</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="s2">"In [</span><span class="si">{}</span><span class="s2">]"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">num_commands</span><span class="p">)</span>
     <span class="c1"># convert the results into a pretty string</span>
     <span class="n">output_template</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">&quot;</span><span class="si">{cmd}</span><span class="s2"> used </span><span class="si">{memory_delta:0.4f}</span><span class="s2"> Mb RAM in &quot;</span>
-        <span class="s2">&quot;</span><span class="si">{time_delta:0.2f}</span><span class="s2">s, total RAM usage &quot;</span>
-        <span class="s2">&quot;</span><span class="si">{memory_usage:0.2f}</span><span class="s2"> Mb, total RAM &quot;</span>
-        <span class="s2">&quot;memory </span><span class="si">{total_memory:0.2f}</span><span class="s2"> Mb&quot;</span>
+        <span class="s2">"</span><span class="si">{cmd}</span><span class="s2"> used </span><span class="si">{memory_delta:0.4f}</span><span class="s2"> Mb RAM in "</span>
+        <span class="s2">"</span><span class="si">{time_delta:0.2f}</span><span class="s2">s, total RAM usage "</span>
+        <span class="s2">"</span><span class="si">{memory_usage:0.2f}</span><span class="s2"> Mb, total RAM "</span>
+        <span class="s2">"memory </span><span class="si">{total_memory:0.2f}</span><span class="s2"> Mb"</span>
     <span class="p">)</span>
     <span class="n">output</span> <span class="o">=</span> <span class="n">output_template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
         <span class="n">time_delta</span><span class="o">=</span><span class="n">time_delta_secs</span><span class="p">,</span>
@@ -435,7 +435,7 @@ document.write(`
 <div class="viewcode-block" id="pre_run_cell">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_memory_management.pre_run_cell">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pre_run_cell</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Capture current time before we execute the current command&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Capture current time before we execute the current command"""</span>
     <span class="k">global</span> <span class="n">t1</span>
     <span class="n">t1</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span></div>
 

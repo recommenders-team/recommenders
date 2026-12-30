@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -350,7 +350,7 @@ document.write(`
 <div class="viewcode-block" id="python_random_split">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.python_splitters.python_random_split">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">python_random_split</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pandas random splitter.</span>
+<span class="w">    </span><span class="sd">"""Pandas random splitter.</span>
 
 <span class="sd">    The splitter randomly splits the input data.</span>
 
@@ -365,14 +365,11 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        list: Splits of the input data as pandas.DataFrame.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">multi_split</span><span class="p">,</span> <span class="n">ratio</span> <span class="o">=</span> <span class="n">process_split_ratio</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">multi_split</span><span class="p">:</span>
-        <span class="n">splits</span> <span class="o">=</span> <span class="n">split_pandas_data_with_ratios</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
-        <span class="n">splits_new</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;split_index&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">splits</span><span class="p">]</span>
-
-        <span class="k">return</span> <span class="n">splits_new</span>
+        <span class="k">return</span> <span class="n">split_pandas_data_with_ratios</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ratio</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">sk_split</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">train_size</span><span class="o">=</span><span class="n">ratio</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span></div>
 
@@ -382,7 +379,7 @@ document.write(`
     <span class="n">data</span><span class="p">,</span>
     <span class="n">ratio</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span>
     <span class="n">min_rating</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
     <span class="n">is_random</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
@@ -390,25 +387,25 @@ document.write(`
     <span class="n">col_timestamp</span><span class="o">=</span><span class="n">DEFAULT_TIMESTAMP_COL</span><span class="p">,</span>
 <span class="p">):</span>
     <span class="c1"># A few preliminary checks.</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">filter_by</span> <span class="o">==</span> <span class="s2">&quot;user&quot;</span> <span class="ow">or</span> <span class="n">filter_by</span> <span class="o">==</span> <span class="s2">&quot;item&quot;</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;filter_by should be either &#39;user&#39; or &#39;item&#39;.&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">filter_by</span> <span class="o">==</span> <span class="s2">"user"</span> <span class="ow">or</span> <span class="n">filter_by</span> <span class="o">==</span> <span class="s2">"item"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"filter_by should be either 'user' or 'item'."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">min_rating</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;min_rating should be integer and larger than or equal to 1.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"min_rating should be integer and larger than or equal to 1."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">col_user</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Schema of data not valid. Missing User Col&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Schema of data not valid. Missing User Col"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">col_item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Schema of data not valid. Missing Item Col&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Schema of data not valid. Missing Item Col"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">is_random</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">col_timestamp</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Schema of data not valid. Missing Timestamp Col&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Schema of data not valid. Missing Timestamp Col"</span><span class="p">)</span>
 
     <span class="n">multi_split</span><span class="p">,</span> <span class="n">ratio</span> <span class="o">=</span> <span class="n">process_split_ratio</span><span class="p">(</span><span class="n">ratio</span><span class="p">)</span>
 
-    <span class="n">split_by_column</span> <span class="o">=</span> <span class="n">col_user</span> <span class="k">if</span> <span class="n">filter_by</span> <span class="o">==</span> <span class="s2">&quot;user&quot;</span> <span class="k">else</span> <span class="n">col_item</span>
+    <span class="n">split_by_column</span> <span class="o">=</span> <span class="n">col_user</span> <span class="k">if</span> <span class="n">filter_by</span> <span class="o">==</span> <span class="s2">"user"</span> <span class="k">else</span> <span class="n">col_item</span>
 
     <span class="n">ratio</span> <span class="o">=</span> <span class="n">ratio</span> <span class="k">if</span> <span class="n">multi_split</span> <span class="k">else</span> <span class="p">[</span><span class="n">ratio</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ratio</span><span class="p">]</span>
 
@@ -422,29 +419,29 @@ document.write(`
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">is_random</span><span class="p">:</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-        <span class="n">data</span><span class="p">[</span><span class="s2">&quot;random&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-        <span class="n">order_by</span> <span class="o">=</span> <span class="s2">&quot;random&quot;</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"group"</span><span class="p">:</span> <span class="n">data</span><span class="p">[</span><span class="n">split_by_column</span><span class="p">]</span><span class="o">.</span><span class="n">array</span><span class="p">,</span>
+                <span class="s2">"random"</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">order</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"group"</span><span class="p">,</span> <span class="s2">"random"</span><span class="p">])</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">order_by</span> <span class="o">=</span> <span class="n">col_timestamp</span>
-
-    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="n">split_by_column</span><span class="p">,</span> <span class="n">order_by</span><span class="p">])</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="n">split_by_column</span><span class="p">,</span> <span class="n">col_timestamp</span><span class="p">])</span>
 
     <span class="n">groups</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">split_by_column</span><span class="p">)</span>
 
-    <span class="n">data</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">groups</span><span class="p">[</span><span class="n">split_by_column</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">&quot;count&quot;</span><span class="p">)</span>
-    <span class="n">data</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">groups</span><span class="o">.</span><span class="n">cumcount</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
-
-    <span class="k">if</span> <span class="n">is_random</span><span class="p">:</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;random&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">groups</span><span class="p">[</span><span class="n">split_by_column</span><span class="p">]</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"count"</span><span class="p">)</span>
+    <span class="n">ranks</span> <span class="o">=</span> <span class="n">groups</span><span class="o">.</span><span class="n">cumcount</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
 
     <span class="n">splits</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">prev_threshold</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">threshold</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">ratio</span><span class="p">):</span>
-        <span class="n">condition</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="nb">round</span><span class="p">(</span><span class="n">threshold</span> <span class="o">*</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">])</span>
+        <span class="n">condition</span> <span class="o">=</span> <span class="n">ranks</span> <span class="o">&lt;=</span> <span class="nb">round</span><span class="p">(</span><span class="n">threshold</span> <span class="o">*</span> <span class="n">counts</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">prev_threshold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">condition</span> <span class="o">&amp;=</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="nb">round</span><span class="p">(</span><span class="n">prev_threshold</span> <span class="o">*</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">])</span>
-        <span class="n">splits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">condition</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;rank&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">condition</span> <span class="o">&amp;=</span> <span class="n">ranks</span> <span class="o">&gt;</span> <span class="nb">round</span><span class="p">(</span><span class="n">prev_threshold</span> <span class="o">*</span> <span class="n">counts</span><span class="p">)</span>
+        <span class="n">splits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">condition</span><span class="p">])</span>
         <span class="n">prev_threshold</span> <span class="o">=</span> <span class="n">threshold</span>
 
     <span class="k">return</span> <span class="n">splits</span>
@@ -456,12 +453,12 @@ document.write(`
     <span class="n">data</span><span class="p">,</span>
     <span class="n">ratio</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span>
     <span class="n">min_rating</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_timestamp</span><span class="o">=</span><span class="n">DEFAULT_TIMESTAMP_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pandas chronological splitter.</span>
+<span class="w">    </span><span class="sd">"""Pandas chronological splitter.</span>
 
 <span class="sd">    This function splits data in a chronological manner. That is, for each user / item, the</span>
 <span class="sd">    split function takes proportions of ratings which is specified by the split ratio(s).</span>
@@ -474,9 +471,8 @@ document.write(`
 <span class="sd">            training data set; if it is a list of float numbers, the splitter splits</span>
 <span class="sd">            data into several portions corresponding to the split ratios. If a list is</span>
 <span class="sd">            provided and the ratios are not summed to 1, they will be normalized.</span>
-<span class="sd">        seed (int): Seed.</span>
 <span class="sd">        min_rating (int): minimum number of ratings for user or item.</span>
-<span class="sd">        filter_by (str): either &quot;user&quot; or &quot;item&quot;, depending on which of the two is to</span>
+<span class="sd">        filter_by (str): either "user" or "item", depending on which of the two is to</span>
 <span class="sd">            filter with min_rating.</span>
 <span class="sd">        col_user (str): column name of user IDs.</span>
 <span class="sd">        col_item (str): column name of item IDs.</span>
@@ -484,7 +480,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        list: Splits of the input data as pandas.DataFrame.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_do_stratification</span><span class="p">(</span>
         <span class="n">data</span><span class="p">,</span>
         <span class="n">ratio</span><span class="o">=</span><span class="n">ratio</span><span class="p">,</span>
@@ -504,12 +500,12 @@ document.write(`
     <span class="n">data</span><span class="p">,</span>
     <span class="n">ratio</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span>
     <span class="n">min_rating</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Pandas stratified splitter.</span>
+<span class="w">    </span><span class="sd">"""Pandas stratified splitter.</span>
 
 <span class="sd">    For each user / item, the split function takes proportions of ratings which is</span>
 <span class="sd">    specified by the split ratio(s). The split is stratified.</span>
@@ -523,14 +519,14 @@ document.write(`
 <span class="sd">            provided and the ratios are not summed to 1, they will be normalized.</span>
 <span class="sd">        seed (int): Seed.</span>
 <span class="sd">        min_rating (int): minimum number of ratings for user or item.</span>
-<span class="sd">        filter_by (str): either &quot;user&quot; or &quot;item&quot;, depending on which of the two is to</span>
+<span class="sd">        filter_by (str): either "user" or "item", depending on which of the two is to</span>
 <span class="sd">            filter with min_rating.</span>
 <span class="sd">        col_user (str): column name of user IDs.</span>
 <span class="sd">        col_item (str): column name of item IDs.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        list: Splits of the input data as pandas.DataFrame.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_do_stratification</span><span class="p">(</span>
         <span class="n">data</span><span class="p">,</span>
         <span class="n">ratio</span><span class="o">=</span><span class="n">ratio</span><span class="p">,</span>
@@ -547,7 +543,7 @@ document.write(`
 <div class="viewcode-block" id="numpy_stratified_split">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.python_splitters.numpy_stratified_split">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">numpy_stratified_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">ratio</span><span class="o">=</span><span class="mf">0.75</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Split the user/item affinity matrix (sparse matrix) into train and test set matrices while maintaining</span>
+<span class="w">    </span><span class="sd">"""Split the user/item affinity matrix (sparse matrix) into train and test set matrices while maintaining</span>
 <span class="sd">    local (i.e. per user) ratios.</span>
 
 <span class="sd">    Main points :</span>
@@ -587,10 +583,10 @@ document.write(`
 <span class="sd">        numpy.ndarray, numpy.ndarray:</span>
 <span class="sd">        - Xtr: The train set user/item affinity matrix.</span>
 <span class="sd">        - Xtst: The test set user/item affinity matrix.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>  <span class="c1"># set the random seed</span>
-    <span class="n">test_cut</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">ratio</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># percentage of ratings to go in the test set</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">test_ratio</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">ratio</span>
 
     <span class="c1"># initialize train and test set matrices</span>
     <span class="n">Xtr</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -600,14 +596,14 @@ document.write(`
     <span class="n">rated</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">Xtr</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="c1"># for each user, cut down a test_size% for the test set</span>
-    <span class="n">tst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">((</span><span class="n">rated</span> <span class="o">*</span> <span class="n">test_cut</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">tst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">around</span><span class="p">(</span><span class="n">rated</span> <span class="o">*</span> <span class="n">test_ratio</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
         <span class="c1"># For each user obtain the index of rated movies</span>
         <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">Xtr</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 
         <span class="c1"># extract a random subset of size n from the set of rated movies without repetition</span>
-        <span class="n">idx_tst</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">tst</span><span class="p">[</span><span class="n">u</span><span class="p">],</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">idx_tst</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">tst</span><span class="p">[</span><span class="n">u</span><span class="p">],</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">idx_train</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">idx_tst</span><span class="p">)))</span>
 
         <span class="c1"># change the selected rated movies to unrated in the train set</span>

@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -343,13 +343,13 @@ document.write(`
 <span class="k">try</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span><span class="p">,</span> <span class="n">Window</span>
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
-    <span class="k">pass</span>  <span class="c1"># so the environment without spark doesn&#39;t break</span>
+    <span class="k">pass</span>  <span class="c1"># so the environment without spark doesn't break</span>
 
 
 <div class="viewcode-block" id="process_split_ratio">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.split_utils.process_split_ratio">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">process_split_ratio</span><span class="p">(</span><span class="n">ratio</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate split ratio lists.</span>
+<span class="w">    </span><span class="sd">"""Generate split ratio lists.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        ratio (float or list): a float number that indicates split ratio or a list of float</span>
@@ -359,16 +359,16 @@ document.write(`
 <span class="sd">        tuple:</span>
 <span class="sd">        - bool: A boolean variable multi that indicates if the splitting is multi or single.</span>
 <span class="sd">        - list: A list of normalized split ratios.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="nb">float</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">ratio</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">ratio</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Split ratio has to be between 0 and 1&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Split ratio has to be between 0 and 1"</span><span class="p">)</span>
 
         <span class="n">multi</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">([</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">ratio</span><span class="p">]):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;All split ratios in the ratio list should be larger than 0.&quot;</span>
+                <span class="s2">"All split ratios in the ratio list should be larger than 0."</span>
             <span class="p">)</span>
 
         <span class="c1"># normalize split ratios if they are not summed to 1</span>
@@ -377,7 +377,7 @@ document.write(`
 
         <span class="n">multi</span> <span class="o">=</span> <span class="kc">True</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Split ratio should be either float or a list of floats.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Split ratio should be either float or a list of floats."</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">multi</span><span class="p">,</span> <span class="n">ratio</span></div>
 
@@ -388,11 +388,11 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">min_rating_filter_pandas</span><span class="p">(</span>
     <span class="n">data</span><span class="p">,</span>
     <span class="n">min_rating</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter rating DataFrame for each user with minimum rating.</span>
+<span class="w">    </span><span class="sd">"""Filter rating DataFrame for each user with minimum rating.</span>
 
 <span class="sd">    Filter rating data frame with minimum number of ratings for user/item is usually useful to</span>
 <span class="sd">    generate a new data frame with warm user/item. The warmth is defined by min_rating argument. For</span>
@@ -403,18 +403,18 @@ document.write(`
 <span class="sd">            should be present in the DataFrame while other columns like rating,</span>
 <span class="sd">            timestamp, etc. can be optional.</span>
 <span class="sd">        min_rating (int): minimum number of ratings for user or item.</span>
-<span class="sd">        filter_by (str): either &quot;user&quot; or &quot;item&quot;, depending on which of the two is to</span>
+<span class="sd">        filter_by (str): either "user" or "item", depending on which of the two is to</span>
 <span class="sd">            filter with min_rating.</span>
 <span class="sd">        col_user (str): column name of user ID.</span>
 <span class="sd">        col_item (str): column name of item ID.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: DataFrame with at least columns of user and item that has been filtered by the given specifications.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">split_by_column</span> <span class="o">=</span> <span class="n">_get_column_name</span><span class="p">(</span><span class="n">filter_by</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">min_rating</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;min_rating should be integer and larger than or equal to 1.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"min_rating should be integer and larger than or equal to 1."</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">split_by_column</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_rating</span><span class="p">)</span></div>
 
@@ -425,11 +425,11 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">min_rating_filter_spark</span><span class="p">(</span>
     <span class="n">data</span><span class="p">,</span>
     <span class="n">min_rating</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">,</span>
+    <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter rating DataFrame for each user with minimum rating.</span>
+<span class="w">    </span><span class="sd">"""Filter rating DataFrame for each user with minimum rating.</span>
 
 <span class="sd">    Filter rating data frame with minimum number of ratings for user/item is usually useful to</span>
 <span class="sd">    generate a new data frame with warm user/item. The warmth is defined by min_rating argument. For</span>
@@ -440,26 +440,26 @@ document.write(`
 <span class="sd">            should be present in the DataFrame while other columns like rating,</span>
 <span class="sd">            timestamp, etc. can be optional.</span>
 <span class="sd">        min_rating (int): minimum number of ratings for user or item.</span>
-<span class="sd">        filter_by (str): either &quot;user&quot; or &quot;item&quot;, depending on which of the two is to</span>
+<span class="sd">        filter_by (str): either "user" or "item", depending on which of the two is to</span>
 <span class="sd">            filter with min_rating.</span>
 <span class="sd">        col_user (str): column name of user ID.</span>
 <span class="sd">        col_item (str): column name of item ID.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pyspark.sql.DataFrame: DataFrame with at least columns of user and item that has been filtered by the given specifications.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">split_by_column</span> <span class="o">=</span> <span class="n">_get_column_name</span><span class="p">(</span><span class="n">filter_by</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">min_rating</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;min_rating should be integer and larger than or equal to 1.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"min_rating should be integer and larger than or equal to 1."</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">min_rating</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">window</span> <span class="o">=</span> <span class="n">Window</span><span class="o">.</span><span class="n">partitionBy</span><span class="p">(</span><span class="n">split_by_column</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">data</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">&quot;_count&quot;</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">split_by_column</span><span class="p">)</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="n">window</span><span class="p">))</span>
-            <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;_count&quot;</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_rating</span><span class="p">)</span>
-            <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;_count&quot;</span><span class="p">)</span>
+            <span class="n">data</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"_count"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">split_by_column</span><span class="p">)</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="n">window</span><span class="p">))</span>
+            <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"_count"</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">min_rating</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"_count"</span><span class="p">)</span>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">data</span></div>
@@ -467,18 +467,18 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_column_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;user&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"user"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">col_user</span>
-    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;item&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"item"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">col_item</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;name should be either &#39;user&#39; or &#39;item&#39;.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"name should be either 'user' or 'item'."</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="split_pandas_data_with_ratios">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.split_utils.split_pandas_data_with_ratios">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">split_pandas_data_with_ratios</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ratios</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper function to split pandas DataFrame with given ratios</span>
+<span class="w">    </span><span class="sd">"""Helper function to split pandas DataFrame with given ratios</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        Implementation referenced from `this source &lt;https://stackoverflow.com/questions/38250710/how-to-split-data-into-3-sets-train-validation-and-test&gt;`_.</span>
@@ -491,20 +491,22 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        list: List of pd.DataFrame split by the given specifications.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span> <span class="o">!=</span> <span class="mf">1.0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;The ratios have to sum to 1&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">math</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">fsum</span><span class="p">(</span><span class="n">ratios</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The ratios have to sum to 1"</span><span class="p">)</span>
 
     <span class="n">split_index</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
     <span class="k">if</span> <span class="n">shuffle</span><span class="p">:</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">frac</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span>
 
-    <span class="n">splits</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">split_index</span><span class="p">])</span>
-
-    <span class="c1"># Add split index (this makes splitting by group more efficient).</span>
-    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">ratios</span><span class="p">)):</span>
-        <span class="n">splits</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s2">&quot;split_index&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+    <span class="c1"># Use iloc slicing instead of np.split to speed up the process</span>
+    <span class="n">split_points</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">split_index</span><span class="p">]</span>
+    <span class="n">splits</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">prev</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">point</span> <span class="ow">in</span> <span class="n">split_points</span> <span class="o">+</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)]:</span>
+        <span class="n">splits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">prev</span><span class="p">:</span><span class="n">point</span><span class="p">])</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="n">point</span>
 
     <span class="k">return</span> <span class="n">splits</span></div>
 
@@ -512,22 +514,30 @@ document.write(`
 
 <div class="viewcode-block" id="filter_k_core">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.split_utils.filter_k_core">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">filter_k_core</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">core_num</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="s2">&quot;userID&quot;</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="s2">&quot;itemID&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter rating dataframe for minimum number of users and items by</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">filter_k_core</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">core_num</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="s2">"userID"</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="s2">"itemID"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Filter rating dataframe for minimum number of users and items by</span>
 <span class="sd">    repeatedly applying min_rating_filter until the condition is satisfied.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">num_users</span><span class="p">,</span> <span class="n">num_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()),</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Original: </span><span class="si">%d</span><span class="s2"> users and </span><span class="si">%d</span><span class="s2"> items&quot;</span><span class="p">,</span> <span class="n">num_users</span><span class="p">,</span> <span class="n">num_items</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Original: </span><span class="si">%d</span><span class="s2"> users and </span><span class="si">%d</span><span class="s2"> items"</span><span class="p">,</span> <span class="n">num_users</span><span class="p">,</span> <span class="n">num_items</span><span class="p">)</span>
     <span class="n">df_inp</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">core_num</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
             <span class="n">df_inp</span> <span class="o">=</span> <span class="n">min_rating_filter_pandas</span><span class="p">(</span>
-                <span class="n">df_inp</span><span class="p">,</span> <span class="n">min_rating</span><span class="o">=</span><span class="n">core_num</span><span class="p">,</span> <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;item&quot;</span>
+                <span class="n">df_inp</span><span class="p">,</span>
+                <span class="n">min_rating</span><span class="o">=</span><span class="n">core_num</span><span class="p">,</span>
+                <span class="n">filter_by</span><span class="o">=</span><span class="s2">"item"</span><span class="p">,</span>
+                <span class="n">col_user</span><span class="o">=</span><span class="n">col_user</span><span class="p">,</span>
+                <span class="n">col_item</span><span class="o">=</span><span class="n">col_item</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">df_inp</span> <span class="o">=</span> <span class="n">min_rating_filter_pandas</span><span class="p">(</span>
-                <span class="n">df_inp</span><span class="p">,</span> <span class="n">min_rating</span><span class="o">=</span><span class="n">core_num</span><span class="p">,</span> <span class="n">filter_by</span><span class="o">=</span><span class="s2">&quot;user&quot;</span>
+                <span class="n">df_inp</span><span class="p">,</span>
+                <span class="n">min_rating</span><span class="o">=</span><span class="n">core_num</span><span class="p">,</span>
+                <span class="n">filter_by</span><span class="o">=</span><span class="s2">"user"</span><span class="p">,</span>
+                <span class="n">col_user</span><span class="o">=</span><span class="n">col_user</span><span class="p">,</span>
+                <span class="n">col_item</span><span class="o">=</span><span class="n">col_item</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">count_u</span> <span class="o">=</span> <span class="n">df_inp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)[</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
             <span class="n">count_i</span> <span class="o">=</span> <span class="n">df_inp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_item</span><span class="p">)[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
@@ -539,7 +549,7 @@ document.write(`
     <span class="n">df_inp</span> <span class="o">=</span> <span class="n">df_inp</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">])</span>
     <span class="n">num_users</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_inp</span><span class="p">[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
     <span class="n">num_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_inp</span><span class="p">[</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Final: </span><span class="si">%d</span><span class="s2"> users and </span><span class="si">%d</span><span class="s2"> items&quot;</span><span class="p">,</span> <span class="n">num_users</span><span class="p">,</span> <span class="n">num_items</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Final: </span><span class="si">%d</span><span class="s2"> users and </span><span class="si">%d</span><span class="s2"> items"</span><span class="p">,</span> <span class="n">num_users</span><span class="p">,</span> <span class="n">num_items</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">df_inp</span></div>
 

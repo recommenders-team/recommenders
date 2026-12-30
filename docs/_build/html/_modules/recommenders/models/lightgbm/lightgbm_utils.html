@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,23 +332,25 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">category_encoders</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ce</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">collections</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">category_encoders</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ce</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
 
 
 <div class="viewcode-block" id="unpackbits">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightgbm.lightgbm_utils.unpackbits">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">unpackbits</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">num_bits</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Convert a decimal value numpy.ndarray into multi-binary value numpy.ndarray ([1,2]-&gt;[[0,1],[1,0]])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">unpackbits</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">num_bits</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert a decimal value numpy.ndarray into multi-binary value numpy.ndarray ([1,2]-&gt;[[0,1],[1,0]])</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        x (numpy.ndarray): Decimal array.</span>
-<span class="sd">        num_bits (int): The max length of the converted binary value.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        x: Decimal array.</span>
+<span class="sd">        num_bits: The max length of the converted binary value.</span>
+<span class="sd">    """</span>
     <span class="n">xshape</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
     <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
     <span class="n">to_and</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">num_bits</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_bits</span><span class="p">])</span>
@@ -358,56 +360,66 @@ document.write(`
 
 <div class="viewcode-block" id="NumEncoder">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NumEncoder</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Encode all the categorical features into numerical ones by sequential label encoding, sequential count encoding,</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NumEncoder</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Encode all the categorical features into numerical ones by sequential label encoding, sequential count encoding,</span>
 <span class="sd">    and binary encoding. Additionally, it also filters the low-frequency categories and fills the missing values.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cate_cols</span><span class="p">,</span> <span class="n">nume_cols</span><span class="p">,</span> <span class="n">label_col</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">thresrate</span><span class="o">=</span><span class="mf">0.99</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">cate_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">nume_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="n">label_col</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">threshold</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">thresrate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.99</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Constructor.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            cate_cols (list): The columns of categorical features.</span>
-<span class="sd">            nume_cols (list): The columns of numerical features.</span>
-<span class="sd">            label_col (object): The column of Label.</span>
-<span class="sd">            threshold (int): The categories whose frequency is lower than the threshold will be filtered (be treated</span>
-<span class="sd">                as &quot;&lt;LESS&gt;&quot;).</span>
-<span class="sd">            thresrate (float): The (1.0 - thersrate, default 1%) lowest-frequency categories will also be filtered.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">%(asctime)s</span><span class="s2"> [INFO] </span><span class="si">%(message)s</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">            cate_cols: The columns of categorical features.</span>
+<span class="sd">            nume_cols: The columns of numerical features.</span>
+<span class="sd">            label_col: The column of Label.</span>
+<span class="sd">            threshold: The categories whose frequency is lower than the threshold will be filtered (be treated</span>
+<span class="sd">                as "&lt;LESS&gt;").</span>
+<span class="sd">            thresrate: The (1.0 - thersrate, default 1%) lowest-frequency categories will also be filtered.</span>
+<span class="sd">        """</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(asctime)s</span><span class="s2"> [INFO] </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">label_name</span> <span class="o">=</span> <span class="n">label_col</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span> <span class="o">=</span> <span class="n">cate_cols</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">cate_cols</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;str&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"str"</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">nume_cols</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;float&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"float"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">nume_cols</span> <span class="o">=</span> <span class="n">nume_cols</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span> <span class="o">=</span> <span class="n">ce</span><span class="o">.</span><span class="n">ordinal</span><span class="o">.</span><span class="n">OrdinalEncoder</span><span class="p">(</span><span class="n">cols</span><span class="o">=</span><span class="n">cate_cols</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="o">=</span> <span class="n">threshold</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">thresrate</span> <span class="o">=</span> <span class="n">thresrate</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">save_value_filter</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">Max_len</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">samples</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">collections</span><span class="o">.</span><span class="n">defaultdict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_value_filter</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">Max_len</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
 
 <div class="viewcode-block" id="NumEncoder.fit_transform">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder.fit_transform">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fit_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Input a training set (pandas.DataFrame) and return the converted 2 numpy.ndarray (x,y).</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit_transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Input a training set and return the converted 2 numpy.ndarray (x, y).</span>
+
+<span class="sd">        Fitting again rebuilds the generated target-encoding feature columns.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            df (pandas.DataFrame): Input dataframe</span>
+<span class="sd">            df: Input dataframe.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            numpy.ndarray, numpy.ndarray: New features and labels.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            New features and labels.</span>
+<span class="sd">        """</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">samples</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Filtering and fillna features&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Filtering and fillna features"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span><span class="p">):</span>
             <span class="n">value_counts</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
             <span class="n">num</span> <span class="o">=</span> <span class="n">value_counts</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -417,47 +429,45 @@ document.write(`
                 <span class="p">]</span><span class="o">.</span><span class="n">index</span>
             <span class="p">)</span>
             <span class="n">rm_values</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">value_counts</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_value_filter</span><span class="p">[</span><span class="n">item</span><span class="p">])</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s2">&quot;&lt;LESS&gt;&quot;</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rm_values</span> <span class="k">else</span> <span class="n">x</span><span class="p">)</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">&quot;&lt;UNK&gt;&quot;</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s2">"&lt;LESS&gt;"</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rm_values</span> <span class="k">else</span> <span class="n">x</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"&lt;UNK&gt;"</span><span class="p">)</span>
             <span class="k">del</span> <span class="n">value_counts</span>
             <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nume_cols</span><span class="p">):</span>
             <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;sum&quot;</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">&quot;cnt&quot;</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"sum"</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"cnt"</span><span class="p">:</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Ordinal encoding cate features&quot;</span><span class="p">)</span>
-        <span class="c1"># ordinal_encoding</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ordinal encoding cate features"</span><span class="p">)</span>
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Target encoding cate features&quot;</span><span class="p">)</span>
-        <span class="c1"># dynamic_targeting_encoding</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Target encoding cate features"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span><span class="p">):</span>
             <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
             <span class="n">labels</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">label_name</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
-            <span class="n">feat_encoding</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;mean&quot;</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="p">[]}</span>
+            <span class="n">feat_encoding</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"mean"</span><span class="p">:</span> <span class="p">[],</span> <span class="s2">"count"</span><span class="p">:</span> <span class="p">[]}</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">defaultdict</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
             <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">):</span>
                 <span class="n">cur_feat</span> <span class="o">=</span> <span class="n">feats</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
                 <span class="k">if</span> <span class="n">cur_feat</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">]:</span>
-                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">cur_feat</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
                         <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">cur_feat</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
                     <span class="p">)</span>
-                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">cur_feat</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">idx</span>
                     <span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+                    <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">cur_feat</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+=</span> <span class="n">labels</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="n">cur_feat</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;mean&quot;</span><span class="p">]</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_mean&quot;</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_count&quot;</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"mean"</span><span class="p">]</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">feat_encoding</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_mean"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_count"</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Start manual binary encoding&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Start manual binary encoding"</span><span class="p">)</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nume_cols</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="p">):</span>
             <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
@@ -471,9 +481,8 @@ document.write(`
             <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
             <span class="n">Max</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
             <span class="n">bit_len</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">bin</span><span class="p">(</span><span class="n">Max</span><span class="p">))</span> <span class="o">-</span> <span class="mi">2</span>
-            <span class="n">samples</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">Max_len</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">bit_len</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">unpackbits</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">bit_len</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">samples</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">unpackbits</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">bit_len</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">samples</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
             <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rows</span><span class="p">,</span> <span class="n">res</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
             <span class="k">del</span> <span class="n">feats</span>
             <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
@@ -484,47 +493,47 @@ document.write(`
         <span class="k">return</span> <span class="n">trn_x</span><span class="p">,</span> <span class="n">trn_y</span></div>
 
 
-    <span class="c1"># for test dataset</span>
 <div class="viewcode-block" id="NumEncoder.transform">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder.transform">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Input a testing / validation set (pandas.DataFrame) and return the converted 2 numpy.ndarray (x,y).</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Input a testing / validation set and return the converted 2 numpy.ndarray (x, y).</span>
+
+<span class="sd">        Unseen categories use a fitted rare-value bucket when available, or an</span>
+<span class="sd">        all-zero binary code otherwise.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            df (pandas.DataFrame): Input dataframe</span>
+<span class="sd">            df: Input dataframe.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            numpy.ndarray, numpy.ndarray: New features and labels.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            New features and labels.</span>
+<span class="sd">        """</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">dtype_dict</span><span class="p">)</span>
         <span class="n">samples</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Filtering and fillna features&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Filtering and fillna features"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span><span class="p">):</span>
             <span class="n">value_counts</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
             <span class="n">rm_values</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">value_counts</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_value_filter</span><span class="p">[</span><span class="n">item</span><span class="p">])</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s2">&quot;&lt;LESS&gt;&quot;</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rm_values</span> <span class="k">else</span> <span class="n">x</span><span class="p">)</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">&quot;&lt;UNK&gt;&quot;</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="s2">"&lt;LESS&gt;"</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">rm_values</span> <span class="k">else</span> <span class="n">x</span><span class="p">)</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"&lt;UNK&gt;"</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nume_cols</span><span class="p">):</span>
-            <span class="n">mean</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="s2">&quot;sum&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="s2">&quot;cnt&quot;</span><span class="p">]</span>
+            <span class="n">mean</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="s2">"sum"</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_num_embs</span><span class="p">[</span><span class="n">item</span><span class="p">][</span><span class="s2">"cnt"</span><span class="p">]</span>
             <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">mean</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Ordinal encoding cate features&quot;</span><span class="p">)</span>
-        <span class="c1"># ordinal_encoding</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Ordinal encoding cate features"</span><span class="p">)</span>
         <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">encoder</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Target encoding cate features&quot;</span><span class="p">)</span>
-        <span class="c1"># dynamic_targeting_encoding</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Target encoding cate features"</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span><span class="p">):</span>
             <span class="n">avgs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_cate_avgs</span><span class="p">[</span><span class="n">item</span><span class="p">]</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_mean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_mean"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
                 <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">avgs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">avgs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">avgs</span> <span class="k">else</span> <span class="mi">0</span>
             <span class="p">)</span>
-            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">&quot;_t_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">item</span> <span class="o">+</span> <span class="s2">"_t_count"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
                 <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">avgs</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">samples</span> <span class="k">if</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">avgs</span> <span class="k">else</span> <span class="mi">0</span>
             <span class="p">)</span>
 
-        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Start manual binary encoding&quot;</span><span class="p">)</span>
+        <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Start manual binary encoding"</span><span class="p">)</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">nume_cols</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">tgt_nume_cols</span><span class="p">):</span>
             <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
@@ -535,7 +544,8 @@ document.write(`
             <span class="k">del</span> <span class="n">feats</span>
             <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cate_cols</span><span class="p">):</span>
-            <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+            <span class="c1"># Unknown ordinal categories are negative and may make the column float.</span>
+            <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item</span><span class="p">]</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
             <span class="n">bit_len</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Max_len</span><span class="p">[</span><span class="n">item</span><span class="p">]</span>
             <span class="n">res</span> <span class="o">=</span> <span class="n">unpackbits</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">bit_len</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="n">samples</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span>
             <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">rows</span><span class="p">,</span> <span class="n">res</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>

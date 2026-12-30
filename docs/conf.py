@@ -4,6 +4,7 @@
 # re-generate this one.
 ###############################################################################
 author = 'Recommenders contributors'
+autodoc_mock_imports = ['lightfm']
 comments_config = {'hypothesis': False, 'utterances': False}
 copyright = '2018-2024'
 exclude_patterns = ['**.ipynb_checkpoints', '.DS_Store', 'Thumbs.db', '_build']

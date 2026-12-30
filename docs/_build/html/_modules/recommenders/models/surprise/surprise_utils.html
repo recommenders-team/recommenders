@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -346,9 +346,9 @@ document.write(`
 <div class="viewcode-block" id="surprise_trainset_to_df">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.surprise.surprise_utils.surprise_trainset_to_df">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">surprise_trainset_to_df</span><span class="p">(</span>
-    <span class="n">trainset</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="s2">&quot;uid&quot;</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="s2">&quot;iid&quot;</span><span class="p">,</span> <span class="n">col_rating</span><span class="o">=</span><span class="s2">&quot;rating&quot;</span>
+    <span class="n">trainset</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="s2">"uid"</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="s2">"iid"</span><span class="p">,</span> <span class="n">col_rating</span><span class="o">=</span><span class="s2">"rating"</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Converts a `surprise.Trainset` object to `pandas.DataFrame`</span>
+<span class="w">    </span><span class="sd">"""Converts a `surprise.Trainset` object to `pandas.DataFrame`</span>
 
 <span class="sd">    More info: https://surprise.readthedocs.io/en/stable/trainset.html</span>
 
@@ -360,7 +360,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: A dataframe with user column (str), item column (str), and rating column (float).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">trainset</span><span class="o">.</span><span class="n">all_ratings</span><span class="p">(),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_rating</span><span class="p">])</span>
     <span class="n">map_user</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">trainset</span><span class="o">.</span><span class="n">_inner2raw_id_users</span>
@@ -387,7 +387,7 @@ document.write(`
     <span class="n">itemcol</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">predcol</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Computes predictions of an algorithm from Surprise on the data. Can be used for computing rating metrics like RMSE.</span>
+<span class="w">    </span><span class="sd">"""Computes predictions of an algorithm from Surprise on the data. Can be used for computing rating metrics like RMSE.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        algo (surprise.prediction_algorithms.algo_base.AlgoBase): an algorithm from Surprise</span>
@@ -397,16 +397,16 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: Dataframe with usercol, itemcol, predcol</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">predictions</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">algo</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">usercol</span><span class="p">),</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">itemcol</span><span class="p">))</span>
         <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">itertuples</span><span class="p">()</span>
     <span class="p">]</span>
     <span class="n">predictions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">predictions</span><span class="p">)</span>
     <span class="n">predictions</span> <span class="o">=</span> <span class="n">predictions</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
-        <span class="n">index</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;uid&quot;</span><span class="p">:</span> <span class="n">usercol</span><span class="p">,</span> <span class="s2">&quot;iid&quot;</span><span class="p">:</span> <span class="n">itemcol</span><span class="p">,</span> <span class="s2">&quot;est&quot;</span><span class="p">:</span> <span class="n">predcol</span><span class="p">}</span>
+        <span class="n">index</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"uid"</span><span class="p">:</span> <span class="n">usercol</span><span class="p">,</span> <span class="s2">"iid"</span><span class="p">:</span> <span class="n">itemcol</span><span class="p">,</span> <span class="s2">"est"</span><span class="p">:</span> <span class="n">predcol</span><span class="p">}</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="n">predictions</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;details&quot;</span><span class="p">,</span> <span class="s2">&quot;r_ui&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="s2">&quot;columns&quot;</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">predictions</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"details"</span><span class="p">,</span> <span class="s2">"r_ui"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"columns"</span><span class="p">)</span></div>
 
 
 
@@ -420,7 +420,7 @@ document.write(`
     <span class="n">predcol</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
     <span class="n">remove_seen</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Computes predictions of an algorithm from Surprise on all users and items in data. It can be used for computing</span>
+<span class="w">    </span><span class="sd">"""Computes predictions of an algorithm from Surprise on all users and items in data. It can be used for computing</span>
 <span class="sd">    ranking metrics like NDCG.</span>
 
 <span class="sd">    Args:</span>
@@ -432,7 +432,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: Dataframe with usercol, itemcol, predcol</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">preds_lst</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">users</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">usercol</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
     <span class="n">items</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">itemcol</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
@@ -448,13 +448,13 @@ document.write(`
             <span class="p">[</span>
                 <span class="n">data</span><span class="p">[[</span><span class="n">usercol</span><span class="p">,</span> <span class="n">itemcol</span><span class="p">]],</span>
                 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-                    <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;dummycol&quot;</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">index</span>
+                    <span class="n">data</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"dummycol"</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">index</span>
                 <span class="p">),</span>
             <span class="p">],</span>
             <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">tempdf</span><span class="p">,</span> <span class="n">all_predictions</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">usercol</span><span class="p">,</span> <span class="n">itemcol</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">merged</span><span class="p">[</span><span class="n">merged</span><span class="p">[</span><span class="s2">&quot;dummycol&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;dummycol&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">tempdf</span><span class="p">,</span> <span class="n">all_predictions</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">usercol</span><span class="p">,</span> <span class="n">itemcol</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">merged</span><span class="p">[</span><span class="n">merged</span><span class="p">[</span><span class="s2">"dummycol"</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"dummycol"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">all_predictions</span></div>
 

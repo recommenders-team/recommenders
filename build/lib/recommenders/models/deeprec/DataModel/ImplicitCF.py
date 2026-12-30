@@ -1,7 +1,9 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
+import logging
 import random
+
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
@@ -12,6 +14,8 @@ from recommenders.utils.constants import (
     DEFAULT_RATING_COL,
     DEFAULT_PREDICTION_COL,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class ImplicitCF(object):
@@ -80,7 +84,6 @@ class ImplicitCF(object):
             user_idx = df[[self.col_user]].drop_duplicates().reindex()
             user_idx[self.col_user + "_idx"] = np.arange(len(user_idx))
             self.n_users = len(user_idx)
-            self.n_users_in_train = train[self.col_user].nunique()
             self.user_idx = user_idx
 
             self.user2id = dict(
@@ -142,6 +145,8 @@ class ImplicitCF(object):
             .reset_index()
             .rename(columns={self.col_item: self.col_item + "_interacted"})
         )
+        # Users without any positive rating in train are not in interact_status
+        self.n_users_in_train = len(self.interact_status)
         self.R = sp.dok_matrix((self.n_users, self.n_items), dtype=np.float32)
         self.R[self.train[self.col_user], self.train[self.col_item]] = 1.0
 
@@ -156,7 +161,7 @@ class ImplicitCF(object):
             if self.adj_dir is None:
                 raise FileNotFoundError
             norm_adj_mat = sp.load_npz(self.adj_dir + "/norm_adj_mat.npz")
-            print("Already load norm adj matrix.")
+            logger.info("Already load norm adj matrix.")
 
         except FileNotFoundError:
             norm_adj_mat = self.create_norm_adj_mat()
@@ -180,7 +185,7 @@ class ImplicitCF(object):
         adj_mat[: self.n_users, self.n_users :] = R
         adj_mat[self.n_users :, : self.n_users] = R.T
         adj_mat = adj_mat.todok()
-        print("Already create adjacency matrix.")
+        logger.info("Already create adjacency matrix.")
 
         rowsum = np.array(adj_mat.sum(1))
         d_inv = np.power(rowsum + 1e-9, -0.5).flatten()
@@ -188,7 +193,7 @@ class ImplicitCF(object):
         d_mat_inv = sp.diags(d_inv)
         norm_adj_mat = d_mat_inv.dot(adj_mat)
         norm_adj_mat = norm_adj_mat.dot(d_mat_inv)
-        print("Already normalize adjacency matrix.")
+        logger.info("Already normalize adjacency matrix.")
 
         return norm_adj_mat.tocsr()
 
@@ -214,17 +219,20 @@ class ImplicitCF(object):
                     return neg_id
 
         indices = range(self.n_users_in_train)
-        if self.n_users < batch_size:
-            users = [random.choice(indices) for _ in range(batch_size)]
+        if self.n_users_in_train < batch_size:
+            rows = [random.choice(indices) for _ in range(batch_size)]
         else:
-            users = random.sample(indices, batch_size)
+            rows = random.sample(indices, batch_size)
 
-        interact = self.interact_status.iloc[users]
+        interact = self.interact_status.iloc[rows]
         pos_items = interact[self.col_item + "_interacted"].apply(
             lambda x: random.choice(list(x))
         )
         neg_items = interact[self.col_item + "_interacted"].apply(
             lambda x: sample_neg(x)
         )
+
+        # The row position differs from the user id when some users have no positive rating
+        users = interact[self.col_user]
 
         return np.array(users), np.array(pos_items), np.array(neg_items)

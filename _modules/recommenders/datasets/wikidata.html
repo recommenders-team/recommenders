@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -342,28 +342,37 @@ document.write(`
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
-<span class="n">API_URL_WIKIPEDIA</span> <span class="o">=</span> <span class="s2">&quot;https://en.wikipedia.org/w/api.php&quot;</span>
-<span class="n">API_URL_WIKIDATA</span> <span class="o">=</span> <span class="s2">&quot;https://query.wikidata.org/sparql&quot;</span>
+<span class="n">API_URL_WIKIPEDIA</span> <span class="o">=</span> <span class="s2">"https://en.wikipedia.org/w/api.php"</span>
+<span class="n">API_URL_WIKIDATA</span> <span class="o">=</span> <span class="s2">"https://query.wikidata.org/sparql"</span>
 <span class="n">SESSION</span> <span class="o">=</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_should_retry</span><span class="p">(</span><span class="n">exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return True only for transient (non-4xx) errors that are worth retrying."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">exception</span><span class="p">,</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">HTTPError</span><span class="p">):</span>
+        <span class="n">status</span> <span class="o">=</span> <span class="n">exception</span><span class="o">.</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span>
+        <span class="k">if</span> <span class="mi">400</span> <span class="o">&lt;=</span> <span class="n">status</span> <span class="o">&lt;</span> <span class="mi">500</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">return</span> <span class="kc">True</span>
 
 
 <div class="viewcode-block" id="log_retries">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.wikidata.log_retries">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">log_retries</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Decorator that logs retry attempts. Must be applied AFTER the @retry decorator.</span>
-<span class="sd">    </span>
+<span class="w">    </span><span class="sd">"""Decorator that logs retry attempts. Must be applied AFTER the @retry decorator.</span>
+
 <span class="sd">    Example usage:</span>
-<span class="sd">        @retry(wait_random_min=1000, wait_random_max=5000, stop_max_attempt_number=3)</span>
+<span class="sd">        @retry(wait_random_min=1000, wait_random_max=5000, stop_max_attempt_number=3, retry_on_exception=_should_retry)</span>
 <span class="sd">        @log_retries</span>
 <span class="sd">        def my_function():</span>
 <span class="sd">            # Function implementation</span>
 <span class="sd">            pass</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Retrying </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> due to: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Retrying </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> due to: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">raise</span>
     <span class="k">return</span> <span class="n">wrapper</span></div>
 
@@ -372,19 +381,24 @@ document.write(`
 <div class="viewcode-block" id="get_session">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.wikidata.get_session">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_session</span><span class="p">(</span><span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get session object</span>
+<span class="w">    </span><span class="sd">"""Get session object</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        session (requests.Session): request session object</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        requests.Session: request session object</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">if</span> <span class="n">session</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">global</span> <span class="n">SESSION</span>
         <span class="k">if</span> <span class="n">SESSION</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">SESSION</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span><span class="p">()</span>
+            <span class="n">SESSION</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"User-Agent"</span><span class="p">:</span> <span class="s2">"Recommenders (https://github.com/recommenders-team/recommenders)"</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
         <span class="n">session</span> <span class="o">=</span> <span class="n">SESSION</span>
 
     <span class="k">return</span> <span class="n">session</span></div>
@@ -392,27 +406,27 @@ document.write(`
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
-<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">retry_on_exception</span><span class="o">=</span><span class="n">_should_retry</span><span class="p">)</span>
 <span class="nd">@log_retries</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">find_wikidata_id</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Find the entity ID in wikidata from a title string.</span>
+<span class="w">    </span><span class="sd">"""Find the entity ID in wikidata from a title string.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        name (str): A string with search terms (eg. &quot;Batman (1989) film&quot;)</span>
+<span class="sd">        name (str): A string with search terms (eg. "Batman (1989) film")</span>
 <span class="sd">        limit (int): Number of results to return</span>
 <span class="sd">        session (requests.Session): requests session to reuse connections</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        str: wikidata entityID corresponding to the title string. &#39;entityNotFound&#39; will be returned if no page is found</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        str: wikidata entityID corresponding to the title string. 'entityNotFound' will be returned if no page is found</span>
+<span class="sd">    """</span>
     <span class="n">session</span> <span class="o">=</span> <span class="n">get_session</span><span class="p">(</span><span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">)</span>
     <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;query&quot;</span><span class="p">,</span>
-        <span class="nb">list</span><span class="o">=</span><span class="s2">&quot;search&quot;</span><span class="p">,</span>
-        <span class="n">srsearch</span><span class="o">=</span><span class="nb">bytes</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf8&quot;</span><span class="p">),</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"query"</span><span class="p">,</span>
+        <span class="nb">list</span><span class="o">=</span><span class="s2">"search"</span><span class="p">,</span>
+        <span class="n">srsearch</span><span class="o">=</span><span class="nb">bytes</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf8"</span><span class="p">),</span>
         <span class="n">srlimit</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
-        <span class="n">srprop</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-        <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">,</span>
+        <span class="n">srprop</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -420,21 +434,21 @@ document.write(`
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>  <span class="c1"># Raise HTTPError for bad responses</span>
         <span class="n">response_json</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">search_results</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">&quot;query&quot;</span><span class="p">][</span><span class="s2">&quot;search&quot;</span><span class="p">]</span>
-            <span class="n">page_id</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;pageid&quot;</span><span class="p">]</span>
+            <span class="n">search_results</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">"query"</span><span class="p">][</span><span class="s2">"search"</span><span class="p">]</span>
+            <span class="n">page_id</span> <span class="o">=</span> <span class="n">search_results</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"pageid"</span><span class="p">]</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Entity &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; not found (search)&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;entityNotFound&quot;</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Entity '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found (search)"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"entityNotFound"</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;REQUEST FAILED or unexpected error during search for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"REQUEST FAILED or unexpected error during search for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">raise</span>  <span class="c1"># Re-raise for retry</span>
 
     <span class="n">params</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;query&quot;</span><span class="p">,</span>
-        <span class="n">prop</span><span class="o">=</span><span class="s2">&quot;pageprops&quot;</span><span class="p">,</span>
-        <span class="n">ppprop</span><span class="o">=</span><span class="s2">&quot;wikibase_item&quot;</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"query"</span><span class="p">,</span>
+        <span class="n">prop</span><span class="o">=</span><span class="s2">"pageprops"</span><span class="p">,</span>
+        <span class="n">ppprop</span><span class="o">=</span><span class="s2">"wikibase_item"</span><span class="p">,</span>
         <span class="n">pageids</span><span class="o">=</span><span class="p">[</span><span class="n">page_id</span><span class="p">],</span>
-        <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">,</span>
+        <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
@@ -442,22 +456,22 @@ document.write(`
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
         <span class="n">response_json</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">entity_id</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">&quot;query&quot;</span><span class="p">][</span><span class="s2">&quot;pages&quot;</span><span class="p">][</span><span class="nb">str</span><span class="p">(</span><span class="n">page_id</span><span class="p">)][</span><span class="s2">&quot;pageprops&quot;</span><span class="p">][</span><span class="s2">&quot;wikibase_item&quot;</span><span class="p">]</span>
+            <span class="n">entity_id</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">"query"</span><span class="p">][</span><span class="s2">"pages"</span><span class="p">][</span><span class="nb">str</span><span class="p">(</span><span class="n">page_id</span><span class="p">)][</span><span class="s2">"pageprops"</span><span class="p">][</span><span class="s2">"wikibase_item"</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Entity &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; not found (pageprops)&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;entityNotFound&quot;</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Entity '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' not found (pageprops)"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"entityNotFound"</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;REQUEST FAILED or unexpected error during pageprops fetch for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"REQUEST FAILED or unexpected error during pageprops fetch for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">raise</span>  <span class="c1"># Re-raise for retry</span>
 
     <span class="k">return</span> <span class="n">entity_id</span>
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
-<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">retry_on_exception</span><span class="o">=</span><span class="n">_should_retry</span><span class="p">)</span>
 <span class="nd">@log_retries</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">query_entity_links</span><span class="p">(</span><span class="n">entity_id</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Query all linked pages from a wikidata entityID</span>
+<span class="w">    </span><span class="sd">"""Query all linked pages from a wikidata entityID</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        entity_id (str): A wikidata entity ID</span>
@@ -465,53 +479,53 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        json: Dictionary with linked pages.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">    PREFIX entity: &lt;http://www.wikidata.org/entity/&gt;</span>
 <span class="sd">    #partial results</span>
 
 <span class="sd">    SELECT ?propUrl ?propLabel ?valUrl ?valLabel</span>
 <span class="sd">    WHERE</span>
 <span class="sd">    {</span>
-<span class="sd">        hint:Query hint:optimizer &#39;None&#39; .</span>
-<span class="sd">        {	BIND(entity:&quot;&quot;&quot;</span>
+<span class="sd">        hint:Query hint:optimizer 'None' .</span>
+<span class="sd">        {	BIND(entity:"""</span>
         <span class="o">+</span> <span class="n">entity_id</span>
-        <span class="o">+</span> <span class="s2">&quot;&quot;&quot; AS ?valUrl) .</span>
-<span class="s2">            BIND(&quot;N/A&quot; AS ?propUrl ) .</span>
-<span class="s2">            BIND(&quot;identity&quot;@en AS ?propLabel ) .</span>
+        <span class="o">+</span> <span class="s2">""" AS ?valUrl) .</span>
+<span class="s2">            BIND("N/A" AS ?propUrl ) .</span>
+<span class="s2">            BIND("identity"@en AS ?propLabel ) .</span>
 <span class="s2">        }</span>
 <span class="s2">        UNION</span>
-<span class="s2">        {	entity:&quot;&quot;&quot;</span>
+<span class="s2">        {	entity:"""</span>
         <span class="o">+</span> <span class="n">entity_id</span>
-        <span class="o">+</span> <span class="s2">&quot;&quot;&quot; ?propUrl ?valUrl .</span>
+        <span class="o">+</span> <span class="s2">""" ?propUrl ?valUrl .</span>
 <span class="s2">            ?property ?ref ?propUrl .</span>
 <span class="s2">            ?property rdf:type wikibase:Property .</span>
 <span class="s2">            ?property rdfs:label ?propLabel</span>
 <span class="s2">        }</span>
 
 <span class="s2">        ?valUrl rdfs:label ?valLabel</span>
-<span class="s2">        FILTER (LANG(?valLabel) = &#39;en&#39;) .</span>
+<span class="s2">        FILTER (LANG(?valLabel) = 'en') .</span>
 <span class="s2">        OPTIONAL{ ?valUrl wdt:P18 ?picture .}</span>
-<span class="s2">        FILTER (lang(?propLabel) = &#39;en&#39; )</span>
+<span class="s2">        FILTER (lang(?propLabel) = 'en' )</span>
 <span class="s2">    }</span>
 <span class="s2">    ORDER BY ?propUrl ?valUrl</span>
 <span class="s2">    LIMIT 500</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
     <span class="p">)</span>
 
     <span class="n">session</span> <span class="o">=</span> <span class="n">get_session</span><span class="p">(</span><span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">)</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API_URL_WIKIDATA</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">))</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API_URL_WIKIDATA</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">))</span>
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>  
         <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ENTITY LINKS NOT FOUND (missing keys): </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ENTITY LINKS NOT FOUND (missing keys): </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">return</span> <span class="p">{}</span>  <span class="c1"># Return empty dict, do not retry</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;REQUEST FAILED or unexpected error querying links for </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"REQUEST FAILED or unexpected error querying links for </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">raise</span>  <span class="c1"># Re-raise for retry</span>
 
     <span class="k">return</span> <span class="n">data</span>
@@ -519,7 +533,7 @@ document.write(`
 <div class="viewcode-block" id="read_linked_entities">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.wikidata.read_linked_entities">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_linked_entities</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Obtain lists of liken entities (IDs and names) from dictionary</span>
+<span class="w">    </span><span class="sd">"""Obtain lists of liken entities (IDs and names) from dictionary</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        data (json): dictionary with linked pages</span>
@@ -528,23 +542,23 @@ document.write(`
 <span class="sd">        list, list:</span>
 <span class="sd">        - List of liked entityIDs.</span>
 <span class="sd">        - List of liked entity names.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="p">[</span>
         <span class="p">(</span>
-            <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valUrl&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;http://www.wikidata.org/entity/&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">),</span>
-            <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;valLabel&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;value&quot;</span><span class="p">),</span>
+            <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valUrl"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"http://www.wikidata.org/entity/"</span><span class="p">,</span> <span class="s2">""</span><span class="p">),</span>
+            <span class="n">c</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"valLabel"</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"value"</span><span class="p">),</span>
         <span class="p">)</span>
-        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;results&quot;</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;bindings&quot;</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"results"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"bindings"</span><span class="p">,</span> <span class="p">[])</span>
     <span class="p">]</span></div>
 
 
 
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>
-<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nd">@retry</span><span class="p">(</span><span class="n">wait_random_min</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">wait_random_max</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">stop_max_attempt_number</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">retry_on_exception</span><span class="o">=</span><span class="n">_should_retry</span><span class="p">)</span>
 <span class="nd">@log_retries</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">query_entity_description</span><span class="p">(</span><span class="n">entity_id</span><span class="p">,</span> <span class="n">session</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Query entity wikidata description from entityID</span>
+<span class="w">    </span><span class="sd">"""Query entity wikidata description from entityID</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        entity_id (str): A wikidata page ID.</span>
@@ -552,36 +566,36 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: Wikidata short description of the entityID</span>
-<span class="sd">        descriptionNotFound&#39; will be returned if no description is found</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        descriptionNotFound' will be returned if no description is found</span>
+<span class="sd">    """</span>
     <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">    PREFIX wd: &lt;http://www.wikidata.org/entity/&gt;</span>
 <span class="sd">    PREFIX schema: &lt;http://schema.org/&gt;</span>
 
 <span class="sd">    SELECT ?o</span>
 <span class="sd">    WHERE</span>
 <span class="sd">    {</span>
-<span class="sd">      wd:&quot;&quot;&quot;</span>
+<span class="sd">      wd:"""</span>
         <span class="o">+</span> <span class="n">entity_id</span>
-        <span class="o">+</span> <span class="s2">&quot;&quot;&quot; schema:description ?o.</span>
-<span class="s2">      FILTER ( lang(?o) = &quot;en&quot; )</span>
+        <span class="o">+</span> <span class="s2">""" schema:description ?o.</span>
+<span class="s2">      FILTER ( lang(?o) = "en" )</span>
 <span class="s2">    }</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
     <span class="p">)</span>
 
     <span class="n">session</span> <span class="o">=</span> <span class="n">get_session</span><span class="p">(</span><span class="n">session</span><span class="o">=</span><span class="n">session</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API_URL_WIKIDATA</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;json&quot;</span><span class="p">))</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">API_URL_WIKIDATA</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">query</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"json"</span><span class="p">))</span>
         <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
         <span class="n">response_json</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">&quot;results&quot;</span><span class="p">][</span><span class="s2">&quot;bindings&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">&quot;o&quot;</span><span class="p">][</span><span class="s2">&quot;value&quot;</span><span class="p">]</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="n">response_json</span><span class="p">[</span><span class="s2">"results"</span><span class="p">][</span><span class="s2">"bindings"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"o"</span><span class="p">][</span><span class="s2">"value"</span><span class="p">]</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">):</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Description for &#39;</span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">&#39; not found&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;descriptionNotFound&quot;</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Description for '</span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">"descriptionNotFound"</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;REQUEST FAILED or unexpected error querying description for </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"REQUEST FAILED or unexpected error querying description for </span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">raise</span>  <span class="c1"># Re-raise for retry</span>
     
     <span class="k">return</span> <span class="n">description</span>
@@ -589,7 +603,7 @@ document.write(`
 <div class="viewcode-block" id="search_wikidata">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.wikidata.search_wikidata">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">search_wikidata</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">extras</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">describe</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create DataFrame of Wikidata search results</span>
+<span class="w">    </span><span class="sd">"""Create DataFrame of Wikidata search results</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        names (list[str]): List of names to search for</span>
@@ -599,25 +613,25 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: Wikipedia results for all names with found entities</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">entity_id</span> <span class="o">=</span> <span class="n">find_wikidata_id</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Name: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, entity_id: </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Name: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, entity_id: </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error finding entity ID for &#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error finding entity ID for '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">continue</span>
 
-        <span class="k">if</span> <span class="n">entity_id</span> <span class="o">==</span> <span class="s2">&quot;entityNotFound&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entity_id</span> <span class="o">==</span> <span class="s2">"entityNotFound"</span><span class="p">:</span>
             <span class="k">continue</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">json_links</span> <span class="o">=</span> <span class="n">query_entity_links</span><span class="p">(</span><span class="n">entity_id</span><span class="p">)</span>
             <span class="n">related_links</span> <span class="o">=</span> <span class="n">read_linked_entities</span><span class="p">(</span><span class="n">json_links</span><span class="p">)</span>
-            <span class="n">description</span> <span class="o">=</span> <span class="n">query_entity_description</span><span class="p">(</span><span class="n">entity_id</span><span class="p">)</span> <span class="k">if</span> <span class="n">describe</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">description</span> <span class="o">=</span> <span class="n">query_entity_description</span><span class="p">(</span><span class="n">entity_id</span><span class="p">)</span> <span class="k">if</span> <span class="n">describe</span> <span class="k">else</span> <span class="s2">""</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error querying entity links or description for &#39;</span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">&#39;: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error querying entity links or description for '</span><span class="si">{</span><span class="n">entity_id</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">continue</span>
 
         <span class="k">for</span> <span class="n">related_entity</span><span class="p">,</span> <span class="n">related_name</span> <span class="ow">in</span> <span class="n">related_links</span><span class="p">:</span>
@@ -628,7 +642,7 @@ document.write(`
                 <span class="n">name_linked_entities</span><span class="o">=</span><span class="n">related_name</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="n">describe</span><span class="p">:</span>
-                <span class="n">result</span><span class="p">[</span><span class="s2">&quot;description&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">description</span>
+                <span class="n">result</span><span class="p">[</span><span class="s2">"description"</span><span class="p">]</span> <span class="o">=</span> <span class="n">description</span>
             <span class="k">if</span> <span class="n">extras</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">field</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">extras</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
                     <span class="n">result</span><span class="p">[</span><span class="n">field</span><span class="p">]</span> <span class="o">=</span> <span class="n">lst</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>

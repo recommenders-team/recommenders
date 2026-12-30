@@ -8,7 +8,6 @@ import pandas as pd
 
 from recommenders.models.tfidf.tfidf_utils import TfidfRecommender
 
-
 CLEAN_COL = "cleaned_text"
 K = 2
 
@@ -114,6 +113,98 @@ def test_recommend_top_k_items(model_fit, df_clean):
 
 
 def test_get_top_k_recommendations(model_fit, df_clean):
+    # Populate recommendations here so this test also passes alone or with --forked.
+    model_fit.recommend_top_k_items(df_clean, k=K)
     query_id = "ej795nks"
     displayed_top_k = model_fit.get_top_k_recommendations(df_clean, query_id=query_id)
     assert len(displayed_top_k.data) == K
+
+
+def test_recommend_top_k_items_excludes_self_on_tied_similarity():
+    df_clean = pd.DataFrame(
+        {
+            "itemID": ["A", "B", "C", "D"],
+            CLEAN_COL: [
+                "apple banana cherry",
+                "apple banana cherry",
+                "dog cat bird",
+                "fish shark whale",
+            ],
+        }
+    )
+    recommender = TfidfRecommender(id_col="itemID", tokenization_method="none")
+    tf, vectors_tokenized = recommender.tokenize_text(df_clean, text_col=CLEAN_COL)
+    recommender.fit(tf, vectors_tokenized)
+
+    recommendations = recommender.recommend_top_k_items(df_clean, k=2)
+
+    self_recommended = recommendations[
+        recommendations["itemID"] == recommendations["rec_itemID"]
+    ]
+    assert len(self_recommended) == 0
+
+    b_top = recommendations[
+        (recommendations["itemID"] == "B") & (recommendations["rec_rank"] == 1)
+    ]
+    assert list(b_top["rec_itemID"]) == ["A"]
+    assert b_top["rec_score"].iloc[0] == pytest.approx(1.0)
+
+
+def test_get_top_k_recommendations_scalar_index():
+    # Regression test for #2353: get_top_k_recommendations must not raise on
+    # NumPy >= 2 ("only 0-dimensional arrays can be converted to Python
+    # scalars"). top_k_recommendations is set directly so the metadata lookup
+    # path is exercised without fitting a model.
+    recommender = TfidfRecommender(id_col="cord_uid", tokenization_method="none")
+    recommender.top_k_recommendations = pd.DataFrame(
+        {
+            "cord_uid": ["q", "q"],
+            "rec_cord_uid": ["9mzs5dl4", "u7lz3spe"],
+            "rec_rank": [1, 2],
+            "rec_score": [0.9, 0.8],
+        }
+    )
+    metadata = pd.DataFrame(
+        {
+            "cord_uid": ["q", "9mzs5dl4", "u7lz3spe"],
+            "title": ["Query", "Second", "Third"],
+        }
+    )
+    result = recommender.get_top_k_recommendations(
+        metadata, query_id="q", verbose=False
+    )
+    assert list(result["title"]) == ["Second", "Third"]
+
+
+@pytest.mark.parametrize("url_col", ["url", "URL"])
+@pytest.mark.parametrize("cols_to_keep", [[], ["title"], ["title", "url"]])
+def test_get_top_k_recommendations_with_url(url_col, cols_to_keep):
+    ids = [str(i) for i in range(9)]
+    recommender = TfidfRecommender(id_col="cord_uid", tokenization_method="none")
+    recommender.top_k_recommendations = pd.DataFrame(
+        {
+            "cord_uid": ["0"] * 8,
+            "rec_cord_uid": ids[1:],
+            "rec_rank": range(1, 9),
+            "rec_score": [1 - 0.1 * i for i in range(8)],
+        }
+    )
+    metadata = pd.DataFrame(
+        {
+            "cord_uid": ids,
+            "title": [f"title {i}" for i in ids],
+            url_col: [f"http://example.com/{i}" for i in ids],
+        }
+    )
+    cols_to_keep = [url_col if col == "url" else col for col in cols_to_keep]
+    original_cols = list(cols_to_keep)
+
+    for _ in range(2):
+        result = recommender.get_top_k_recommendations(metadata, "0", cols_to_keep)
+        df = result.data
+        assert list(df["title"]) == [f"title {i}" for i in ids[1:]]
+        assert cols_to_keep == original_cols
+        if original_cols:
+            assert list(df.columns) == ["rank", "similarity_score"] + original_cols
+        has_link = '<a href="http://example.com/8">' in result.to_html()
+        assert has_link == (url_col in df.columns)

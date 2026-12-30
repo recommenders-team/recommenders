@@ -340,6 +340,11 @@ class SparkRankingEvaluation:
     def map(self):
         """Get mean average precision.
 
+        Note:
+            The per-user precision sum is normalized by the number of relevant items in the ground truth, not by k.
+            If you want MAP@k (the variant typically reported alongside Precision@k / Recall@k / NDCG@k), use
+            :meth:`map_at_k` instead.
+
         Return:
             float: MAP (min=0, max=1).
         """
@@ -349,12 +354,36 @@ class SparkRankingEvaluation:
         """Get mean average precision at k.
 
         Note:
+            Unlike :meth:`map`, the per-user precision sum is normalized by ``min(k, n_relevant)`` rather than
+            ``n_relevant``, so this is the variant that pairs naturally with Precision@k / Recall@k / NDCG@k.
             More details `on the meanAveragePrecision PySpark documentation <http://spark.apache.org/docs/3.0.0/api/python/pyspark.mllib.html#pyspark.mllib.evaluation.RankingMetrics.meanAveragePrecision>`_.
 
         Return:
             float: MAP at k (min=0, max=1).
         """
         return self._metrics.meanAveragePrecisionAt(self.k)
+
+    def r_precision(self):
+        """Calculate R-Precision.
+
+        R-Precision is the fraction of the top R recommended items that are relevant,
+        where R is the total number of relevant items for the user.
+        Recommendations are limited by the evaluator's relevancy method and k.
+
+        Returns:
+            float: Mean R-Precision across all users.
+        """
+        df = self._items_for_user_all.withColumn("R", F.size("ground_truth"))
+        return df.select(
+            F.mean(
+                F.size(
+                    F.array_intersect(
+                        F.slice(DEFAULT_PREDICTION_COL, 1, F.col("R")), "ground_truth"
+                    )
+                )
+                / F.col("R")
+            )
+        ).first()[0]
 
 
 def _get_top_k_items(

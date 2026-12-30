@@ -5,6 +5,8 @@
 import numpy as np
 import pandas as pd
 import pytest
+import tracemalloc
+from itertools import product
 from unittest.mock import Mock
 from sklearn.preprocessing import minmax_scale
 from pandas.testing import assert_frame_equal
@@ -17,6 +19,7 @@ from recommenders.utils.constants import (
 )
 from recommenders.evaluation.python_evaluation import (
     _check_column_dtypes,
+    _get_cooccurrence_similarity,
     merge_rating_true_pred,
     merge_ranking_true_pred,
     rmse,
@@ -266,6 +269,87 @@ def test_python_ndcg_at_k(rating_true, rating_pred, rating_nohit):
     ) == pytest.approx(0.785, TOL)
 
 
+@pytest.mark.parametrize(
+    "dtype, high_rating", [(np.int8, 8), (np.int16, 16), (np.int32, 32), (np.int64, 64)]
+)
+@pytest.mark.parametrize("perfect_order", [False, True])
+def test_ndcg_exponential_gain_does_not_overflow_integer_ratings(
+    dtype, high_rating, perfect_order
+):
+    truth = pd.DataFrame(
+        {
+            "userID": [1, 1],
+            "itemID": [1, 2],
+            "rating": np.array([high_rating, 1], dtype=dtype),
+        }
+    )
+    predictions = pd.DataFrame(
+        {
+            "userID": [1, 1],
+            "itemID": [1, 2],
+            "prediction": [1.0, 0.0] if perfect_order else [0.0, 1.0],
+        }
+    )
+    high_gain = float(2**high_rating - 1)
+    discount = np.log2(3)
+    expected = (
+        1.0
+        if perfect_order
+        else (1 + high_gain / discount) / (high_gain + 1 / discount)
+    )
+    result = ndcg_at_k(truth, predictions, k=2, score_type="exp", discfun_type="log2")
+    assert 0 <= result <= 1
+    assert result == pytest.approx(expected)
+    float_truth = truth.astype({"rating": float})
+    assert result == pytest.approx(
+        ndcg_at_k(float_truth, predictions, k=2, score_type="exp", discfun_type="log2")
+    )
+
+
+def test_python_ndcg_at_k_ignores_users_without_predictions():
+    # User 3 is in the ground truth but has no predictions. Like the other ranking
+    # metrics, nDCG must be averaged over the users present in both data frames.
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2, 3],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3, 5],
+            DEFAULT_RATING_COL: [5, 4, 3, 5, 4],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2],
+            DEFAULT_ITEM_COL: [1, 2, 1, 3],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8, 0.7, 0.6],
+        }
+    )
+    assert precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+    assert ndcg_at_k(rating_true, rating_pred, k=2) == pytest.approx(1.0, TOL)
+
+
+@pytest.mark.parametrize("score_type", ["raw", "exp"])
+def test_python_ndcg_at_k_counts_users_with_zero_ideal_gain(score_type):
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 2],
+            DEFAULT_ITEM_COL: [10, 20],
+            DEFAULT_RATING_COL: [3, 0],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 2],
+            DEFAULT_ITEM_COL: [10, 20],
+            DEFAULT_PREDICTION_COL: [0.9, 0.8],
+        }
+    )
+
+    assert ndcg_at_k(rating_true, rating_pred, k=1, score_type=score_type) == 0.5
+    assert ndcg_at_k(
+        rating_true.iloc[1:], rating_pred.iloc[1:], k=1, score_type=score_type
+    ) == 0.0
+
+
 def test_python_map(rating_true, rating_pred, rating_nohit):
     assert (
         map(
@@ -292,6 +376,60 @@ def test_python_map_at_k(rating_true, rating_pred, rating_nohit):
     )
     assert map_at_k(rating_true, rating_nohit, k=10) == 0.0
     assert map_at_k(rating_true, rating_pred, k=10) == pytest.approx(0.23613, TOL)
+
+
+def test_python_map_vs_map_at_k(rating_true, rating_pred):
+    """``map_at_k`` and ``map`` differ only in the per-user normalizer.
+
+    ``map_at_k`` divides each user's hit-precision sum by ``min(k, n_relevant)``;
+    ``map`` divides by ``n_relevant`` (Spark MLlib convention). So ``map_at_k >= map``
+    in general, and they coincide when ``k >= n_relevant`` for every user.
+    """
+    # Every user in the fixture has at most 10 relevant items, so at k=10 the two metrics agree.
+    assert map_at_k(rating_true, rating_pred, k=10) == pytest.approx(
+        map(rating_true, rating_pred, k=10), TOL
+    )
+    # User 3 has 10 relevant items > k=5, so map_at_k strictly exceeds map at k=5.
+    assert map_at_k(rating_true, rating_pred, k=5) > map(rating_true, rating_pred, k=5)
+
+
+def test_python_ranking_metrics_by_threshold_are_bounded():
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1, 1],
+            DEFAULT_ITEM_COL: [1, 2, 3, 4],
+            DEFAULT_RATING_COL: [1, 1, 1, 1],
+        }
+    )
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 1, 1],
+            DEFAULT_ITEM_COL: [1, 2, 3, 4],
+            DEFAULT_PREDICTION_COL: [100, 99, 98, 97],
+        }
+    )
+
+    assert precision_at_k(
+        rating_true,
+        rating_pred,
+        relevancy_method="by_threshold",
+        threshold=50,
+        k=2,
+    ) == 1.0
+    assert ndcg_at_k(
+        rating_true,
+        rating_pred,
+        relevancy_method="by_threshold",
+        threshold=50,
+        k=2,
+    ) == 1.0
+    assert map_at_k(
+        rating_true,
+        rating_pred,
+        relevancy_method="by_threshold",
+        threshold=50,
+        k=2,
+    ) == 1.0
 
 
 def test_python_precision_at_k(rating_true, rating_pred, rating_nohit):
@@ -385,6 +523,55 @@ def test_python_r_precision(rating_true, rating_pred, rating_nohit):
     assert r_precision_at_k(rating_true, rating_pred, k=10) == pytest.approx(
         0.37777, TOL
     )
+
+
+def test_python_r_precision_counts_failing_users():
+    rating_true = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 2, 3],
+            DEFAULT_ITEM_COL: [10, 20, 30],
+            DEFAULT_RATING_COL: [5, 5, 5],
+        }
+    )
+    # User 1 hits at rank 1 (R=1), user 2 hits only at rank 2 > R,
+    # user 3 has no hit at all
+    rating_pred = pd.DataFrame(
+        {
+            DEFAULT_USER_COL: [1, 1, 2, 2, 3, 3],
+            DEFAULT_ITEM_COL: [10, 11, 21, 20, 31, 32],
+            DEFAULT_PREDICTION_COL: [0.9, 0.1, 0.9, 0.1, 0.9, 0.1],
+        }
+    )
+    assert r_precision_at_k(rating_true, rating_pred, k=2) == pytest.approx(
+        1 / 3, TOL
+    )
+
+
+def test_python_ranking_metrics_by_threshold(rating_true, rating_pred):
+    metrics = [precision_at_k, recall_at_k, ndcg_at_k, map_at_k, map]
+
+    # Threshold above all predicted scores → no items selected → all metrics are 0.
+    for metric in metrics:
+        assert metric(
+            rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=100
+        ) == 0.0
+
+    # Threshold at or below the minimum predicted score → all items pass → matches top_k.
+    for metric in metrics:
+        assert metric(
+            rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=0
+        ) == pytest.approx(
+            metric(rating_true, rating_pred, relevancy_method="top_k", k=10), TOL
+        )
+
+    # At threshold 13, users 1, 2, and 3 have 1, 0, and 1 hits, respectively.
+    # Precision divides each hit count by k. Recall uses the 3, 5, and 10 true items.
+    assert precision_at_k(
+        rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=13
+    ) == pytest.approx((1 / 10 + 0 / 10 + 1 / 10) / 3, TOL)
+    assert recall_at_k(
+        rating_true, rating_pred, relevancy_method="by_threshold", k=10, threshold=13
+    ) == pytest.approx((1 / 3 + 0 / 5 + 1 / 10) / 3, TOL)
 
 
 def test_python_auc(rating_true_binary, rating_pred_binary):
@@ -616,6 +803,25 @@ def test_serendipity(diversity_data):
     ) == pytest.approx(0.43408, TOL)
 
 
+def test_diversity_and_serendipity_with_copy_on_write(diversity_data):
+    # pandas 3 always uses copy on write
+    train_df, reco_df, _ = diversity_data
+    kwargs = dict(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=None,
+        item_sim_measure="item_cooccurrence_count",
+        col_user="UserId",
+        col_item="ItemId",
+        col_sim="sim",
+    )
+    with pd.option_context("mode.copy_on_write", True):
+        assert diversity(col_relevance=None, **kwargs) == pytest.approx(0.43096, TOL)
+        assert serendipity(col_relevance="Relevance", **kwargs) == pytest.approx(
+            0.43408, TOL
+        )
+
+
 def test_user_diversity_item_feature_vector(diversity_data):
     train_df, reco_df, item_feature_df = diversity_data
     actual = user_diversity(
@@ -716,3 +922,72 @@ def test_serendipity_item_feature_vector(diversity_data):
         col_sim="sim",
         col_relevance="Relevance",
     ) == pytest.approx(0.4028, TOL)
+
+
+@pytest.mark.parametrize("metric, expected", [(diversity, 0.5), (serendipity, 0.4028)])
+def test_item_feature_vector_custom_similarity_column(diversity_data, metric, expected):
+    train_df, reco_df, item_feature_df = diversity_data
+    assert metric(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=item_feature_df,
+        item_sim_measure="item_feature_vector",
+        col_user="UserId",
+        col_item="ItemId",
+        col_sim="custom_similarity",
+        col_relevance="Relevance",
+    ) == pytest.approx(expected, TOL)
+
+
+@pytest.mark.parametrize("item_type", ["int64", str])
+def test_cooccurrence_similarity_matches_pairwise_count(item_type):
+    rng = np.random.default_rng(42)
+    train_df = pd.DataFrame(
+        {
+            "UserId": rng.integers(0, 15, 120),
+            "ItemId": rng.integers(0, 12, 120).astype(item_type),
+        }
+    )
+    assert train_df.duplicated().any()
+
+    counts = pd.crosstab(train_df["UserId"], train_df["ItemId"])
+    expected = [
+        (
+            i1,
+            i2,
+            (counts[i1] @ counts[i2]) / np.sqrt(counts[i1].sum() * counts[i2].sum()),
+        )
+        for i1, i2 in product(counts.columns, repeat=2)
+        if i1 <= i2 and counts[i1] @ counts[i2] > 0
+    ]
+
+    assert_frame_equal(
+        _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim"),
+        pd.DataFrame(expected, columns=["i1", "i2", "sim"]),
+    )
+
+
+def test_cooccurrence_similarity_ignores_missing_items():
+    train_df = pd.DataFrame({"UserId": [1, 1, 1, 2], "ItemId": [1, 2, None, None]})
+    actual = _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim")
+    assert actual[["i1", "i2"]].values.tolist() == [[1, 1], [1, 2], [2, 2]]
+    assert actual["sim"].tolist() == [1, 1, 1]
+
+
+def test_cooccurrence_similarity_memory_does_not_scale_with_user_pairs():
+    # Joining each user's items with themselves would create 16 million rows.
+    n_users, n_items = 400, 200
+    train_df = pd.DataFrame(
+        {
+            "UserId": np.repeat(np.arange(n_users), n_items),
+            "ItemId": np.tile(np.arange(n_items), n_users),
+        }
+    )
+    tracemalloc.start()
+    try:
+        actual = _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim")
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert len(actual) == n_items * (n_items + 1) / 2
+    assert peak < 50e6

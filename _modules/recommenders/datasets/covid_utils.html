@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -340,12 +340,12 @@ document.write(`
 <div class="viewcode-block" id="load_pandas_df">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.covid_utils.load_pandas_df">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_pandas_df</span><span class="p">(</span>
-    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">&quot;azureopendatastorage&quot;</span><span class="p">,</span>
-    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
-    <span class="n">container_name</span><span class="o">=</span><span class="s2">&quot;covid19temp&quot;</span><span class="p">,</span>
-    <span class="n">metadata_filename</span><span class="o">=</span><span class="s2">&quot;metadata.csv&quot;</span><span class="p">,</span>
+    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">"azureopendatastorage"</span><span class="p">,</span>
+    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+    <span class="n">container_name</span><span class="o">=</span><span class="s2">"covid19temp"</span><span class="p">,</span>
+    <span class="n">metadata_filename</span><span class="o">=</span><span class="s2">"metadata.csv"</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Loads the Azure Open Research COVID-19 dataset as a pd.DataFrame.</span>
+<span class="w">    </span><span class="sd">"""Loads the Azure Open Research COVID-19 dataset as a pd.DataFrame.</span>
 
 <span class="sd">    The Azure COVID-19 Open Research Dataset may be found at https://azure.microsoft.com/en-us/services/open-datasets/catalog/covid-19-open-research/</span>
 
@@ -357,10 +357,10 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        metadata (pandas.DataFrame): Metadata dataframe.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Load into dataframe</span>
-    <span class="n">uri</span> <span class="o">=</span> <span class="s2">&quot;https://</span><span class="si">{acct}</span><span class="s2">.blob.core.windows.net/</span><span class="si">{container}</span><span class="s2">/</span><span class="si">{filename}{sas}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+    <span class="n">uri</span> <span class="o">=</span> <span class="s2">"https://</span><span class="si">{acct}</span><span class="s2">.blob.core.windows.net/</span><span class="si">{container}</span><span class="s2">/</span><span class="si">{filename}{sas}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
         <span class="n">acct</span><span class="o">=</span><span class="n">azure_storage_account_name</span><span class="p">,</span>
         <span class="n">container</span><span class="o">=</span><span class="n">container_name</span><span class="p">,</span>
         <span class="n">filename</span><span class="o">=</span><span class="n">metadata_filename</span><span class="p">,</span>
@@ -373,7 +373,7 @@ document.write(`
 <div class="viewcode-block" id="remove_duplicates">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.covid_utils.remove_duplicates">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">remove_duplicates</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove duplicated entries.</span>
+<span class="w">    </span><span class="sd">"""Remove duplicated entries.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df (pd.DataFrame): Pandas dataframe.</span>
@@ -382,7 +382,7 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        df (pandas.DataFrame): Pandas dataframe with duplicate rows dropped.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
         <span class="c1"># Reset index</span>
         <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -400,7 +400,7 @@ document.write(`
 <div class="viewcode-block" id="remove_nan">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.covid_utils.remove_nan">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">remove_nan</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Remove rows with NaN values in specified column.</span>
+<span class="w">    </span><span class="sd">"""Remove rows with NaN values in specified column.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df (pandas.DataFrame): Pandas dataframe.</span>
@@ -409,13 +409,10 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        df (pandas.DataFrame): Pandas dataframe with invalid rows dropped.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
-        <span class="c1"># Convert any empty string cells to nan</span>
-        <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-        <span class="c1"># Remove NaN rows</span>
-        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
+        <span class="c1"># Remove rows that are NaN or an empty string in this column</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span>
 
     <span class="k">return</span> <span class="n">df</span></div>
 
@@ -424,21 +421,21 @@ document.write(`
 <div class="viewcode-block" id="clean_dataframe">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.covid_utils.clean_dataframe">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">clean_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Clean up the dataframe.</span>
+<span class="w">    </span><span class="sd">"""Clean up the dataframe.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df (pandas.DataFrame): Pandas dataframe.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        df (pandas.DataFrame): Cleaned pandas dataframe.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Remove duplicated rows</span>
-    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;cord_uid&quot;</span><span class="p">,</span> <span class="s2">&quot;doi&quot;</span><span class="p">]</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cord_uid"</span><span class="p">,</span> <span class="s2">"doi"</span><span class="p">]</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">remove_duplicates</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
 
     <span class="c1"># Remove rows without values in specified columns</span>
-    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;cord_uid&quot;</span><span class="p">,</span> <span class="s2">&quot;doi&quot;</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">,</span> <span class="s2">&quot;license&quot;</span><span class="p">,</span> <span class="s2">&quot;url&quot;</span><span class="p">]</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"cord_uid"</span><span class="p">,</span> <span class="s2">"doi"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"license"</span><span class="p">,</span> <span class="s2">"url"</span><span class="p">]</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">remove_nan</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">df</span></div>
@@ -450,10 +447,10 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">retrieve_text</span><span class="p">(</span>
     <span class="n">entry</span><span class="p">,</span>
     <span class="n">container_name</span><span class="p">,</span>
-    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">&quot;azureopendatastorage&quot;</span><span class="p">,</span>
-    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">"azureopendatastorage"</span><span class="p">,</span>
+    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Retrieve body text from article of interest.</span>
+<span class="w">    </span><span class="sd">"""Retrieve body text from article of interest.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        entry (pd.Series): A single row from the dataframe (df.iloc[n]).</span>
@@ -463,24 +460,24 @@ document.write(`
 
 <span class="sd">    Results:</span>
 <span class="sd">        text (str): Full text of the blob as a single string.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">filename</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;pdf_json_files&quot;</span><span class="p">]</span> <span class="ow">or</span> <span class="n">entry</span><span class="p">[</span><span class="s2">&quot;pmc_json_files&quot;</span><span class="p">]</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"pdf_json_files"</span><span class="p">]</span> <span class="ow">or</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"pmc_json_files"</span><span class="p">]</span>
 
         <span class="c1"># Extract text</span>
-        <span class="n">uri</span> <span class="o">=</span> <span class="s2">&quot;https://</span><span class="si">{acct}</span><span class="s2">.blob.core.windows.net/</span><span class="si">{container}</span><span class="s2">/</span><span class="si">{filename}{sas}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+        <span class="n">uri</span> <span class="o">=</span> <span class="s2">"https://</span><span class="si">{acct}</span><span class="s2">.blob.core.windows.net/</span><span class="si">{container}</span><span class="s2">/</span><span class="si">{filename}{sas}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="n">acct</span><span class="o">=</span><span class="n">azure_storage_account_name</span><span class="p">,</span>
             <span class="n">container</span><span class="o">=</span><span class="n">container_name</span><span class="p">,</span>
             <span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">,</span>
             <span class="n">sas</span><span class="o">=</span><span class="n">azure_storage_sas_token</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;Content-type&quot;</span><span class="p">:</span> <span class="s2">&quot;application/json&quot;</span><span class="p">})</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">&quot;text&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">paragraph</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;body_text&quot;</span><span class="p">]])</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Content-type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">})</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">paragraph</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]</span> <span class="k">for</span> <span class="n">paragraph</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s2">"body_text"</span><span class="p">]])</span>
 
     <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="s2">""</span>
 
     <span class="k">return</span> <span class="n">text</span></div>
 
@@ -491,10 +488,10 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">get_public_domain_text</span><span class="p">(</span>
     <span class="n">df</span><span class="p">,</span>
     <span class="n">container_name</span><span class="p">,</span>
-    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">&quot;azureopendatastorage&quot;</span><span class="p">,</span>
-    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="n">azure_storage_account_name</span><span class="o">=</span><span class="s2">"azureopendatastorage"</span><span class="p">,</span>
+    <span class="n">azure_storage_sas_token</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all public domain text.</span>
+<span class="w">    </span><span class="sd">"""Get all public domain text.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df (pandas.DataFrame): Metadata dataframe for public domain text.</span>
@@ -504,12 +501,12 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        df_full (pandas.DataFrame): Dataframe with select metadata and full article text.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># reset index</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="c1"># Add in full_text</span>
-    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;full_text&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"full_text"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
         <span class="k">lambda</span> <span class="n">row</span><span class="p">:</span> <span class="n">retrieve_text</span><span class="p">(</span>
             <span class="n">row</span><span class="p">,</span> <span class="n">container_name</span><span class="p">,</span> <span class="n">azure_storage_account_name</span><span class="p">,</span> <span class="n">azure_storage_sas_token</span>
         <span class="p">),</span>
@@ -517,21 +514,21 @@ document.write(`
     <span class="p">)</span>
 
     <span class="c1"># Remove rows with empty full_text</span>
-    <span class="n">empty_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;full_text&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">empty_rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"full_text"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">""</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">empty_rows</span><span class="p">)</span>
 
     <span class="c1"># Only keep columns of interest</span>
     <span class="n">df_full</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span>
         <span class="p">[</span>
-            <span class="s2">&quot;cord_uid&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;doi&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;title&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;publish_time&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;authors&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;journal&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;url&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;abstract&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;full_text&quot;</span><span class="p">,</span>
+            <span class="s2">"cord_uid"</span><span class="p">,</span>
+            <span class="s2">"doi"</span><span class="p">,</span>
+            <span class="s2">"title"</span><span class="p">,</span>
+            <span class="s2">"publish_time"</span><span class="p">,</span>
+            <span class="s2">"authors"</span><span class="p">,</span>
+            <span class="s2">"journal"</span><span class="p">,</span>
+            <span class="s2">"url"</span><span class="p">,</span>
+            <span class="s2">"abstract"</span><span class="p">,</span>
+            <span class="s2">"full_text"</span><span class="p">,</span>
         <span class="p">]</span>
     <span class="p">]</span>
     <span class="n">df_full</span> <span class="o">=</span> <span class="n">df_full</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>

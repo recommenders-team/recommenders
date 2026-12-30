@@ -5,7 +5,6 @@ import logging
 import numpy as np
 from scipy import sparse
 
-
 logger = logging.getLogger()
 
 
@@ -34,6 +33,8 @@ def _get_row_and_column_matrix(array):
     Returns:
         (numpy.ndarray, numpy.ndarray): (row matrix, column matrix)
     """
+    if np.issubdtype(array.dtype, np.integer):
+        array = array.astype(np.float64)
     row_matrix = np.expand_dims(array, axis=0)
     column_matrix = np.expand_dims(array, axis=1)
     return row_matrix, column_matrix
@@ -125,10 +126,11 @@ def lexicographers_mutual_information(cooccurrence):
 
     """
 
-    with np.errstate(invalid="ignore", divide="ignore"):
-        result = cooccurrence * mutual_information(cooccurrence)
-
-    return np.array(result) if isinstance(result, np.ndarray) else result.toarray()
+    c = sparse.coo_matrix(cooccurrence)
+    c.eliminate_zeros()
+    diag = c.diagonal()
+    data = c.data * np.log2(c.shape[0] * c.data / (diag[c.row] * diag[c.col]))
+    return sparse.csr_matrix((data, (c.row, c.col)), shape=c.shape).toarray()
 
 
 def cosine_similarity(cooccurrence):
@@ -181,7 +183,7 @@ def get_top_k_scored_items(scores, top_k, sort_top_k=False):
 
     Args:
         scores (numpy.ndarray): Score matrix (users x items).
-        top_k (int): Number of top items to recommend.
+        top_k (int): Number of top items to recommend. Must be at least 1.
         sort_top_k (bool): Flag to sort top k results.
 
     Returns:
@@ -189,7 +191,13 @@ def get_top_k_scored_items(scores, top_k, sort_top_k=False):
         - Indices into score matrix for each user's top items.
         - Scores corresponding to top items.
 
+    Raises:
+        ValueError: If top_k is less than 1.
+
     """
+
+    if top_k < 1:
+        raise ValueError(f"top_k must be at least 1, got {top_k}")
 
     # ensure we're working with a dense ndarray
     if isinstance(scores, sparse.spmatrix):
@@ -200,6 +208,12 @@ def get_top_k_scored_items(scores, top_k, sort_top_k=False):
             "Number of items is less than top_k, limiting top_k to number of items"
         )
     k = min(top_k, scores.shape[1])
+    if k == 0:
+        # a -0 slice would select every item, so return empty results explicitly
+        return (
+            np.empty((scores.shape[0], 0), dtype=np.intp),
+            np.empty((scores.shape[0], 0), dtype=scores.dtype),
+        )
 
     test_user_idx = np.arange(scores.shape[0])[:, None]
 

@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -337,46 +337,46 @@ document.write(`
     <span class="n">SequentialBaseModel</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;A2SVDModel&quot;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A2SVDModel"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="A2SVDModel">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.sequential.asvd.A2SVDModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">A2SVDModel</span><span class="p">(</span><span class="n">SequentialBaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;A2SVD Model (Attentive Asynchronous Singular Value Decomposition)</span>
+<span class="w">    </span><span class="sd">"""A2SVD Model (Attentive Asynchronous Singular Value Decomposition)</span>
 
 <span class="sd">    It extends ASVD with an attention module.</span>
 
 <span class="sd">    :Citation:</span>
 
-<span class="sd">        ASVD: Y. Koren, &quot;Factorization Meets the Neighborhood: a Multifaceted Collaborative</span>
-<span class="sd">        Filtering Model&quot;, in Proceedings of the 14th ACM SIGKDD international conference on</span>
+<span class="sd">        ASVD: Y. Koren, "Factorization Meets the Neighborhood: a Multifaceted Collaborative</span>
+<span class="sd">        Filtering Model", in Proceedings of the 14th ACM SIGKDD international conference on</span>
 <span class="sd">        Knowledge discovery and data mining, pages 426–434, ACM, 2008.</span>
 
-<span class="sd">        A2SVD: Z. Yu, J. Lian, A. Mahmoody, G. Liu and X. Xie, &quot;Adaptive User Modeling with</span>
-<span class="sd">        Long and Short-Term Preferences for Personailzed Recommendation&quot;, in Proceedings of</span>
+<span class="sd">        A2SVD: Z. Yu, J. Lian, A. Mahmoody, G. Liu and X. Xie, "Adaptive User Modeling with</span>
+<span class="sd">        Long and Short-Term Preferences for Personailzed Recommendation", in Proceedings of</span>
 <span class="sd">        the 28th International Joint Conferences on Artificial Intelligence, IJCAI’19,</span>
 <span class="sd">        Pages 4213-4219, AAAI Press, 2019.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_seq_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to create A2SVD model.</span>
+<span class="w">        </span><span class="sd">"""The main function to create A2SVD model.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            object: The output of A2SVD section.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">hparams</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hparams</span>
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;a2svd&quot;</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">"a2svd"</span><span class="p">):</span>
             <span class="n">hist_input</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
                 <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_history_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cate_history_embedding</span><span class="p">],</span> <span class="mi">2</span>
             <span class="p">)</span>
-            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;Attention_layer&quot;</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">"Attention_layer"</span><span class="p">):</span>
                 <span class="n">att_outputs1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attention</span><span class="p">(</span><span class="n">hist_input</span><span class="p">,</span> <span class="n">hparams</span><span class="o">.</span><span class="n">attention_size</span><span class="p">)</span>
                 <span class="n">asvd_output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">att_outputs1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-                <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;a2svd_output&quot;</span><span class="p">,</span> <span class="n">asvd_output</span><span class="p">)</span>
+                <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"a2svd_output"</span><span class="p">,</span> <span class="n">asvd_output</span><span class="p">)</span>
             <span class="n">model_output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">asvd_output</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_item_embedding</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">model_output</span> <span class="o">=</span> <span class="n">model_output</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;model_output&quot;</span><span class="p">,</span> <span class="n">model_output</span><span class="p">)</span>
+            <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"model_output"</span><span class="p">,</span> <span class="n">model_output</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">model_output</span></div>
 
 </pre></div>

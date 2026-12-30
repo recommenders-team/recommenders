@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,222 +332,559 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.utils.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_USER_COL</span><span class="p">,</span> <span class="n">DEFAULT_ITEM_COL</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.utils.tf_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">MODEL_DIR</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">DataLoader</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.utils.constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
+    <span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
+    <span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
+    <span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
-<div class="viewcode-block" id="build_feature_columns">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.build_feature_columns">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">build_feature_columns</span><span class="p">(</span>
-    <span class="n">users</span><span class="p">,</span>
-    <span class="n">items</span><span class="p">,</span>
-    <span class="n">user_col</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
-    <span class="n">item_col</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
-    <span class="n">item_feat_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">crossed_feat_dim</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-    <span class="n">user_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="n">item_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
-    <span class="n">item_feat_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-    <span class="n">model_type</span><span class="o">=</span><span class="s2">&quot;wide_deep&quot;</span><span class="p">,</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build wide and/or deep feature columns for TensorFlow high-level API Estimator.</span>
+<div class="viewcode-block" id="WideDeepModel">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">WideDeepModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Wide &amp; Deep model for recommendation.</span>
+
+<span class="sd">    The wide component is a linear model over sparse features (user, item, and</span>
+<span class="sd">    their crossed interaction) that captures memorization.  The deep component</span>
+<span class="sd">    is a DNN over dense embeddings that captures generalization.</span>
+
+<span class="sd">    Reference: Cheng et al., "Wide &amp; Deep Learning for Recommender Systems", 2016</span>
+<span class="sd">    https://arxiv.org/abs/1606.07792</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        users (iterable): Distinct user ids.</span>
-<span class="sd">        items (iterable): Distinct item ids.</span>
+<span class="sd">        users (iterable): Distinct user IDs (vocabulary).</span>
+<span class="sd">        items (iterable): Distinct item IDs (vocabulary).</span>
+<span class="sd">        model_type (str): ``"wide"``, ``"deep"``, or ``"wide_deep"``.</span>
+<span class="sd">        crossed_feat_dim (int): Hash bucket size for the crossed user×item</span>
+<span class="sd">            feature (wide).</span>
+<span class="sd">        user_dim (int): User embedding dimension (deep).</span>
+<span class="sd">        item_dim (int): Item embedding dimension (deep).</span>
+<span class="sd">        item_feat_shape (int or None): Dimension of item feature vector.</span>
+<span class="sd">            ``None`` means no item features.</span>
+<span class="sd">        dnn_hidden_units (tuple of int): Hidden layer sizes for the deep</span>
+<span class="sd">            component.</span>
+<span class="sd">        dnn_dropout (float): Dropout rate for the deep component.</span>
+<span class="sd">        dnn_batch_norm (bool): Whether to use batch normalization in the deep</span>
+<span class="sd">            component.</span>
+<span class="sd">        user_col (str): User column name in DataFrames.</span>
+<span class="sd">        item_col (str): Item column name in DataFrames.</span>
+<span class="sd">        item_feat_col (str or None): Item feature column name in DataFrames.</span>
+<span class="sd">        seed (int or None): Random seed for reproducibility.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="WideDeepModel.__init__">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">users</span><span class="p">,</span>
+        <span class="n">items</span><span class="p">,</span>
+        <span class="n">model_type</span><span class="o">=</span><span class="s2">"wide_deep"</span><span class="p">,</span>
+        <span class="n">crossed_feat_dim</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+        <span class="n">user_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">item_dim</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+        <span class="n">item_feat_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">dnn_hidden_units</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span>
+        <span class="n">dnn_dropout</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">dnn_batch_norm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">user_col</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
+        <span class="n">item_col</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
+        <span class="n">item_feat_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">model_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"deep"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"model_type must be 'wide', 'deep', or 'wide_deep'"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+        <span class="c1"># Vocabularies and column config</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">users</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">users</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_col</span> <span class="o">=</span> <span class="n">user_col</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">item_col</span> <span class="o">=</span> <span class="n">item_col</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span> <span class="o">=</span> <span class="n">item_feat_col</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span> <span class="o">=</span> <span class="n">model_type</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">crossed_feat_dim</span> <span class="o">=</span> <span class="n">crossed_feat_dim</span>
+
+        <span class="c1"># Training state (populated by fit())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_train_seen_pairs</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_item_features</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># --- Wide component ---</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wide_user</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wide_item</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wide_cross</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">crossed_feat_dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">wide_bias</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_user</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_item</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_cross</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+
+        <span class="c1"># --- Deep component ---</span>
+        <span class="k">if</span> <span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"deep"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deep_user</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="n">user_dim</span><span class="p">,</span> <span class="n">max_norm</span><span class="o">=</span><span class="n">user_dim</span><span class="o">**</span><span class="mf">0.5</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">deep_item</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">,</span> <span class="n">item_dim</span><span class="p">,</span> <span class="n">max_norm</span><span class="o">=</span><span class="n">item_dim</span><span class="o">**</span><span class="mf">0.5</span>
+            <span class="p">)</span>
+            <span class="c1"># Truncated_normal initializer: stddev = 1/sqrt(dim)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">trunc_normal_</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">deep_user</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">user_dim</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">trunc_normal_</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">deep_item</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">item_dim</span><span class="p">)</span>
+            <span class="p">)</span>
+
+            <span class="n">dnn_input_dim</span> <span class="o">=</span> <span class="n">user_dim</span> <span class="o">+</span> <span class="n">item_dim</span>
+            <span class="k">if</span> <span class="n">item_feat_shape</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">dnn_input_dim</span> <span class="o">+=</span> <span class="n">item_feat_shape</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">item_feat_shape</span> <span class="o">=</span> <span class="n">item_feat_shape</span>
+
+            <span class="c1"># Linear -&gt; ReLU -&gt; BatchNorm -&gt; Dropout</span>
+            <span class="n">layers</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">in_dim</span> <span class="o">=</span> <span class="n">dnn_input_dim</span>
+            <span class="k">for</span> <span class="n">units</span> <span class="ow">in</span> <span class="n">dnn_hidden_units</span><span class="p">:</span>
+                <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_dim</span><span class="p">,</span> <span class="n">units</span><span class="p">))</span>
+                <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">dnn_batch_norm</span><span class="p">:</span>
+                    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="n">units</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">dnn_dropout</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">dnn_dropout</span><span class="p">))</span>
+                <span class="n">in_dim</span> <span class="o">=</span> <span class="n">units</span>
+            <span class="n">layers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">in_dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">dnn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_cross_hash</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">bucket_size</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Deterministic hash of (user, item) pairs into ``[0, bucket_size)``."""</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="p">(</span><span class="n">user_ids</span><span class="o">.</span><span class="n">long</span><span class="p">()</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">+</span> <span class="n">item_ids</span><span class="o">.</span><span class="n">long</span><span class="p">())</span> <span class="o">%</span> <span class="n">bucket_size</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>
+
+<div class="viewcode-block" id="WideDeepModel.forward">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">item_feats</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Forward pass.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            user_ids (torch.LongTensor): User index tensor of shape ``(batch,)``.</span>
+<span class="sd">            item_ids (torch.LongTensor): Item index tensor of shape ``(batch,)``.</span>
+<span class="sd">            item_feats (torch.FloatTensor or None): Item feature tensor of shape</span>
+<span class="sd">                ``(batch, item_feat_shape)``.  Required when the model has a deep</span>
+<span class="sd">                component and ``item_feat_shape`` was set at construction time.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: Predicted ratings of shape ``(batch,)``.</span>
+<span class="sd">        """</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">user_ids</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">user_ids</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="n">cross_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_cross_hash</span><span class="p">(</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">crossed_feat_dim</span><span class="p">)</span>
+            <span class="n">wide_out</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">wide_user</span><span class="p">(</span><span class="n">user_ids</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">wide_item</span><span class="p">(</span><span class="n">item_ids</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">wide_cross</span><span class="p">(</span><span class="n">cross_idx</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+                <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">wide_bias</span>
+            <span class="p">)</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">out</span> <span class="o">+</span> <span class="n">wide_out</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"deep"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="n">u_emb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deep_user</span><span class="p">(</span><span class="n">user_ids</span><span class="p">)</span>
+            <span class="n">i_emb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">deep_item</span><span class="p">(</span><span class="n">item_ids</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">item_feats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">dnn_input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">u_emb</span><span class="p">,</span> <span class="n">i_emb</span><span class="p">,</span> <span class="n">item_feats</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">dnn_input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">u_emb</span><span class="p">,</span> <span class="n">i_emb</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">deep_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dnn</span><span class="p">(</span><span class="n">dnn_input</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">out</span> <span class="o">+</span> <span class="n">deep_out</span>
+
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># Public API: fit, predict, recommend_k_items</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="WideDeepModel.fit">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">train_df</span><span class="p">,</span>
+        <span class="n">n_epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span>
+        <span class="n">y_col</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
+        <span class="n">wide_optimizer</span><span class="o">=</span><span class="s2">"adagrad"</span><span class="p">,</span>
+        <span class="n">wide_optimizer_lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">deep_optimizer</span><span class="o">=</span><span class="s2">"adadelta"</span><span class="p">,</span>
+        <span class="n">deep_optimizer_lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">eval_fn</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">eval_every_n_epochs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">log_every_n_epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Train the model.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            train_df (pd.DataFrame): Training data.</span>
+<span class="sd">            n_epochs (int): Number of training epochs.</span>
+<span class="sd">            batch_size (int): Training batch size.</span>
+<span class="sd">            y_col (str): Label column name.</span>
+<span class="sd">            wide_optimizer (str): Optimizer name for wide parameters</span>
+<span class="sd">                (e.g. ``"adagrad"``).</span>
+<span class="sd">            wide_optimizer_lr (float): Learning rate for the wide optimizer.</span>
+<span class="sd">            deep_optimizer (str): Optimizer name for deep parameters</span>
+<span class="sd">                (e.g. ``"adadelta"``).</span>
+<span class="sd">            deep_optimizer_lr (float): Learning rate for the deep optimizer.</span>
+<span class="sd">            seed (int or None): Random seed.</span>
+<span class="sd">            eval_fn (callable or None): ``eval_fn(model, epoch)`` called every</span>
+<span class="sd">                *eval_every_n_epochs* epochs.</span>
+<span class="sd">            eval_every_n_epochs (int or None): Evaluation frequency in epochs.</span>
+<span class="sd">            log_every_n_epochs (int): How often to log training loss.</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+        <span class="c1"># Store training interactions for recommend_k_items(remove_seen=True)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_train_seen_pairs</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+            <span class="nb">zip</span><span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">],</span> <span class="n">train_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">])</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span> <span class="ow">in</span> <span class="n">train_df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">feat_df</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_item_features</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+                <span class="nb">zip</span><span class="p">(</span><span class="n">feat_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">],</span> <span class="n">feat_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span><span class="p">])</span>
+            <span class="p">)</span>
+
+        <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="c1"># Build optimizers *after* .to(device) so parameters are on the right device</span>
+        <span class="n">wide_opt</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">deep_opt</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="n">wide_params</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_user</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+                <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_item</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+                <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_cross</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+                <span class="o">+</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">wide_bias</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">wide_opt</span> <span class="o">=</span> <span class="n">_build_optimizer</span><span class="p">(</span>
+                <span class="n">wide_optimizer</span><span class="p">,</span> <span class="n">wide_params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">wide_optimizer_lr</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_type</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"deep"</span><span class="p">,</span> <span class="s2">"wide_deep"</span><span class="p">):</span>
+            <span class="n">deep_params</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deep_user</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+                <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">deep_item</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+                <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dnn</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
+            <span class="p">)</span>
+            <span class="n">deep_opt</span> <span class="o">=</span> <span class="n">_build_optimizer</span><span class="p">(</span>
+                <span class="n">deep_optimizer</span><span class="p">,</span> <span class="n">deep_params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">deep_optimizer_lr</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Dataset and DataLoader</span>
+        <span class="n">dataset</span> <span class="o">=</span> <span class="n">_WideDeepDataset</span><span class="p">(</span>
+            <span class="n">train_df</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">,</span>
+            <span class="n">user_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span>
+            <span class="n">item_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">,</span>
+            <span class="n">item_feat_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span><span class="p">,</span>
+            <span class="n">y_col</span><span class="o">=</span><span class="n">y_col</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span>
+            <span class="n">dataset</span><span class="p">,</span>
+            <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
+            <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">drop_last</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">num_workers</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">loss_fn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n_epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">epoch_loss</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">n_batches</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+                <span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">feat</span><span class="p">,</span> <span class="n">rating</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">]</span>
+                <span class="n">item_feats</span> <span class="o">=</span> <span class="n">feat</span> <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span>
+
+                <span class="c1"># Forward</span>
+                <span class="n">pred</span> <span class="o">=</span> <span class="bp">self</span><span class="p">(</span><span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">item_feats</span><span class="p">)</span>
+                <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">rating</span><span class="p">)</span>
+
+                <span class="c1"># Backward</span>
+                <span class="k">if</span> <span class="n">wide_opt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">wide_opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">deep_opt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">deep_opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+
+                <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+
+                <span class="k">if</span> <span class="n">wide_opt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">wide_opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">deep_opt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">deep_opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+                <span class="n">epoch_loss</span> <span class="o">+=</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+                <span class="n">n_batches</span> <span class="o">+=</span> <span class="mi">1</span>
+
+            <span class="n">avg_loss</span> <span class="o">=</span> <span class="n">epoch_loss</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">n_batches</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">epoch</span> <span class="o">%</span> <span class="n">log_every_n_epochs</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="s2">"Epoch </span><span class="si">%d</span><span class="s2">/</span><span class="si">%d</span><span class="s2"> – loss = </span><span class="si">%.4f</span><span class="s2">"</span><span class="p">,</span> <span class="n">epoch</span><span class="p">,</span> <span class="n">n_epochs</span><span class="p">,</span> <span class="n">avg_loss</span>
+                <span class="p">)</span>
+
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">eval_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                <span class="ow">and</span> <span class="n">eval_every_n_epochs</span>
+                <span class="ow">and</span> <span class="n">epoch</span> <span class="o">%</span> <span class="n">eval_every_n_epochs</span> <span class="o">==</span> <span class="mi">0</span>
+            <span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+                <span class="n">eval_fn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">epoch</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="WideDeepModel.predict">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.predict">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">256</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Generate predictions for the given dataframe.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            df (pd.DataFrame): Data to predict on.  Must contain</span>
+<span class="sd">                ``user_col`` and ``item_col`` columns (and ``item_feat_col``</span>
+<span class="sd">                if the model uses item features).</span>
+<span class="sd">            batch_size (int): Batch size for prediction.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list[float]: Predicted values.</span>
+<span class="sd">        """</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="o">.</span><span class="n">device</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+
+        <span class="n">dataset</span> <span class="o">=</span> <span class="n">_WideDeepDataset</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">,</span>
+            <span class="n">user_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span>
+            <span class="n">item_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">,</span>
+            <span class="n">item_feat_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span><span class="p">,</span>
+            <span class="n">y_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+        <span class="n">preds</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+                <span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">feat</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">batch</span><span class="p">]</span>
+                <span class="n">item_feats</span> <span class="o">=</span> <span class="n">feat</span> <span class="k">if</span> <span class="n">feat</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">out</span> <span class="o">=</span> <span class="bp">self</span><span class="p">(</span><span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">item_feats</span><span class="p">)</span>
+                <span class="n">preds</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">out</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+        <span class="k">return</span> <span class="n">preds</span></div>
+
+
+<div class="viewcode-block" id="WideDeepModel.recommend_k_items">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.recommend_k_items">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">recommend_k_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Recommend top-k items for each user in the test set.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            test (pd.DataFrame): Test data containing at least the user column.</span>
+<span class="sd">            top_k (int): Number of items to recommend per user.</span>
+<span class="sd">            remove_seen (bool): Whether to exclude items the user interacted</span>
+<span class="sd">                with during training.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            pd.DataFrame: Top-k recommendations with columns</span>
+<span class="sd">            ``[user_col, item_col, DEFAULT_PREDICTION_COL]``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">remove_seen</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_train_seen_pairs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Must call fit() before recommend_k_items()"</span><span class="p">)</span>
+
+        <span class="n">test_users</span> <span class="o">=</span> <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+
+        <span class="c1"># Build all (user, item) candidate pairs</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">product</span><span class="p">(</span><span class="n">test_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">))</span>
+        <span class="n">candidate_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pairs</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">])</span>
+
+        <span class="c1"># Attach item features if applicable (only keep items that have features)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_item_features</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">items_with_feats</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_item_features</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+            <span class="n">candidate_df</span> <span class="o">=</span> <span class="n">candidate_df</span><span class="p">[</span>
+                <span class="n">candidate_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">items_with_feats</span><span class="p">)</span>
+            <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">candidate_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_feat_col</span><span class="p">]</span> <span class="o">=</span> <span class="n">candidate_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_item_features</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Remove items seen during training</span>
+        <span class="k">if</span> <span class="n">remove_seen</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_train_seen_pairs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">seen_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+                <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_train_seen_pairs</span><span class="p">),</span>
+                <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">],</span>
+            <span class="p">)</span>
+            <span class="n">candidate_df</span> <span class="o">=</span> <span class="n">candidate_df</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+                <span class="n">seen_df</span><span class="p">,</span>
+                <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">],</span>
+                <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span>
+                <span class="n">indicator</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">candidate_df</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">candidate_df</span><span class="p">[</span><span class="n">candidate_df</span><span class="p">[</span><span class="s2">"_merge"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"left_only"</span><span class="p">]</span>
+                <span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"_merge"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+                <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="p">)</span>
+
+        <span class="c1"># Predict scores</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">candidate_df</span><span class="p">)</span>
+        <span class="n">candidate_df</span><span class="p">[</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span>
+
+        <span class="c1"># Select top-k per user</span>
+        <span class="n">top_k_df</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">candidate_df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">top_k</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">top_k_df</span><span class="p">[[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_col</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_col</span><span class="p">,</span> <span class="n">DEFAULT_PREDICTION_COL</span><span class="p">]]</span></div>
+</div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Internal helpers</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_WideDeepDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""PyTorch Dataset for the Wide &amp; Deep model.</span>
+
+<span class="sd">    Maps raw user / item IDs to contiguous indices based on the provided</span>
+<span class="sd">    vocabularies.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        df (pd.DataFrame): Data with user, item, optional item-feature, and</span>
+<span class="sd">            rating columns.</span>
+<span class="sd">        users (list): Ordered user ID vocabulary (index = embedding row).</span>
+<span class="sd">        items (list): Ordered item ID vocabulary.</span>
 <span class="sd">        user_col (str): User column name.</span>
 <span class="sd">        item_col (str): Item column name.</span>
-<span class="sd">        item_feat_col (str): Item feature column name for &#39;deep&#39; or &#39;wide_deep&#39; model.</span>
-<span class="sd">        crossed_feat_dim (int): Crossed feature dimension for &#39;wide&#39; or &#39;wide_deep&#39; model.</span>
-<span class="sd">        user_dim (int): User embedding dimension for &#39;deep&#39; or &#39;wide_deep&#39; model.</span>
-<span class="sd">        item_dim (int): Item embedding dimension for &#39;deep&#39; or &#39;wide_deep&#39; model.</span>
-<span class="sd">        item_feat_shape (int or an iterable of integers): Item feature array shape for &#39;deep&#39; or &#39;wide_deep&#39; model.</span>
-<span class="sd">        model_type (str): Model type, either</span>
-<span class="sd">            &#39;wide&#39; for a linear model,</span>
-<span class="sd">            &#39;deep&#39; for a deep neural networks, or</span>
-<span class="sd">            &#39;wide_deep&#39; for a combination of linear model and neural networks.</span>
+<span class="sd">        item_feat_col (str or None): Item feature column name.</span>
+<span class="sd">        y_col (str or None): Rating / label column name.</span>
+<span class="sd">    """</span>
 
-<span class="sd">    Returns:</span>
-<span class="sd">        list, list:</span>
-<span class="sd">        - The wide feature columns</span>
-<span class="sd">        - The deep feature columns. If only the wide model is selected, the deep column list is empty and viceversa.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">model_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;wide&quot;</span><span class="p">,</span> <span class="s2">&quot;deep&quot;</span><span class="p">,</span> <span class="s2">&quot;wide_deep&quot;</span><span class="p">]:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Model type should be either &#39;wide&#39;, &#39;deep&#39;, or &#39;wide_deep&#39;&quot;</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">df</span><span class="p">,</span>
+        <span class="n">users</span><span class="p">,</span>
+        <span class="n">items</span><span class="p">,</span>
+        <span class="n">user_col</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
+        <span class="n">item_col</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
+        <span class="n">item_feat_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">y_col</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
+    <span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user2idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">u</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">u</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">users</span><span class="p">)}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">item2idx</span> <span class="o">=</span> <span class="p">{</span><span class="n">it</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">it</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">items</span><span class="p">)}</span>
 
-    <span class="n">user_ids</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">categorical_column_with_vocabulary_list</span><span class="p">(</span>
-        <span class="n">user_col</span><span class="p">,</span> <span class="n">users</span>
-    <span class="p">)</span>
-    <span class="n">item_ids</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">categorical_column_with_vocabulary_list</span><span class="p">(</span>
-        <span class="n">item_col</span><span class="p">,</span> <span class="n">items</span>
-    <span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">&quot;wide&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">_build_wide_columns</span><span class="p">(</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">crossed_feat_dim</span><span class="p">),</span> <span class="p">[]</span>
-    <span class="k">elif</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">&quot;deep&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="p">[],</span>
-            <span class="n">_build_deep_columns</span><span class="p">(</span>
-                <span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">user_dim</span><span class="p">,</span> <span class="n">item_dim</span><span class="p">,</span> <span class="n">item_feat_col</span><span class="p">,</span> <span class="n">item_feat_shape</span>
-            <span class="p">),</span>
-        <span class="p">)</span>
-    <span class="k">elif</span> <span class="n">model_type</span> <span class="o">==</span> <span class="s2">&quot;wide_deep&quot;</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">_build_wide_columns</span><span class="p">(</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">crossed_feat_dim</span><span class="p">),</span>
-            <span class="n">_build_deep_columns</span><span class="p">(</span>
-                <span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">user_dim</span><span class="p">,</span> <span class="n">item_dim</span><span class="p">,</span> <span class="n">item_feat_col</span><span class="p">,</span> <span class="n">item_feat_shape</span>
-            <span class="p">),</span>
-        <span class="p">)</span></div>
-
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_wide_columns</span><span class="p">(</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">hash_bucket_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build wide feature (crossed) columns. `user_ids` * `item_ids` are hashed into `hash_bucket_size`</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        user_ids (tf.feature_column.categorical_column_with_vocabulary_list): User ids.</span>
-<span class="sd">        item_ids (tf.feature_column.categorical_column_with_vocabulary_list): Item ids.</span>
-<span class="sd">        hash_bucket_size (int): Hash bucket size.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        list: Wide feature columns.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Including the original features in addition to the crossed one is recommended to address hash collision problem.</span>
-    <span class="k">return</span> <span class="p">[</span>
-        <span class="n">user_ids</span><span class="p">,</span>
-        <span class="n">item_ids</span><span class="p">,</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">crossed_column</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">],</span> <span class="n">hash_bucket_size</span><span class="o">=</span><span class="n">hash_bucket_size</span>
-        <span class="p">),</span>
-    <span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_build_deep_columns</span><span class="p">(</span>
-    <span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">,</span> <span class="n">user_dim</span><span class="p">,</span> <span class="n">item_dim</span><span class="p">,</span> <span class="n">item_feat_col</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">item_feat_shape</span><span class="o">=</span><span class="mi">1</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build deep feature columns</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        user_ids (tf.feature_column.categorical_column_with_vocabulary_list): User ids.</span>
-<span class="sd">        item_ids (tf.feature_column.categorical_column_with_vocabulary_list): Item ids.</span>
-<span class="sd">        user_dim (int): User embedding dimension.</span>
-<span class="sd">        item_dim (int): Item embedding dimension.</span>
-<span class="sd">        item_feat_col (str): Item feature column name.</span>
-<span class="sd">        item_feat_shape (int or an iterable of integers): Item feature array shape.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        list: Deep feature columns.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">deep_columns</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="c1"># User embedding</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">embedding_column</span><span class="p">(</span>
-            <span class="n">categorical_column</span><span class="o">=</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="n">user_dim</span><span class="p">,</span> <span class="n">max_norm</span><span class="o">=</span><span class="n">user_dim</span><span class="o">**</span><span class="mf">0.5</span>
-        <span class="p">),</span>
-        <span class="c1"># Item embedding</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">embedding_column</span><span class="p">(</span>
-            <span class="n">categorical_column</span><span class="o">=</span><span class="n">item_ids</span><span class="p">,</span> <span class="n">dimension</span><span class="o">=</span><span class="n">item_dim</span><span class="p">,</span> <span class="n">max_norm</span><span class="o">=</span><span class="n">item_dim</span><span class="o">**</span><span class="mf">0.5</span>
-        <span class="p">),</span>
-    <span class="p">]</span>
-    <span class="c1"># Item feature</span>
-    <span class="k">if</span> <span class="n">item_feat_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">deep_columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">feature_column</span><span class="o">.</span><span class="n">numeric_column</span><span class="p">(</span>
-                <span class="n">item_feat_col</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="n">item_feat_shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span>
+        <span class="n">unknown_users</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">user_col</span><span class="p">])</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user2idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown_users</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Unknown user IDs: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown_users</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="s2">"All user IDs must be in the vocabulary passed to WideDeepModel."</span>
             <span class="p">)</span>
+        <span class="n">unknown_items</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">item_col</span><span class="p">])</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item2idx</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">unknown_items</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Unknown item IDs: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown_items</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span><span class="si">}</span><span class="s2">. "</span>
+                <span class="s2">"All item IDs must be in the vocabulary passed to WideDeepModel."</span>
+            <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user2idx</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="n">user_col</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span>
         <span class="p">)</span>
-    <span class="k">return</span> <span class="n">deep_columns</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">item_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">item2idx</span><span class="p">[</span><span class="n">it</span><span class="p">]</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">df</span><span class="p">[</span><span class="n">item_col</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span>
+        <span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">item_feat_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">item_feat_col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">feats</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">item_feat_col</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">item_feats</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">feats</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">item_feats</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">y_col</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">y_col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span>
+                <span class="n">df</span><span class="p">[</span><span class="n">y_col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_ids</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+        <span class="n">uid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_ids</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">iid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_ids</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="n">feat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_feats</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_feats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([])</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">feat</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">uid</span><span class="p">,</span> <span class="n">iid</span><span class="p">,</span> <span class="n">feat</span>
 
 
-<div class="viewcode-block" id="build_model">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.wide_deep.wide_deep_utils.build_model">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">build_model</span><span class="p">(</span>
-    <span class="n">model_dir</span><span class="o">=</span><span class="n">MODEL_DIR</span><span class="p">,</span>
-    <span class="n">wide_columns</span><span class="o">=</span><span class="p">(),</span>
-    <span class="n">deep_columns</span><span class="o">=</span><span class="p">(),</span>
-    <span class="n">linear_optimizer</span><span class="o">=</span><span class="s2">&quot;Ftrl&quot;</span><span class="p">,</span>
-    <span class="n">dnn_optimizer</span><span class="o">=</span><span class="s2">&quot;Adagrad&quot;</span><span class="p">,</span>
-    <span class="n">dnn_hidden_units</span><span class="o">=</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">),</span>
-    <span class="n">dnn_dropout</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
-    <span class="n">dnn_batch_norm</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">log_every_n_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
-    <span class="n">save_checkpoints_steps</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span>
-    <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-<span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build wide-deep model.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_build_optimizer</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Build a PyTorch optimizer by name.</span>
 
-<span class="sd">    To generate wide model, pass wide_columns only.</span>
-<span class="sd">    To generate deep model, pass deep_columns only.</span>
-<span class="sd">    To generate wide_deep model, pass both wide_columns and deep_columns.</span>
+<span class="sd">    Default hyper-parameters are chosen to match TensorFlow v1 optimizers</span>
+<span class="sd">    so that training dynamics are comparable.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        model_dir (str): Model checkpoint directory.</span>
-<span class="sd">        wide_columns (list of tf.feature_column): Wide model feature columns.</span>
-<span class="sd">        deep_columns (list of tf.feature_column): Deep model feature columns.</span>
-<span class="sd">        linear_optimizer (str or tf.train.Optimizer): Wide model optimizer name or object.</span>
-<span class="sd">        dnn_optimizer (str or tf.train.Optimizer): Deep model optimizer name or object.</span>
-<span class="sd">        dnn_hidden_units (list of int): Deep model hidden units. E.g., [10, 10, 10] is three layers of 10 nodes each.</span>
-<span class="sd">        dnn_dropout (float): Deep model&#39;s dropout rate.</span>
-<span class="sd">        dnn_batch_norm (bool): Deep model&#39;s batch normalization flag.</span>
-<span class="sd">        log_every_n_iter (int): Log the training loss for every n steps.</span>
-<span class="sd">        save_checkpoints_steps (int): Model checkpoint frequency.</span>
-<span class="sd">        seed (int): Random seed.</span>
+<span class="sd">        name (str): One of ``"adagrad"``, ``"adadelta"``, ``"adam"``,</span>
+<span class="sd">            ``"sgd"``, ``"rmsprop"``.</span>
+<span class="sd">        params: Parameters to optimise.</span>
+<span class="sd">        lr (float): Learning rate.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        tf.estimator.Estimator: Model</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">gpu_config</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">ConfigProto</span><span class="p">()</span>
-    <span class="n">gpu_config</span><span class="o">.</span><span class="n">gpu_options</span><span class="o">.</span><span class="n">allow_growth</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># dynamic memory allocation</span>
-
-    <span class="c1"># TensorFlow training setup</span>
-    <span class="n">config</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">RunConfig</span><span class="p">(</span>
-        <span class="n">tf_random_seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
-        <span class="n">log_step_count_steps</span><span class="o">=</span><span class="n">log_every_n_iter</span><span class="p">,</span>
-        <span class="n">save_checkpoints_steps</span><span class="o">=</span><span class="n">save_checkpoints_steps</span><span class="p">,</span>
-        <span class="n">session_config</span><span class="o">=</span><span class="n">gpu_config</span><span class="p">,</span>
-    <span class="p">)</span>
-
-    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">wide_columns</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">deep_columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">LinearRegressor</span><span class="p">(</span>
-            <span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
-            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-            <span class="n">feature_columns</span><span class="o">=</span><span class="n">wide_columns</span><span class="p">,</span>
-            <span class="n">optimizer</span><span class="o">=</span><span class="n">linear_optimizer</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">wide_columns</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">deep_columns</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">DNNRegressor</span><span class="p">(</span>
-            <span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
-            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-            <span class="n">feature_columns</span><span class="o">=</span><span class="n">deep_columns</span><span class="p">,</span>
-            <span class="n">hidden_units</span><span class="o">=</span><span class="n">dnn_hidden_units</span><span class="p">,</span>
-            <span class="n">optimizer</span><span class="o">=</span><span class="n">dnn_optimizer</span><span class="p">,</span>
-            <span class="n">dropout</span><span class="o">=</span><span class="n">dnn_dropout</span><span class="p">,</span>
-            <span class="n">batch_norm</span><span class="o">=</span><span class="n">dnn_batch_norm</span><span class="p">,</span>
-        <span class="p">)</span>
-    <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">wide_columns</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">deep_columns</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">estimator</span><span class="o">.</span><span class="n">DNNLinearCombinedRegressor</span><span class="p">(</span>
-            <span class="n">model_dir</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
-            <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-            <span class="c1"># wide settings</span>
-            <span class="n">linear_feature_columns</span><span class="o">=</span><span class="n">wide_columns</span><span class="p">,</span>
-            <span class="n">linear_optimizer</span><span class="o">=</span><span class="n">linear_optimizer</span><span class="p">,</span>
-            <span class="c1"># deep settings</span>
-            <span class="n">dnn_feature_columns</span><span class="o">=</span><span class="n">deep_columns</span><span class="p">,</span>
-            <span class="n">dnn_hidden_units</span><span class="o">=</span><span class="n">dnn_hidden_units</span><span class="p">,</span>
-            <span class="n">dnn_optimizer</span><span class="o">=</span><span class="n">dnn_optimizer</span><span class="p">,</span>
-            <span class="n">dnn_dropout</span><span class="o">=</span><span class="n">dnn_dropout</span><span class="p">,</span>
-            <span class="n">batch_norm</span><span class="o">=</span><span class="n">dnn_batch_norm</span><span class="p">,</span>
-        <span class="p">)</span>
+<span class="sd">        torch.optim.Optimizer</span>
+<span class="sd">    """</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"adagrad"</span><span class="p">:</span>
+        <span class="c1"># TF default: initial_accumulator_value=0.1</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adagrad</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">initial_accumulator_value</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"adadelta"</span><span class="p">:</span>
+        <span class="c1"># TF defaults: rho=0.95, epsilon=1e-8</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adadelta</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">rho</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1e-8</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"adam"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"sgd"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"momentum"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"rmsprop"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">RMSprop</span><span class="p">(</span><span class="n">params</span><span class="p">,</span> <span class="n">lr</span><span class="o">=</span><span class="n">lr</span><span class="p">,</span> <span class="n">momentum</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"momentum"</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">&quot;To generate wide model, set wide_columns.</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="s2">&quot;To generate deep model, set deep_columns.</span><span class="se">\n</span><span class="s2">&quot;</span>
-            <span class="s2">&quot;To generate wide_deep model, set both wide_columns and deep_columns.&quot;</span>
-        <span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">model</span></div>
-
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported optimizer: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 
                 </article>

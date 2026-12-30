@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -339,21 +339,21 @@ document.write(`
 <span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">display</span>
 
 
-<span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span> <span class="o">=</span> <span class="s2">&quot;application/notebook_utils.json+json&quot;</span>
+<span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span> <span class="o">=</span> <span class="s2">"application/notebook_utils.json+json"</span>
 
 
 <div class="viewcode-block" id="is_jupyter">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_utils.is_jupyter">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_jupyter</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the module is running on Jupyter notebook/console.</span>
+<span class="w">    </span><span class="sd">"""Check if the module is running on Jupyter notebook/console.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        bool: True if the module is running on Jupyter notebook or Jupyter console,</span>
 <span class="sd">        False otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">shell_name</span> <span class="o">=</span> <span class="n">get_ipython</span><span class="p">()</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
-        <span class="k">if</span> <span class="n">shell_name</span> <span class="o">==</span> <span class="s2">&quot;ZMQInteractiveShell&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">shell_name</span> <span class="o">==</span> <span class="s2">"ZMQInteractiveShell"</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
@@ -365,14 +365,14 @@ document.write(`
 <div class="viewcode-block" id="is_databricks">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_utils.is_databricks">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_databricks</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the module is running on Databricks.</span>
+<span class="w">    </span><span class="sd">"""Check if the module is running on Databricks.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        bool: True if the module is running on Databricks notebook,</span>
 <span class="sd">        False otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;/databricks/driver&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"/databricks/driver"</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">True</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">False</span>
@@ -382,20 +382,20 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_update_parameters</span><span class="p">(</span><span class="n">parameter_cell_source</span><span class="p">,</span> <span class="n">new_parameters</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Replace parameter values in the cell source code.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Replace parameter values in the cell source code."""</span>
     <span class="n">modified_cell_source</span> <span class="o">=</span> <span class="n">parameter_cell_source</span>
     <span class="k">for</span> <span class="n">param</span><span class="p">,</span> <span class="n">new_value</span> <span class="ow">in</span> <span class="n">new_parameters</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="p">(</span>
             <span class="nb">isinstance</span><span class="p">(</span><span class="n">new_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">new_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">new_value</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">&#39;&quot;&#39;</span><span class="p">))</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">new_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">)</span> <span class="ow">and</span> <span class="n">new_value</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;&#39;&quot;</span><span class="p">))</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">new_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'"'</span><span class="p">)</span> <span class="ow">and</span> <span class="n">new_value</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s1">'"'</span><span class="p">))</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">new_value</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"'"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">new_value</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"'"</span><span class="p">))</span>
         <span class="p">):</span>
             <span class="c1"># Check if the new value is a string and surround it with quotes if necessary</span>
-            <span class="n">new_value</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;&quot;</span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+            <span class="n">new_value</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s1">"'</span>
 
         <span class="c1"># Define a regular expression pattern to match parameter assignments and ignore comments</span>
-        <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;(\b</span><span class="si">{</span><span class="n">param</span><span class="si">}</span><span class="s2">)\s*=\s*([^#\n]+)(?:#.*$)?&quot;</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
-        <span class="n">modified_cell_source</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">rf</span><span class="s2">&quot;\1 = </span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">modified_cell_source</span><span class="p">)</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"(\b</span><span class="si">{</span><span class="n">param</span><span class="si">}</span><span class="s2">)\s*=\s*([^#\n]+)(?:#.*$)?"</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">)</span>
+        <span class="n">modified_cell_source</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"\1 = </span><span class="si">{</span><span class="n">new_value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">modified_cell_source</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">modified_cell_source</span>
 
@@ -403,9 +403,9 @@ document.write(`
 <div class="viewcode-block" id="execute_notebook">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_utils.execute_notebook">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">execute_notebook</span><span class="p">(</span>
-    <span class="n">input_notebook</span><span class="p">,</span> <span class="n">output_notebook</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{},</span> <span class="n">kernel_name</span><span class="o">=</span><span class="s2">&quot;python3&quot;</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">2200</span>
+    <span class="n">input_notebook</span><span class="p">,</span> <span class="n">output_notebook</span><span class="p">,</span> <span class="n">parameters</span><span class="o">=</span><span class="p">{},</span> <span class="n">kernel_name</span><span class="o">=</span><span class="s2">"python3"</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5400</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Execute a notebook while passing parameters to it.</span>
+<span class="w">    </span><span class="sd">"""Execute a notebook while passing parameters to it.</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        Ensure your Jupyter Notebook is set up with parameters that can be</span>
@@ -418,20 +418,20 @@ document.write(`
 <span class="sd">        parameters (dict): Dictionary of parameters to pass to the notebook.</span>
 <span class="sd">        kernel_name (str): Kernel name.</span>
 <span class="sd">        timeout (int): Timeout (in seconds) for each cell to execute.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Load the Jupyter Notebook</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_notebook</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">notebook_file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_notebook</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">notebook_file</span><span class="p">:</span>
         <span class="n">notebook_content</span> <span class="o">=</span> <span class="n">nbformat</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">notebook_file</span><span class="p">,</span> <span class="n">as_version</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
     <span class="c1"># Search for and replace parameter values in code cells</span>
     <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">notebook_content</span><span class="o">.</span><span class="n">cells</span><span class="p">:</span>
         <span class="k">if</span> <span class="p">(</span>
-            <span class="s2">&quot;tags&quot;</span> <span class="ow">in</span> <span class="n">cell</span><span class="o">.</span><span class="n">metadata</span>
-            <span class="ow">and</span> <span class="s2">&quot;parameters&quot;</span> <span class="ow">in</span> <span class="n">cell</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;tags&quot;</span><span class="p">]</span>
-            <span class="ow">and</span> <span class="n">cell</span><span class="o">.</span><span class="n">cell_type</span> <span class="o">==</span> <span class="s2">&quot;code&quot;</span>
+            <span class="s2">"tags"</span> <span class="ow">in</span> <span class="n">cell</span><span class="o">.</span><span class="n">metadata</span>
+            <span class="ow">and</span> <span class="s2">"parameters"</span> <span class="ow">in</span> <span class="n">cell</span><span class="o">.</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"tags"</span><span class="p">]</span>
+            <span class="ow">and</span> <span class="n">cell</span><span class="o">.</span><span class="n">cell_type</span> <span class="o">==</span> <span class="s2">"code"</span>
         <span class="p">):</span>
-            <span class="c1"># Update the cell&#39;s source within notebook_content</span>
+            <span class="c1"># Update the cell's source within notebook_content</span>
             <span class="n">cell</span><span class="o">.</span><span class="n">source</span> <span class="o">=</span> <span class="n">_update_parameters</span><span class="p">(</span><span class="n">cell</span><span class="o">.</span><span class="n">source</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
 
     <span class="c1"># Create an execution preprocessor</span>
@@ -439,11 +439,11 @@ document.write(`
 
     <span class="c1"># Execute the notebook</span>
     <span class="n">executed_notebook</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">execute_preprocessor</span><span class="o">.</span><span class="n">preprocess</span><span class="p">(</span>
-        <span class="n">notebook_content</span><span class="p">,</span> <span class="p">{</span><span class="s2">&quot;metadata&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;./&quot;</span><span class="p">}}</span>
+        <span class="n">notebook_content</span><span class="p">,</span> <span class="p">{</span><span class="s2">"metadata"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"./"</span><span class="p">}}</span>
     <span class="p">)</span>
 
     <span class="c1"># Save the executed notebook</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_notebook</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">executed_notebook_file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_notebook</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">executed_notebook_file</span><span class="p">:</span>
         <span class="n">nbformat</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">executed_notebook</span><span class="p">,</span> <span class="n">executed_notebook_file</span><span class="p">)</span></div>
 
 
@@ -451,19 +451,19 @@ document.write(`
 <div class="viewcode-block" id="store_metadata">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_utils.store_metadata">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">store_metadata</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Store data in the notebook&#39;s output source code.</span>
+<span class="w">    </span><span class="sd">"""Store data in the notebook's output source code.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        name (str): Name of the data.</span>
 <span class="sd">        value (int,float,str): Value of the data.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;notebook_utils&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">&quot;display&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}}</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"notebook_utils"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"display"</span><span class="p">:</span> <span class="kc">False</span><span class="p">}}</span>
     <span class="n">data_json</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;application/notebook_utils.json+json&quot;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
-            <span class="s2">&quot;data&quot;</span><span class="p">:</span> <span class="n">value</span><span class="p">,</span>
-            <span class="s2">&quot;encoder&quot;</span><span class="p">:</span> <span class="s2">&quot;json&quot;</span><span class="p">,</span>
+        <span class="s2">"application/notebook_utils.json+json"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+            <span class="s2">"data"</span><span class="p">:</span> <span class="n">value</span><span class="p">,</span>
+            <span class="s2">"encoder"</span><span class="p">:</span> <span class="s2">"json"</span><span class="p">,</span>
         <span class="p">}</span>
     <span class="p">}</span>
     <span class="n">display</span><span class="p">(</span><span class="n">data_json</span><span class="p">,</span> <span class="n">metadata</span><span class="o">=</span><span class="n">metadata</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
@@ -473,26 +473,26 @@ document.write(`
 <div class="viewcode-block" id="read_notebook">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.notebook_utils.read_notebook">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_notebook</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the metadata stored in the notebook&#39;s output source code.</span>
+<span class="w">    </span><span class="sd">"""Read the metadata stored in the notebook's output source code.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path (str): Path to the notebook.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        dict: Dictionary of data stored in the notebook.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Load the Jupyter Notebook</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">notebook_file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">notebook_file</span><span class="p">:</span>
         <span class="n">notebook_content</span> <span class="o">=</span> <span class="n">nbformat</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">notebook_file</span><span class="p">,</span> <span class="n">as_version</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
     <span class="c1"># Search for parameters and store them in a dictionary</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">notebook_content</span><span class="o">.</span><span class="n">cells</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">cell_type</span> <span class="o">==</span> <span class="s2">&quot;code&quot;</span> <span class="ow">and</span> <span class="s2">&quot;outputs&quot;</span> <span class="ow">in</span> <span class="n">cell</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">cell</span><span class="o">.</span><span class="n">cell_type</span> <span class="o">==</span> <span class="s2">"code"</span> <span class="ow">and</span> <span class="s2">"outputs"</span> <span class="ow">in</span> <span class="n">cell</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">outputs</span> <span class="ow">in</span> <span class="n">cell</span><span class="o">.</span><span class="n">outputs</span><span class="p">:</span>
-                <span class="k">if</span> <span class="s2">&quot;metadata&quot;</span> <span class="ow">in</span> <span class="n">outputs</span> <span class="ow">and</span> <span class="s2">&quot;notebook_utils&quot;</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">metadata</span><span class="p">:</span>
-                    <span class="n">name</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span><span class="p">][</span><span class="s2">&quot;name&quot;</span><span class="p">]</span>
-                    <span class="n">data</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span><span class="p">][</span><span class="s2">&quot;data&quot;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="s2">"metadata"</span> <span class="ow">in</span> <span class="n">outputs</span> <span class="ow">and</span> <span class="s2">"notebook_utils"</span> <span class="ow">in</span> <span class="n">outputs</span><span class="o">.</span><span class="n">metadata</span><span class="p">:</span>
+                    <span class="n">name</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span><span class="p">][</span><span class="s2">"name"</span><span class="p">]</span>
+                    <span class="n">data</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">NOTEBOOK_OUTPUT_CONTENT_TYPE</span><span class="p">][</span><span class="s2">"data"</span><span class="p">]</span>
                     <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span>
     <span class="k">return</span> <span class="n">results</span></div>
 

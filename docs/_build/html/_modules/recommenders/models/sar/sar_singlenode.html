@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -350,14 +350,13 @@ document.write(`
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">constants</span>
 
-
-<span class="n">SIM_COOCCUR</span> <span class="o">=</span> <span class="s2">&quot;cooccurrence&quot;</span>
-<span class="n">SIM_COSINE</span> <span class="o">=</span> <span class="s2">&quot;cosine&quot;</span>
-<span class="n">SIM_INCLUSION_INDEX</span> <span class="o">=</span> <span class="s2">&quot;inclusion index&quot;</span>
-<span class="n">SIM_JACCARD</span> <span class="o">=</span> <span class="s2">&quot;jaccard&quot;</span>
-<span class="n">SIM_LEXICOGRAPHERS_MUTUAL_INFORMATION</span> <span class="o">=</span> <span class="s2">&quot;lexicographers mutual information&quot;</span>
-<span class="n">SIM_LIFT</span> <span class="o">=</span> <span class="s2">&quot;lift&quot;</span>
-<span class="n">SIM_MUTUAL_INFORMATION</span> <span class="o">=</span> <span class="s2">&quot;mutual information&quot;</span>
+<span class="n">SIM_COOCCUR</span> <span class="o">=</span> <span class="s2">"cooccurrence"</span>
+<span class="n">SIM_COSINE</span> <span class="o">=</span> <span class="s2">"cosine"</span>
+<span class="n">SIM_INCLUSION_INDEX</span> <span class="o">=</span> <span class="s2">"inclusion index"</span>
+<span class="n">SIM_JACCARD</span> <span class="o">=</span> <span class="s2">"jaccard"</span>
+<span class="n">SIM_LEXICOGRAPHERS_MUTUAL_INFORMATION</span> <span class="o">=</span> <span class="s2">"lexicographers mutual information"</span>
+<span class="n">SIM_LIFT</span> <span class="o">=</span> <span class="s2">"lift"</span>
+<span class="n">SIM_MUTUAL_INFORMATION</span> <span class="o">=</span> <span class="s2">"mutual information"</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">()</span>
 
@@ -365,13 +364,13 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SARSingleNode</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Simple Algorithm for Recommendations (SAR) implementation</span>
+<span class="w">    </span><span class="sd">"""Simple Algorithm for Recommendations (SAR) implementation</span>
 
 <span class="sd">    SAR is a fast scalable adaptive algorithm for personalized recommendations based on user transaction history</span>
 <span class="sd">    and items description. The core idea behind SAR is to recommend items like those that a user already has</span>
 <span class="sd">    demonstrated an affinity to. It does this by 1) estimating the affinity of users for items, 2) estimating</span>
 <span class="sd">    similarity across items, and then 3) combining the estimates to generate a set of recommendations for a given user.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="SARSingleNode.__init__">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.__init__">[docs]</a>
@@ -389,7 +388,7 @@ document.write(`
         <span class="n">threshold</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="n">normalize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize model parameters</span>
+<span class="w">        </span><span class="sd">"""Initialize model parameters</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            col_user (str): user column name</span>
@@ -397,15 +396,15 @@ document.write(`
 <span class="sd">            col_rating (str): rating column name</span>
 <span class="sd">            col_timestamp (str): timestamp column name</span>
 <span class="sd">            col_prediction (str): prediction column name</span>
-<span class="sd">            similarity_type (str): [&#39;cooccurrence&#39;, &#39;cosine&#39;, &#39;inclusion index&#39;, &#39;jaccard&#39;,</span>
-<span class="sd">              &#39;lexicographers mutual information&#39;, &#39;lift&#39;, &#39;mutual information&#39;] option for</span>
+<span class="sd">            similarity_type (str): ['cooccurrence', 'cosine', 'inclusion index', 'jaccard',</span>
+<span class="sd">              'lexicographers mutual information', 'lift', 'mutual information'] option for</span>
 <span class="sd">              computing item-item similarity</span>
 <span class="sd">            time_decay_coefficient (float): number of days till ratings are decayed by 1/2</span>
 <span class="sd">            time_now (int | None): current time for time decay calculation</span>
 <span class="sd">            timedecay_formula (bool): flag to apply time decay</span>
 <span class="sd">            threshold (int): item-item co-occurrences below this threshold will be removed</span>
 <span class="sd">            normalize (bool): option for normalizing predictions to scale of original ratings</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span> <span class="o">=</span> <span class="n">col_rating</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span> <span class="o">=</span> <span class="n">col_item</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">col_user</span> <span class="o">=</span> <span class="n">col_user</span>
@@ -423,9 +422,9 @@ document.write(`
         <span class="p">]</span>
         <span class="k">if</span> <span class="n">similarity_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">available_similarity_types</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s1">&#39;Similarity type must be one of [&quot;&#39;</span>
-                <span class="o">+</span> <span class="s1">&#39;&quot; | &quot;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">available_similarity_types</span><span class="p">)</span>
-                <span class="o">+</span> <span class="s1">&#39;&quot;]&#39;</span>
+                <span class="s1">'Similarity type must be one of ["'</span>
+                <span class="o">+</span> <span class="s1">'" | "'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">available_similarity_types</span><span class="p">)</span>
+                <span class="o">+</span> <span class="s1">'"]'</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">=</span> <span class="n">similarity_type</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">time_decay_half_life</span> <span class="o">=</span> <span class="p">(</span>
@@ -441,16 +440,16 @@ document.write(`
 
         <span class="c1"># threshold - items below this number get set to zero in co-occurrence counts</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">threshold</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Threshold cannot be &lt; 1&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Threshold cannot be &lt; 1"</span><span class="p">)</span>
 
         <span class="c1"># set flag to capture unity-rating user-affinity matrix for scaling scores</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span> <span class="o">=</span> <span class="n">normalize</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span> <span class="o">=</span> <span class="s2">&quot;_unity_rating&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span> <span class="o">=</span> <span class="s2">"_unity_rating"</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">unity_user_affinity</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="c1"># column for mapping user / item ids to internal indices</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">col_item_id</span> <span class="o">=</span> <span class="s2">&quot;_indexed_items&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">col_user_id</span> <span class="o">=</span> <span class="s2">&quot;_indexed_users&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col_item_id</span> <span class="o">=</span> <span class="s2">"_indexed_items"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col_user_id</span> <span class="o">=</span> <span class="s2">"_indexed_users"</span>
 
         <span class="c1"># obtain all the users and items from both training and test data</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span> <span class="o">=</span> <span class="kc">None</span>
@@ -466,16 +465,21 @@ document.write(`
 
         <span class="c1"># the opposite of the above maps - map array index to actual string ID</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index2item</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">index2user</span> <span class="o">=</span> <span class="kc">None</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">index2user</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># whether the mappings above were generated by `fit` (and should therefore</span>
+        <span class="c1"># be regenerated on every call to `fit`) rather than set by the user</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_index_from_fit</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_time_now_arg</span> <span class="o">=</span> <span class="n">time_now</span></div>
 
 
 <div class="viewcode-block" id="SARSingleNode.compute_affinity_matrix">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.compute_affinity_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_affinity_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">rating_col</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Affinity matrix.</span>
+<span class="w">        </span><span class="sd">"""Affinity matrix.</span>
 
 <span class="sd">        The user-affinity matrix can be constructed by treating the users and items as</span>
-<span class="sd">        indices in a sparse matrix, and the events as the data. Here, we&#39;re treating</span>
+<span class="sd">        indices in a sparse matrix, and the events as the data. Here, we're treating</span>
 <span class="sd">        the ratings as the event weights.  We convert between different sparse-matrix</span>
 <span class="sd">        formats to de-duplicate user-item pairs, otherwise they will get added up.</span>
 
@@ -485,7 +489,7 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            sparse.csr: Affinity matrix in Compressed Sparse Row (CSR) format.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">return</span> <span class="n">sparse</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span>
             <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">rating_col</span><span class="p">],</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user_id</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item_id</span><span class="p">])),</span>
@@ -496,26 +500,30 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.compute_time_decay">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.compute_time_decay">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_time_decay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">decay_column</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute time decay on provided column.</span>
+<span class="w">        </span><span class="sd">"""Compute time decay on provided column.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df (pandas.DataFrame): DataFrame of users and items</span>
-<span class="sd">            decay_column (str): column to decay</span>
+<span class="sd">            decay_column (str | list[str]): column(s) to decay</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            pandas.DataFrame: with column decayed</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            pandas.DataFrame: with column(s) decayed</span>
+<span class="sd">        """</span>
 
         <span class="c1"># if time_now is None use the latest time</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_now</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">time_now</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_timestamp</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
 
-        <span class="c1"># apply time decay to each rating</span>
-        <span class="n">df</span><span class="p">[</span><span class="n">decay_column</span><span class="p">]</span> <span class="o">*=</span> <span class="n">exponential_decay</span><span class="p">(</span>
+        <span class="n">decay</span> <span class="o">=</span> <span class="n">exponential_decay</span><span class="p">(</span>
             <span class="n">value</span><span class="o">=</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_timestamp</span><span class="p">],</span>
             <span class="n">max_val</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">time_now</span><span class="p">,</span>
             <span class="n">half_life</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">time_decay_half_life</span><span class="p">,</span>
         <span class="p">)</span>
+
+        <span class="c1"># apply time decay to each rating</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">decay_column</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">decay_column</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">decay_column</span>
+        <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">column</span><span class="p">]</span> <span class="o">*=</span> <span class="n">decay</span>
 
         <span class="c1"># group time decayed ratings by user-item and take the sum as the user-item affinity</span>
         <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span></div>
@@ -524,18 +532,18 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.compute_cooccurrence_matrix">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.compute_cooccurrence_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">compute_cooccurrence_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Co-occurrence matrix.</span>
+<span class="w">        </span><span class="sd">"""Co-occurrence matrix.</span>
 
 <span class="sd">        The co-occurrence matrix is defined as :math:`C = U^T * U`</span>
 
-<span class="sd">        where U is the user_affinity matrix with 1&#39;s as values (instead of ratings).</span>
+<span class="sd">        where U is the user_affinity matrix with 1's as values (instead of ratings).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df (pandas.DataFrame): DataFrame of users and items</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            numpy.ndarray: Co-occurrence matrix</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">user_item_hits</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span>
             <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user_id</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item_id</span><span class="p">])),</span>
             <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">),</span>
@@ -552,11 +560,11 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.set_index">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.set_index">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_index</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate continuous indices for users and items to reduce memory usage.</span>
+<span class="w">        </span><span class="sd">"""Generate continuous indices for users and items to reduce memory usage.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df (pandas.DataFrame): dataframe with user and item ids</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># generate a map of continuous index values to items</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">index2item</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">enumerate</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
@@ -568,72 +576,82 @@ document.write(`
 
         <span class="c1"># set values for the total count of users and items</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index2item</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">index2item</span><span class="p">)</span>
+
+        <span class="c1"># indices set explicitly by the user are kept across calls to `fit`</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_index_from_fit</span> <span class="o">=</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="SARSingleNode.fit">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.fit">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Main fit method for SAR.</span>
+<span class="w">        </span><span class="sd">"""Main fit method for SAR.</span>
 
 <span class="sd">        Note:</span>
 <span class="sd">            Please make sure that `df` has no duplicates.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df (pandas.DataFrame): User item rating dataframe (without duplicates).</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">select_columns</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_decay_flag</span><span class="p">:</span>
             <span class="n">select_columns</span> <span class="o">+=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_timestamp</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="n">select_columns</span><span class="p">]</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;There should not be duplicates in the dataframe&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"There should not be duplicates in the dataframe"</span><span class="p">)</span>
 
-        <span class="c1"># generate continuous indices if this hasn&#39;t been done</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index2item</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># generate continuous indices from `df` if the user hasn't set them explicitly.</span>
+        <span class="c1"># Indices generated by a previous call to `fit` are regenerated, so that</span>
+        <span class="c1"># fitting again on a different dataset behaves like fitting a new model.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">index2item</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_index_from_fit</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_index_from_fit</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_frequencies</span> <span class="o">=</span> <span class="kc">None</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Collecting user affinity matrix&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_now</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_time_now_arg</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Collecting user affinity matrix"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Rating column data type must be numeric&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Rating column data type must be numeric"</span><span class="p">)</span>
 
         <span class="c1"># copy the DataFrame to avoid modification of the input</span>
         <span class="n">temp_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">select_columns</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_decay_flag</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Calculating time-decayed affinities&quot;</span><span class="p">)</span>
-            <span class="n">temp_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_time_decay</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">,</span> <span class="n">decay_column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">)</span>
+        <span class="n">decay_columns</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">:</span>
+            <span class="c1"># The unit weights must be decayed per event, together with the ratings,</span>
+            <span class="c1"># because aggregating repeated user-item events also sums their timestamps.</span>
+            <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">decay_columns</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span><span class="p">)</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Creating index columns&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_decay_flag</span><span class="p">:</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Calculating time-decayed affinities"</span><span class="p">)</span>
+            <span class="n">temp_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_time_decay</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">,</span> <span class="n">decay_column</span><span class="o">=</span><span class="n">decay_columns</span><span class="p">)</span>
+
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Creating index columns"</span><span class="p">)</span>
         <span class="c1"># add mapping of user and item ids to indices</span>
         <span class="n">temp_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_item_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-            <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">)</span>
+            <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="n">temp_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_user_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-            <span class="k">lambda</span> <span class="n">user</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">)</span>
+            <span class="k">lambda</span> <span class="n">user</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rating_min</span> <span class="o">=</span> <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">rating_max</span> <span class="o">=</span> <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Calculating normalization factors&quot;</span><span class="p">)</span>
-            <span class="n">temp_df</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_decay_flag</span><span class="p">:</span>
-                <span class="n">temp_df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_time_decay</span><span class="p">(</span>
-                    <span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">,</span> <span class="n">decay_column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span>
-                <span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Calculating normalization factors"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">unity_user_affinity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_affinity_matrix</span><span class="p">(</span>
                 <span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">,</span> <span class="n">rating_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">col_unity_rating</span>
             <span class="p">)</span>
 
         <span class="c1"># affinity matrix</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Building user affinity sparse matrix&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Building user affinity sparse matrix"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_affinity_matrix</span><span class="p">(</span>
             <span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">,</span> <span class="n">rating_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span>
         <span class="p">)</span>
 
         <span class="c1"># calculate item co-occurrence</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Calculating item co-occurrence&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Calculating item co-occurrence"</span><span class="p">)</span>
         <span class="n">item_cooccurrence</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">compute_cooccurrence_matrix</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">temp_df</span><span class="p">)</span>
 
         <span class="c1"># free up some space</span>
@@ -642,41 +660,41 @@ document.write(`
         <span class="c1"># creates an array with the frequency of every unique item</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">item_frequencies</span> <span class="o">=</span> <span class="n">item_cooccurrence</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Calculating item similarity&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Calculating item similarity"</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_COOCCUR</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using co-occurrence based similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using co-occurrence based similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">item_cooccurrence</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_COSINE</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using cosine similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using cosine similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">cosine_similarity</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_INCLUSION_INDEX</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using inclusion index&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using inclusion index"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">inclusion_index</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_JACCARD</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using jaccard based similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using jaccard based similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">jaccard</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_LEXICOGRAPHERS_MUTUAL_INFORMATION</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using lexicographers mutual information similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using lexicographers mutual information similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">lexicographers_mutual_information</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_LIFT</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using lift based similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using lift based similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">lift</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span> <span class="o">==</span> <span class="n">SIM_MUTUAL_INFORMATION</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Using mutual information similarity&quot;</span><span class="p">)</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using mutual information similarity"</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span> <span class="o">=</span> <span class="n">mutual_information</span><span class="p">(</span><span class="n">item_cooccurrence</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Unknown similarity type: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span><span class="p">))</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Unknown similarity type: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">similarity_type</span><span class="p">))</span>
 
         <span class="c1"># free up some space</span>
         <span class="k">del</span> <span class="n">item_cooccurrence</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Done training&quot;</span><span class="p">)</span></div>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Done training"</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="SARSingleNode.score">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.score">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Score all items for test users.</span>
+<span class="w">        </span><span class="sd">"""Score all items for test users.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            test (pandas.DataFrame): user to test</span>
@@ -684,28 +702,31 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            numpy.ndarray: Value of interest of all items for the users.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># get user / item indices from test set</span>
         <span class="n">user_ids</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
             <span class="nb">map</span><span class="p">(</span>
-                <span class="k">lambda</span> <span class="n">user</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">),</span>
+                <span class="k">lambda</span> <span class="n">user</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span>
                 <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span>
             <span class="p">)</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">user_ids</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;SAR cannot score users that are not in the training set&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"SAR cannot score users that are not in the training set"</span><span class="p">)</span>
 
         <span class="c1"># calculate raw scores with a matrix multiplication</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Calculating recommendation scores&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Calculating recommendation scores"</span><span class="p">)</span>
         <span class="n">test_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span><span class="p">)</span>
 
-        <span class="c1"># ensure we&#39;re working with a dense ndarray</span>
+        <span class="c1"># ensure we're working with a dense ndarray</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">):</span>
             <span class="n">test_scores</span> <span class="o">=</span> <span class="n">test_scores</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalize</span><span class="p">:</span>
             <span class="n">counts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">unity_user_affinity</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span><span class="p">)</span>
+            <span class="c1"># the co-occurrence similarity is sparse, and so are the counts</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">):</span>
+                <span class="n">counts</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
             <span class="n">user_min_scores</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">np</span><span class="o">.</span><span class="n">tile</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">test_scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
                 <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rating_min</span>
@@ -724,8 +745,11 @@ document.write(`
 
         <span class="c1"># remove items in the train set so recommended items are always novel</span>
         <span class="k">if</span> <span class="n">remove_seen</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Removing seen items&quot;</span><span class="p">)</span>
-            <span class="n">test_scores</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Removing seen items"</span><span class="p">)</span>
+            <span class="c1"># Every stored rating marks a seen item, also when it is zero or negative</span>
+            <span class="n">seen</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="p">:]</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">seen</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">*</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+            <span class="n">test_scores</span> <span class="o">+=</span> <span class="n">seen</span>
 
         <span class="k">return</span> <span class="n">test_scores</span></div>
 
@@ -733,7 +757,7 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.get_popularity_based_topk">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.get_popularity_based_topk">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_popularity_based_topk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get top K most frequently occurring items across all users.</span>
+<span class="w">        </span><span class="sd">"""Get top K most frequently occurring items across all users.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            top_k (int): number of top items to recommend.</span>
@@ -742,7 +766,7 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: top k most popular items.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="n">items</span><span class="p">:</span>
             <span class="n">frequencies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_frequencies</span>
             <span class="n">col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span>
@@ -750,7 +774,7 @@ document.write(`
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_frequencies</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_frequencies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="o">.</span><span class="n">getnnz</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
-                    <span class="s2">&quot;int64&quot;</span>
+                    <span class="s2">"int64"</span>
                 <span class="p">)</span>
             <span class="n">frequencies</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_frequencies</span>
             <span class="n">col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_user</span>
@@ -758,7 +782,7 @@ document.write(`
 
         <span class="n">test_scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">frequencies</span><span class="p">])</span>
 
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Getting top K&quot;</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Getting top K"</span><span class="p">)</span>
         <span class="n">top_components</span><span class="p">,</span> <span class="n">top_scores</span> <span class="o">=</span> <span class="n">get_top_k_scored_items</span><span class="p">(</span>
             <span class="n">scores</span><span class="o">=</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="n">sort_top_k</span>
         <span class="p">)</span>
@@ -774,7 +798,7 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.get_item_based_topk">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.get_item_based_topk">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_item_based_topk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get top K similar items to provided seed items based on similarity metric defined.</span>
+<span class="w">        </span><span class="sd">"""Get top K similar items to provided seed items based on similarity metric defined.</span>
 <span class="sd">        This method will take a set of items and use them to recommend the most similar items to that set</span>
 <span class="sd">        based on the similarity matrix fit during training.</span>
 <span class="sd">        This allows recommendations for cold-users (unseen during training), note - the model is not updated.</span>
@@ -792,13 +816,13 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: sorted top k recommendation items</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># convert item ids to indices</span>
         <span class="n">item_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
             <span class="nb">list</span><span class="p">(</span>
                 <span class="nb">map</span><span class="p">(</span>
-                    <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">),</span>
+                    <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span>
                     <span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="p">)</span>
@@ -829,6 +853,12 @@ document.write(`
         <span class="c1"># calculate raw scores with a matrix multiplication</span>
         <span class="n">test_scores</span> <span class="o">=</span> <span class="n">pseudo_affinity</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item_similarity</span><span class="p">)</span>
 
+        <span class="c1"># ensure we're working with a dense ndarray, that can contain -inf</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">):</span>
+            <span class="n">test_scores</span> <span class="o">=</span> <span class="n">test_scores</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">test_scores</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
+            <span class="n">test_scores</span> <span class="o">=</span> <span class="n">test_scores</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+
         <span class="c1"># remove items in the seed set so recommended items are novel</span>
         <span class="n">test_scores</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
 
@@ -853,7 +883,7 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.get_topk_most_similar_users">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.get_topk_most_similar_users">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_topk_most_similar_users</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">top_k</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Based on user affinity towards items, calculate the most similar users to the given user.</span>
+<span class="w">        </span><span class="sd">"""Based on user affinity towards items, calculate the most similar users to the given user.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            user (int): user to retrieve most similar users for</span>
@@ -862,9 +892,12 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: top k most similar users and their scores</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">user_idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="p">[</span><span class="n">user</span><span class="p">]</span>
         <span class="n">similarities</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="p">[</span><span class="n">user_idx</span><span class="p">]</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_affinity</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+        <span class="c1"># an array of integers cannot contain -inf</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">similarities</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
+            <span class="n">similarities</span> <span class="o">=</span> <span class="n">similarities</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
         <span class="n">similarities</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">user_idx</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
 
         <span class="n">top_items</span><span class="p">,</span> <span class="n">top_scores</span> <span class="o">=</span> <span class="n">get_top_k_scored_items</span><span class="p">(</span>
@@ -885,7 +918,7 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.recommend_k_items">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.recommend_k_items">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">recommend_k_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Recommend top K items for all users which are in the test set</span>
+<span class="w">        </span><span class="sd">"""Recommend top K items for all users which are in the test set</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            test (pandas.DataFrame): users to test</span>
@@ -895,7 +928,7 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: top k recommendation items for each user</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">test_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="n">remove_seen</span><span class="p">)</span>
 
@@ -920,30 +953,24 @@ document.write(`
 <div class="viewcode-block" id="SARSingleNode.predict">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.predict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Output SAR scores for only the users-items pairs which are in the test set</span>
+<span class="w">        </span><span class="sd">"""Output SAR scores for only the users-items pairs which are in the test set</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            test (pandas.DataFrame): DataFrame that contains users and items to test</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: DataFrame contains the prediction results</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">test_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
-        <span class="n">user_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
-            <span class="nb">list</span><span class="p">(</span>
-                <span class="nb">map</span><span class="p">(</span>
-                    <span class="k">lambda</span> <span class="n">user</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">),</span>
-                    <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-        <span class="p">)</span>
+        <span class="c1"># `score` returns one row per unique user, in order of appearance in `test`</span>
+        <span class="n">user_rows</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">])</span>
 
         <span class="c1"># create mapping of new items to zeros</span>
         <span class="n">item_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
             <span class="nb">list</span><span class="p">(</span>
                 <span class="nb">map</span><span class="p">(</span>
-                    <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">NaN</span><span class="p">),</span>
+                    <span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">item2index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span>
                     <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="p">)</span>
@@ -951,17 +978,19 @@ document.write(`
         <span class="n">nans</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">item_ids</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">nans</span><span class="p">):</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="s2">&quot;Items found in test not seen during training, new items will have score of 0&quot;</span>
+                <span class="s2">"Items found in test not seen during training, new items will have score of 0"</span>
             <span class="p">)</span>
-            <span class="n">test_scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">test_scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">test_scores</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">test_scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
+            <span class="p">)</span>
             <span class="n">item_ids</span><span class="p">[</span><span class="n">nans</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span>
-            <span class="n">item_ids</span> <span class="o">=</span> <span class="n">item_ids</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;int64&quot;</span><span class="p">)</span>
+            <span class="n">item_ids</span> <span class="o">=</span> <span class="n">item_ids</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"int64"</span><span class="p">)</span>
 
         <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
             <span class="p">{</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">:</span> <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">:</span> <span class="n">test</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">col_prediction</span><span class="p">:</span> <span class="n">test_scores</span><span class="p">[</span><span class="n">user_ids</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">],</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">col_prediction</span><span class="p">:</span> <span class="n">test_scores</span><span class="p">[</span><span class="n">user_rows</span><span class="p">,</span> <span class="n">item_ids</span><span class="p">],</span>
             <span class="p">}</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">df</span></div>

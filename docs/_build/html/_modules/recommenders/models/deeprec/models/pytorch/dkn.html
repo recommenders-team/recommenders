@@ -1,0 +1,1110 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>recommenders.models.deeprec.models.pytorch.dkn &#8212; Recommenders documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/recommenders/models/deeprec/models/pytorch/dkn';</script>
+    <link rel="canonical" href="https://recommenders-team.github.io/recommenders/_modules/recommenders/models/deeprec/models/pytorch/dkn.html" />
+    <link rel="icon" href="https://raw.githubusercontent.com/recommenders-team/artwork/main/icon/recommenders_color_icon.svg"/>
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="https://raw.githubusercontent.com/recommenders-team/artwork/main/color/recommenders_color.svg" class="logo__image only-light" alt="Recommenders documentation - Home"/>
+    <script>document.write(`<img src="https://raw.githubusercontent.com/recommenders-team/artwork/main/color/recommenders_color.svg" class="logo__image only-dark" alt="Recommenders documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Recommenders API Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../datasets.html">Dataset module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../evaluation.html">Evaluation module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../models.html">Recommender algorithms module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../tuning.html">Hyperparameter tuning module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../utils.html">Common utilities module</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/recommenders-team/recommenders" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/recommenders-team/recommenders/issues/new?title=Issue%20on%20page%20%2F_modules/recommenders/models/deeprec/models/pytorch/dkn.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for recommenders.models.deeprec.models.pytorch.dkn</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
+<span class="c1"># Licensed under the MIT License.</span>
+
+<span class="sd">"""DKN (Deep Knowledge-Aware Network) for news recommendation.</span>
+
+<span class="sd">The knowledge-aware CNN (KCNN) embeds a news title. Every word position stacks</span>
+<span class="sd">three channels: the word embedding, the embedding of the knowledge-graph entity</span>
+<span class="sd">the word links to, and the embedding of that entity's context. A bank of</span>
+<span class="sd">convolutions with max-over-time pooling turns them into one vector.</span>
+
+<span class="sd">DKN embeds the candidate article and every clicked article with the same KCNN,</span>
+<span class="sd">pools the clicked ones into a user vector with an attention network conditioned on</span>
+<span class="sd">the candidate, and scores the (user, candidate) pair with a fully-connected head.</span>
+
+<span class="sd">:Citation:</span>
+
+<span class="sd">    H. Wang, F. Zhang, X. Xie and M. Guo, "DKN: Deep Knowledge-Aware Network for</span>
+<span class="sd">    News Recommendation", in Proceedings of the 2018 World Wide Web Conference on</span>
+<span class="sd">    World Wide Web, 2018.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.deeprec.deeprec_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">cal_metric</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.deeprec.io.dkn_dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">DKNDataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.deeprec.models.pytorch.fcn_net</span><span class="w"> </span><span class="kn">import</span> <span class="n">FcnNet</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"KCNN"</span><span class="p">,</span> <span class="s2">"DKNBase"</span><span class="p">,</span> <span class="s2">"DKN"</span><span class="p">]</span>
+
+<span class="c1"># scipy.stats.truncnorm.std(-2, 2), as in TensorFlow's VarianceScaling.</span>
+<span class="n">TRUNCATED_NORMAL_STD</span> <span class="o">=</span> <span class="mf">0.87962566103423978</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">glorot_truncated_normal_</span><span class="p">(</span><span class="n">tensor</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">fan_avg</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Glorot normal init, truncated at two standard deviations.</span>
+
+<span class="sd">    The standard deviation is rescaled so that the truncated distribution keeps</span>
+<span class="sd">    the Glorot variance ``1 / fan_avg``.</span>
+<span class="sd">    """</span>
+    <span class="n">std</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">fan_avg</span><span class="p">)</span> <span class="o">/</span> <span class="n">TRUNCATED_NORMAL_STD</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">trunc_normal_</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="n">std</span><span class="p">,</span> <span class="n">a</span><span class="o">=-</span><span class="mi">2</span> <span class="o">*</span> <span class="n">std</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">std</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">init_weight_</span><span class="p">(</span><span class="n">tensor</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">init_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">init_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Initialize a weight or a bias of the attention, scorer or KCNN layers.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        init_method (str): ``uniform`` draws from ``[-init_value, init_value]``;</span>
+<span class="sd">            ``xavier_normal`` is :func:`glorot_truncated_normal_`, for which a</span>
+<span class="sd">            bias of size ``n`` counts ``n`` as both fans.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">init_method</span> <span class="o">==</span> <span class="s2">"uniform"</span><span class="p">:</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="o">-</span><span class="n">init_value</span><span class="p">,</span> <span class="n">init_value</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">init_method</span> <span class="o">==</span> <span class="s2">"xavier_normal"</span><span class="p">:</span>
+        <span class="n">fan_avg</span> <span class="o">=</span> <span class="n">tensor</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">tensor</span><span class="o">.</span><span class="n">dim</span><span class="p">()</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="nb">sum</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">glorot_truncated_normal_</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">fan_avg</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="s2">"init_method must be uniform or xavier_normal, but now is </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">init_method</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_knowledge_transform</span><span class="p">(</span><span class="n">knowledge_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``tanh`` layer mapping fixed entity or context embeddings to the word size."""</span>
+    <span class="n">transform</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">knowledge_dim</span><span class="p">,</span> <span class="n">dim</span><span class="p">)</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="n">transform</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="n">transform</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">transform</span>
+
+
+<div class="viewcode-block" id="KCNN">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">KCNN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Knowledge-aware CNN that embeds a news title."""</span>
+
+<div class="viewcode-block" id="KCNN.__init__">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">word_embeddings</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">entity_embeddings</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">context_embeddings</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">filter_sizes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+        <span class="n">num_filters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">init_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">init_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize parameters.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            word_embeddings (numpy.ndarray): Pre-trained ``[word_count, dim]`` word</span>
+<span class="sd">                embeddings, fine-tuned during training.</span>
+<span class="sd">            entity_embeddings (numpy.ndarray): Pre-trained</span>
+<span class="sd">                ``[entity_count, entity_dim]`` entity embeddings. They stay fixed</span>
+<span class="sd">                and a trainable ``tanh`` layer maps them to ``dim``. ``None``</span>
+<span class="sd">                leaves the entity channel out.</span>
+<span class="sd">            context_embeddings (numpy.ndarray): Entity context embeddings, looked</span>
+<span class="sd">                up by entity index and handled like ``entity_embeddings``. ``None``</span>
+<span class="sd">                leaves the context channel out.</span>
+<span class="sd">            filter_sizes (list[int]): Window size of each convolution.</span>
+<span class="sd">            num_filters (int): Filters per window size.</span>
+<span class="sd">            init_method (str): Convolution bias init, see :func:`init_weight_`.</span>
+<span class="sd">            init_value (float): Range of the ``uniform`` init.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">context_embeddings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">entity_embeddings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"context_embeddings requires entity_embeddings: contexts are "</span>
+                <span class="s2">"looked up by entity index."</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_entity</span> <span class="o">=</span> <span class="n">entity_embeddings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_context</span> <span class="o">=</span> <span class="n">context_embeddings</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">word_embeddings</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_entity</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
+                <span class="s2">"entity_embedding"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">entity_embeddings</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">entity_transform</span> <span class="o">=</span> <span class="n">_knowledge_transform</span><span class="p">(</span>
+                <span class="n">entity_embeddings</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_context</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
+                <span class="s2">"context_embedding"</span><span class="p">,</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">context_embeddings</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">context_transform</span> <span class="o">=</span> <span class="n">_knowledge_transform</span><span class="p">(</span>
+                <span class="n">context_embeddings</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span>
+            <span class="p">)</span>
+
+        <span class="n">channels</span> <span class="o">=</span> <span class="n">dim</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_entity</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_context</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">convs</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ModuleList</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">filter_sizes</span><span class="p">:</span>
+            <span class="n">conv</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv1d</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">num_filters</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+            <span class="c1"># The filter is a [size, channels] window over a one-channel</span>
+            <span class="c1"># [doc_size, channels] image, so the channels count towards both fans.</span>
+            <span class="n">glorot_truncated_normal_</span><span class="p">(</span>
+                <span class="n">conv</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="n">channels</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">num_filters</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+            <span class="p">)</span>
+            <span class="n">init_weight_</span><span class="p">(</span><span class="n">conv</span><span class="o">.</span><span class="n">bias</span><span class="p">,</span> <span class="n">init_method</span><span class="p">,</span> <span class="n">init_value</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">convs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">conv</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_dim</span> <span class="o">=</span> <span class="n">num_filters</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">filter_sizes</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="KCNN.embedding_tables">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.embedding_tables">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">embedding_tables</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The word table, then the transformed entity and context tables."""</span>
+        <span class="n">tables</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_entity</span><span class="p">:</span>
+            <span class="n">tables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">entity_transform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">entity_embedding</span><span class="p">)))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_context</span><span class="p">:</span>
+            <span class="n">tables</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">context_transform</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">context_embedding</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">tables</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_knowledge</span><span class="p">(</span>
+        <span class="n">entities</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">transform</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Project the smaller of the batch's entity positions and the full table."""</span>
+        <span class="k">if</span> <span class="n">entities</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">transform</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span> <span class="n">table</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">entities</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">transform</span><span class="p">(</span><span class="n">table</span><span class="p">)))</span>
+
+<div class="viewcode-block" id="KCNN.forward">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">words</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">entities</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""words, entities ``[N, doc_size]`` -&gt; title embeddings ``[N, output_dim]``."""</span>
+        <span class="n">channels</span> <span class="o">=</span> <span class="p">[</span><span class="n">F</span><span class="o">.</span><span class="n">embedding</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_entity</span><span class="p">:</span>
+            <span class="n">channels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_embed_knowledge</span><span class="p">(</span>
+                    <span class="n">entities</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entity_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">entity_transform</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_context</span><span class="p">:</span>
+            <span class="n">channels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_embed_knowledge</span><span class="p">(</span>
+                    <span class="n">entities</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">context_transform</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">conv</span><span class="p">(</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">amax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">conv</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">convs</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="DKNBase">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DKNBase</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""KCNN plus the training lifecycle shared by DKN and DKNItem2Item.</span>
+
+<span class="sd">    A subclass sets ``iterator`` and appends its own weights to ``layer_params``,</span>
+<span class="sd">    and implements ``forward``, ``run_eval``, ``_data_loss(batch)`` and</span>
+<span class="sd">    ``_embed_news(words, entities)``.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="DKNBase.__init__">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">word_embedding_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">entity_embedding_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">context_embedding_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">filter_sizes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">num_filters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">init_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">init_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the KCNN; see :class:`DKN` for the arguments."""</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span> <span class="o">=</span> <span class="n">KCNN</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">word_embedding_file</span><span class="p">),</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">entity_embedding_file</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">entity_embedding_file</span><span class="p">),</span>
+            <span class="kc">None</span> <span class="k">if</span> <span class="n">context_embedding_file</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">context_embedding_file</span><span class="p">),</span>
+            <span class="n">filter_sizes</span> <span class="k">if</span> <span class="n">filter_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+            <span class="n">num_filters</span><span class="p">,</span>
+            <span class="n">init_method</span><span class="p">,</span>
+            <span class="n">init_value</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="c1"># The weights and biases the layer regularization applies to.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer_params</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="o">.</span><span class="n">convs</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">device</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Device the model's parameters live on."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="o">.</span><span class="n">word_embedding</span><span class="o">.</span><span class="n">device</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_to_tensors</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np_batch</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Move a batch of loader arrays onto the model's device, dtypes intact."""</span>
+        <span class="n">device</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">device</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="n">key</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">np_batch</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">}</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_regular_loss</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">embed_l2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">embed_l1</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">layer_l2</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">layer_l1</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="n">reg</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((),</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">embed_l2</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">embed_l1</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="o">.</span><span class="n">embedding_tables</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">embed_l2</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">reg</span> <span class="o">=</span> <span class="n">reg</span> <span class="o">+</span> <span class="n">embed_l2</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">table</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">embed_l1</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">reg</span> <span class="o">=</span> <span class="n">reg</span> <span class="o">+</span> <span class="n">embed_l1</span> <span class="o">*</span> <span class="n">table</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer_params</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">layer_l2</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">reg</span> <span class="o">=</span> <span class="n">reg</span> <span class="o">+</span> <span class="n">layer_l2</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">param</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">layer_l1</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">reg</span> <span class="o">=</span> <span class="n">reg</span> <span class="o">+</span> <span class="n">layer_l1</span> <span class="o">*</span> <span class="n">param</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">reg</span>
+
+<div class="viewcode-block" id="DKNBase.fit">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.fit">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">train_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">valid_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">test_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">learning_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0005</span><span class="p">,</span>
+        <span class="n">embed_l2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+        <span class="n">embed_l1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">layer_l2</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+        <span class="n">layer_l1</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">max_grad_norm</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">pairwise_metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">show_step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">,</span>
+        <span class="n">model_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">save_epoch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Train on ``train_file``, evaluating on ``valid_file`` after every epoch.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            train_file (str): Training data set.</span>
+<span class="sd">            valid_file (str): Validation set, evaluated every epoch.</span>
+<span class="sd">            test_file (str): Optional test set, also evaluated every epoch.</span>
+<span class="sd">            epochs (int): Number of training epochs.</span>
+<span class="sd">            batch_size (int): Instances per mini-batch.</span>
+<span class="sd">            learning_rate (float): Adam learning rate.</span>
+<span class="sd">            embed_l2, embed_l1 (float): Regularization on the word table and on the</span>
+<span class="sd">                transformed entity and context tables.</span>
+<span class="sd">            layer_l2, layer_l1 (float): Regularization on the weights and biases of</span>
+<span class="sd">                the convolutions and of the layers after them; the batch-norm and</span>
+<span class="sd">                entity/context transform parameters are left out.</span>
+<span class="sd">            max_grad_norm (float): Per-parameter gradient-norm clipping value.</span>
+<span class="sd">                ``None`` disables clipping.</span>
+<span class="sd">            metrics, pairwise_metrics (list[str]): Passed to :meth:`run_eval`.</span>
+<span class="sd">            show_step (int): Print the training loss every ``show_step`` steps.</span>
+<span class="sd">            model_dir (str): Directory for the ``epoch_&lt;n&gt;`` checkpoints. ``None``</span>
+<span class="sd">                saves no checkpoint.</span>
+<span class="sd">            save_epoch (int): Save a checkpoint every ``save_epoch`` epochs.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: An instance of self.</span>
+<span class="sd">        """</span>
+        <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
+        <span class="n">uses_batch_norm</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="nb">isinstance</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">)</span> <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">modules</span><span class="p">()</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+            <span class="n">epoch_loss</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="n">step</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">for</span> <span class="n">np_batch</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">load_data_from_file</span><span class="p">(</span>
+                <span class="n">train_file</span><span class="p">,</span> <span class="n">batch_size</span>
+            <span class="p">):</span>
+                <span class="c1"># Batch norm cannot take training statistics over a single row, so</span>
+                <span class="c1"># the one-row batch a file of k * batch_size + 1 lines ends with is</span>
+                <span class="c1"># skipped. TF padded it by repeating rows instead.</span>
+                <span class="k">if</span> <span class="n">uses_batch_norm</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">np_batch</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">])</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">step</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_tensors</span><span class="p">(</span><span class="n">np_batch</span><span class="p">)</span>
+                <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">data_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_loss</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+                <span class="n">step_loss</span> <span class="o">=</span> <span class="n">data_loss</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_regular_loss</span><span class="p">(</span>
+                    <span class="n">embed_l2</span><span class="p">,</span> <span class="n">embed_l1</span><span class="p">,</span> <span class="n">layer_l2</span><span class="p">,</span> <span class="n">layer_l1</span>
+                <span class="p">)</span>
+                <span class="n">step_loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">max_grad_norm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">():</span>
+                        <span class="k">if</span> <span class="n">param</span><span class="o">.</span><span class="n">grad</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">param</span><span class="p">,</span> <span class="n">max_grad_norm</span><span class="p">)</span>
+                <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+                <span class="n">epoch_loss</span> <span class="o">+=</span> <span class="n">step_loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="n">show_step</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="nb">print</span><span class="p">(</span>
+                        <span class="s2">"step </span><span class="si">{0:d}</span><span class="s2"> , total_loss: </span><span class="si">{1:.4f}</span><span class="s2">, data_loss: </span><span class="si">{2:.4f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                            <span class="n">step</span><span class="p">,</span> <span class="n">step_loss</span><span class="o">.</span><span class="n">item</span><span class="p">(),</span> <span class="n">data_loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+                        <span class="p">)</span>
+                    <span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">model_dir</span> <span class="ow">and</span> <span class="n">epoch</span> <span class="o">%</span> <span class="n">save_epoch</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_dir</span><span class="p">,</span> <span class="s2">"epoch_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">epoch</span><span class="p">))</span>
+                <span class="p">)</span>
+
+            <span class="n">eval_info</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_metrics</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">run_eval</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">metrics</span><span class="p">,</span> <span class="n">pairwise_metrics</span><span class="p">)</span>
+            <span class="p">)</span>
+            <span class="n">message</span> <span class="o">=</span> <span class="s2">"at epoch </span><span class="si">{0:d}</span><span class="se">\n</span><span class="s2">train info: loss:</span><span class="si">{1}</span><span class="se">\n</span><span class="s2">eval info: </span><span class="si">{2}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">epoch</span><span class="p">,</span> <span class="n">epoch_loss</span> <span class="o">/</span> <span class="n">step</span><span class="p">,</span> <span class="n">eval_info</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">test_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">message</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">test info: "</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_format_metrics</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">run_eval</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">metrics</span><span class="p">,</span> <span class="n">pairwise_metrics</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_format_metrics</span><span class="p">(</span><span class="n">res</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="s2">"</span><span class="si">{0}</span><span class="s2">:</span><span class="si">{1}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
+        <span class="p">)</span>
+
+<div class="viewcode-block" id="DKNBase.run_get_embedding">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.run_get_embedding">[docs]</a>
+    <span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_get_embedding</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">infile_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">outfile_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Write the embedding of every article in ``infile_name``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            infile_name (str): One ``&lt;news_id&gt; &lt;w1,w2,...&gt; &lt;e1,e2,...&gt;`` line per</span>
+<span class="sd">                article, the format of the news feature file.</span>
+<span class="sd">            outfile_name (str): Output file, one ``&lt;news_id&gt; &lt;v1,v2,...&gt;`` line per</span>
+<span class="sd">                article.</span>
+<span class="sd">            batch_size (int): Articles per mini-batch.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: An instance of self.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile_name</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wt</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">np_batch</span><span class="p">,</span> <span class="n">news_ids</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">load_infer_data_from_file</span><span class="p">(</span>
+                <span class="n">infile_name</span><span class="p">,</span> <span class="n">batch_size</span>
+            <span class="p">):</span>
+                <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_tensors</span><span class="p">(</span><span class="n">np_batch</span><span class="p">)</span>
+                <span class="n">embedding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed_news</span><span class="p">(</span><span class="n">batch</span><span class="p">[</span><span class="s2">"words"</span><span class="p">],</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"entities"</span><span class="p">])</span>
+                <span class="k">for</span> <span class="n">news_id</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">news_ids</span><span class="p">,</span> <span class="n">embedding</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()):</span>
+                    <span class="n">wt</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">news_id</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">row</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+<div class="viewcode-block" id="DKNBase.load_model">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.load_model">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_model</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Restore parameters from a ``state_dict`` checkpoint.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            model_path (str): Path to the checkpoint file.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: An instance of self.</span>
+<span class="sd">        """</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_fcn_net</span><span class="p">(</span>
+    <span class="n">input_dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">layer_sizes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+    <span class="n">activation</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">,</span>
+    <span class="n">enable_BN</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span>
+    <span class="n">init_method</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">init_value</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FcnNet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""FcnNet whose weights and biases both follow ``init_method``."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">init</span><span class="p">(</span><span class="n">tensor</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">init_weight_</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">init_method</span><span class="p">,</span> <span class="n">init_value</span><span class="p">)</span>
+
+    <span class="n">net</span> <span class="o">=</span> <span class="n">FcnNet</span><span class="p">(</span>
+        <span class="n">input_dim</span><span class="p">,</span> <span class="n">layer_sizes</span><span class="p">,</span> <span class="n">activation</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">layer_sizes</span><span class="p">),</span> <span class="n">enable_BN</span><span class="p">,</span> <span class="n">init</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">linear</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">net</span><span class="o">.</span><span class="n">linears</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">out</span><span class="p">):</span>
+        <span class="n">init</span><span class="p">(</span><span class="n">linear</span><span class="o">.</span><span class="n">bias</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">net</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_group_by_key</span><span class="p">(</span><span class="n">labels</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">preds</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">keys</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">,</span> <span class="nb">list</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Split labels and predictions into one list per key, in first-seen order."""</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">pred</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">preds</span><span class="p">,</span> <span class="n">keys</span><span class="p">):</span>
+        <span class="n">group_labels</span><span class="p">,</span> <span class="n">group_preds</span> <span class="o">=</span> <span class="n">groups</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="p">([],</span> <span class="p">[]))</span>
+        <span class="n">group_labels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
+        <span class="n">group_preds</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pred</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="p">[</span><span class="n">group_labels</span> <span class="k">for</span> <span class="n">group_labels</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span>
+        <span class="p">[</span><span class="n">group_preds</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">group_preds</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span>
+    <span class="p">)</span>
+
+
+<div class="viewcode-block" id="DKN">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DKN</span><span class="p">(</span><span class="n">DKNBase</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""DKN model.</span>
+
+<span class="sd">    :Citation:</span>
+
+<span class="sd">        H. Wang, F. Zhang, X. Xie and M. Guo, "DKN: Deep Knowledge-Aware Network for</span>
+<span class="sd">        News Recommendation", in Proceedings of the 2018 World Wide Web Conference on</span>
+<span class="sd">        World Wide Web, 2018.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="DKN.__init__">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">news_feature_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">user_history_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">word_embedding_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">entity_embedding_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">context_embedding_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">history_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="n">filter_sizes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">num_filters</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">attention_layer_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">layer_sizes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">enable_BN</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">init_method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"uniform"</span><span class="p">,</span>
+        <span class="n">init_value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the DKN model.</span>
+
+<span class="sd">        Architecture arguments live on the constructor; training-time knobs (epochs,</span>
+<span class="sd">        learning rate, batch size, regularization, ...) belong on :meth:`fit`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            news_feature_file (str): One ``&lt;news_id&gt; &lt;w1,w2,...&gt; &lt;e1,e2,...&gt;`` line</span>
+<span class="sd">                per article.</span>
+<span class="sd">            user_history_file (str): One ``&lt;user_id&gt; &lt;n1,n2,...&gt;`` line per user.</span>
+<span class="sd">            word_embedding_file (str): ``.npy`` file of pre-trained</span>
+<span class="sd">                ``[word_count, dim]`` word embeddings.</span>
+<span class="sd">            entity_embedding_file (str): ``.npy`` file of pre-trained</span>
+<span class="sd">                ``[entity_count, entity_dim]`` entity embeddings. ``None`` leaves</span>
+<span class="sd">                entities out.</span>
+<span class="sd">            context_embedding_file (str): ``.npy`` file of entity context</span>
+<span class="sd">                embeddings. ``None`` leaves contexts out; requires</span>
+<span class="sd">                ``entity_embedding_file``.</span>
+<span class="sd">            history_size (int): Clicked articles kept per user.</span>
+<span class="sd">            filter_sizes (list[int]): KCNN window sizes. Defaults to ``[1, 2, 3]``.</span>
+<span class="sd">            num_filters (int): KCNN filters per window size.</span>
+<span class="sd">            attention_layer_size (int): Hidden size of the attention network.</span>
+<span class="sd">            layer_sizes (list[int]): Hidden layer sizes of the scorer. Defaults to</span>
+<span class="sd">                ``[300]``.</span>
+<span class="sd">            enable_BN (bool): Whether to use batch normalization in the attention</span>
+<span class="sd">                network and the scorer.</span>
+<span class="sd">            init_method (str): ``uniform`` or ``xavier_normal``, the init of the</span>
+<span class="sd">                attention and scorer weights and biases and of the convolution</span>
+<span class="sd">                biases. The convolution weights always use a Glorot normal init.</span>
+<span class="sd">            init_value (float): Range of the ``uniform`` init.</span>
+<span class="sd">            seed (int): Random seed.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">word_embedding_file</span><span class="p">,</span>
+            <span class="n">entity_embedding_file</span><span class="p">,</span>
+            <span class="n">context_embedding_file</span><span class="p">,</span>
+            <span class="n">filter_sizes</span><span class="p">,</span>
+            <span class="n">num_filters</span><span class="p">,</span>
+            <span class="n">init_method</span><span class="p">,</span>
+            <span class="n">init_value</span><span class="p">,</span>
+            <span class="n">seed</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">iterator</span> <span class="o">=</span> <span class="n">DKNDataset</span><span class="p">(</span><span class="n">news_feature_file</span><span class="p">,</span> <span class="n">user_history_file</span><span class="p">,</span> <span class="n">history_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
+            <span class="s2">"news_words"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">words</span><span class="p">),</span> <span class="n">persistent</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
+            <span class="s2">"news_entities"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">entities</span><span class="p">),</span> <span class="n">persistent</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
+
+        <span class="n">news_dim</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="o">.</span><span class="n">output_dim</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">_fcn_net</span><span class="p">(</span>
+            <span class="mi">2</span> <span class="o">*</span> <span class="n">news_dim</span><span class="p">,</span>
+            <span class="p">[</span><span class="n">attention_layer_size</span><span class="p">],</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+            <span class="n">enable_BN</span><span class="p">,</span>
+            <span class="n">init_method</span><span class="p">,</span>
+            <span class="n">init_value</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">scorer</span> <span class="o">=</span> <span class="n">_fcn_net</span><span class="p">(</span>
+            <span class="mi">2</span> <span class="o">*</span> <span class="n">news_dim</span><span class="p">,</span>
+            <span class="n">layer_sizes</span> <span class="k">if</span> <span class="n">layer_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="mi">300</span><span class="p">],</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">(),</span>
+            <span class="n">enable_BN</span><span class="p">,</span>
+            <span class="n">init_method</span><span class="p">,</span>
+            <span class="n">init_value</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer_params</span> <span class="o">+=</span> <span class="p">[</span>
+            <span class="n">param</span>
+            <span class="k">for</span> <span class="n">net</span> <span class="ow">in</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attention</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scorer</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">module</span> <span class="ow">in</span> <span class="p">(</span><span class="o">*</span><span class="n">net</span><span class="o">.</span><span class="n">linears</span><span class="p">,</span> <span class="n">net</span><span class="o">.</span><span class="n">out</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">module</span><span class="o">.</span><span class="n">parameters</span><span class="p">()</span>
+        <span class="p">]</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="DKN.forward">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">news_table</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Click logit ``[B, 1]`` of every (user, candidate article) pair.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            news_table (torch.Tensor): The output of :meth:`_embed_all_news`, which</span>
+<span class="sd">                evaluation computes once instead of embedding every batch.</span>
+<span class="sd">        """</span>
+        <span class="n">batch_size</span><span class="p">,</span> <span class="n">history_size</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"clicked_rows"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">batch</span><span class="p">[</span><span class="s2">"candidate_rows"</span><span class="p">],</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"clicked_rows"</span><span class="p">]</span><span class="o">.</span><span class="n">flatten</span><span class="p">()])</span>
+        <span class="k">if</span> <span class="n">news_table</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">news</span> <span class="o">=</span> <span class="n">news_table</span><span class="p">[</span><span class="n">rows</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># A user's history repeats in every row of an impression, so one KCNN</span>
+            <span class="c1"># pass over the distinct articles replaces one per history slot.</span>
+            <span class="n">unique_rows</span><span class="p">,</span> <span class="n">inverse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">unique_news</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">news_words</span><span class="p">[</span><span class="n">unique_rows</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">news_entities</span><span class="p">[</span><span class="n">unique_rows</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">news</span> <span class="o">=</span> <span class="n">unique_news</span><span class="p">[</span><span class="n">inverse</span><span class="p">]</span>
+        <span class="n">candidate</span> <span class="o">=</span> <span class="n">news</span><span class="p">[:</span><span class="n">batch_size</span><span class="p">]</span>
+        <span class="n">clicked</span> <span class="o">=</span> <span class="n">news</span><span class="p">[</span><span class="n">batch_size</span><span class="p">:]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">history_size</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_attend</span><span class="p">(</span><span class="n">clicked</span><span class="p">,</span> <span class="n">candidate</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">scorer</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">user</span><span class="p">,</span> <span class="n">candidate</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_all_news</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""KCNN embedding of every article, the padding row included."""</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span>
+            <span class="p">[</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">news_words</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">],</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">news_entities</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">],</span>
+                <span class="p">)</span>
+                <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">news_words</span><span class="p">),</span> <span class="n">batch_size</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_attend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clicked</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">candidate</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Pool clicked ``[B, H, D]`` into a user vector ``[B, D]``.</span>
+
+<span class="sd">        Every history slot takes part in the softmax, the padded ones included.</span>
+<span class="sd">        """</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">clicked</span><span class="p">,</span> <span class="n">candidate</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">expand_as</span><span class="p">(</span><span class="n">clicked</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attention</span><span class="p">(</span><span class="n">pairs</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">*</span><span class="n">clicked</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">clicked</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_data_loss</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Log loss, with an epsilon that keeps ``log`` finite at 0 and 1."""</span>
+        <span class="n">pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">batch</span><span class="p">))</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">batch</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">epsilon</span> <span class="o">=</span> <span class="mf">1e-7</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span>
+            <span class="o">-</span><span class="n">labels</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">pred</span> <span class="o">+</span> <span class="n">epsilon</span><span class="p">)</span>
+            <span class="o">-</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">labels</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">pred</span> <span class="o">+</span> <span class="n">epsilon</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_embed_news</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">words</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">entities</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">kcnn</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="n">entities</span><span class="p">)</span>
+
+<div class="viewcode-block" id="DKN.run_eval">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.run_eval">[docs]</a>
+    <span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_eval</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">pairwise_metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Evaluate ``filename`` and return the metric dictionary.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            filename (str): A file name that will be evaluated.</span>
+<span class="sd">            batch_size (int): Instances per mini-batch.</span>
+<span class="sd">            metrics (list[str]): Metrics over all the instances. Defaults to</span>
+<span class="sd">                ``["auc"]``.</span>
+<span class="sd">            pairwise_metrics (list[str]): Metrics averaged over the impressions.</span>
+<span class="sd">                Defaults to ``["group_auc", "mean_mrr", "ndcg@5;10"]``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict: A dictionary that contains evaluation metrics.</span>
+<span class="sd">        """</span>
+        <span class="n">metrics</span> <span class="o">=</span> <span class="n">metrics</span> <span class="k">if</span> <span class="n">metrics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="s2">"auc"</span><span class="p">]</span>
+        <span class="n">pairwise_metrics</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">pairwise_metrics</span>
+            <span class="k">if</span> <span class="n">pairwise_metrics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+            <span class="k">else</span> <span class="p">[</span><span class="s2">"group_auc"</span><span class="p">,</span> <span class="s2">"mean_mrr"</span><span class="p">,</span> <span class="s2">"ndcg@5;10"</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="n">news_table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed_all_news</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="n">preds</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">impression_ids</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">np_batch</span><span class="p">,</span> <span class="n">batch_ids</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">load_data_from_file</span><span class="p">(</span>
+            <span class="n">filename</span><span class="p">,</span> <span class="n">batch_size</span>
+        <span class="p">):</span>
+            <span class="n">pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_to_tensors</span><span class="p">(</span><span class="n">np_batch</span><span class="p">),</span> <span class="n">news_table</span><span class="p">))</span>
+            <span class="n">preds</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">labels</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">np_batch</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span>
+            <span class="n">impression_ids</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">batch_ids</span><span class="p">)</span>
+
+        <span class="n">res</span> <span class="o">=</span> <span class="n">cal_metric</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">preds</span><span class="p">,</span> <span class="n">metrics</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">pairwise_metrics</span><span class="p">:</span>
+            <span class="n">group_labels</span><span class="p">,</span> <span class="n">group_preds</span> <span class="o">=</span> <span class="n">_group_by_key</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">preds</span><span class="p">,</span> <span class="n">impression_ids</span><span class="p">)</span>
+            <span class="n">res</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">cal_metric</span><span class="p">(</span><span class="n">group_labels</span><span class="p">,</span> <span class="n">group_preds</span><span class="p">,</span> <span class="n">pairwise_metrics</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">res</span></div>
+
+
+<div class="viewcode-block" id="DKN.predict">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.predict">[docs]</a>
+    <span class="nd">@torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">infile_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">outfile_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Write the click probability of every instance, one per line.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            infile_name (str): Input file name, format is same as train/val/test file.</span>
+<span class="sd">            outfile_name (str): Output file name, each line is the predict score.</span>
+<span class="sd">            batch_size (int): Instances per mini-batch.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            object: An instance of self.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="n">news_table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_embed_all_news</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">outfile_name</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wt</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">np_batch</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iterator</span><span class="o">.</span><span class="n">load_data_from_file</span><span class="p">(</span>
+                <span class="n">infile_name</span><span class="p">,</span> <span class="n">batch_size</span>
+            <span class="p">):</span>
+                <span class="n">batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_to_tensors</span><span class="p">(</span><span class="n">np_batch</span><span class="p">)</span>
+                <span class="n">pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">news_table</span><span class="p">))</span>
+                <span class="n">wt</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">pred</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))))</span>
+                <span class="n">wt</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Recommenders contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2018-2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

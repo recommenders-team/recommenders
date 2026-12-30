@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -335,6 +335,7 @@ document.write(`
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">mean_squared_error</span><span class="p">,</span>
     <span class="n">mean_absolute_error</span><span class="p">,</span>
@@ -366,14 +367,14 @@ document.write(`
 <div class="viewcode-block" id="ColumnMismatchError">
 <a class="viewcode-back" href="../../../evaluation.html#recommenders.evaluation.python_evaluation.ColumnMismatchError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ColumnMismatchError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when there is a mismatch in columns.</span>
+<span class="w">    </span><span class="sd">"""Exception raised when there is a mismatch in columns.</span>
 
 <span class="sd">    This exception is raised when an operation involving columns</span>
 <span class="sd">    encounters a mismatch or inconsistency.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        message (str): Explanation of the error.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">pass</span></div>
 
@@ -382,21 +383,21 @@ document.write(`
 <div class="viewcode-block" id="ColumnTypeMismatchError">
 <a class="viewcode-back" href="../../../evaluation.html#recommenders.evaluation.python_evaluation.ColumnTypeMismatchError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ColumnTypeMismatchError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised when there is a mismatch in column types.</span>
+<span class="w">    </span><span class="sd">"""Exception raised when there is a mismatch in column types.</span>
 
 <span class="sd">    This exception is raised when an operation involving column types</span>
 <span class="sd">    encounters a mismatch or inconsistency.</span>
 
 <span class="sd">    Attributes:</span>
 <span class="sd">        message (str): Explanation of the error.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">pass</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_column_dtypes</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks columns of DataFrame inputs</span>
+<span class="w">    </span><span class="sd">"""Checks columns of DataFrame inputs</span>
 
 <span class="sd">    This includes the checks on:</span>
 
@@ -408,7 +409,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        function: Wrapper function for checking dtypes.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_column_dtypes_wrapper</span><span class="p">(</span>
@@ -420,7 +421,7 @@ document.write(`
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check columns of DataFrame inputs</span>
+<span class="w">        </span><span class="sd">"""Check columns of DataFrame inputs</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            rating_true (pandas.DataFrame): True data</span>
@@ -429,22 +430,22 @@ document.write(`
 <span class="sd">            col_item (str): column name for item</span>
 <span class="sd">            col_rating (str): column name for rating</span>
 <span class="sd">            col_prediction (str): column name for prediction</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># Some ranking metrics don&#39;t have the rating column, so we don&#39;t need to check.</span>
+<span class="sd">        """</span>
+        <span class="c1"># Some ranking metrics don't have the rating column, so we don't need to check.</span>
         <span class="n">expected_true_columns</span> <span class="o">=</span> <span class="p">{</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">}</span>
-        <span class="k">if</span> <span class="s2">&quot;col_rating&quot;</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
-            <span class="n">expected_true_columns</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">&quot;col_rating&quot;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="s2">"col_rating"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">expected_true_columns</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">kwargs</span><span class="p">[</span><span class="s2">"col_rating"</span><span class="p">])</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">rating_true</span><span class="p">,</span> <span class="n">expected_true_columns</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">ColumnMismatchError</span><span class="p">(</span><span class="s2">&quot;Missing columns in true rating DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ColumnMismatchError</span><span class="p">(</span><span class="s2">"Missing columns in true rating DataFrame"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">rating_pred</span><span class="p">,</span> <span class="p">{</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_prediction</span><span class="p">}):</span>
-            <span class="k">raise</span> <span class="n">ColumnMismatchError</span><span class="p">(</span><span class="s2">&quot;Missing columns in predicted rating DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">ColumnMismatchError</span><span class="p">(</span><span class="s2">"Missing columns in predicted rating DataFrame"</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_same_base_dtype</span><span class="p">(</span>
             <span class="n">rating_true</span><span class="p">,</span> <span class="n">rating_pred</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
         <span class="p">):</span>
             <span class="k">raise</span> <span class="n">ColumnTypeMismatchError</span><span class="p">(</span>
-                <span class="s2">&quot;Columns in provided DataFrames are not the same datatype&quot;</span>
+                <span class="s2">"Columns in provided DataFrames are not the same datatype"</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">func</span><span class="p">(</span>
@@ -472,7 +473,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Join truth and prediction data frames on userID and itemID and return the true</span>
+<span class="w">    </span><span class="sd">"""Join truth and prediction data frames on userID and itemID and return the true</span>
 <span class="sd">    and predicted rated with the correct index.</span>
 
 <span class="sd">    Args:</span>
@@ -487,10 +488,10 @@ document.write(`
 <span class="sd">        numpy.ndarray: Array with the true ratings</span>
 <span class="sd">        numpy.ndarray: Array with the predicted ratings</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># pd.merge will apply suffixes to columns which have the same name across both dataframes</span>
-    <span class="n">suffixes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;_true&quot;</span><span class="p">,</span> <span class="s2">&quot;_pred&quot;</span><span class="p">]</span>
+    <span class="n">suffixes</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"_true"</span><span class="p">,</span> <span class="s2">"_pred"</span><span class="p">]</span>
     <span class="n">rating_true_pred</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="p">,</span> <span class="n">rating_pred</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">],</span> <span class="n">suffixes</span><span class="o">=</span><span class="n">suffixes</span>
     <span class="p">)</span>
@@ -512,7 +513,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate Root Mean Squared Error</span>
+<span class="w">    </span><span class="sd">"""Calculate Root Mean Squared Error</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True data. There should be no duplicate (userID, itemID) pairs</span>
@@ -524,7 +525,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: Root mean squared error</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -548,7 +549,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate Mean Absolute Error.</span>
+<span class="w">    </span><span class="sd">"""Calculate Mean Absolute Error.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True data. There should be no duplicate (userID, itemID) pairs</span>
@@ -560,7 +561,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: Mean Absolute Error.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -584,7 +585,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate R squared</span>
+<span class="w">    </span><span class="sd">"""Calculate R squared</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True data. There should be no duplicate (userID, itemID) pairs</span>
@@ -596,7 +597,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: R squared (min=0, max=1).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -620,7 +621,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate explained variance.</span>
+<span class="w">    </span><span class="sd">"""Calculate explained variance.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True data. There should be no duplicate (userID, itemID) pairs</span>
@@ -632,7 +633,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: Explained variance (min=0, max=1).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -656,7 +657,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the Area-Under-Curve metric for implicit feedback typed</span>
+<span class="w">    </span><span class="sd">"""Calculate the Area-Under-Curve metric for implicit feedback typed</span>
 <span class="sd">    recommender, where rating is binary and prediction is float number ranging</span>
 <span class="sd">    from 0 to 1.</span>
 
@@ -678,7 +679,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: auc_score (min=0, max=1)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -702,7 +703,7 @@ document.write(`
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the logloss metric for implicit feedback typed</span>
+<span class="w">    </span><span class="sd">"""Calculate the logloss metric for implicit feedback typed</span>
 <span class="sd">    recommender, where rating is binary and prediction is float number ranging</span>
 <span class="sd">    from 0 to 1.</span>
 
@@ -718,7 +719,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: log_loss_score (min=-inf, max=inf)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="n">merge_rating_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
@@ -747,7 +748,7 @@ document.write(`
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter truth and prediction data frames on common users</span>
+<span class="w">    </span><span class="sd">"""Filter truth and prediction data frames on common users</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True DataFrame</span>
@@ -755,15 +756,17 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user (optional)</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame, pandas.DataFrame, int: DataFrame of recommendation hits, sorted by `col_user` and `rank`</span>
 <span class="sd">        DataFrame of hit counts vs actual relevant items per user number of unique user ids</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Make sure the prediction and true data frames have the same set of users</span>
     <span class="n">common_users</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rating_true</span><span class="p">[</span><span class="n">col_user</span><span class="p">])</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">rating_pred</span><span class="p">[</span><span class="n">col_user</span><span class="p">]))</span>
@@ -775,14 +778,21 @@ document.write(`
     <span class="c1"># Use first to generate unique ranking values for each item. This is to align with the implementation in</span>
     <span class="c1"># Spark evaluation metrics, where index of each recommended items (the indices are unique to items) is used</span>
     <span class="c1"># to calculate penalized precision of the ordered items.</span>
-    <span class="k">if</span> <span class="n">relevancy_method</span> <span class="o">==</span> <span class="s2">&quot;top_k&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">relevancy_method</span> <span class="o">==</span> <span class="s2">"top_k"</span><span class="p">:</span>
         <span class="n">top_k</span> <span class="o">=</span> <span class="n">k</span>
-    <span class="k">elif</span> <span class="n">relevancy_method</span> <span class="o">==</span> <span class="s2">&quot;by_threshold&quot;</span><span class="p">:</span>
-        <span class="n">top_k</span> <span class="o">=</span> <span class="n">threshold</span>
+    <span class="k">elif</span> <span class="n">relevancy_method</span> <span class="o">==</span> <span class="s2">"by_threshold"</span><span class="p">:</span>
+        <span class="c1"># `threshold` is a score cutoff: only predictions with col_prediction &gt;= threshold</span>
+        <span class="c1"># are eligible. The standard `k` cutoff still applies on top, so the resulting</span>
+        <span class="c1"># recommendation list always has at most k items per user. This keeps metrics</span>
+        <span class="c1"># like precision@k well-defined and bounded by 1.</span>
+        <span class="n">rating_pred_common</span> <span class="o">=</span> <span class="n">rating_pred_common</span><span class="p">[</span>
+            <span class="n">rating_pred_common</span><span class="p">[</span><span class="n">col_prediction</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">threshold</span>
+        <span class="p">]</span>
+        <span class="n">top_k</span> <span class="o">=</span> <span class="n">k</span>
     <span class="k">elif</span> <span class="n">relevancy_method</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">top_k</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">&quot;Invalid relevancy_method&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="s2">"Invalid relevancy_method"</span><span class="p">)</span>
     <span class="n">df_hit</span> <span class="o">=</span> <span class="n">get_top_k_items</span><span class="p">(</span>
         <span class="n">dataframe</span><span class="o">=</span><span class="n">rating_pred_common</span><span class="p">,</span>
         <span class="n">col_user</span><span class="o">=</span><span class="n">col_user</span><span class="p">,</span>
@@ -790,14 +800,14 @@ document.write(`
         <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">df_hit</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_hit</span><span class="p">,</span> <span class="n">rating_true_common</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">])[</span>
-        <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="s2">&quot;rank&quot;</span><span class="p">]</span>
+        <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">]</span>
     <span class="p">]</span>
 
     <span class="c1"># count the number of hits vs actual relevant items per user</span>
     <span class="n">df_hit_count</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">df_hit</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">hit</span><span class="o">=</span><span class="s2">&quot;count&quot;</span><span class="p">),</span>
+        <span class="n">df_hit</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">hit</span><span class="o">=</span><span class="s2">"count"</span><span class="p">),</span>
         <span class="n">rating_true_common</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
-            <span class="n">actual</span><span class="o">=</span><span class="s2">&quot;count&quot;</span><span class="p">,</span>
+            <span class="n">actual</span><span class="o">=</span><span class="s2">"count"</span><span class="p">,</span>
         <span class="p">),</span>
         <span class="n">on</span><span class="o">=</span><span class="n">col_user</span><span class="p">,</span>
     <span class="p">)</span>
@@ -814,12 +824,12 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Precision at K.</span>
+<span class="w">    </span><span class="sd">"""Precision at K.</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        We use the same formula to calculate precision@k as that in Spark.</span>
@@ -834,14 +844,16 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: precision at k (min=0, max=1)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_hit</span><span class="p">,</span> <span class="n">df_hit_count</span><span class="p">,</span> <span class="n">n_users</span> <span class="o">=</span> <span class="n">merge_ranking_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -856,7 +868,7 @@ document.write(`
     <span class="k">if</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
 
-    <span class="k">return</span> <span class="p">(</span><span class="n">df_hit_count</span><span class="p">[</span><span class="s2">&quot;hit&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
+    <span class="k">return</span> <span class="p">(</span><span class="n">df_hit_count</span><span class="p">[</span><span class="s2">"hit"</span><span class="p">]</span> <span class="o">/</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
 
 
 
@@ -868,12 +880,12 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Recall at K.</span>
+<span class="w">    </span><span class="sd">"""Recall at K.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True DataFrame</span>
@@ -881,15 +893,17 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: recall at k (min=0, max=1). The maximum value is 1 even when fewer than</span>
 <span class="sd">        k items exist for a user in rating_true.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_hit</span><span class="p">,</span> <span class="n">df_hit_count</span><span class="p">,</span> <span class="n">n_users</span> <span class="o">=</span> <span class="n">merge_ranking_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -904,7 +918,7 @@ document.write(`
     <span class="k">if</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
 
-    <span class="k">return</span> <span class="p">(</span><span class="n">df_hit_count</span><span class="p">[</span><span class="s2">&quot;hit&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_hit_count</span><span class="p">[</span><span class="s2">&quot;actual&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
+    <span class="k">return</span> <span class="p">(</span><span class="n">df_hit_count</span><span class="p">[</span><span class="s2">"hit"</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_hit_count</span><span class="p">[</span><span class="s2">"actual"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
 
 
 
@@ -916,12 +930,12 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;R-precision at K.</span>
+<span class="w">    </span><span class="sd">"""R-precision at K.</span>
 
 <span class="sd">    R-precision can be defined as the precision@R for each user, where R is the</span>
 <span class="sd">    numer of relevant items for the query. Its also equivalent to the recall at</span>
@@ -938,15 +952,17 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: recall at k (min=0, max=1). The maximum value is 1 even when fewer than</span>
 <span class="sd">        k items exist for a user in rating_true.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_hit</span><span class="p">,</span> <span class="n">df_hit_count</span><span class="p">,</span> <span class="n">n_users</span> <span class="o">=</span> <span class="n">merge_ranking_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -961,10 +977,16 @@ document.write(`
     <span class="k">if</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
 
-    <span class="n">df_merged</span> <span class="o">=</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_hit_count</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="s1">&#39;actual&#39;</span><span class="p">]])</span>
-    <span class="n">df_merged</span> <span class="o">=</span> <span class="n">df_merged</span><span class="p">[</span><span class="n">df_merged</span><span class="p">[</span><span class="s1">&#39;rank&#39;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df_merged</span><span class="p">[</span><span class="s1">&#39;actual&#39;</span><span class="p">]]</span>
+    <span class="n">df_merged</span> <span class="o">=</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_hit_count</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="s1">'actual'</span><span class="p">]])</span>
+    <span class="n">df_merged</span> <span class="o">=</span> <span class="n">df_merged</span><span class="p">[</span><span class="n">df_merged</span><span class="p">[</span><span class="s1">'rank'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df_merged</span><span class="p">[</span><span class="s1">'actual'</span><span class="p">]]</span>
 
-    <span class="k">return</span> <span class="p">(</span><span class="n">df_merged</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">df_hit_count</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">col_user</span><span class="p">)[</span><span class="s1">&#39;actual&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span></div>
+    <span class="c1"># Users without a hit within their first R items get a score of 0, and users</span>
+    <span class="c1"># missing from df_hit_count (no hit at all) are counted through n_users</span>
+    <span class="n">r_precision</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">df_merged</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
+        <span class="o">/</span> <span class="n">df_hit_count</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">col_user</span><span class="p">)[</span><span class="s1">'actual'</span><span class="p">]</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">r_precision</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
 
 
 
@@ -977,14 +999,14 @@ document.write(`
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
-    <span class="n">score_type</span><span class="o">=</span><span class="s2">&quot;binary&quot;</span><span class="p">,</span>
-    <span class="n">discfun_type</span><span class="o">=</span><span class="s2">&quot;loge&quot;</span><span class="p">,</span>
+    <span class="n">score_type</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span>
+    <span class="n">discfun_type</span><span class="o">=</span><span class="s2">"loge"</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Normalized Discounted Cumulative Gain (nDCG).</span>
+<span class="w">    </span><span class="sd">"""Normalized Discounted Cumulative Gain (nDCG).</span>
 
 <span class="sd">    Info: https://en.wikipedia.org/wiki/Discounted_cumulative_gain</span>
 
@@ -995,18 +1017,20 @@ document.write(`
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_rating (str): column name for rating</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
-<span class="sd">        score_type (str): type of relevance scores [&#39;binary&#39;, &#39;raw&#39;, &#39;exp&#39;]. With the default option &#39;binary&#39;, the</span>
-<span class="sd">            relevance score is reduced to either 1 (hit) or 0 (miss). Option &#39;raw&#39; uses the raw relevance score.</span>
-<span class="sd">            Option &#39;exp&#39; uses (2 ** RAW_RELEVANCE - 1) as the relevance score</span>
-<span class="sd">        discfun_type (str): type of discount function [&#39;loge&#39;, &#39;log2&#39;] used to calculate DCG.</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
+<span class="sd">        score_type (str): type of relevance scores ['binary', 'raw', 'exp']. With the default option 'binary', the</span>
+<span class="sd">            relevance score is reduced to either 1 (hit) or 0 (miss). Option 'raw' uses the raw relevance score.</span>
+<span class="sd">            Option 'exp' uses (2 ** RAW_RELEVANCE - 1) as the relevance score</span>
+<span class="sd">        discfun_type (str): type of discount function ['loge', 'log2'] used to calculate DCG.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        float: nDCG at k (min=0, max=1).</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">        float: nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.</span>
+<span class="sd">    """</span>
     <span class="n">df_hit</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">merge_ranking_true_pred</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -1021,51 +1045,57 @@ document.write(`
     <span class="k">if</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
 
+    <span class="c1"># Only users present in both rating_true and rating_pred are evaluated, which is</span>
+    <span class="c1"># consistent with the other ranking metrics (see merge_ranking_true_pred).</span>
+    <span class="n">rating_true_common</span> <span class="o">=</span> <span class="n">rating_true</span><span class="p">[</span><span class="n">rating_true</span><span class="p">[</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">rating_pred</span><span class="p">[</span><span class="n">col_user</span><span class="p">])]</span>
     <span class="n">df_dcg</span> <span class="o">=</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">rating_pred</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">rating_true</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">,</span> <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;_left&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">rating_true_common</span><span class="p">,</span>
+        <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">],</span>
+        <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span>
+        <span class="n">suffixes</span><span class="o">=</span><span class="p">(</span><span class="s2">"_left"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
     <span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">&quot;binary&quot;</span><span class="p">:</span>
-        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;rel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="k">elif</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">&quot;raw&quot;</span><span class="p">:</span>
-        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;rel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="p">[</span><span class="n">col_rating</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">&quot;exp&quot;</span><span class="p">:</span>
-        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;rel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">**</span> <span class="n">df_dcg</span><span class="p">[</span><span class="n">col_rating</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">"binary"</span><span class="p">:</span>
+        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"rel"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">"raw"</span><span class="p">:</span>
+        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"rel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="p">[</span><span class="n">col_rating</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">score_type</span> <span class="o">==</span> <span class="s2">"exp"</span><span class="p">:</span>
+        <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"rel"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">**</span> <span class="n">df_dcg</span><span class="p">[</span><span class="n">col_rating</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;score_type must be one of &#39;binary&#39;, &#39;raw&#39;, &#39;exp&#39;&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"score_type must be one of 'binary', 'raw', 'exp'"</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">discfun_type</span> <span class="o">==</span> <span class="s2">&quot;loge&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">discfun_type</span> <span class="o">==</span> <span class="s2">"loge"</span><span class="p">:</span>
         <span class="n">discfun</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span>
-    <span class="k">elif</span> <span class="n">discfun_type</span> <span class="o">==</span> <span class="s2">&quot;log2&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">discfun_type</span> <span class="o">==</span> <span class="s2">"log2"</span><span class="p">:</span>
         <span class="n">discfun</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;discfun_type must be one of &#39;loge&#39;, &#39;log2&#39;&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"discfun_type must be one of 'loge', 'log2'"</span><span class="p">)</span>
 
     <span class="c1"># Calculate the actual discounted gain for each record</span>
-    <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;dcg&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;rel&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">discfun</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">df_dcg</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">])</span>
+    <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"dcg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"rel"</span><span class="p">]</span> <span class="o">/</span> <span class="n">discfun</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">df_dcg</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">])</span>
 
     <span class="c1"># Calculate the ideal discounted gain for each record</span>
     <span class="n">df_idcg</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_rating</span><span class="p">],</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">df_idcg</span><span class="p">[</span><span class="s2">&quot;irank&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_idcg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span>
+    <span class="n">df_idcg</span><span class="p">[</span><span class="s2">"irank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_idcg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span>
         <span class="n">col_rating</span>
-    <span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">df_idcg</span><span class="p">[</span><span class="s2">&quot;idcg&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_idcg</span><span class="p">[</span><span class="s2">&quot;rel&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">discfun</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">df_idcg</span><span class="p">[</span><span class="s2">&quot;irank&quot;</span><span class="p">])</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">"first"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">df_idcg</span><span class="p">[</span><span class="s2">"idcg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_idcg</span><span class="p">[</span><span class="s2">"rel"</span><span class="p">]</span> <span class="o">/</span> <span class="n">discfun</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">df_idcg</span><span class="p">[</span><span class="s2">"irank"</span><span class="p">])</span>
 
     <span class="c1"># Calculate the actual DCG for each user</span>
-    <span class="n">df_user</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;dcg&quot;</span><span class="p">:</span> <span class="s2">&quot;sum&quot;</span><span class="p">})</span>
+    <span class="n">df_user</span> <span class="o">=</span> <span class="n">df_dcg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"dcg"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">})</span>
 
     <span class="c1"># Calculate the ideal DCG for each user</span>
     <span class="n">df_user</span> <span class="o">=</span> <span class="n">df_user</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
         <span class="n">df_idcg</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
         <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">as_index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;idcg&quot;</span><span class="p">:</span> <span class="s2">&quot;sum&quot;</span><span class="p">}),</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"idcg"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">}),</span>
         <span class="n">on</span><span class="o">=</span><span class="n">col_user</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="c1"># DCG over IDCG is the normalized DCG</span>
-    <span class="n">df_user</span><span class="p">[</span><span class="s2">&quot;ndcg&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_user</span><span class="p">[</span><span class="s2">&quot;dcg&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_user</span><span class="p">[</span><span class="s2">&quot;idcg&quot;</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">df_user</span><span class="p">[</span><span class="s2">&quot;ndcg&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span></div>
+    <span class="c1"># Count users with zero ideal gain in the mean with a score of zero.</span>
+    <span class="n">ideal_gain</span> <span class="o">=</span> <span class="n">df_user</span><span class="p">[</span><span class="s2">"idcg"</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">df_user</span><span class="p">[</span><span class="s2">"dcg"</span><span class="p">]</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">ideal_gain</span><span class="p">)</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">ideal_gain</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span></div>
 
 
 
@@ -1076,7 +1106,7 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
 <span class="p">):</span>
@@ -1096,10 +1126,10 @@ document.write(`
 
     <span class="c1"># calculate reciprocal rank of items for each user and sum them up</span>
     <span class="n">df_hit_sorted</span> <span class="o">=</span> <span class="n">df_hit</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-    <span class="n">df_hit_sorted</span><span class="p">[</span><span class="s2">&quot;rr&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">df_hit_sorted</span><span class="p">[</span><span class="s2">"rr"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">df_hit_sorted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">cumcount</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="p">)</span> <span class="o">/</span> <span class="n">df_hit_sorted</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">]</span>
-    <span class="n">df_hit_sorted</span> <span class="o">=</span> <span class="n">df_hit_sorted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;rr&quot;</span><span class="p">:</span> <span class="s2">&quot;sum&quot;</span><span class="p">})</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="p">)</span> <span class="o">/</span> <span class="n">df_hit_sorted</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span>
+    <span class="n">df_hit_sorted</span> <span class="o">=</span> <span class="n">df_hit_sorted</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"rr"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">})</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_hit_sorted</span><span class="p">,</span> <span class="n">df_hit_count</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">col_user</span><span class="p">),</span> <span class="n">n_users</span>
 
@@ -1112,22 +1142,24 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mean Average Precision for top k prediction items</span>
+<span class="w">    </span><span class="sd">"""Mean Average Precision</span>
 
 <span class="sd">    The implementation of MAP is referenced from Spark MLlib evaluation metrics.</span>
-<span class="sd">    https://spark.apache.org/docs/2.3.0/mllib-evaluation-metrics.html#ranking-systems</span>
+<span class="sd">    https://spark.apache.org/docs/latest/mllib-evaluation-metrics.html#ranking-systems</span>
 
 <span class="sd">    A good reference can be found at:</span>
 <span class="sd">    http://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-6-per.pdf</span>
 
 <span class="sd">    Note:</span>
 <span class="sd">        The MAP is meant to calculate Avg. Precision for the relevant items, so it is normalized by the number of</span>
-<span class="sd">        relevant items in the ground truth data, instead of k.</span>
+<span class="sd">        relevant items in the ground truth data, instead of k. If you want to report MAP@k (the value normalized by</span>
+<span class="sd">        ``min(k, n_relevant)``, i.e. the variant that pairs naturally with Precision@k / Recall@k / NDCG@k), use</span>
+<span class="sd">        :func:`map_at_k` instead.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True DataFrame</span>
@@ -1135,14 +1167,16 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: MAP (min=0, max=1)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_merge</span><span class="p">,</span> <span class="n">n_users</span> <span class="o">=</span> <span class="n">_get_reciprocal_rank</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -1157,7 +1191,7 @@ document.write(`
     <span class="k">if</span> <span class="n">df_merge</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">return</span> <span class="mf">0.0</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">df_merge</span><span class="p">[</span><span class="s2">&quot;rr&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_merge</span><span class="p">[</span><span class="s2">&quot;actual&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
+        <span class="k">return</span> <span class="p">(</span><span class="n">df_merge</span><span class="p">[</span><span class="s2">"rr"</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_merge</span><span class="p">[</span><span class="s2">"actual"</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
 
 
 
@@ -1169,15 +1203,21 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_prediction</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
-    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">&quot;top_k&quot;</span><span class="p">,</span>
+    <span class="n">relevancy_method</span><span class="o">=</span><span class="s2">"top_k"</span><span class="p">,</span>
     <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span><span class="p">,</span>
     <span class="n">threshold</span><span class="o">=</span><span class="n">DEFAULT_THRESHOLD</span><span class="p">,</span>
     <span class="o">**</span><span class="n">_</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Mean Average Precision at k</span>
+<span class="w">    </span><span class="sd">"""Mean Average Precision at k</span>
 
 <span class="sd">    The implementation of MAP@k is referenced from Spark MLlib evaluation metrics.</span>
 <span class="sd">    https://github.com/apache/spark/blob/b938ff9f520fd4e4997938284ffa0aba9ea271fc/mllib/src/main/scala/org/apache/spark/mllib/evaluation/RankingMetrics.scala#L99</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        Unlike :func:`map`, the per-user precision sum is normalized by ``min(k, n_relevant)`` rather than</span>
+<span class="sd">        ``n_relevant``, so the result is always in ``[0, 1]`` and is the variant typically reported alongside</span>
+<span class="sd">        Precision@k / Recall@k / NDCG@k. ``map_at_k(...) &gt;= map(...)`` for the same inputs, with equality when</span>
+<span class="sd">        every user has at most ``k`` relevant items in the ground truth.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        rating_true (pandas.DataFrame): True DataFrame</span>
@@ -1185,14 +1225,16 @@ document.write(`
 <span class="sd">        col_user (str): column name for user</span>
 <span class="sd">        col_item (str): column name for item</span>
 <span class="sd">        col_prediction (str): column name for prediction</span>
-<span class="sd">        relevancy_method (str): method for determining relevancy [&#39;top_k&#39;, &#39;by_threshold&#39;, None]. None means that the</span>
+<span class="sd">        relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the</span>
 <span class="sd">            top k items are directly provided, so there is no need to compute the relevancy operation.</span>
 <span class="sd">        k (int): number of top k items per user</span>
-<span class="sd">        threshold (float): threshold of top items per user (optional)</span>
+<span class="sd">        threshold (float): minimum prediction score for an item to be considered relevant</span>
+<span class="sd">            when ``relevancy_method="by_threshold"``. Items with ``col_prediction &lt; threshold``</span>
+<span class="sd">            are dropped before the top-k cutoff is applied (optional).</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: MAP@k (min=0, max=1)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_merge</span><span class="p">,</span> <span class="n">n_users</span> <span class="o">=</span> <span class="n">_get_reciprocal_rank</span><span class="p">(</span>
         <span class="n">rating_true</span><span class="o">=</span><span class="n">rating_true</span><span class="p">,</span>
         <span class="n">rating_pred</span><span class="o">=</span><span class="n">rating_pred</span><span class="p">,</span>
@@ -1208,7 +1250,7 @@ document.write(`
         <span class="k">return</span> <span class="mf">0.0</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="n">df_merge</span><span class="p">[</span><span class="s2">&quot;rr&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_merge</span><span class="p">[</span><span class="s2">&quot;actual&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+            <span class="n">df_merge</span><span class="p">[</span><span class="s2">"rr"</span><span class="p">]</span> <span class="o">/</span> <span class="n">df_merge</span><span class="p">[</span><span class="s2">"actual"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
         <span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">n_users</span></div>
 
 
@@ -1218,7 +1260,7 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">get_top_k_items</span><span class="p">(</span>
     <span class="n">dataframe</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span> <span class="n">col_rating</span><span class="o">=</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">DEFAULT_K</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the input customer-item-rating tuple in the format of Pandas</span>
+<span class="w">    </span><span class="sd">"""Get the input customer-item-rating tuple in the format of Pandas</span>
 <span class="sd">    DataFrame, output a Pandas DataFrame in the dense format of top k items</span>
 <span class="sd">    for each user.</span>
 
@@ -1236,7 +1278,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: DataFrame of top k items for each user, sorted by `col_user` and `rank`</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Sort dataframe by col_user and (top k) col_rating</span>
     <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">top_k_items</span> <span class="o">=</span> <span class="n">dataframe</span>
@@ -1248,14 +1290,14 @@ document.write(`
             <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="c1"># Add ranks</span>
-    <span class="n">top_k_items</span><span class="p">[</span><span class="s2">&quot;rank&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">top_k_items</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cumcount</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">top_k_items</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">top_k_items</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">cumcount</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">top_k_items</span></div>
 
 
 
-<span class="sd">&quot;&quot;&quot;Function name and function mapper.</span>
+<span class="sd">"""Function name and function mapper.</span>
 <span class="sd">Useful when we have to serialize evaluation metric names</span>
-<span class="sd">and call the functions based on deserialized names&quot;&quot;&quot;</span>
+<span class="sd">and call the functions based on deserialized names"""</span>
 <span class="n">metrics</span> <span class="o">=</span> <span class="p">{</span>
     <span class="n">rmse</span><span class="o">.</span><span class="vm">__name__</span><span class="p">:</span> <span class="n">rmse</span><span class="p">,</span>
     <span class="n">mae</span><span class="o">.</span><span class="vm">__name__</span><span class="p">:</span> <span class="n">mae</span><span class="p">,</span>
@@ -1272,7 +1314,7 @@ document.write(`
 
 <span class="c1"># diversity metrics</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_column_dtypes_diversity_serendipity</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks columns of DataFrame inputs</span>
+<span class="w">    </span><span class="sd">"""Checks columns of DataFrame inputs</span>
 
 <span class="sd">    This includes the checks on:</span>
 
@@ -1287,7 +1329,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        function: Wrapper function for checking dtypes.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_column_dtypes_diversity_serendipity_wrapper</span><span class="p">(</span>
@@ -1303,14 +1345,14 @@ document.write(`
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check columns of DataFrame inputs</span>
+<span class="w">        </span><span class="sd">"""Check columns of DataFrame inputs</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">            reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">            reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">            item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">            item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">                It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">            item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">                Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -1320,14 +1362,14 @@ document.write(`
 <span class="sd">            col_sim (str): This column indicates the column name for item similarity.</span>
 <span class="sd">            col_relevance (str): This column indicates whether the recommended item is actually</span>
 <span class="sd">                relevant to the user or not.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing columns in train_df DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing columns in train_df DataFrame"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">reco_df</span><span class="p">,</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing columns in reco_df DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing columns in reco_df DataFrame"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_same_base_dtype</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Columns in provided DataFrames are not the same datatype&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Columns in provided DataFrames are not the same datatype"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">col_relevance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">col_relevance</span> <span class="o">=</span> <span class="n">DEFAULT_RELEVANCE_COL</span>
             <span class="c1"># relevance term, default is 1 (relevant) for all</span>
@@ -1338,24 +1380,24 @@ document.write(`
             <span class="n">reco_df</span> <span class="o">=</span> <span class="n">reco_df</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_relevance</span><span class="p">]]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
                 <span class="p">{</span><span class="n">col_relevance</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">float16</span><span class="p">}</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">&quot;item_feature_vector&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">"item_feature_vector"</span><span class="p">:</span>
             <span class="n">required_columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_item</span><span class="p">,</span> <span class="n">col_item_features</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">item_feature_df</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">item_feature_df</span><span class="p">,</span> <span class="n">required_columns</span><span class="p">):</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing columns in item_feature_df DataFrame&quot;</span><span class="p">)</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing columns in item_feature_df DataFrame"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                    <span class="s2">&quot;item_feature_df not specified! item_feature_df must be provided &quot;</span>
-                    <span class="s2">&quot;if choosing to use item_feature_vector to calculate item similarity. &quot;</span>
-                    <span class="s2">&quot;item_feature_df should have columns: &quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">required_columns</span><span class="p">)</span>
+                    <span class="s2">"item_feature_df not specified! item_feature_df must be provided "</span>
+                    <span class="s2">"if choosing to use item_feature_vector to calculate item similarity. "</span>
+                    <span class="s2">"item_feature_df should have columns: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">required_columns</span><span class="p">)</span>
                 <span class="p">)</span>
         <span class="c1"># check if reco_df contains any user_item pairs that are already shown in train_df</span>
         <span class="n">count_intersection</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-            <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
+            <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
         <span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">count_intersection</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                <span class="s2">&quot;reco_df should not contain any user_item pairs that are already shown in train_df&quot;</span>
+                <span class="s2">"reco_df should not contain any user_item pairs that are already shown in train_df"</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">func</span><span class="p">(</span>
@@ -1375,7 +1417,7 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_column_dtypes_novelty_coverage</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Checks columns of DataFrame inputs</span>
+<span class="w">    </span><span class="sd">"""Checks columns of DataFrame inputs</span>
 
 <span class="sd">    This includes the checks on:</span>
 
@@ -1388,7 +1430,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        function: Wrapper function for checking dtypes.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_column_dtypes_novelty_coverage_wrapper</span><span class="p">(</span>
@@ -1399,32 +1441,32 @@ document.write(`
         <span class="o">*</span><span class="n">args</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Check columns of DataFrame inputs</span>
+<span class="w">        </span><span class="sd">"""Check columns of DataFrame inputs</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
 <span class="sd">                Interaction here follows the *item choice model* from Castells et al.</span>
-<span class="sd">            reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">            reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
 <span class="sd">            col_user (str): User id column name.</span>
 <span class="sd">            col_item (str): Item id column name.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing columns in train_df DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing columns in train_df DataFrame"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_columns</span><span class="p">(</span><span class="n">reco_df</span><span class="p">,</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Missing columns in reco_df DataFrame&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Missing columns in reco_df DataFrame"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">has_same_base_dtype</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Columns in provided DataFrames are not the same datatype&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Columns in provided DataFrames are not the same datatype"</span><span class="p">)</span>
 
         <span class="n">count_intersection</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-            <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
+            <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
         <span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">count_intersection</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-                <span class="s2">&quot;reco_df should not contain any user_item pairs that are already shown in train_df&quot;</span>
+                <span class="s2">"reco_df should not contain any user_item pairs that are already shown in train_df"</span>
             <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">func</span><span class="p">(</span>
@@ -1445,17 +1487,17 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get pairwise combinations of items per user (ignoring duplicate pairs [1,2] == [2,1])&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Get pairwise combinations of items per user (ignoring duplicate pairs [1,2] == [2,1])"""</span>
     <span class="n">df_user_i1</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]]</span>
-    <span class="n">df_user_i1</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;i1&quot;</span><span class="p">]</span>
+    <span class="n">df_user_i1</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"i1"</span><span class="p">]</span>
 
     <span class="n">df_user_i2</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]]</span>
-    <span class="n">df_user_i2</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">]</span>
+    <span class="n">df_user_i2</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">]</span>
 
-    <span class="n">df_user_i1_i2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_user_i1</span><span class="p">,</span> <span class="n">df_user_i2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;inner&quot;</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">])</span>
+    <span class="n">df_user_i1_i2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_user_i1</span><span class="p">,</span> <span class="n">df_user_i2</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"inner"</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">])</span>
 
-    <span class="n">df_pairwise_items</span> <span class="o">=</span> <span class="n">df_user_i1_i2</span><span class="p">[(</span><span class="n">df_user_i1_i2</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df_user_i1_i2</span><span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">])][</span>
-        <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">]</span>
+    <span class="n">df_pairwise_items</span> <span class="o">=</span> <span class="n">df_user_i1_i2</span><span class="p">[(</span><span class="n">df_user_i1_i2</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df_user_i1_i2</span><span class="p">[</span><span class="s2">"i2"</span><span class="p">])][</span>
+        <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">df_pairwise_items</span>
 
@@ -1470,19 +1512,19 @@ document.write(`
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
 <span class="p">):</span>
-    <span class="k">if</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">&quot;item_cooccurrence_count&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">"item_cooccurrence_count"</span><span class="p">:</span>
         <span class="c1"># calculate item-item similarity based on item co-occurrence count</span>
         <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">_get_cooccurrence_similarity</span><span class="p">(</span>
             <span class="n">train_df</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_sim</span>
         <span class="p">)</span>
-    <span class="k">elif</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">&quot;item_feature_vector&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="n">item_sim_measure</span> <span class="o">==</span> <span class="s2">"item_feature_vector"</span><span class="p">:</span>
         <span class="c1"># calculdf_cosine_similarity = ate item-item similarity based on item feature vectors</span>
         <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">_get_item_feature_similarity</span><span class="p">(</span>
-            <span class="n">item_feature_df</span><span class="p">,</span> <span class="n">col_item_features</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span>
+            <span class="n">item_feature_df</span><span class="p">,</span> <span class="n">col_item_features</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_sim</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">Exception</span><span class="p">(</span>
-            <span class="s2">&quot;item_sim_measure not recognized! The available options include &#39;item_cooccurrence_count&#39; and &#39;item_feature_vector&#39;.&quot;</span>
+            <span class="s2">"item_sim_measure not recognized! The available options include 'item_cooccurrence_count' and 'item_feature_vector'."</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">df_cosine_similarity</span>
 
@@ -1494,7 +1536,7 @@ document.write(`
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cosine similarity metric from</span>
+<span class="w">    </span><span class="sd">"""Cosine similarity metric from</span>
 
 <span class="sd">    :Citation:</span>
 
@@ -1502,43 +1544,29 @@ document.write(`
 <span class="sd">        introducing serendipity into music recommendation, WSDM 2012</span>
 
 <span class="sd">    The item indexes in the result are such that i1 &lt;= i2.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pairs</span> <span class="o">=</span> <span class="n">_get_pairwise_items</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">)</span>
-    <span class="n">pairs_count</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">pairs</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-    <span class="n">item_count</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">train_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-    <span class="n">item_count</span><span class="p">[</span><span class="s2">&quot;item_sqrt_count&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">item_count</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">**</span> <span class="mf">0.5</span>
-    <span class="n">item_co_occur</span> <span class="o">=</span> <span class="n">pairs_count</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">item_count</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="s2">&quot;item_sqrt_count&quot;</span><span class="p">]],</span>
-        <span class="n">left_on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">],</span>
-        <span class="n">right_on</span><span class="o">=</span><span class="p">[</span><span class="n">col_item</span><span class="p">],</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_item</span><span class="p">])</span>
+<span class="sd">    """</span>
+    <span class="c1"># Missing users match each other, as in a pandas merge. Missing items are ignored.</span>
+    <span class="n">user_codes</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="n">col_user</span><span class="p">],</span> <span class="n">use_na_sentinel</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">item_codes</span><span class="p">,</span> <span class="n">items</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="n">col_item</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">known</span> <span class="o">=</span> <span class="n">item_codes</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+    <span class="n">user_codes</span><span class="p">,</span> <span class="n">item_codes</span> <span class="o">=</span> <span class="n">user_codes</span><span class="p">[</span><span class="n">known</span><span class="p">],</span> <span class="n">item_codes</span><span class="p">[</span><span class="n">known</span><span class="p">]</span>
 
-    <span class="n">item_co_occur</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">,</span> <span class="s2">&quot;i1_sqrt_count&quot;</span><span class="p">]</span>
+    <span class="n">user_item</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">item_codes</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span> <span class="p">(</span><span class="n">user_codes</span><span class="p">,</span> <span class="n">item_codes</span><span class="p">)),</span>
+        <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">train_df</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">)),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">cooccurrence</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">user_item</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">user_item</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csr"</span><span class="p">)</span>
+    <span class="n">cooccurrence</span><span class="o">.</span><span class="n">sort_indices</span><span class="p">()</span>
+    <span class="n">cooccurrence</span> <span class="o">=</span> <span class="n">cooccurrence</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
 
-    <span class="n">item_co_occur</span> <span class="o">=</span> <span class="n">item_co_occur</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">item_count</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="s2">&quot;item_sqrt_count&quot;</span><span class="p">]],</span>
-        <span class="n">left_on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">],</span>
-        <span class="n">right_on</span><span class="o">=</span><span class="p">[</span><span class="n">col_item</span><span class="p">],</span>
-    <span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">col_item</span><span class="p">])</span>
-    <span class="n">item_co_occur</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;i1&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;i2&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;count&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;i1_sqrt_count&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;i2_sqrt_count&quot;</span><span class="p">,</span>
-    <span class="p">]</span>
-
-    <span class="n">item_co_occur</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">item_co_occur</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span>
-        <span class="n">item_co_occur</span><span class="p">[</span><span class="s2">&quot;i1_sqrt_count&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">item_co_occur</span><span class="p">[</span><span class="s2">&quot;i2_sqrt_count&quot;</span><span class="p">]</span>
-    <span class="p">)</span>
-    <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">item_co_occur</span><span class="p">[[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">,</span> <span class="n">col_sim</span><span class="p">]]</span>
-        <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">i1</span><span class="p">,</span> <span class="n">i2</span> <span class="o">=</span> <span class="n">cooccurrence</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">cooccurrence</span><span class="o">.</span><span class="n">col</span>
+    <span class="n">item_sqrt_count</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">item_codes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.5</span>
+    <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"i1"</span><span class="p">:</span> <span class="n">items</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">i1</span><span class="p">),</span>
+            <span class="s2">"i2"</span><span class="p">:</span> <span class="n">items</span><span class="o">.</span><span class="n">take</span><span class="p">(</span><span class="n">i2</span><span class="p">),</span>
+            <span class="n">col_sim</span><span class="p">:</span> <span class="n">cooccurrence</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="p">(</span><span class="n">item_sqrt_count</span><span class="p">[</span><span class="n">i1</span><span class="p">]</span> <span class="o">*</span> <span class="n">item_sqrt_count</span><span class="p">[</span><span class="n">i2</span><span class="p">]),</span>
+        <span class="p">}</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">df_cosine_similarity</span>
@@ -1552,28 +1580,34 @@ document.write(`
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Cosine similarity metric based on item feature vectors</span>
+<span class="w">    </span><span class="sd">"""Cosine similarity metric based on item feature vectors</span>
 
 <span class="sd">    The item indexes in the result are such that i1 &lt;= i2.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df1</span> <span class="o">=</span> <span class="n">item_feature_df</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="n">col_item_features</span><span class="p">]]</span>
-    <span class="n">df1</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;f1&quot;</span><span class="p">]</span>
-    <span class="n">df1</span><span class="p">[</span><span class="s2">&quot;key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">df1</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">]</span>
+    <span class="n">df1</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">df2</span> <span class="o">=</span> <span class="n">item_feature_df</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="n">col_item_features</span><span class="p">]]</span>
-    <span class="n">df2</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">,</span> <span class="s2">&quot;f2&quot;</span><span class="p">]</span>
-    <span class="n">df2</span><span class="p">[</span><span class="s2">&quot;key&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">df2</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"i2"</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">]</span>
+    <span class="n">df2</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
 
-    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;outer&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;key&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">df_item_feature_pair</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df</span><span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">])]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df1</span><span class="p">,</span> <span class="n">df2</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">"key"</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">)</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">df_item_feature_pair</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"i2"</span><span class="p">])]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_cosine_sim</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">norm_f1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">norm_f2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">norm_f1</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">norm_f2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f2</span><span class="p">))</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">norm_f1</span> <span class="o">*</span> <span class="n">norm_f2</span><span class="p">)</span>
 
     <span class="n">df_item_feature_pair</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_item_feature_pair</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
-        <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f1</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f2</span><span class="p">))</span>
-        <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">f2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span>
+        <span class="n">_cosine_sim</span><span class="p">,</span>
         <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">df_item_feature_pair</span><span class="p">[[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">,</span> <span class="n">col_sim</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
-        <span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">]</span>
+    <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">df_item_feature_pair</span><span class="p">[[</span><span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">,</span> <span class="n">col_sim</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">]</span>
     <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">df_cosine_similarity</span>
@@ -1591,13 +1625,13 @@ document.write(`
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Intra-list similarity from</span>
+<span class="w">    </span><span class="sd">"""Intra-list similarity from</span>
 
 <span class="sd">    :Citation:</span>
 
-<span class="sd">        &quot;Improving Recommendation Lists Through Topic Diversification&quot;,</span>
+<span class="sd">        "Improving Recommendation Lists Through Topic Diversification",</span>
 <span class="sd">        Ziegler, McNee, Konstan and Lausen, 2005.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">pairs</span> <span class="o">=</span> <span class="n">_get_pairwise_items</span><span class="p">(</span><span class="n">reco_df</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">)</span>
     <span class="n">similarity_df</span> <span class="o">=</span> <span class="n">_get_cosine_similarity</span><span class="p">(</span>
         <span class="n">train_df</span><span class="p">,</span>
@@ -1611,15 +1645,15 @@ document.write(`
     <span class="c1"># Fillna(0) is needed in the cases where similarity_df does not have an entry for a pair of items.</span>
     <span class="c1"># e.g. i1 and i2 have never occurred together.</span>
 
-    <span class="n">item_pair_sim</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">similarity_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
-    <span class="n">item_pair_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">item_pair_sim</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">similarity_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+    <span class="n">item_pair_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">item_pair_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">item_pair_sim</span> <span class="o">=</span> <span class="n">item_pair_sim</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
-        <span class="n">item_pair_sim</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="n">item_pair_sim</span><span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">]</span>
+        <span class="n">item_pair_sim</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">item_pair_sim</span><span class="p">[</span><span class="s2">"i2"</span><span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">df_intralist_similarity</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">item_pair_sim</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_user</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="n">col_sim</span><span class="p">:</span> <span class="s2">&quot;mean&quot;</span><span class="p">})</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+        <span class="n">item_pair_sim</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_user</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="n">col_sim</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">})</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
     <span class="p">)</span>
-    <span class="n">df_intralist_similarity</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;avg_il_sim&quot;</span><span class="p">]</span>
+    <span class="n">df_intralist_similarity</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"avg_il_sim"</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">df_intralist_similarity</span>
 
@@ -1639,7 +1673,7 @@ document.write(`
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
     <span class="n">col_relevance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate average diversity of recommendations for each user.</span>
+<span class="w">    </span><span class="sd">"""Calculate average diversity of recommendations for each user.</span>
 <span class="sd">    The metric definition is based on formula (3) in the following reference:</span>
 
 <span class="sd">    :Citation:</span>
@@ -1650,9 +1684,9 @@ document.write(`
 <span class="sd">    Args:</span>
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they have interacted with;</span>
 <span class="sd">            contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item, col_relevance (optional).</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item, col_relevance (optional).</span>
 <span class="sd">            Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">            It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">        item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">            Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -1664,7 +1698,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: A dataframe with the following columns: col_user, user_diversity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">df_intralist_similarity</span> <span class="o">=</span> <span class="n">_get_intralist_similarity</span><span class="p">(</span>
         <span class="n">train_df</span><span class="p">,</span>
@@ -1677,9 +1711,9 @@ document.write(`
         <span class="n">col_sim</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">df_user_diversity</span> <span class="o">=</span> <span class="n">df_intralist_similarity</span>
-    <span class="n">df_user_diversity</span><span class="p">[</span><span class="s2">&quot;user_diversity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">df_user_diversity</span><span class="p">[</span><span class="s2">&quot;avg_il_sim&quot;</span><span class="p">]</span>
+    <span class="n">df_user_diversity</span><span class="p">[</span><span class="s2">"user_diversity"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">df_user_diversity</span><span class="p">[</span><span class="s2">"avg_il_sim"</span><span class="p">]</span>
     <span class="n">df_user_diversity</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">df_user_diversity</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;user_diversity&quot;</span><span class="p">]]</span>
+        <span class="n">df_user_diversity</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"user_diversity"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="p">)</span>
@@ -1702,14 +1736,14 @@ document.write(`
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
     <span class="n">col_relevance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate average diversity of recommendations across all users.</span>
+<span class="w">    </span><span class="sd">"""Calculate average diversity of recommendations across all users.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they have interacted with;</span>
 <span class="sd">            contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item, col_relevance (optional).</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item, col_relevance (optional).</span>
 <span class="sd">            Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">            It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">        item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">            Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -1721,7 +1755,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: diversity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_user_diversity</span> <span class="o">=</span> <span class="n">user_diversity</span><span class="p">(</span>
         <span class="n">train_df</span><span class="p">,</span>
         <span class="n">reco_df</span><span class="p">,</span>
@@ -1732,7 +1766,7 @@ document.write(`
         <span class="n">col_item</span><span class="p">,</span>
         <span class="n">col_sim</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">avg_diversity</span> <span class="o">=</span> <span class="n">df_user_diversity</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;user_diversity&quot;</span><span class="p">:</span> <span class="s2">&quot;mean&quot;</span><span class="p">})[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">avg_diversity</span> <span class="o">=</span> <span class="n">df_user_diversity</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"user_diversity"</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">})</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">avg_diversity</span></div>
 
 
@@ -1748,7 +1782,7 @@ document.write(`
     <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span>
     <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate novelty for each item. Novelty is computed as the minus logarithm of</span>
+<span class="w">    </span><span class="sd">"""Calculate novelty for each item. Novelty is computed as the minus logarithm of</span>
 <span class="sd">    (number of interactions with item / total number of interactions). The definition of the metric</span>
 <span class="sd">    is based on the following reference using the choice model (eqs. 1 and 6):</span>
 
@@ -1758,8 +1792,8 @@ document.write(`
 <span class="sd">        choice, discovery and relevance, ECIR 2011</span>
 
 <span class="sd">    The novelty of an item can be defined relative to a set of observed events on the set of all items.</span>
-<span class="sd">    These can be events of user choice (item &quot;is picked&quot; by a random user) or user discovery</span>
-<span class="sd">    (item &quot;is known&quot; to a random user). The above definition of novelty reflects a factor of item popularity.</span>
+<span class="sd">    These can be events of user choice (item "is picked" by a random user) or user discovery</span>
+<span class="sd">    (item "is known" to a random user). The above definition of novelty reflects a factor of item popularity.</span>
 <span class="sd">    High novelty values correspond to long-tail items in the density function, that few users have interacted</span>
 <span class="sd">    with and low novelty values correspond to popular head items.</span>
 
@@ -1767,22 +1801,22 @@ document.write(`
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
 <span class="sd">                Interaction here follows the *item choice model* from Castells et al.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
 <span class="sd">        col_user (str): User id column name.</span>
 <span class="sd">        col_item (str): Item id column name.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: A dataframe with the following columns: col_item, item_novelty.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">n_records</span> <span class="o">=</span> <span class="n">train_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">item_count</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">train_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
+        <span class="p">{</span><span class="s2">"count"</span><span class="p">:</span> <span class="n">train_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
     <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-    <span class="n">item_count</span><span class="p">[</span><span class="s2">&quot;item_novelty&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">item_count</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">n_records</span><span class="p">)</span>
+    <span class="n">item_count</span><span class="p">[</span><span class="s2">"item_novelty"</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">item_count</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">/</span> <span class="n">n_records</span><span class="p">)</span>
     <span class="n">df_item_novelty</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">item_count</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="s2">&quot;item_novelty&quot;</span><span class="p">]]</span>
+        <span class="n">item_count</span><span class="p">[[</span><span class="n">col_item</span><span class="p">,</span> <span class="s2">"item_novelty"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">col_item</span><span class="p">)</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="p">)</span>
@@ -1795,7 +1829,7 @@ document.write(`
 <a class="viewcode-back" href="../../../evaluation.html#recommenders.evaluation.python_evaluation.novelty">[docs]</a>
 <span class="nd">@_check_column_dtypes_novelty_coverage</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">novelty</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate the average novelty in a list of recommended items (this assumes that the recommendation list</span>
+<span class="w">    </span><span class="sd">"""Calculate the average novelty in a list of recommended items (this assumes that the recommendation list</span>
 <span class="sd">    is already computed). Follows section 5 from</span>
 
 <span class="sd">    :Citation:</span>
@@ -1807,25 +1841,25 @@ document.write(`
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
 <span class="sd">                Interaction here follows the *item choice model* from Castells et al.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
 <span class="sd">        col_user (str): User id column name.</span>
 <span class="sd">        col_item (str): Item id column name.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: novelty.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">df_item_novelty</span> <span class="o">=</span> <span class="n">historical_item_novelty</span><span class="p">(</span><span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">)</span>
     <span class="n">n_recommendations</span> <span class="o">=</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">reco_item_count</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
+        <span class="p">{</span><span class="s2">"count"</span><span class="p">:</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
     <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
     <span class="n">reco_item_novelty</span> <span class="o">=</span> <span class="n">reco_item_count</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_item_novelty</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="n">col_item</span><span class="p">)</span>
-    <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">&quot;product&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">&quot;item_novelty&quot;</span><span class="p">]</span>
+    <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">"product"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">*</span> <span class="n">reco_item_novelty</span><span class="p">[</span><span class="s2">"item_novelty"</span><span class="p">]</span>
     <span class="p">)</span>
-    <span class="n">avg_novelty</span> <span class="o">=</span> <span class="n">reco_item_novelty</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;product&quot;</span><span class="p">:</span> <span class="s2">&quot;sum&quot;</span><span class="p">})[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">n_recommendations</span>
+    <span class="n">avg_novelty</span> <span class="o">=</span> <span class="n">reco_item_novelty</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"product"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">})</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">n_recommendations</span>
 
     <span class="k">return</span> <span class="n">avg_novelty</span></div>
 
@@ -1847,7 +1881,7 @@ document.write(`
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
     <span class="n">col_relevance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate serendipity of each item in the recommendations for each user.</span>
+<span class="w">    </span><span class="sd">"""Calculate serendipity of each item in the recommendations for each user.</span>
 <span class="sd">    The metric definition is based on the following references:</span>
 
 <span class="sd">    :Citation:</span>
@@ -1861,9 +1895,9 @@ document.write(`
 <span class="sd">    Args:</span>
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">              have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">              col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">            It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">        item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">            Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -1875,7 +1909,7 @@ document.write(`
 <span class="sd">              relevant to the user or not.</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: A dataframe with columns: col_user, col_item, user_item_serendipity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># for every col_user, col_item in reco_df, join all interacted items from train_df.</span>
     <span class="c1"># These interacted items are repeated for each item in reco_df for a specific user.</span>
     <span class="n">df_cosine_similarity</span> <span class="o">=</span> <span class="n">_get_cosine_similarity</span><span class="p">(</span>
@@ -1888,43 +1922,43 @@ document.write(`
         <span class="n">col_sim</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">reco_user_item</span> <span class="o">=</span> <span class="n">reco_df</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]]</span>
-    <span class="n">reco_user_item</span><span class="p">[</span><span class="s2">&quot;reco_item_tmp&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_user_item</span><span class="p">[</span><span class="n">col_item</span><span class="p">]</span>
+    <span class="n">reco_user_item</span><span class="p">[</span><span class="s2">"reco_item_tmp"</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_user_item</span><span class="p">[</span><span class="n">col_item</span><span class="p">]</span>
 
     <span class="n">train_user_item</span> <span class="o">=</span> <span class="n">train_df</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]]</span>
-    <span class="n">train_user_item</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;train_item_tmp&quot;</span><span class="p">]</span>
+    <span class="n">train_user_item</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"train_item_tmp"</span><span class="p">]</span>
 
     <span class="n">reco_train_user_item</span> <span class="o">=</span> <span class="n">reco_user_item</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">train_user_item</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">])</span>
-    <span class="n">reco_train_user_item</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_train_user_item</span><span class="p">[</span>
-        <span class="p">[</span><span class="s2">&quot;reco_item_tmp&quot;</span><span class="p">,</span> <span class="s2">&quot;train_item_tmp&quot;</span><span class="p">]</span>
+    <span class="n">reco_train_user_item</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_train_user_item</span><span class="p">[</span>
+        <span class="p">[</span><span class="s2">"reco_item_tmp"</span><span class="p">,</span> <span class="s2">"train_item_tmp"</span><span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">reco_train_user_item</span><span class="p">[</span><span class="s2">&quot;i2&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_train_user_item</span><span class="p">[</span>
-        <span class="p">[</span><span class="s2">&quot;reco_item_tmp&quot;</span><span class="p">,</span> <span class="s2">&quot;train_item_tmp&quot;</span><span class="p">]</span>
+    <span class="n">reco_train_user_item</span><span class="p">[</span><span class="s2">"i2"</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_train_user_item</span><span class="p">[</span>
+        <span class="p">[</span><span class="s2">"reco_item_tmp"</span><span class="p">,</span> <span class="s2">"train_item_tmp"</span><span class="p">]</span>
     <span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
     <span class="n">reco_train_user_item_sim</span> <span class="o">=</span> <span class="n">reco_train_user_item</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
-        <span class="n">df_cosine_similarity</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;i1&quot;</span><span class="p">,</span> <span class="s2">&quot;i2&quot;</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">&quot;left&quot;</span>
+        <span class="n">df_cosine_similarity</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"i1"</span><span class="p">,</span> <span class="s2">"i2"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span>
     <span class="p">)</span>
-    <span class="n">reco_train_user_item_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">reco_train_user_item_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">reco_train_user_item_sim</span><span class="p">[</span><span class="n">col_sim</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="n">reco_user_item_avg_sim</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">reco_train_user_item_sim</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">])</span>
-        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="n">col_sim</span><span class="p">:</span> <span class="s2">&quot;mean&quot;</span><span class="p">})</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="n">col_sim</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">})</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
     <span class="p">)</span>
     <span class="n">reco_user_item_avg_sim</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
         <span class="n">col_user</span><span class="p">,</span>
         <span class="n">col_item</span><span class="p">,</span>
-        <span class="s2">&quot;avg_item2interactedHistory_sim&quot;</span><span class="p">,</span>
+        <span class="s2">"avg_item2interactedHistory_sim"</span><span class="p">,</span>
     <span class="p">]</span>
 
     <span class="n">df_user_item_serendipity</span> <span class="o">=</span> <span class="n">reco_user_item_avg_sim</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
         <span class="n">reco_df</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">]</span>
     <span class="p">)</span>
-    <span class="n">df_user_item_serendipity</span><span class="p">[</span><span class="s2">&quot;user_item_serendipity&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="mi">1</span> <span class="o">-</span> <span class="n">df_user_item_serendipity</span><span class="p">[</span><span class="s2">&quot;avg_item2interactedHistory_sim&quot;</span><span class="p">]</span>
+    <span class="n">df_user_item_serendipity</span><span class="p">[</span><span class="s2">"user_item_serendipity"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="mi">1</span> <span class="o">-</span> <span class="n">df_user_item_serendipity</span><span class="p">[</span><span class="s2">"avg_item2interactedHistory_sim"</span><span class="p">]</span>
     <span class="p">)</span> <span class="o">*</span> <span class="n">df_user_item_serendipity</span><span class="p">[</span><span class="n">col_relevance</span><span class="p">]</span>
     <span class="n">df_user_item_serendipity</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">df_user_item_serendipity</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="s2">&quot;user_item_serendipity&quot;</span><span class="p">]]</span>
+        <span class="n">df_user_item_serendipity</span><span class="p">[[</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="s2">"user_item_serendipity"</span><span class="p">]]</span>
         <span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">])</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="p">)</span>
@@ -1948,14 +1982,14 @@ document.write(`
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
     <span class="n">col_relevance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate average serendipity for each user&#39;s recommendations.</span>
+<span class="w">    </span><span class="sd">"""Calculate average serendipity for each user's recommendations.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">              have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">              col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">            It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">        item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">            Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -1967,7 +2001,7 @@ document.write(`
 <span class="sd">              relevant to the user or not.</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: A dataframe with following columns: col_user, user_serendipity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_user_item_serendipity</span> <span class="o">=</span> <span class="n">user_item_serendipity</span><span class="p">(</span>
         <span class="n">train_df</span><span class="p">,</span>
         <span class="n">reco_df</span><span class="p">,</span>
@@ -1981,10 +2015,10 @@ document.write(`
     <span class="p">)</span>
     <span class="n">df_user_serendipity</span> <span class="o">=</span> <span class="p">(</span>
         <span class="n">df_user_item_serendipity</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span>
-        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;user_item_serendipity&quot;</span><span class="p">:</span> <span class="s2">&quot;mean&quot;</span><span class="p">})</span>
+        <span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"user_item_serendipity"</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">})</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
     <span class="p">)</span>
-    <span class="n">df_user_serendipity</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">&quot;user_serendipity&quot;</span><span class="p">]</span>
+    <span class="n">df_user_serendipity</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="n">col_user</span><span class="p">,</span> <span class="s2">"user_serendipity"</span><span class="p">]</span>
     <span class="n">df_user_serendipity</span> <span class="o">=</span> <span class="n">df_user_serendipity</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">col_user</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span>
         <span class="n">drop</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">)</span>
@@ -2007,14 +2041,14 @@ document.write(`
     <span class="n">col_sim</span><span class="o">=</span><span class="n">DEFAULT_SIMILARITY_COL</span><span class="p">,</span>
     <span class="n">col_relevance</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate average serendipity for recommendations across all users.</span>
+<span class="w">    </span><span class="sd">"""Calculate average serendipity for recommendations across all users.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">              have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">              col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
-<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure=&#39;item_feature_vector&#39;.</span>
+<span class="sd">        item_feature_df (pandas.DataFrame): (Optional) It is required only when item_sim_measure='item_feature_vector'.</span>
 <span class="sd">            It contains two columns: col_item and features (a feature vector).</span>
 <span class="sd">        item_sim_measure (str): (Optional) This column indicates which item similarity measure to be used.</span>
 <span class="sd">            Available measures include item_cooccurrence_count (default choice) and item_feature_vector.</span>
@@ -2026,7 +2060,7 @@ document.write(`
 <span class="sd">              relevant to the user or not.</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        float: serendipity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">df_user_serendipity</span> <span class="o">=</span> <span class="n">user_serendipity</span><span class="p">(</span>
         <span class="n">train_df</span><span class="p">,</span>
         <span class="n">reco_df</span><span class="p">,</span>
@@ -2038,7 +2072,7 @@ document.write(`
         <span class="n">col_sim</span><span class="p">,</span>
         <span class="n">col_relevance</span><span class="p">,</span>
     <span class="p">)</span>
-    <span class="n">avg_serendipity</span> <span class="o">=</span> <span class="n">df_user_serendipity</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;user_serendipity&quot;</span><span class="p">:</span> <span class="s2">&quot;mean&quot;</span><span class="p">})[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">avg_serendipity</span> <span class="o">=</span> <span class="n">df_user_serendipity</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"user_serendipity"</span><span class="p">:</span> <span class="s2">"mean"</span><span class="p">})</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">avg_serendipity</span></div>
 
 
@@ -2050,8 +2084,8 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">catalog_coverage</span><span class="p">(</span>
     <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate catalog coverage for recommendations across all users.</span>
-<span class="sd">    The metric definition is based on the &quot;catalog coverage&quot; definition in the following reference:</span>
+<span class="w">    </span><span class="sd">"""Calculate catalog coverage for recommendations across all users.</span>
+<span class="sd">    The metric definition is based on the "catalog coverage" definition in the following reference:</span>
 
 <span class="sd">    :Citation:</span>
 
@@ -2062,14 +2096,14 @@ document.write(`
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
 <span class="sd">                Interaction here follows the *item choice model* from Castells et al.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
 <span class="sd">        col_user (str): User id column name.</span>
 <span class="sd">        col_item (str): Item id column name.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: catalog coverage</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># distinct item count in reco_df</span>
     <span class="n">count_distinct_item_reco</span> <span class="o">=</span> <span class="n">reco_df</span><span class="p">[</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
     <span class="c1"># distinct item count in train_df</span>
@@ -2087,7 +2121,7 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">distributional_coverage</span><span class="p">(</span>
     <span class="n">train_df</span><span class="p">,</span> <span class="n">reco_df</span><span class="p">,</span> <span class="n">col_user</span><span class="o">=</span><span class="n">DEFAULT_USER_COL</span><span class="p">,</span> <span class="n">col_item</span><span class="o">=</span><span class="n">DEFAULT_ITEM_COL</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Calculate distributional coverage for recommendations across all users.</span>
+<span class="w">    </span><span class="sd">"""Calculate distributional coverage for recommendations across all users.</span>
 <span class="sd">    The metric definition is based on formula (21) in the following reference:</span>
 
 <span class="sd">    :Citation:</span>
@@ -2099,27 +2133,27 @@ document.write(`
 <span class="sd">        train_df (pandas.DataFrame): Data set with historical data for users and items they</span>
 <span class="sd">                have interacted with; contains col_user, col_item. Assumed to not contain any duplicate rows.</span>
 <span class="sd">                Interaction here follows the *item choice model* from Castells et al.</span>
-<span class="sd">        reco_df (pandas.DataFrame): Recommender&#39;s prediction output, containing col_user, col_item,</span>
+<span class="sd">        reco_df (pandas.DataFrame): Recommender's prediction output, containing col_user, col_item,</span>
 <span class="sd">                col_relevance (optional). Assumed to not contain any duplicate user-item pairs.</span>
 <span class="sd">        col_user (str): User id column name.</span>
 <span class="sd">        col_item (str): Item id column name.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: distributional coverage</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># In reco_df, how  many times each col_item is being recommended</span>
     <span class="n">df_itemcnt_reco</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="p">{</span><span class="s2">&quot;count&quot;</span><span class="p">:</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
+        <span class="p">{</span><span class="s2">"count"</span><span class="p">:</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">col_item</span><span class="p">])</span><span class="o">.</span><span class="n">size</span><span class="p">()}</span>
     <span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
 
     <span class="c1"># the number of total recommendations</span>
     <span class="n">count_row_reco</span> <span class="o">=</span> <span class="n">reco_df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="n">df_entropy</span> <span class="o">=</span> <span class="n">df_itemcnt_reco</span>
-    <span class="n">df_entropy</span><span class="p">[</span><span class="s2">&quot;p(i)&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_entropy</span><span class="p">[</span><span class="s2">&quot;count&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">count_row_reco</span>
-    <span class="n">df_entropy</span><span class="p">[</span><span class="s2">&quot;entropy(i)&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_entropy</span><span class="p">[</span><span class="s2">&quot;p(i)&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">df_entropy</span><span class="p">[</span><span class="s2">&quot;p(i)&quot;</span><span class="p">])</span>
+    <span class="n">df_entropy</span><span class="p">[</span><span class="s2">"p(i)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_entropy</span><span class="p">[</span><span class="s2">"count"</span><span class="p">]</span> <span class="o">/</span> <span class="n">count_row_reco</span>
+    <span class="n">df_entropy</span><span class="p">[</span><span class="s2">"entropy(i)"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_entropy</span><span class="p">[</span><span class="s2">"p(i)"</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">df_entropy</span><span class="p">[</span><span class="s2">"p(i)"</span><span class="p">])</span>
 
-    <span class="n">d_coverage</span> <span class="o">=</span> <span class="o">-</span><span class="n">df_entropy</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">&quot;entropy(i)&quot;</span><span class="p">:</span> <span class="s2">&quot;sum&quot;</span><span class="p">})[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">d_coverage</span> <span class="o">=</span> <span class="o">-</span><span class="n">df_entropy</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span><span class="s2">"entropy(i)"</span><span class="p">:</span> <span class="s2">"sum"</span><span class="p">})</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">d_coverage</span></div>
 

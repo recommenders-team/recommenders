@@ -30,9 +30,9 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -50,7 +50,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -415,10 +415,7 @@ document.write(`
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#movielens">MovieLens</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.Config"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.Config</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.Config.name"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.Config.name</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.generate"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.generate()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.get_df"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.get_df()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.get_spark_df"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.get_spark_df()</span></code></a></li>
 </ul>
@@ -428,12 +425,14 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_item_df"><code class="docutils literal notranslate"><span class="pre">load_item_df()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_pandas_df"><code class="docutils literal notranslate"><span class="pre">load_pandas_df()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_spark_df"><code class="docutils literal notranslate"><span class="pre">load_spark_df()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_user_df"><code class="docutils literal notranslate"><span class="pre">load_user_df()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.datasets.download_utils">Download utilities</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.download_path"><code class="docutils literal notranslate"><span class="pre">download_path()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.is_valid_zip"><code class="docutils literal notranslate"><span class="pre">is_valid_zip()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.maybe_download"><code class="docutils literal notranslate"><span class="pre">maybe_download()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.unzip_file"><code class="docutils literal notranslate"><span class="pre">unzip_file()</span></code></a></li>
 </ul>
@@ -444,7 +443,6 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.feature_count"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.feature_count</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.filepath"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.filepath</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.fit"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.fit()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.fit_transform"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.fit_transform()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.get_params"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.get_params()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.transform"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.transform()</span></code></a></li>
 </ul>
@@ -953,7 +951,7 @@ and Ming Zhou, “MIND: A Large-scale Dataset for News Recommendation”, ACL, 2
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>session</strong> (<em>list</em>) – List of user session with user_id, clicks, positive and negative interactions.</p></li>
 <li><p><strong>train_file_path</strong> (<em>str</em>) – Path to file.</p></li>
-<li><p><strong>npration</strong> (<em>int</em>) – Ratio for negative sampling.</p></li>
+<li><p><strong>npratio</strong> (<em>int</em>) – Ratio for negative sampling.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1085,6 +1083,9 @@ at a particular time.</p>
 <li><p>MovieLens 10M: 10 million ratings from 72000 users on 10000 movies.</p></li>
 <li><p>MovieLens 20M: 20 million ratings from 138000 users on 27000 movies</p></li>
 </ul>
+<p>The data is downloaded from the original GroupLens URL. If that download fails, it is
+retried from the <a class="reference external" href="https://huggingface.co/datasets/Recommenders/MovieLens">Recommenders backup</a>
+hosted on Hugging Face, which mirrors the original files.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Citation<span class="colon">:</span></dt>
 <dd class="field-odd"><p>F. M. Harper and J. A. Konstan. “The MovieLens Datasets: History and Context”.
@@ -1094,22 +1095,37 @@ DOI=http://dx.doi.org/10.1145/2827872, 2015.</p>
 </dl>
 <dl class="py class" id="module-recommenders.datasets.movielens">
 <dt class="sig sig-object py" id="recommenders.datasets.movielens.MockMovielensSchema">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">MockMovielensSchema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#MockMovielensSchema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.MockMovielensSchema" title="Link to this definition">#</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">MockMovielensSchema</span></span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#MockMovielensSchema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.MockMovielensSchema" title="Link to this definition">#</a></dt>
 <dd><p>Mock dataset schema to generate fake data for testing purpose.
 This schema is configured to mimic the Movielens dataset</p>
 <p><a class="reference external" href="http://files.grouplens.org/datasets/movielens/ml-100k/">http://files.grouplens.org/datasets/movielens/ml-100k/</a></p>
-<p>Dataset schema and generation is configured using pandera.
-Please see <a class="reference external" href="https://pandera.readthedocs.io/en/latest/schema_models.html">https://pandera.readthedocs.io/en/latest/schema_models.html</a>
-for more information.</p>
-<dl class="py class">
-<dt class="sig sig-object py" id="recommenders.datasets.movielens.MockMovielensSchema.Config">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Config</span></span><a class="headerlink" href="#recommenders.datasets.movielens.MockMovielensSchema.Config" title="Link to this definition">#</a></dt>
-<dd><dl class="py attribute">
-<dt class="sig sig-object py" id="recommenders.datasets.movielens.MockMovielensSchema.Config.name">
-<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'MockMovielensSchema'</span></em><a class="headerlink" href="#recommenders.datasets.movielens.MockMovielensSchema.Config.name" title="Link to this definition">#</a></dt>
-<dd><p>name of schema</p>
-</dd></dl>
-
+<dl class="py method">
+<dt class="sig sig-object py" id="recommenders.datasets.movielens.MockMovielensSchema.generate">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#MockMovielensSchema.generate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.MockMovielensSchema.generate" title="Link to this definition">#</a></dt>
+<dd><p>Generate a fake movielens DataFrame with all columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>int</em>) – number of rows to generate.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – random seed. Defaults to 42.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>a mock dataset with all columns.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">MockMovielensSchema</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df</span>
+<span class="go">   userID  itemID  rating  timestamp    title       genre</span>
+<span class="go">0       2       3       5  201469535  title_9  Thriller|3</span>
+<span class="go">1       1       1       1   94177347  title_7  Thriller|3</span>
+<span class="go">2       3       1       4  526478978  title_7     Drama|2</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="py method">
@@ -1122,8 +1138,8 @@ for more information.</p>
 <li><p><strong>size</strong> (<em>int</em>) – number of rows to generate</p></li>
 <li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – seeding the pseudo-number generation. Defaults to 100.</p></li>
 <li><p><strong>keep_first_n_cols</strong> (<em>int</em><em>, </em><em>optional</em>) – keep the first n default movielens columns.</p></li>
-<li><p><strong>keep_title_col</strong> (<em>bool</em>) – remove the title column if False. Defaults to True.</p></li>
-<li><p><strong>keep_genre_col</strong> (<em>bool</em>) – remove the genre column if False. Defaults to True.</p></li>
+<li><p><strong>keep_title_col</strong> (<em>bool</em>) – remove the title column if False. Defaults to False.</p></li>
+<li><p><strong>keep_genre_col</strong> (<em>bool</em>) – remove the genre column if False. Defaults to False.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1167,6 +1183,10 @@ If None, a temporal path is used instead</p></li>
 <dt class="sig sig-object py" id="recommenders.datasets.movielens.download_movielens">
 <span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">download_movielens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dest_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#download_movielens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.download_movielens" title="Link to this definition">#</a></dt>
 <dd><p>Downloads MovieLens datafile.</p>
+<p>The file is downloaded from the original MovieLens URL. If that download fails,
+it is retried from the Recommenders backup hosted on Hugging Face. The original
+URL is tried fewer times than the default so that an outage falls back to the
+backup quickly, while the backup uses the default number of attempts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1174,14 +1194,18 @@ If None, a temporal path is used instead</p></li>
 <li><p><strong>dest_path</strong> (<em>str</em>) – File path for the downloaded file</p></li>
 </ul>
 </dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>requests.exceptions.RequestException</strong> – If the download fails from both the
+    original and the backup URL.</p>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.datasets.movielens.extract_movielens">
-<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">extract_movielens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rating_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zip_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#extract_movielens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.extract_movielens" title="Link to this definition">#</a></dt>
-<dd><p>Extract MovieLens rating and item datafiles from the MovieLens raw zip file.</p>
-<p>To extract all files instead of just rating and item datafiles,
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">extract_movielens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rating_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zip_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#extract_movielens"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.extract_movielens" title="Link to this definition">#</a></dt>
+<dd><p>Extract MovieLens rating, item and user datafiles from the MovieLens raw zip file.</p>
+<p>To extract all files instead of just these datafiles,
 use ZipFile’s extractall(path) instead.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1190,6 +1214,8 @@ use ZipFile’s extractall(path) instead.</p>
 <li><p><strong>rating_path</strong> (<em>str</em>) – Destination path for rating datafile</p></li>
 <li><p><strong>item_path</strong> (<em>str</em>) – Destination path for item datafile</p></li>
 <li><p><strong>zip_path</strong> (<em>str</em>) – zipfile path</p></li>
+<li><p><strong>user_path</strong> (<em>str</em>) – Destination path for user datafile. If None, the user datafile is not extracted.
+Only “100k” and “1m” have a user datafile.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1223,10 +1249,13 @@ If None, the column will not be loaded.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.datasets.movielens.load_pandas_df">
-<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">load_pandas_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'100k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genres_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#load_pandas_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.load_pandas_df" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">load_pandas_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'100k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genres_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">age_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupation_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zip_code_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#load_pandas_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.load_pandas_df" title="Link to this definition">#</a></dt>
 <dd><p>Loads the MovieLens dataset as pd.DataFrame.</p>
 <p>Download the dataset from <a class="reference external" href="http://files.grouplens.org/datasets/movielens">http://files.grouplens.org/datasets/movielens</a>, unzip, and load.
-To load movie information only, you can use load_item_df function.</p>
+To load movie information only, you can use load_item_df function.
+To load user information only, you can use load_user_df function.
+The user columns (age, gender, occupation and zip code) are only available for sizes “100k” and “1m”,
+other sizes raise a ValueError, and the ‘MOCK_DATA_FORMAT’ sizes ignore them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1241,6 +1270,10 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
 If None, the column will not be loaded.</p></li>
 <li><p><strong>year_col</strong> (<em>str</em>) – Movie release year column name. If None, the column will not be loaded.
 If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is ignored.</p></li>
+<li><p><strong>age_col</strong> (<em>str</em>) – User age column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>gender_col</strong> (<em>str</em>) – User gender column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>occupation_col</strong> (<em>str</em>) – User occupation column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>zip_code_col</strong> (<em>str</em>) – User zip code column name. If None, the column will not be loaded.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1252,16 +1285,24 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
 </dl>
 <p><strong>Examples</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># To load just user-id, item-id, and ratings from MovieLens-1M dataset,</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">))</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">))</span>
 
-<span class="c1"># To load rating&#39;s timestamp together,</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">,</span> <span class="s1">&#39;Timestamp&#39;</span><span class="p">))</span>
+<span class="c1"># To load rating's timestamp together,</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">))</span>
 
-<span class="c1"># To load movie&#39;s title, genres, and released year info along with the ratings data,</span>
-<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">,</span> <span class="s1">&#39;Timestamp&#39;</span><span class="p">),</span>
-    <span class="n">title_col</span><span class="o">=</span><span class="s1">&#39;Title&#39;</span><span class="p">,</span>
-    <span class="n">genres_col</span><span class="o">=</span><span class="s1">&#39;Genres&#39;</span><span class="p">,</span>
-    <span class="n">year_col</span><span class="o">=</span><span class="s1">&#39;Year&#39;</span>
+<span class="c1"># To load movie's title, genres, and released year info along with the ratings data,</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">),</span>
+    <span class="n">title_col</span><span class="o">=</span><span class="s1">'Title'</span><span class="p">,</span>
+    <span class="n">genres_col</span><span class="o">=</span><span class="s1">'Genres'</span><span class="p">,</span>
+    <span class="n">year_col</span><span class="o">=</span><span class="s1">'Year'</span>
+<span class="p">)</span>
+
+<span class="c1"># To load the user's age, gender, occupation and zip code along with the ratings data,</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">load_pandas_df</span><span class="p">(</span><span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">),</span>
+    <span class="n">age_col</span><span class="o">=</span><span class="s1">'Age'</span><span class="p">,</span>
+    <span class="n">gender_col</span><span class="o">=</span><span class="s1">'Gender'</span><span class="p">,</span>
+    <span class="n">occupation_col</span><span class="o">=</span><span class="s1">'Occupation'</span><span class="p">,</span>
+    <span class="n">zip_code_col</span><span class="o">=</span><span class="s1">'ZipCode'</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1269,10 +1310,13 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
 
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.datasets.movielens.load_spark_df">
-<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">load_spark_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spark</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'100k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbutils</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genres_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#load_spark_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.load_spark_df" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">load_spark_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">spark</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'100k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dbutils</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">genres_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">year_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">age_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupation_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zip_code_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#load_spark_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.load_spark_df" title="Link to this definition">#</a></dt>
 <dd><p>Loads the MovieLens dataset as <cite>pyspark.sql.DataFrame</cite>.</p>
 <p>Download the dataset from <a class="reference external" href="http://files.grouplens.org/datasets/movielens">http://files.grouplens.org/datasets/movielens</a>, unzip, and load as <cite>pyspark.sql.DataFrame</cite>.</p>
-<p>To load movie information only, you can use <cite>load_item_df</cite> function.</p>
+<p>To load movie information only, you can use <cite>load_item_df</cite> function.
+To load user information only, you can use <cite>load_user_df</cite> function.
+The user columns (age, gender, occupation and zip code) are only available for sizes “100k” and “1m”,
+other sizes raise a ValueError, and the ‘MOCK_DATA_FORMAT’ sizes ignore them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1291,6 +1335,10 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
 If None, the column will not be loaded.</p></li>
 <li><p><strong>year_col</strong> (<em>str</em>) – Movie release year column name. If None, the column will not be loaded.
 If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is ignored.</p></li>
+<li><p><strong>age_col</strong> (<em>str</em>) – User age column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>gender_col</strong> (<em>str</em>) – User gender column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>occupation_col</strong> (<em>str</em>) – User occupation column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>zip_code_col</strong> (<em>str</em>) – User zip code column name. If None, the column will not be loaded.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1302,7 +1350,7 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
 </dl>
 <p><strong>Examples</strong></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># To load just user-id, item-id, and ratings from MovieLens-1M dataset:</span>
-<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">))</span>
+<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">))</span>
 
 <span class="c1"># The schema can be defined as well:</span>
 <span class="n">schema</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">([</span>
@@ -1311,22 +1359,56 @@ If <cite>size</cite> is set to any of ‘MOCK_DATA_FORMAT’, this parameter is 
     <span class="n">StructField</span><span class="p">(</span><span class="n">DEFAULT_RATING_COL</span><span class="p">,</span> <span class="n">FloatType</span><span class="p">()),</span>
     <span class="n">StructField</span><span class="p">(</span><span class="n">DEFAULT_TIMESTAMP_COL</span><span class="p">,</span> <span class="n">LongType</span><span class="p">()),</span>
     <span class="p">])</span>
-<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">),</span> <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">)</span>
+<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">),</span> <span class="n">schema</span><span class="o">=</span><span class="n">schema</span><span class="p">)</span>
 
-<span class="c1"># To load rating&#39;s timestamp together:</span>
-<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">,</span> <span class="s1">&#39;Timestamp&#39;</span><span class="p">))</span>
+<span class="c1"># To load rating's timestamp together:</span>
+<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">))</span>
 
-<span class="c1"># To load movie&#39;s title, genres, and released year info along with the ratings data:</span>
-<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">&#39;1m&#39;</span><span class="p">,</span> <span class="p">(</span><span class="s1">&#39;UserId&#39;</span><span class="p">,</span> <span class="s1">&#39;ItemId&#39;</span><span class="p">,</span> <span class="s1">&#39;Rating&#39;</span><span class="p">,</span> <span class="s1">&#39;Timestamp&#39;</span><span class="p">),</span>
-    <span class="n">title_col</span><span class="o">=</span><span class="s1">&#39;Title&#39;</span><span class="p">,</span>
-    <span class="n">genres_col</span><span class="o">=</span><span class="s1">&#39;Genres&#39;</span><span class="p">,</span>
-    <span class="n">year_col</span><span class="o">=</span><span class="s1">&#39;Year&#39;</span>
+<span class="c1"># To load movie's title, genres, and released year info along with the ratings data:</span>
+<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">),</span>
+    <span class="n">title_col</span><span class="o">=</span><span class="s1">'Title'</span><span class="p">,</span>
+    <span class="n">genres_col</span><span class="o">=</span><span class="s1">'Genres'</span><span class="p">,</span>
+    <span class="n">year_col</span><span class="o">=</span><span class="s1">'Year'</span>
+<span class="p">)</span>
+
+<span class="c1"># To load the user's age, gender, occupation and zip code along with the ratings data:</span>
+<span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="s1">'1m'</span><span class="p">,</span> <span class="p">(</span><span class="s1">'UserId'</span><span class="p">,</span> <span class="s1">'ItemId'</span><span class="p">,</span> <span class="s1">'Rating'</span><span class="p">,</span> <span class="s1">'Timestamp'</span><span class="p">),</span>
+    <span class="n">age_col</span><span class="o">=</span><span class="s1">'Age'</span><span class="p">,</span>
+    <span class="n">gender_col</span><span class="o">=</span><span class="s1">'Gender'</span><span class="p">,</span>
+    <span class="n">occupation_col</span><span class="o">=</span><span class="s1">'Occupation'</span><span class="p">,</span>
+    <span class="n">zip_code_col</span><span class="o">=</span><span class="s1">'ZipCode'</span>
 <span class="p">)</span>
 
 <span class="c1"># On DataBricks, pass the dbutils argument as follows:</span>
 <span class="n">spark_df</span> <span class="o">=</span> <span class="n">load_spark_df</span><span class="p">(</span><span class="n">spark</span><span class="p">,</span> <span class="n">dbutils</span><span class="o">=</span><span class="n">dbutils</span><span class="p">)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="recommenders.datasets.movielens.load_user_df">
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.movielens.</span></span><span class="sig-name descname"><span class="pre">load_user_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'100k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_cache_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'userID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">age_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gender_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">occupation_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zip_code_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">DataFrame</span></span></span><a class="reference internal" href="_modules/recommenders/datasets/movielens.html#load_user_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.movielens.load_user_df" title="Link to this definition">#</a></dt>
+<dd><p>Loads user info</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> (<em>str</em><em>, </em><em>optional</em>) – Size of the data to load. One of (“100k”, “1m”, “10m”, “20m”). Defaults to “100k”.</p></li>
+<li><p><strong>local_cache_path</strong> (<em>str</em><em>, </em><em>optional</em>) – Path (directory or a zip file) to cache the downloaded zip file.
+If None, all the intermediate files will be stored in a temporary directory and removed after use.</p></li>
+<li><p><strong>user_col</strong> (<em>str</em>) – User id column name. Defaults to DEFAULT_USER_COL.</p></li>
+<li><p><strong>age_col</strong> (<em>str</em>) – User age column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>gender_col</strong> (<em>str</em>) – User gender column name (M/F only). If None, the column will not be loaded.</p></li>
+<li><p><strong>occupation_col</strong> (<em>str</em>) – User occupation column name. If None, the column will not be loaded.</p></li>
+<li><p><strong>zip_code_col</strong> (<em>str</em>) – User zip code column name. If None, the column will not be loaded.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>User information data, or None if no user column is requested.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>
@@ -1351,15 +1433,33 @@ otherwise the real path of the input.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">download_path</span><span class="p">()</span> <span class="k">as</span> <span class="n">path</span><span class="p">:</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="o">...</span> <span class="n">maybe_download</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;http://example.com/file.zip&quot;</span><span class="p">,</span> <span class="n">work_directory</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="o">...</span> <span class="n">maybe_download</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"http://example.com/file.zip"</span><span class="p">,</span> <span class="n">work_directory</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="recommenders.datasets.download_utils.is_valid_zip">
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.download_utils.</span></span><span class="sig-name descname"><span class="pre">is_valid_zip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filepath</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/download_utils.html#is_valid_zip"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.download_utils.is_valid_zip" title="Link to this definition">#</a></dt>
+<dd><p>Check if a file is a valid zip file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filepath</strong> (<em>str</em>) – Path to the file to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the file is a valid zip file, False otherwise.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="recommenders.datasets.download_utils.maybe_download">
-<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.download_utils.</span></span><span class="sig-name descname"><span class="pre">maybe_download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">work_directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_bytes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/download_utils.html#maybe_download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.download_utils.maybe_download" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.download_utils.</span></span><span class="sig-name descname"><span class="pre">maybe_download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">work_directory</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expected_bytes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(10,</span> <span class="pre">60)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_random_min</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wait_random_max</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/download_utils.html#maybe_download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.download_utils.maybe_download" title="Link to this definition">#</a></dt>
 <dd><p>Download a file if it is not already downloaded.</p>
+<p>Failed downloads are retried, waiting a random time between attempts.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1367,6 +1467,10 @@ otherwise the real path of the input.</p>
 <li><p><strong>work_directory</strong> (<em>str</em>) – Working directory.</p></li>
 <li><p><strong>url</strong> (<em>str</em>) – URL of the file to download.</p></li>
 <li><p><strong>expected_bytes</strong> (<em>int</em>) – Expected file size in bytes.</p></li>
+<li><p><strong>timeout</strong> (<em>float</em><em>|</em><em>tuple</em>) – Requests timeout for the download.</p></li>
+<li><p><strong>num_attempts</strong> (<em>int</em>) – Number of attempts before giving up on the download.</p></li>
+<li><p><strong>wait_random_min</strong> (<em>int</em>) – Minimum wait between attempts, in milliseconds.</p></li>
+<li><p><strong>wait_random_max</strong> (<em>int</em>) – Maximum wait between attempts, in milliseconds.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1463,14 +1567,14 @@ depending on the data type of the features in the original dataframe.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df_feature</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-<span class="go">        &#39;rating&#39;: [1, 0, 0, 1, 1],</span>
-<span class="go">        &#39;field1&#39;: [&#39;xxx1&#39;, &#39;xxx2&#39;, &#39;xxx4&#39;, &#39;xxx4&#39;, &#39;xxx4&#39;],</span>
-<span class="go">        &#39;field2&#39;: [3, 4, 5, 6, 7],</span>
-<span class="go">        &#39;field3&#39;: [1.0, 2.0, 3.0, 4.0, 5.0],</span>
-<span class="go">        &#39;field4&#39;: [&#39;1&#39;, &#39;2&#39;, &#39;3&#39;, &#39;4&#39;, &#39;5&#39;]</span>
+<span class="go">        'rating': [1, 0, 0, 1, 1],</span>
+<span class="go">        'field1': ['xxx1', 'xxx2', 'xxx4', 'xxx4', 'xxx4'],</span>
+<span class="go">        'field2': [3, 4, 5, 6, 7],</span>
+<span class="go">        'field3': [1.0, 2.0, 3.0, 4.0, 5.0],</span>
+<span class="go">        'field4': ['1', '2', '3', '4', '5']</span>
 <span class="go">    })</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">converter</span> <span class="o">=</span> <span class="n">LibffmConverter</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">df_feature</span><span class="p">,</span> <span class="n">col_rating</span><span class="o">=</span><span class="s1">&#39;rating&#39;</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">df_out</span> <span class="o">=</span> <span class="n">converter</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">df_feature</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">converter</span> <span class="o">=</span> <span class="n">LibffmConverter</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">df_feature</span><span class="p">,</span> <span class="n">col_rating</span><span class="o">=</span><span class="s1">'rating'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">df_out</span> <span class="o">=</span> <span class="n">converter</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">df_feature</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df_out</span>
 <span class="go">    rating field1 field2   field3 field4</span>
 <span class="go">0       1  1:1:1  2:4:3  3:5:1.0  4:6:1</span>
@@ -1502,26 +1606,6 @@ This method does nothing but check the validity of the input columns</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="recommenders.datasets.pandas_df_utils.LibffmConverter.fit_transform">
-<span class="sig-name descname"><span class="pre">fit_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_rating</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'rating'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#LibffmConverter.fit_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.fit_transform" title="Link to this definition">#</a></dt>
-<dd><p>Do fit and transform in a row</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – input Pandas dataframe.</p></li>
-<li><p><strong>col_rating</strong> (<em>str</em>) – rating of the data.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Output libffm format dataframe.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>pandas.DataFrame</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="recommenders.datasets.pandas_df_utils.LibffmConverter.get_params">
 <span class="sig-name descname"><span class="pre">get_params</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#LibffmConverter.get_params"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.get_params" title="Link to this definition">#</a></dt>
 <dd><p>Get parameters (attributes) of the libffm converter</p>
@@ -1537,12 +1621,15 @@ This method does nothing but check the validity of the input columns</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="recommenders.datasets.pandas_df_utils.LibffmConverter.transform">
-<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#LibffmConverter.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.transform" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#LibffmConverter.transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.transform" title="Link to this definition">#</a></dt>
 <dd><p>Tranform an input dataset with the same schema (column names and dtypes) to libffm format
 by using the fitted converter.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>df</strong> (<em>pandas.DataFrame</em>) – input Pandas dataframe.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – input Pandas dataframe.</p></li>
+<li><p><strong>copy</strong> (<em>bool</em>) – If False, overwrite the input dataframe instead of copying it.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>Output libffm format dataframe.</p>
@@ -1629,7 +1716,8 @@ exist in the filter-by DataFrame <cite>filter_by_df</cite>.</p>
 <span class="sig-prename descclassname"><span class="pre">recommenders.datasets.pandas_df_utils.</span></span><span class="sig-name descname"><span class="pre">lru_cache_df</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">maxsize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">typed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#lru_cache_df"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.lru_cache_df" title="Link to this definition">#</a></dt>
 <dd><p>Least-recently-used cache decorator for pandas Dataframes.</p>
 <p>Decorator to wrap a function with a memoizing callable that saves up to the maxsize most recent calls. It can
-save time when an expensive or I/O bound function is periodically called with the same arguments.</p>
+save time when an expensive or I/O bound function is periodically called with the same arguments.
+DataFrames that pandas cannot hash, such as those with array-valued cells, bypass the cache.</p>
 <p>Inspired in the <a class="reference external" href="https://docs.python.org/3/library/functools.html#functools.lru_cache">lru_cache function</a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1643,7 +1731,7 @@ save time when an expensive or I/O bound function is periodically called with th
 
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.datasets.pandas_df_utils.negative_feedback_sampler">
-<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.pandas_df_utils.</span></span><span class="sig-name descname"><span class="pre">negative_feedback_sampler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'userID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'itemID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'label'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_feedback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feedback'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio_neg_per_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#negative_feedback_sampler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.negative_feedback_sampler" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">recommenders.datasets.pandas_df_utils.</span></span><span class="sig-name descname"><span class="pre">negative_feedback_sampler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'userID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'itemID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'label'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_feedback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feedback'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ratio_neg_per_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_neg_per_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">neg_value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/pandas_df_utils.html#negative_feedback_sampler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.pandas_df_utils.negative_feedback_sampler" title="Link to this definition">#</a></dt>
 <dd><p>Utility function to sample negative feedback from user-item interaction dataset.
 This negative sampling function will take the user-item interaction data to create
 binarized feedback, i.e., 1 and 0 indicate positive and negative feedback,
@@ -1663,9 +1751,11 @@ of positive and negative feedback.</p></li>
 <li><p><strong>ratio_neg_per_user</strong> (<em>int</em>) – ratio of negative feedback w.r.t to the number of positive feedback for each user.
 If the samples exceed the number of total possible negative feedback samples, it will be reduced to the
 number of all the possible samples.</p></li>
+<li><p><strong>n_neg_per_user</strong> (<em>int</em>) – fixed number of negative feedback samples per user. If specified, overrides
+ratio_neg_per_user. If the samples exceed the number of total possible negative feedback samples,
+it will be reduced to the number of all the possible samples.</p></li>
 <li><p><strong>pos_value</strong> (<em>float</em>) – value of positive feedback.</p></li>
 <li><p><strong>neg_value</strong> (<em>float</em>) – value of negative feedback.</p></li>
-<li><p><strong>inplace</strong> (<em>bool</em>)</p></li>
 <li><p><strong>seed</strong> (<em>int</em>) – seed for the random state of the sampling function.</p></li>
 </ul>
 </dd>
@@ -1679,12 +1769,12 @@ number of all the possible samples.</p></li>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
-<span class="go">    &#39;userID&#39;: [1, 2, 3],</span>
-<span class="go">    &#39;itemID&#39;: [1, 2, 3],</span>
-<span class="go">    &#39;rating&#39;: [5, 5, 5]</span>
+<span class="go">    'userID': [1, 2, 3],</span>
+<span class="go">    'itemID': [1, 2, 3],</span>
+<span class="go">    'rating': [5, 5, 5]</span>
 <span class="go">})</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df_neg_sampled</span> <span class="o">=</span> <span class="n">negative_feedback_sampler</span><span class="p">(</span>
-<span class="go">    df, col_user=&#39;userID&#39;, col_item=&#39;itemID&#39;, ratio_neg_per_user=1</span>
+<span class="go">    df, col_user='userID', col_item='itemID', ratio_neg_per_user=1</span>
 <span class="go">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">df_neg_sampled</span>
 <span class="go">userID  itemID  feedback</span>
@@ -1792,7 +1882,6 @@ it splits data into two halves and the ratio argument indicates the ratio of
 training data set; if it is a list of float numbers, the splitter splits
 data into several portions corresponding to the split ratios. If a list is
 provided and the ratios are not summed to 1, they will be normalized.</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Seed.</p></li>
 <li><p><strong>min_rating</strong> (<em>int</em>) – minimum number of ratings for user or item.</p></li>
 <li><p><strong>filter_by</strong> (<em>str</em>) – either “user” or “item”, depending on which of the two is to
 filter with min_rating.</p></li>
@@ -2191,7 +2280,7 @@ Unrated movies are assigned a value of 0.</p>
 <span class="sig-prename descclassname"><span class="pre">recommenders.datasets.wikidata.</span></span><span class="sig-name descname"><span class="pre">log_retries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/datasets/wikidata.html#log_retries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.datasets.wikidata.log_retries" title="Link to this definition">#</a></dt>
 <dd><p>Decorator that logs retry attempts. Must be applied AFTER the &#64;retry decorator.</p>
 <dl>
-<dt>Example usage:</dt><dd><p>&#64;retry(wait_random_min=1000, wait_random_max=5000, stop_max_attempt_number=3)
+<dt>Example usage:</dt><dd><p>&#64;retry(wait_random_min=1000, wait_random_max=5000, stop_max_attempt_number=3, retry_on_exception=_should_retry)
 &#64;log_retries
 def my_function():</p>
 <blockquote>
@@ -2351,10 +2440,7 @@ pass</p>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#movielens">MovieLens</a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.Config"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.Config</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h6 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.Config.name"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.Config.name</span></code></a></li>
-</ul>
-</li>
+<li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.generate"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.generate()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.get_df"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.get_df()</span></code></a></li>
 <li class="toc-h5 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.MockMovielensSchema.get_spark_df"><code class="docutils literal notranslate"><span class="pre">MockMovielensSchema.get_spark_df()</span></code></a></li>
 </ul>
@@ -2364,12 +2450,14 @@ pass</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_item_df"><code class="docutils literal notranslate"><span class="pre">load_item_df()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_pandas_df"><code class="docutils literal notranslate"><span class="pre">load_pandas_df()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_spark_df"><code class="docutils literal notranslate"><span class="pre">load_spark_df()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.movielens.load_user_df"><code class="docutils literal notranslate"><span class="pre">load_user_df()</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.datasets.download_utils">Download utilities</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.download_path"><code class="docutils literal notranslate"><span class="pre">download_path()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.is_valid_zip"><code class="docutils literal notranslate"><span class="pre">is_valid_zip()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.maybe_download"><code class="docutils literal notranslate"><span class="pre">maybe_download()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.download_utils.unzip_file"><code class="docutils literal notranslate"><span class="pre">unzip_file()</span></code></a></li>
 </ul>
@@ -2380,7 +2468,6 @@ pass</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.feature_count"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.feature_count</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.filepath"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.filepath</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.fit"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.fit()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.fit_transform"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.fit_transform()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.get_params"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.get_params()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.datasets.pandas_df_utils.LibffmConverter.transform"><code class="docutils literal notranslate"><span class="pre">LibffmConverter.transform()</span></code></a></li>
 </ul>

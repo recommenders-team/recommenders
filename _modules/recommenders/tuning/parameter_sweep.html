@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -340,14 +340,14 @@ document.write(`
 <div class="viewcode-block" id="generate_param_grid">
 <a class="viewcode-back" href="../../../tuning.html#recommenders.tuning.parameter_sweep.generate_param_grid">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">generate_param_grid</span><span class="p">(</span><span class="n">params</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generator of parameter grids.</span>
+<span class="w">    </span><span class="sd">"""Generator of parameter grids.</span>
 <span class="sd">    Generate parameter lists from a parameter dictionary in the form of:</span>
 
 <span class="sd">    .. code-block:: python</span>
 
 <span class="sd">       {</span>
-<span class="sd">           &quot;param1&quot;: [value1, value2],</span>
-<span class="sd">           &quot;param2&quot;: [value1, value2]</span>
+<span class="sd">           "param1": [value1, value2],</span>
+<span class="sd">           "param2": [value1, value2]</span>
 <span class="sd">       }</span>
 
 <span class="sd">    to:</span>
@@ -355,19 +355,19 @@ document.write(`
 <span class="sd">    .. code-block:: python</span>
 
 <span class="sd">       [</span>
-<span class="sd">           {&quot;param1&quot;: value1, &quot;param2&quot;: value1},</span>
-<span class="sd">           {&quot;param1&quot;: value2, &quot;param2&quot;: value1},</span>
-<span class="sd">           {&quot;param1&quot;: value1, &quot;param2&quot;: value2},</span>
-<span class="sd">           {&quot;param1&quot;: value2, &quot;param2&quot;: value2}</span>
+<span class="sd">           {"param1": value1, "param2": value1},</span>
+<span class="sd">           {"param1": value2, "param2": value1},</span>
+<span class="sd">           {"param1": value1, "param2": value2},</span>
+<span class="sd">           {"param1": value2, "param2": value2}</span>
 <span class="sd">       ]</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        param_dict (dict): dictionary of parameters and values (in a list).</span>
+<span class="sd">        params (dict): dictionary of parameters and values (in a list).</span>
 
 <span class="sd">    Return:</span>
 <span class="sd">        list: A list of parameter dictionary string that can be fed directly into</span>
 <span class="sd">        model builder as keyword arguments.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">param_new</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">param_fixed</span> <span class="o">=</span> <span class="p">{}</span>
 

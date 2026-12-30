@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -335,6 +335,7 @@ document.write(`
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">coo_matrix</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -354,7 +355,7 @@ document.write(`
 <div class="viewcode-block" id="AffinityMatrix">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.sparse.AffinityMatrix">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AffinityMatrix</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Generate the user/item affinity matrix from a pandas dataframe and vice versa&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Generate the user/item affinity matrix from a pandas dataframe and vice versa"""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -366,7 +367,7 @@ document.write(`
         <span class="n">col_pred</span><span class="o">=</span><span class="n">DEFAULT_PREDICTION_COL</span><span class="p">,</span>
         <span class="n">save_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize class parameters</span>
+<span class="w">        </span><span class="sd">"""Initialize class parameters</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            df (pandas.DataFrame): a dataframe containing the data</span>
@@ -375,7 +376,7 @@ document.write(`
 <span class="sd">            col_item (str): default name for item column</span>
 <span class="sd">            col_rating (str): default name for rating columns</span>
 <span class="sd">            save_path (str): default path to save item/user maps</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span>  <span class="c1"># dataframe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">items_list</span> <span class="o">=</span> <span class="n">items_list</span>  <span class="c1"># list of unique items</span>
 
@@ -389,7 +390,7 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="o">=</span> <span class="n">save_path</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_gen_index</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generate the user/item index:</span>
 <span class="sd">        map_users, map_items: dictionaries mapping the original user/item index to matrix indices</span>
 <span class="sd">        map_back_users, map_back_items: dictionaries to map back the matrix elements to the original</span>
@@ -402,7 +403,7 @@ document.write(`
 <span class="sd">        then mapped to an ordered, contiguous integer series to generate a compact matrix representation.</span>
 <span class="sd">        Functions to map back to the original indices are also provided and can be saved in order to use</span>
 <span class="sd">        a pretrained model.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="c1"># sort entries by user index</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">df_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">])</span>
 
@@ -423,30 +424,35 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">map_users</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unique_users</span><span class="p">)}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">map_items</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unique_items</span><span class="p">)}</span>
 
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">map_items</span><span class="p">)</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nitems</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"items_list must contain unique item IDs"</span><span class="p">)</span>
+
         <span class="c1"># map back functions used to get back the original dataframe</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">map_back_users</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">x</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unique_users</span><span class="p">)}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">map_back_items</span> <span class="o">=</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="n">x</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unique_items</span><span class="p">)}</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">&quot;hashedItems&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">map_items</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">&quot;hashedUsers&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">map_users</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">"hashedItems"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_item</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">map_items</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">items_list</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="s2">"hashedItems"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Observed item IDs are missing from items_list"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="s2">"hashedUsers"</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">map_users</span><span class="p">)</span>
 
         <span class="c1"># optionally save the inverse dictionary to work with trained models</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
 
-            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="o">+</span> <span class="s2">&quot;/user_dict&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_users</span><span class="p">)</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="o">+</span> <span class="s2">&quot;/item_dict&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_items</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"user_dict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_users</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"item_dict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_items</span><span class="p">)</span>
 
-            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="o">+</span> <span class="s2">&quot;/user_back_dict&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_back_users</span><span class="p">)</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span> <span class="o">+</span> <span class="s2">&quot;/item_back_dict&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_back_items</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"user_back_dict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_back_users</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">save_path</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"item_back_dict"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_back_items</span><span class="p">)</span>
 
 <div class="viewcode-block" id="AffinityMatrix.gen_affinity_matrix">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.sparse.AffinityMatrix.gen_affinity_matrix">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gen_affinity_matrix</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate the user/item affinity matrix.</span>
+<span class="w">        </span><span class="sd">"""Generate the user/item affinity matrix.</span>
 
 <span class="sd">        As a first step, two new columns are added to the input DF, containing the index maps</span>
 <span class="sd">        generated by the gen_index() method. The new indices, together with the ratings, are</span>
-<span class="sd">        then used to generate the user/item affinity matrix using scipy&#39;s sparse matrix method</span>
+<span class="sd">        then used to generate the user/item affinity matrix using scipy's sparse matrix method</span>
 <span class="sd">        coo_matrix; for reference see:</span>
 <span class="sd">        https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.coo_matrix.html.</span>
 <span class="sd">        The input format is: `coo_matrix((data, (rows, columns)), shape=(rows, columns))`</span>
@@ -454,26 +460,26 @@ document.write(`
 <span class="sd">        Returns:</span>
 <span class="sd">            scipy.sparse.coo_matrix: User-affinity matrix of dimensions (Nusers, Nitems) in numpy format.</span>
 <span class="sd">            Unrated movies are assigned a value of 0.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Generating the user/item affinity matrix...&quot;</span><span class="p">)</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Generating the user/item affinity matrix..."</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_gen_index</span><span class="p">()</span>
 
         <span class="n">ratings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span><span class="p">]</span>  <span class="c1"># ratings</span>
-        <span class="n">itm_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="s2">&quot;hashedItems&quot;</span><span class="p">]</span>  <span class="c1"># itm_id serving as columns</span>
-        <span class="n">usr_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="s2">&quot;hashedUsers&quot;</span><span class="p">]</span>  <span class="c1"># usr_id serving as rows</span>
+        <span class="n">itm_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="s2">"hashedItems"</span><span class="p">]</span>  <span class="c1"># itm_id serving as columns</span>
+        <span class="n">usr_id</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">df_</span><span class="p">[</span><span class="s2">"hashedUsers"</span><span class="p">]</span>  <span class="c1"># usr_id serving as rows</span>
 
-        <span class="c1"># generate a sparse matrix representation using scipy&#39;s coo_matrix and convert to array format</span>
+        <span class="c1"># generate a sparse matrix representation using scipy's coo_matrix and convert to array format</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">AM</span> <span class="o">=</span> <span class="n">coo_matrix</span><span class="p">(</span>
             <span class="p">(</span><span class="n">ratings</span><span class="p">,</span> <span class="p">(</span><span class="n">usr_id</span><span class="p">,</span> <span class="n">itm_id</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Nusers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nitems</span><span class="p">)</span>
         <span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
 
         <span class="n">zero</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">AM</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>  <span class="c1"># number of unrated items</span>
         <span class="n">total</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">AM</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">AM</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># number of elements in the matrix</span>
-        <span class="n">sparsness</span> <span class="o">=</span> <span class="n">zero</span> <span class="o">/</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># Percentage of zeros in the matrix</span>
+        <span class="n">sparsness</span> <span class="o">=</span> <span class="n">zero</span> <span class="o">/</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">if</span> <span class="n">total</span> <span class="k">else</span> <span class="mf">0.0</span>  <span class="c1"># Percentage of zeros in the matrix</span>
 
-        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Matrix generated, sparseness percentage: </span><span class="si">%d</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">sparsness</span><span class="p">)</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Matrix generated, sparseness percentage: </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="n">sparsness</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">AM</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">map_items</span></div>
 
@@ -481,14 +487,16 @@ document.write(`
 <div class="viewcode-block" id="AffinityMatrix.map_back_sparse">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.sparse.AffinityMatrix.map_back_sparse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">map_back_sparse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">kind</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Map back the user/affinity matrix to a pd dataframe</span>
+<span class="w">        </span><span class="sd">"""Map back the user/affinity matrix to a pd dataframe</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            X (numpy.ndarray, int32): user/item affinity matrix</span>
 <span class="sd">            kind (string): specify if the output values are ratings or predictions</span>
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: the generated pandas dataframe</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Nusers</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">Nitems</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Expected affinity matrix shape </span><span class="si">{</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">Nusers</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">Nitems</span><span class="p">)</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">m</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
 
         <span class="c1"># 1) Create a DF from a sparse matrix</span>
@@ -505,7 +513,7 @@ document.write(`
         <span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
         <span class="n">ratings</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span><span class="n">ratings</span><span class="p">))</span>
 
-        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">&quot;ratings&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"ratings"</span><span class="p">:</span>
             <span class="n">col_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_rating</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">col_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_pred</span>

@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -343,6 +343,7 @@ document.write(`
  | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
@@ -374,11 +375,13 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.HParams.__init__">(recommenders.models.deeprec.deeprec_utils.HParams method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.io.dkn_item2item_iterator.DKNItem2itemTextIterator.__init__">(recommenders.models.deeprec.io.dkn_item2item_iterator.DKNItem2itemTextIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNDataset.__init__">(recommenders.models.deeprec.io.dkn_dataset.DKNDataset method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.__init__">(recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNItem2ItemDataset.__init__">(recommenders.models.deeprec.io.dkn_dataset.DKNItem2ItemDataset method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.FFMTextIterator.__init__">(recommenders.models.deeprec.io.iterator.FFMTextIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.NewsDataset.__init__">(recommenders.models.deeprec.io.dkn_dataset.NewsDataset method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.io.ffm_dataset.FFMDataset.__init__">(recommenders.models.deeprec.io.ffm_dataset.FFMDataset method)</a>
 </li>
         <li><a href="models.html#recommenders.models.deeprec.io.nextitnet_iterator.NextItNetIterator.__init__">(recommenders.models.deeprec.io.nextitnet_iterator.NextItNetIterator method)</a>
 </li>
@@ -386,11 +389,35 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.__init__">(recommenders.models.deeprec.models.base_model.BaseModel method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.models.dkn.DKN.__init__">(recommenders.models.deeprec.models.dkn.DKN method)</a>
-</li>
         <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.__init__">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.__init__">(recommenders.models.deeprec.models.pytorch.dkn.DKN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.__init__">(recommenders.models.deeprec.models.pytorch.dkn.DKNBase method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.__init__">(recommenders.models.deeprec.models.pytorch.dkn.KCNN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item.__init__">(recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.fcn_net.FcnNet.__init__">(recommenders.models.deeprec.models.pytorch.fcn_net.FcnNet method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.CIN.__init__">(recommenders.models.deeprec.models.pytorch.xdeepfm.CIN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.__init__">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
         <li><a href="models.html#recommenders.models.deeprec.models.sequential.caser.CaserModel.__init__">(recommenders.models.deeprec.models.sequential.caser.CaserModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.caser.CaserModel.__init__">(recommenders.models.deeprec.models.sequential.pytorch.caser.CaserModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.__init__">(recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.Attention.__init__">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.Attention method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.FcnNet.__init__">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.FcnNet method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.__init__">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sli_rec.SLiRecModel.__init__">(recommenders.models.deeprec.models.sequential.pytorch.sli_rec.SLiRecModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel.__init__">(recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel method)</a>
 </li>
@@ -402,13 +429,13 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.ncf.ncf_singlenode.NCF.__init__">(recommenders.models.ncf.ncf_singlenode.NCF method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.__init__">(recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.__init__">(recommenders.models.newsrec.io.mind_dataset.MINDDataset method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.__init__">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.__init__">(recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.__init__">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.layers.AdditiveAttention.__init__">(recommenders.models.newsrec.models.layers.AdditiveAttention method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.__init__">(recommenders.models.newsrec.models.layers.AttLayer2 method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling.__init__">(recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling method)</a>
 </li>
         <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.__init__">(recommenders.models.newsrec.models.layers.SelfAttention method)</a>
 </li>
@@ -440,19 +467,21 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT.__init__">(recommenders.models.sasrec.ssept.SSEPT method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback.__init__">(recommenders.models.vae.multinomial_vae.AnnealingCallback method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.data_loader.InteractionDataset.__init__">(recommenders.models.two_tower.data_loader.InteractionDataset method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics.__init__">(recommenders.models.vae.multinomial_vae.Metrics method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.data_loader.TwoTowerData.__init__">(recommenders.models.two_tower.data_loader.TwoTowerData method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.__init__">(recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.model.Tower.__init__">(recommenders.models.two_tower.model.Tower method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback.__init__">(recommenders.models.vae.standard_vae.AnnealingCallback method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.model.TwoTowerModel.__init__">(recommenders.models.two_tower.model.TwoTowerModel method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics.__init__">(recommenders.models.vae.standard_vae.Metrics method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.training_utils.Trainer.__init__">(recommenders.models.two_tower.training_utils.Trainer method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.__init__">(recommenders.models.vae.multinomial_vae.MultVAE method)</a>
 </li>
         <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.__init__">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
 </li>
-        <li><a href="utils.html#recommenders.utils.tf_utils.MetricsLogger.__init__">(recommenders.utils.tf_utils.MetricsLogger method)</a>
+        <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.__init__">(recommenders.models.wide_deep.wide_deep_utils.WideDeepModel method)</a>
 </li>
         <li><a href="utils.html#recommenders.utils.timer.Timer.__init__">(recommenders.utils.timer.Timer method)</a>
 </li>
@@ -469,17 +498,13 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.deeprec.models.sequential.asvd.A2SVDModel">A2SVDModel (class in recommenders.models.deeprec.models.sequential.asvd)</a>
 </li>
-      <li><a href="datasets.html#recommenders.datasets.sparse.AffinityMatrix">AffinityMatrix (class in recommenders.datasets.sparse)</a>
+      <li><a href="models.html#recommenders.models.newsrec.models.layers.AdditiveAttention">AdditiveAttention (class in recommenders.models.newsrec.models.layers)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback">AnnealingCallback (class in recommenders.models.vae.multinomial_vae)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback">(class in recommenders.models.vae.standard_vae)</a>
-</li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2">AttLayer2 (class in recommenders.models.newsrec.models.layers)</a>
+      <li><a href="datasets.html#recommenders.datasets.sparse.AffinityMatrix">AffinityMatrix (class in recommenders.datasets.sparse)</a>
+</li>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.Attention">Attention (class in recommenders.models.deeprec.models.sequential.pytorch.sequential_base)</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.auc">auc() (in module recommenders.evaluation.python_evaluation)</a>
 </li>
@@ -492,44 +517,18 @@ document.write(`
       <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator">BaseIterator (class in recommenders.models.deeprec.io.iterator)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel">BaseModel (class in recommenders.models.deeprec.models.base_model)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel">(class in recommenders.models.newsrec.models.base_model)</a>
 </li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.batch_size">batch_size (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.batch_size">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
+      <li><a href="models.html#recommenders.models.sasrec.sampler.WarpSampler.batch_size">batch_size (recommenders.models.sasrec.sampler.WarpSampler attribute)</a>
 </li>
-        <li><a href="models.html#recommenders.models.sasrec.sampler.WarpSampler.batch_size">(recommenders.models.sasrec.sampler.WarpSampler attribute)</a>
-</li>
-      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.batch_training">batch_training() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.binarize">binarize() (in module recommenders.utils.python_utils)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.binomial_sampling">binomial_sampling() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.body_size">body_size (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-</li>
       <li><a href="models.html#recommenders.models.cornac.bpr.BPR">BPR (class in recommenders.models.cornac.bpr)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.build">build() (recommenders.models.newsrec.models.layers.AttLayer2 method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.OverwriteMasking.build">(recommenders.models.newsrec.models.layers.OverwriteMasking method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.build">(recommenders.models.newsrec.models.layers.SelfAttention method)</a>
-</li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.build_feature_columns">build_feature_columns() (in module recommenders.models.wide_deep.wide_deep_utils)</a>
-</li>
-      <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.build_model">build_model() (in module recommenders.models.wide_deep.wide_deep_utils)</a>
-</li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.build_optimizer">build_optimizer() (in module recommenders.utils.tf_utils)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -539,38 +538,14 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.cal_metric">cal_metric() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell.call">call() (recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell.call">(recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.call">(recommenders.models.newsrec.models.layers.AttLayer2 method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.ComputeMasking.call">(recommenders.models.newsrec.models.layers.ComputeMasking method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.OverwriteMasking.call">(recommenders.models.newsrec.models.layers.OverwriteMasking method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.call">(recommenders.models.newsrec.models.layers.SelfAttention method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.Encoder.call">(recommenders.models.sasrec.model.Encoder method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.EncoderLayer.call">(recommenders.models.sasrec.model.EncoderLayer method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.LayerNormalization.call">(recommenders.models.sasrec.model.LayerNormalization method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.MultiHeadAttention.call">(recommenders.models.sasrec.model.MultiHeadAttention method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.PointWiseFeedForward.call">(recommenders.models.sasrec.model.PointWiseFeedForward method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.model.SASREC.call">(recommenders.models.sasrec.model.SASREC method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT.call">(recommenders.models.sasrec.ssept.SSEPT method)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.sasrec.model.EncoderLayer.call_">call_() (recommenders.models.sasrec.model.EncoderLayer method)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.sequential.caser.CaserModel">CaserModel (class in recommenders.models.deeprec.models.sequential.caser)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.caser.CaserModel">(class in recommenders.models.deeprec.models.sequential.pytorch.caser)</a>
 </li>
+      </ul></li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.catalog_coverage">catalog_coverage() (in module recommenders.evaluation.python_evaluation)</a>
 
       <ul>
@@ -578,35 +553,23 @@ document.write(`
 </li>
       </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.check_nn_config">check_nn_config() (in module recommenders.models.deeprec.deeprec_utils)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.check_nn_config">(in module recommenders.models.newsrec.newsrec_utils)</a>
 </li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.check_type">check_type() (in module recommenders.models.deeprec.deeprec_utils)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.check_type">(in module recommenders.models.newsrec.newsrec_utils)</a>
 </li>
-      </ul></li>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.CIN">CIN (class in recommenders.models.deeprec.models.pytorch.xdeepfm)</a>
+</li>
       <li><a href="datasets.html#recommenders.datasets.covid_utils.clean_dataframe">clean_dataframe() (in module recommenders.datasets.covid_utils)</a>
 
       <ul>
         <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender.clean_dataframe">(recommenders.models.tfidf.tfidf_utils.TfidfRecommender method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="utils.html#recommenders.utils.gpu_utils.clear_memory_all_gpus">clear_memory_all_gpus() (in module recommenders.utils.gpu_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.util.SASRecDataSet.col_sep">col_sep (recommenders.models.sasrec.util.SASRecDataSet attribute)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.col_spliter">col_spliter (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.col_spliter">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
-</li>
-      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.ColumnMismatchError">ColumnMismatchError</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.ColumnTypeMismatchError">ColumnTypeMismatchError</a>
@@ -617,34 +580,22 @@ document.write(`
 </li>
       <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.compute_cooccurrence_matrix">compute_cooccurrence_matrix() (recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.compute_mask">compute_mask() (recommenders.models.newsrec.models.layers.AttLayer2 method)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.compute_output_shape">compute_output_shape() (recommenders.models.newsrec.models.layers.AttLayer2 method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.ComputeMasking.compute_output_shape">(recommenders.models.newsrec.models.layers.ComputeMasking method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.OverwriteMasking.compute_output_shape">(recommenders.models.newsrec.models.layers.OverwriteMasking method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.compute_output_shape">(recommenders.models.newsrec.models.layers.SelfAttention method)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.surprise.surprise_utils.compute_ranking_predictions">compute_ranking_predictions() (in module recommenders.models.surprise.surprise_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.compute_time_decay">compute_time_decay() (recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.ComputeMasking">ComputeMasking (class in recommenders.models.newsrec.models.layers)</a>
+      <li><a href="models.html#recommenders.models.newsrec.models.layers.conv1d">conv1d() (in module recommenders.models.newsrec.models.layers)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.cosine_similarity">cosine_similarity() (in module recommenders.utils.python_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.SASREC.create_combined_dataset">create_combined_dataset() (recommenders.models.sasrec.model.SASREC method)</a>
-</li>
-      <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.create_hparams">create_hparams() (in module recommenders.models.deeprec.deeprec_utils)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.create_hparams">(in module recommenders.models.newsrec.newsrec_utils)</a>
+        <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT.create_combined_dataset">(recommenders.models.sasrec.ssept.SSEPT method)</a>
 </li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.create_hparams">create_hparams() (in module recommenders.models.deeprec.deeprec_utils)</a>
+</li>
       <li><a href="models.html#recommenders.models.deeprec.DataModel.ImplicitCF.ImplicitCF.create_norm_adj_mat">create_norm_adj_mat() (recommenders.models.deeprec.DataModel.ImplicitCF.ImplicitCF method)</a>
 </li>
   </ul></td>
@@ -653,8 +604,6 @@ document.write(`
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.data_pipeline">data_pipeline() (recommenders.models.rbm.rbm.RBM method)</a>
-</li>
       <li><a href="datasets.html#recommenders.datasets.amazon_reviews.data_preprocessing">data_preprocessing() (in module recommenders.datasets.amazon_reviews)</a>
 </li>
       <li><a href="models.html#recommenders.models.ncf.dataset.DataFile">DataFile (class in recommenders.models.ncf.dataset)</a>
@@ -663,15 +612,19 @@ document.write(`
 </li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.dcg_score">dcg_score() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.AttLayer2.dim">dim (recommenders.models.newsrec.models.layers.AttLayer2 attribute)</a>
+      <li><a href="models.html#recommenders.models.newsrec.models.layers.dense">dense() (in module recommenders.models.newsrec.models.layers)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.dim1">dim1 (in module recommenders.models.newsrec.models.layers)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.device">device (recommenders.models.deeprec.models.pytorch.dkn.DKNBase property)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.device">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel property)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.dim2">dim2 (in module recommenders.models.newsrec.models.layers)</a>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.device">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel property)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.dim3">dim3 (in module recommenders.models.newsrec.models.layers)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.device">(recommenders.models.newsrec.models.base_model.NewsRecModel property)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.display_metrics">display_metrics() (recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
+      </ul></li>
+      <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.display_metrics">display_metrics() (recommenders.models.vae.multinomial_vae.MultVAE method)</a>
 
       <ul>
         <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.display_metrics">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
@@ -691,13 +644,15 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkDiversityEvaluation.diversity">(recommenders.evaluation.spark_evaluation.SparkDiversityEvaluation method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.deeprec.models.dkn.DKN">DKN (class in recommenders.models.deeprec.models.dkn)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN">DKN (class in recommenders.models.deeprec.models.pytorch.dkn)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.dkn_item2item.DKNItem2Item">DKNItem2Item (class in recommenders.models.deeprec.models.dkn_item2item)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase">DKNBase (class in recommenders.models.deeprec.models.pytorch.dkn)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_item2item_iterator.DKNItem2itemTextIterator">DKNItem2itemTextIterator (class in recommenders.models.deeprec.io.dkn_item2item_iterator)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNDataset">DKNDataset (class in recommenders.models.deeprec.io.dkn_dataset)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator">DKNTextIterator (class in recommenders.models.deeprec.io.dkn_iterator)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item">DKNItem2Item (class in recommenders.models.deeprec.models.pytorch.dkn_item2item)</a>
+</li>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNItem2ItemDataset">DKNItem2ItemDataset (class in recommenders.models.deeprec.io.dkn_dataset)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.amazon_reviews.download_and_extract">download_and_extract() (in module recommenders.datasets.amazon_reviews)</a>
 </li>
@@ -721,29 +676,39 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.sasrec.model.SASREC.embedding">embedding() (recommenders.models.sasrec.model.SASREC method)</a>
 </li>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.embedding_tables">embedding_tables() (recommenders.models.deeprec.models.pytorch.dkn.KCNN method)</a>
+</li>
       <li><a href="models.html#recommenders.models.ncf.dataset.EmptyFileException">EmptyFileException</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.model.TwoTowerModel.encode_items">encode_items() (recommenders.models.two_tower.model.TwoTowerModel method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.newsrec.models.lstur.LSTURModel.encode_news">encode_news() (recommenders.models.newsrec.models.lstur.LSTURModel method)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.newsrec.models.naml.NAMLModel.encode_news">(recommenders.models.newsrec.models.naml.NAMLModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.npa.NPAModel.encode_news">(recommenders.models.newsrec.models.npa.NPAModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.nrms.NRMSModel.encode_news">(recommenders.models.newsrec.models.nrms.NRMSModel method)</a>
+</li>
+      </ul></li>
+      <li><a href="models.html#recommenders.models.newsrec.models.lstur.LSTURModel.encode_user">encode_user() (recommenders.models.newsrec.models.lstur.LSTURModel method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.model.TwoTowerModel.encode_users">encode_users() (recommenders.models.two_tower.model.TwoTowerModel method)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.Encoder">Encoder (class in recommenders.models.sasrec.model)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.EncoderLayer">EncoderLayer (class in recommenders.models.sasrec.model)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.eval">eval() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.dkn_item2item.DKNItem2Item.eval">(recommenders.models.deeprec.models.dkn_item2item.DKNItem2Item method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.eval">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.eval_out">eval_out() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.SASREC.evaluate">evaluate() (recommenders.models.sasrec.model.SASREC method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.sasrec.model.SASREC.evaluate_valid">evaluate_valid() (recommenders.models.sasrec.model.SASREC method)</a>
-</li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.evaluation_log_hook">evaluation_log_hook() (in module recommenders.utils.tf_utils)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.notebook_utils.execute_notebook">execute_notebook() (in module recommenders.utils.notebook_utils)</a>
 </li>
@@ -753,9 +718,9 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRatingEvaluation.exp_var">(recommenders.evaluation.spark_evaluation.SparkRatingEvaluation method)</a>
 </li>
       </ul></li>
-      <li><a href="utils.html#recommenders.utils.python_utils.exponential_decay">exponential_decay() (in module recommenders.utils.python_utils)</a>
+      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.expected_rating">expected_rating() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.export_model">export_model() (in module recommenders.utils.tf_utils)</a>
+      <li><a href="utils.html#recommenders.utils.python_utils.exponential_decay">exponential_decay() (in module recommenders.utils.python_utils)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.criteo.extract_criteo">extract_criteo() (in module recommenders.datasets.criteo)</a>
 </li>
@@ -769,9 +734,15 @@ document.write(`
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.fcn_net.FcnNet">FcnNet (class in recommenders.models.deeprec.models.pytorch.fcn_net)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.FcnNet">(class in recommenders.models.deeprec.models.sequential.pytorch.sequential_base)</a>
+</li>
+      </ul></li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.LibffmConverter.feature_count">feature_count (recommenders.datasets.pandas_df_utils.LibffmConverter attribute)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.iterator.FFMTextIterator">FFMTextIterator (class in recommenders.models.deeprec.io.iterator)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.ffm_dataset.FFMDataset">FFMDataset (class in recommenders.models.deeprec.io.ffm_dataset)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.LibffmConverter.field_count">field_count (recommenders.datasets.pandas_df_utils.LibffmConverter attribute)</a>
 </li>
@@ -792,11 +763,17 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.fit">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.fit">(recommenders.models.deeprec.models.pytorch.dkn.DKNBase method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.fit">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.fit">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
+</li>
         <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel.fit">(recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.ncf.ncf_singlenode.NCF.fit">(recommenders.models.ncf.ncf_singlenode.NCF method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.fit">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.fit">(recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.rbm.rbm.RBM.fit">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
@@ -804,23 +781,77 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender.fit">(recommenders.models.tfidf.tfidf_utils.TfidfRecommender method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.fit">(recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
+        <li><a href="models.html#recommenders.models.two_tower.training_utils.Trainer.fit">(recommenders.models.two_tower.training_utils.Trainer method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.fit">(recommenders.models.vae.multinomial_vae.MultVAE method)</a>
 </li>
         <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.fit">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
 </li>
         <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.fit">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.fit">(recommenders.models.wide_deep.wide_deep_utils.WideDeepModel method)</a>
+</li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder.fit_transform">fit_transform() (recommenders.models.lightgbm.lightgbm_utils.NumEncoder method)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.LibffmConverter.fit_transform">fit_transform() (recommenders.datasets.pandas_df_utils.LibffmConverter method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder.fit_transform">(recommenders.models.lightgbm.lightgbm_utils.NumEncoder method)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.flat_config">flat_config() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
+      <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.forward">forward() (recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.forward">(recommenders.models.deeprec.models.pytorch.dkn.DKN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN.forward">(recommenders.models.deeprec.models.pytorch.dkn.KCNN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item.forward">(recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.fcn_net.FcnNet.forward">(recommenders.models.deeprec.models.pytorch.fcn_net.FcnNet method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.CIN.forward">(recommenders.models.deeprec.models.pytorch.xdeepfm.CIN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.forward">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.forward">(recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.Attention.forward">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.Attention method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.FcnNet.forward">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.FcnNet method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.forward">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.ncf.ncf_singlenode.NCF.forward">(recommenders.models.ncf.ncf_singlenode.NCF method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.forward">(recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.layers.AdditiveAttention.forward">(recommenders.models.newsrec.models.layers.AdditiveAttention method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling.forward">(recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.forward">(recommenders.models.newsrec.models.layers.SelfAttention method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.Encoder.forward">(recommenders.models.sasrec.model.Encoder method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.EncoderLayer.forward">(recommenders.models.sasrec.model.EncoderLayer method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.LayerNormalization.forward">(recommenders.models.sasrec.model.LayerNormalization method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.MultiHeadAttention.forward">(recommenders.models.sasrec.model.MultiHeadAttention method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.PointWiseFeedForward.forward">(recommenders.models.sasrec.model.PointWiseFeedForward method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.model.SASREC.forward">(recommenders.models.sasrec.model.SASREC method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT.forward">(recommenders.models.sasrec.ssept.SSEPT method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.two_tower.model.Tower.forward">(recommenders.models.two_tower.model.Tower method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.two_tower.model.TwoTowerModel.forward">(recommenders.models.two_tower.model.TwoTowerModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.forward">(recommenders.models.wide_deep.wide_deep_utils.WideDeepModel method)</a>
+</li>
+      </ul></li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.free_energy">free_energy() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
   </ul></td>
@@ -831,47 +862,27 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="datasets.html#recommenders.datasets.sparse.AffinityMatrix.gen_affinity_matrix">gen_affinity_matrix() (recommenders.datasets.sparse.AffinityMatrix method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.gen_feed_dict">gen_feed_dict() (recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator.gen_feed_dict">gen_feed_dict() (recommenders.models.deeprec.io.iterator.BaseIterator method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator.gen_feed_dict">(recommenders.models.deeprec.io.iterator.BaseIterator method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.FFMTextIterator.gen_feed_dict">(recommenders.models.deeprec.io.iterator.FFMTextIterator method)</a>
-</li>
         <li><a href="models.html#recommenders.models.deeprec.io.sequential_iterator.SequentialIterator.gen_feed_dict">(recommenders.models.deeprec.io.sequential_iterator.SequentialIterator method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.gen_infer_feed_dict">gen_infer_feed_dict() (recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+      <li><a href="datasets.html#recommenders.datasets.movielens.MockMovielensSchema.generate">generate() (recommenders.datasets.movielens.MockMovielensSchema class method)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.mind.generate_embeddings">generate_embeddings() (in module recommenders.datasets.mind)</a>
 </li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.generate_graph">generate_graph() (recommenders.models.rbm.rbm.RBM method)</a>
-</li>
       <li><a href="tuning.html#recommenders.tuning.parameter_sweep.generate_param_grid">generate_param_grid() (in module recommenders.tuning.parameter_sweep)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.get_config">get_config() (recommenders.models.newsrec.models.layers.SelfAttention method)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.gpu_utils.get_cuda_version">get_cuda_version() (in module recommenders.utils.gpu_utils)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.gpu_utils.get_cudnn_version">get_cudnn_version() (in module recommenders.utils.gpu_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback.get_data">get_data() (recommenders.models.vae.multinomial_vae.AnnealingCallback method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics.get_data">(recommenders.models.vae.multinomial_vae.Metrics method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback.get_data">(recommenders.models.vae.standard_vae.AnnealingCallback method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics.get_data">(recommenders.models.vae.standard_vae.Metrics method)</a>
-</li>
-      </ul></li>
       <li><a href="datasets.html#recommenders.datasets.movielens.MockMovielensSchema.get_df">get_df() (recommenders.datasets.movielens.MockMovielensSchema class method)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.gpu_utils.get_gpu_info">get_gpu_info() (in module recommenders.utils.gpu_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.get_item_based_topk">get_item_based_topk() (recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
-</li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.MetricsLogger.get_log">get_log() (recommenders.utils.tf_utils.MetricsLogger method)</a>
 </li>
       <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.get_mind_data_set">get_mind_data_set() (in module recommenders.models.newsrec.newsrec_utils)</a>
 </li>
@@ -881,18 +892,14 @@ document.write(`
 </li>
       <li><a href="utils.html#recommenders.utils.general_utils.get_number_processors">get_number_processors() (in module recommenders.utils.general_utils)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.get_optimal_beta">get_optimal_beta() (recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.get_optimal_beta">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
+      <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.get_optimal_beta">get_optimal_beta() (recommenders.models.vae.multinomial_vae.MultVAE method)</a>
 </li>
-      </ul></li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.LibffmConverter.get_params">get_params() (recommenders.datasets.pandas_df_utils.LibffmConverter method)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.general_utils.get_physical_memory">get_physical_memory() (in module recommenders.utils.general_utils)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.get_popularity_based_topk">get_popularity_based_topk() (recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.covid_utils.get_public_domain_text">get_public_domain_text() (in module recommenders.datasets.covid_utils)</a>
@@ -929,14 +936,8 @@ document.write(`
 </li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.gibbs_sampling">gibbs_sampling() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.graph">graph (recommenders.models.newsrec.models.base_model.BaseModel attribute)</a>
-</li>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.group_labels">group_labels() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.group_labels">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
 </li>
-      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -947,12 +948,6 @@ document.write(`
 </li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.has_same_base_dtype">has_same_base_dtype() (in module recommenders.datasets.pandas_df_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.his_size">his_size (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.his_size">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
-</li>
-      </ul></li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.historical_item_novelty">historical_item_novelty() (in module recommenders.evaluation.python_evaluation)</a>
 
       <ul>
@@ -961,21 +956,11 @@ document.write(`
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.histories">histories (recommenders.models.newsrec.io.mind_dataset.MINDDataset attribute)</a>
+</li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.hit_score">hit_score() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.lstur.LSTURModel.hparam">hparam (recommenders.models.newsrec.models.lstur.LSTURModel attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.naml.NAMLModel.hparam">(recommenders.models.newsrec.models.naml.NAMLModel attribute)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.npa.NPAModel.hparam">(recommenders.models.newsrec.models.npa.NPAModel attribute)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.nrms.NRMSModel.hparam">(recommenders.models.newsrec.models.nrms.NRMSModel attribute)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.HParams">HParams (class in recommenders.models.deeprec.deeprec_utils)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.hparams">hparams (recommenders.models.newsrec.models.base_model.BaseModel attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -983,45 +968,27 @@ document.write(`
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.ID_spliter">ID_spliter (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.ID_spliter">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.ia_embeddings">ia_embeddings (recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN property)</a>
 </li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.DataModel.ImplicitCF.ImplicitCF">ImplicitCF (class in recommenders.models.deeprec.DataModel.ImplicitCF)</a>
+</li>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.impressions">impressions (recommenders.models.newsrec.io.mind_dataset.MINDDataset attribute)</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.training_utils.in_batch_softmax_loss">in_batch_softmax_loss() (in module recommenders.models.two_tower.training_utils)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.inclusion_index">inclusion_index() (in module recommenders.utils.python_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.infer">infer() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.dkn.DKN.infer_embedding">infer_embedding() (recommenders.models.deeprec.models.dkn.DKN method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.infer_embedding">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.infer_embedding">infer_embedding() (recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
 </li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.init_behaviors">init_behaviors() (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.init_behaviors">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
+      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.init_parameters">init_parameters() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.init_gpu">init_gpu() (recommenders.models.rbm.rbm.RBM method)</a>
-</li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.init_metrics">init_metrics() (recommenders.models.rbm.rbm.RBM method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.init_weight_">init_weight_() (in module recommenders.models.deeprec.models.sequential.pytorch.sequential_base)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.init_news">init_news() (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.init_news">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
-</li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.init_parameters">init_parameters() (recommenders.models.rbm.rbm.RBM method)</a>
-</li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.init_training_session">init_training_session() (recommenders.models.rbm.rbm.RBM method)</a>
+      <li><a href="models.html#recommenders.models.two_tower.data_loader.InteractionDataset">InteractionDataset (class in recommenders.models.two_tower.data_loader)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.timer.Timer.interval">interval (recommenders.utils.timer.Timer property)</a>
 </li>
@@ -1030,6 +997,8 @@ document.write(`
       <li><a href="utils.html#recommenders.utils.notebook_utils.is_databricks">is_databricks() (in module recommenders.utils.notebook_utils)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.notebook_utils.is_jupyter">is_jupyter() (in module recommenders.utils.notebook_utils)</a>
+</li>
+      <li><a href="datasets.html#recommenders.datasets.download_utils.is_valid_zip">is_valid_zip() (in module recommenders.datasets.download_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.sampler.WarpSampler.itemnum">itemnum (recommenders.models.sasrec.sampler.WarpSampler attribute)</a>
 
@@ -1050,9 +1019,19 @@ document.write(`
   </ul></td>
 </tr></table>
 
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.KCNN">KCNN (class in recommenders.models.deeprec.models.pytorch.dkn)</a>
+</li>
+  </ul></td>
+</tr></table>
+
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.labels">labels (recommenders.models.newsrec.io.mind_dataset.MINDDataset attribute)</a>
+</li>
       <li><a href="models.html#recommenders.models.sasrec.model.LayerNormalization">LayerNormalization (class in recommenders.models.sasrec.model)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.lexicographers_mutual_information">lexicographers_mutual_information() (in module recommenders.utils.python_utils)</a>
@@ -1072,53 +1051,43 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.rbm.rbm.RBM.load">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.load">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
+</li>
       </ul></li>
       <li><a href="models.html#recommenders.models.ncf.dataset.DataFile.load_data">load_data() (recommenders.models.ncf.dataset.DataFile method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_item2item_iterator.DKNItem2itemTextIterator.load_data_from_file">load_data_from_file() (recommenders.models.deeprec.io.dkn_item2item_iterator.DKNItem2itemTextIterator method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNDataset.load_data_from_file">load_data_from_file() (recommenders.models.deeprec.io.dkn_dataset.DKNDataset method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.load_data_from_file">(recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNItem2ItemDataset.load_data_from_file">(recommenders.models.deeprec.io.dkn_dataset.DKNItem2ItemDataset method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.io.ffm_dataset.FFMDataset.load_data_from_file">(recommenders.models.deeprec.io.ffm_dataset.FFMDataset method)</a>
 </li>
         <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator.load_data_from_file">(recommenders.models.deeprec.io.iterator.BaseIterator method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.FFMTextIterator.load_data_from_file">(recommenders.models.deeprec.io.iterator.FFMTextIterator method)</a>
-</li>
         <li><a href="models.html#recommenders.models.deeprec.io.sequential_iterator.SequentialIterator.load_data_from_file">(recommenders.models.deeprec.io.sequential_iterator.SequentialIterator method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.load_data_from_file">(recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.load_data_from_file">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
-</li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.load_dataset">load_dataset() (recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
+</li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.load_dict">load_dict() (in module recommenders.models.deeprec.deeprec_utils)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.load_dict">(recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.load_dict">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
-</li>
-      </ul></li>
       <li><a href="datasets.html#recommenders.datasets.mind.load_glove_matrix">load_glove_matrix() (in module recommenders.datasets.mind)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.load_impression_from_file">load_impression_from_file() (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.load_impression_from_file">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
-</li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.load_infer_data_from_file">load_infer_data_from_file() (recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.NewsDataset.load_infer_data_from_file">load_infer_data_from_file() (recommenders.models.deeprec.io.dkn_dataset.NewsDataset method)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.movielens.load_item_df">load_item_df() (in module recommenders.datasets.movielens)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.load_model">load_model() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.load_news_from_file">load_news_from_file() (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.load_news_from_file">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.load_model">(recommenders.models.deeprec.models.pytorch.dkn.DKNBase method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.load_model">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.load_model">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
 </li>
       </ul></li>
       <li><a href="datasets.html#recommenders.datasets.covid_utils.load_pandas_df">load_pandas_df() (in module recommenders.datasets.covid_utils)</a>
@@ -1135,34 +1104,22 @@ document.write(`
         <li><a href="datasets.html#recommenders.datasets.movielens.load_spark_df">(in module recommenders.datasets.movielens)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.load_user_from_file">load_user_from_file() (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.load_user_from_file">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.load_train_batches">load_train_batches() (recommenders.models.newsrec.io.mind_dataset.MINDDataset method)</a>
 </li>
-      </ul></li>
+      <li><a href="datasets.html#recommenders.datasets.movielens.load_user_df">load_user_df() (in module recommenders.datasets.movielens)</a>
+</li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.load_yaml">load_yaml() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.MetricsLogger.log">log() (recommenders.utils.tf_utils.MetricsLogger method)</a>
+      <li><a href="models.html#recommenders.models.two_tower.data_loader.TwoTowerData.loader">loader() (recommenders.models.two_tower.data_loader.TwoTowerData method)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.wikidata.log_retries">log_retries() (in module recommenders.datasets.wikidata)</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.logloss">logloss() (in module recommenders.evaluation.python_evaluation)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.SASREC.loss_function">loss_function() (recommenders.models.sasrec.model.SASREC method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT.loss_function">(recommenders.models.sasrec.ssept.SSEPT method)</a>
 </li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.losses">losses() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.LossHistory">LossHistory (class in recommenders.models.vae.multinomial_vae)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.LossHistory">(class in recommenders.models.vae.standard_vae)</a>
-</li>
-      </ul></li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.lru_cache_df">lru_cache_df() (in module recommenders.datasets.pandas_df_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.newsrec.models.lstur.LSTURModel">LSTURModel (class in recommenders.models.newsrec.models.lstur)</a>
@@ -1193,8 +1150,6 @@ document.write(`
       </ul></li>
       <li><a href="datasets.html#recommenders.datasets.sparse.AffinityMatrix.map_back_sparse">map_back_sparse() (recommenders.datasets.sparse.AffinityMatrix method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention.Mask">Mask() (recommenders.models.newsrec.models.layers.SelfAttention method)</a>
-</li>
       <li><a href="models.html#recommenders.models.sasrec.sampler.WarpSampler.maxlen">maxlen (recommenders.models.sasrec.sampler.WarpSampler attribute)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.download_utils.maybe_download">maybe_download() (in module recommenders.datasets.download_utils)</a>
@@ -1209,29 +1164,17 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.ColumnTypeMismatchError.message">(recommenders.evaluation.python_evaluation.ColumnTypeMismatchError attribute)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics">Metrics (class in recommenders.models.vae.multinomial_vae)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics">(class in recommenders.models.vae.standard_vae)</a>
-</li>
-      </ul></li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.MetricsLogger">MetricsLogger (class in recommenders.utils.tf_utils)</a>
-</li>
       <li><a href="datasets.html#recommenders.datasets.split_utils.min_rating_filter_pandas">min_rating_filter_pandas() (in module recommenders.datasets.split_utils)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.split_utils.min_rating_filter_spark">min_rating_filter_spark() (in module recommenders.datasets.split_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator">MINDAllIterator (class in recommenders.models.newsrec.io.mind_all_iterator)</a>
-</li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator">MINDIterator (class in recommenders.models.newsrec.io.mind_iterator)</a>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset">MINDDataset (class in recommenders.models.newsrec.io.mind_dataset)</a>
 </li>
       <li><a href="models.html#recommenders.models.ncf.dataset.MissingFieldsException">MissingFieldsException</a>
 </li>
       <li><a href="models.html#recommenders.models.ncf.dataset.MissingUserException">MissingUserException</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.movielens.MockMovielensSchema">MockMovielensSchema (class in recommenders.datasets.movielens)</a>
-</li>
-      <li><a href="datasets.html#recommenders.datasets.movielens.MockMovielensSchema.Config">MockMovielensSchema.Config (class in recommenders.datasets.movielens)</a>
 </li>
       <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.model_perf_plots">model_perf_plots() (in module recommenders.models.lightfm.lightfm_utils)</a>
 </li>
@@ -1275,9 +1218,9 @@ document.write(`
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.deeprec_utils">recommenders.models.deeprec.deeprec_utils</a>
 </li>
-        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_item2item_iterator">recommenders.models.deeprec.io.dkn_item2item_iterator</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_dataset">recommenders.models.deeprec.io.dkn_dataset</a>
 </li>
-        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_iterator">recommenders.models.deeprec.io.dkn_iterator</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.io.ffm_dataset">recommenders.models.deeprec.io.ffm_dataset</a>
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.io.iterator">recommenders.models.deeprec.io.iterator</a>
 </li>
@@ -1287,11 +1230,15 @@ document.write(`
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.models.base_model">recommenders.models.deeprec.models.base_model</a>
 </li>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.dkn">recommenders.models.deeprec.models.dkn</a>
-</li>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.dkn_item2item">recommenders.models.deeprec.models.dkn_item2item</a>
-</li>
         <li><a href="models.html#module-recommenders.models.deeprec.models.graphrec.lightgcn">recommenders.models.deeprec.models.graphrec.lightgcn</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.dkn">recommenders.models.deeprec.models.pytorch.dkn</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.dkn_item2item">recommenders.models.deeprec.models.pytorch.dkn_item2item</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.fcn_net">recommenders.models.deeprec.models.pytorch.fcn_net</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.xdeepfm">recommenders.models.deeprec.models.pytorch.xdeepfm</a>
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.asvd">recommenders.models.deeprec.models.sequential.asvd</a>
 </li>
@@ -1299,13 +1246,15 @@ document.write(`
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.nextitnet">recommenders.models.deeprec.models.sequential.nextitnet</a>
 </li>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.rnn_cell_implement">recommenders.models.deeprec.models.sequential.rnn_cell_implement</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.caser">recommenders.models.deeprec.models.sequential.pytorch.caser</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.rnn_cell">recommenders.models.deeprec.models.sequential.pytorch.rnn_cell</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.sequential_base">recommenders.models.deeprec.models.sequential.pytorch.sequential_base</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.sli_rec">recommenders.models.deeprec.models.sequential.pytorch.sli_rec</a>
 </li>
         <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.sequential_base_model">recommenders.models.deeprec.models.sequential.sequential_base_model</a>
-</li>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.sli_rec">recommenders.models.deeprec.models.sequential.sli_rec</a>
-</li>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.xDeepFM">recommenders.models.deeprec.models.xDeepFM</a>
 </li>
         <li><a href="models.html#module-recommenders.models.lightfm.lightfm_utils">recommenders.models.lightfm.lightfm_utils</a>
 </li>
@@ -1315,9 +1264,7 @@ document.write(`
 </li>
         <li><a href="models.html#module-recommenders.models.ncf.ncf_singlenode">recommenders.models.ncf.ncf_singlenode</a>
 </li>
-        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_all_iterator">recommenders.models.newsrec.io.mind_all_iterator</a>
-</li>
-        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_iterator">recommenders.models.newsrec.io.mind_iterator</a>
+        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_dataset">recommenders.models.newsrec.io.mind_dataset</a>
 </li>
         <li><a href="models.html#module-recommenders.models.newsrec.models.base_model">recommenders.models.newsrec.models.base_model</a>
 </li>
@@ -1349,6 +1296,14 @@ document.write(`
 </li>
         <li><a href="models.html#module-recommenders.models.tfidf.tfidf_utils">recommenders.models.tfidf.tfidf_utils</a>
 </li>
+        <li><a href="models.html#module-recommenders.models.two_tower.data_loader">recommenders.models.two_tower.data_loader</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.two_tower.model">recommenders.models.two_tower.model</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.two_tower.training_utils">recommenders.models.two_tower.training_utils</a>
+</li>
+        <li><a href="models.html#module-recommenders.models.two_tower.utils">recommenders.models.two_tower.utils</a>
+</li>
         <li><a href="models.html#module-recommenders.models.vae.multinomial_vae">recommenders.models.vae.multinomial_vae</a>
 </li>
         <li><a href="models.html#module-recommenders.models.vae.standard_vae">recommenders.models.vae.standard_vae</a>
@@ -1375,8 +1330,6 @@ document.write(`
 </li>
         <li><a href="utils.html#module-recommenders.utils.spark_utils">recommenders.utils.spark_utils</a>
 </li>
-        <li><a href="utils.html#module-recommenders.utils.tf_utils">recommenders.utils.tf_utils</a>
-</li>
         <li><a href="utils.html#module-recommenders.utils.timer">recommenders.utils.timer</a>
 </li>
       </ul></li>
@@ -1384,13 +1337,15 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.mrr_score">mrr_score() (in module recommenders.models.deeprec.deeprec_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE">Mult_VAE (class in recommenders.models.vae.multinomial_vae)</a>
+      <li><a href="models.html#recommenders.models.two_tower.utils.multi_hot_features">multi_hot_features() (in module recommenders.models.two_tower.utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.MultiHeadAttention">MultiHeadAttention (class in recommenders.models.sasrec.model)</a>
 </li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.multinomial_distribution">multinomial_distribution() (recommenders.models.rbm.rbm.RBM method)</a>
 </li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM.multinomial_sampling">multinomial_sampling() (recommenders.models.rbm.rbm.RBM method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE">MultVAE (class in recommenders.models.vae.multinomial_vae)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.mutual_information">mutual_information() (in module recommenders.utils.python_utils)</a>
 </li>
@@ -1402,8 +1357,6 @@ document.write(`
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.sasrec.sampler.WarpSampler.n_workers">n_workers (recommenders.models.sasrec.sampler.WarpSampler attribute)</a>
 </li>
-      <li><a href="datasets.html#recommenders.datasets.movielens.MockMovielensSchema.Config.name">name (recommenders.datasets.movielens.MockMovielensSchema.Config attribute)</a>
-</li>
       <li><a href="models.html#recommenders.models.newsrec.models.naml.NAMLModel">NAMLModel (class in recommenders.models.newsrec.models.naml)</a>
 </li>
       <li><a href="models.html#recommenders.models.ncf.ncf_singlenode.NCF">NCF (class in recommenders.models.ncf.ncf_singlenode)</a>
@@ -1414,10 +1367,10 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.ndcg_at_k">(recommenders.evaluation.spark_evaluation.SparkRankingEvaluation method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.ndcg_per_epoch">ndcg_per_epoch() (recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
+      <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.ndcg_per_epoch">ndcg_per_epoch (recommenders.models.vae.multinomial_vae.MultVAE property)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.ndcg_per_epoch">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
+        <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.ndcg_per_epoch">(recommenders.models.vae.standard_vae.StandardVAE property)</a>
 </li>
       </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.ndcg_score">ndcg_score() (in module recommenders.models.deeprec.deeprec_utils)</a>
@@ -1426,20 +1379,18 @@ document.write(`
 </li>
       <li><a href="models.html#recommenders.models.ncf.dataset.NegativeSampler">NegativeSampler (class in recommenders.models.ncf.dataset)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.newsample">newsample() (in module recommenders.models.newsrec.newsrec_utils)</a>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.news">news (recommenders.models.newsrec.io.mind_dataset.MINDDataset attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.NewsDataset">NewsDataset (class in recommenders.models.deeprec.io.dkn_dataset)</a>
+</li>
+      <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel">NewsRecModel (class in recommenders.models.newsrec.models.base_model)</a>
+</li>
       <li><a href="models.html#recommenders.models.deeprec.io.nextitnet_iterator.NextItNetIterator">NextItNetIterator (class in recommenders.models.deeprec.io.nextitnet_iterator)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.sequential.nextitnet.NextItNetModel">NextItNetModel (class in recommenders.models.deeprec.models.sequential.nextitnet)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.nn_batch_generator">nn_batch_generator() (recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.nn_batch_generator">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
-</li>
-      </ul></li>
       <li><a href="utils.html#recommenders.utils.k8s_utils.nodes_to_replicas">nodes_to_replicas() (in module recommenders.utils.k8s_utils)</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.novelty">novelty() (in module recommenders.evaluation.python_evaluation)</a>
@@ -1450,12 +1401,6 @@ document.write(`
       </ul></li>
       <li><a href="models.html#recommenders.models.newsrec.models.npa.NPAModel">NPAModel (class in recommenders.models.newsrec.models.npa)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.npratio">npratio (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.npratio">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
-</li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.newsrec.models.nrms.NRMSModel">NRMSModel (class in recommenders.models.newsrec.models.nrms)</a>
 </li>
       <li><a href="models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder">NumEncoder (class in recommenders.models.lightgbm.lightgbm_utils)</a>
@@ -1468,59 +1413,19 @@ document.write(`
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback.on_batch_end">on_batch_end() (recommenders.models.vae.multinomial_vae.AnnealingCallback method)</a>
+      <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.optimal_beta">optimal_beta (recommenders.models.vae.multinomial_vae.MultVAE property)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback.on_batch_end">(recommenders.models.vae.standard_vae.AnnealingCallback method)</a>
+        <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.optimal_beta">(recommenders.models.vae.standard_vae.StandardVAE property)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback.on_epoch_end">on_epoch_end() (recommenders.models.vae.multinomial_vae.AnnealingCallback method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.LossHistory.on_epoch_end">(recommenders.models.vae.multinomial_vae.LossHistory method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics.on_epoch_end">(recommenders.models.vae.multinomial_vae.Metrics method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback.on_epoch_end">(recommenders.models.vae.standard_vae.AnnealingCallback method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.LossHistory.on_epoch_end">(recommenders.models.vae.standard_vae.LossHistory method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics.on_epoch_end">(recommenders.models.vae.standard_vae.Metrics method)</a>
-</li>
-      </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.vae.multinomial_vae.AnnealingCallback.on_train_begin">on_train_begin() (recommenders.models.vae.multinomial_vae.AnnealingCallback method)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.LossHistory.on_train_begin">(recommenders.models.vae.multinomial_vae.LossHistory method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics.on_train_begin">(recommenders.models.vae.multinomial_vae.Metrics method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.AnnealingCallback.on_train_begin">(recommenders.models.vae.standard_vae.AnnealingCallback method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.LossHistory.on_train_begin">(recommenders.models.vae.standard_vae.LossHistory method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics.on_train_begin">(recommenders.models.vae.standard_vae.Metrics method)</a>
-</li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell.output_size">output_size (recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell property)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell.output_size">(recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell property)</a>
-</li>
-      </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.OverwriteMasking">OverwriteMasking (class in recommenders.models.newsrec.models.layers)</a>
-</li>
   </ul></td>
 </tr></table>
 
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="utils.html#recommenders.utils.tf_utils.pandas_input_fn">pandas_input_fn() (in module recommenders.utils.tf_utils)</a>
-</li>
-      <li><a href="utils.html#recommenders.utils.tf_utils.pandas_input_fn_for_saved_model">pandas_input_fn_for_saved_model() (in module recommenders.utils.tf_utils)</a>
+      <li><a href="models.html#recommenders.models.sasrec.model.pad_sequences">pad_sequences() (in module recommenders.models.sasrec.model)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.PandasHash">PandasHash (class in recommenders.datasets.pandas_df_utils)</a>
 </li>
@@ -1530,23 +1435,17 @@ document.write(`
 </li>
       <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.parse_train_params">parse_train_params() (recommenders.models.vowpal_wabbit.vw.VW method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator.parser_one_line">parser_one_line() (recommenders.models.deeprec.io.dkn_iterator.DKNTextIterator method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.io.dkn_dataset.DKNDataset.parser_one_line">parser_one_line() (recommenders.models.deeprec.io.dkn_dataset.DKNDataset method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator.parser_one_line">(recommenders.models.deeprec.io.iterator.BaseIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.ffm_dataset.FFMDataset.parser_one_line">(recommenders.models.deeprec.io.ffm_dataset.FFMDataset method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.deeprec.io.iterator.FFMTextIterator.parser_one_line">(recommenders.models.deeprec.io.iterator.FFMTextIterator method)</a>
+        <li><a href="models.html#recommenders.models.deeprec.io.iterator.BaseIterator.parser_one_line">(recommenders.models.deeprec.io.iterator.BaseIterator method)</a>
 </li>
         <li><a href="models.html#recommenders.models.deeprec.io.sequential_iterator.SequentialIterator.parser_one_line">(recommenders.models.deeprec.io.sequential_iterator.SequentialIterator method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.parser_one_line">(recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.parser_one_line">(recommenders.models.newsrec.io.mind_iterator.MINDIterator method)</a>
-</li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling">PersonalizedAttentivePooling() (in module recommenders.models.newsrec.models.layers)</a>
-</li>
-      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.placeholder">placeholder() (recommenders.models.rbm.rbm.RBM method)</a>
+      <li><a href="models.html#recommenders.models.newsrec.models.layers.PersonalizedAttentivePooling">PersonalizedAttentivePooling (class in recommenders.models.newsrec.models.layers)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.model.PointWiseFeedForward">PointWiseFeedForward (class in recommenders.models.sasrec.model)</a>
 </li>
@@ -1558,8 +1457,6 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.precision_at_k">(recommenders.evaluation.spark_evaluation.SparkRankingEvaluation method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.cornac.cornac_utils.predict">predict() (in module recommenders.models.cornac.cornac_utils)</a>
 
       <ul>
@@ -1567,9 +1464,17 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.predict">(recommenders.models.deeprec.models.base_model.BaseModel method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.predict">(recommenders.models.deeprec.models.pytorch.dkn.DKN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.predict">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.predict">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
+</li>
         <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel.predict">(recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.ncf.ncf_singlenode.NCF.predict">(recommenders.models.ncf.ncf_singlenode.NCF method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.predict">(recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.rbm.rbm.RBM.predict">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
@@ -1581,17 +1486,17 @@ document.write(`
 </li>
         <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.predict">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.predict">(recommenders.models.wide_deep.wide_deep_utils.WideDeepModel method)</a>
+</li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="models.html#recommenders.models.cornac.cornac_utils.predict_ranking">predict_ranking() (in module recommenders.models.cornac.cornac_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.prepare_all_predictions">prepare_all_predictions() (in module recommenders.models.lightfm.lightfm_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.prepare_hparams">prepare_hparams() (in module recommenders.models.deeprec.deeprec_utils)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.newsrec_utils.prepare_hparams">(in module recommenders.models.newsrec.newsrec_utils)</a>
 </li>
-      </ul></li>
       <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.prepare_test_df">prepare_test_df() (in module recommenders.models.lightfm.lightfm_utils)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.split_utils.process_split_ratio">process_split_ratio() (in module recommenders.datasets.split_utils)</a>
@@ -1616,6 +1521,8 @@ document.write(`
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.r_precision">r_precision() (recommenders.evaluation.spark_evaluation.SparkRankingEvaluation method)</a>
+</li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.r_precision_at_k">r_precision_at_k() (in module recommenders.evaluation.python_evaluation)</a>
 </li>
       <li><a href="models.html#recommenders.models.rbm.rbm.RBM">RBM (class in recommenders.models.rbm.rbm)</a>
@@ -1632,22 +1539,24 @@ document.write(`
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.recall_at_k">(recommenders.evaluation.spark_evaluation.SparkRankingEvaluation method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.cornac.bpr.BPR.recommend_k_items">recommend_k_items() (recommenders.models.cornac.bpr.BPR method)</a>
+      <li><a href="models.html#recommenders.models.two_tower.utils.recommend_k_items">recommend_k_items() (in module recommenders.models.two_tower.utils)</a>
 
       <ul>
+        <li><a href="models.html#recommenders.models.cornac.bpr.BPR.recommend_k_items">(recommenders.models.cornac.bpr.BPR method)</a>
+</li>
         <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.recommend_k_items">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
 </li>
         <li><a href="models.html#recommenders.models.rbm.rbm.RBM.recommend_k_items">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
         <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.recommend_k_items">(recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Metrics.recommend_k_items">(recommenders.models.vae.multinomial_vae.Metrics method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.multinomial_vae.Mult_VAE.recommend_k_items">(recommenders.models.vae.multinomial_vae.Mult_VAE method)</a>
-</li>
-        <li><a href="models.html#recommenders.models.vae.standard_vae.Metrics.recommend_k_items">(recommenders.models.vae.standard_vae.Metrics method)</a>
+        <li><a href="models.html#recommenders.models.vae.multinomial_vae.MultVAE.recommend_k_items">(recommenders.models.vae.multinomial_vae.MultVAE method)</a>
 </li>
         <li><a href="models.html#recommenders.models.vae.standard_vae.StandardVAE.recommend_k_items">(recommenders.models.vae.standard_vae.StandardVAE method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.recommend_k_items">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel.recommend_k_items">(recommenders.models.wide_deep.wide_deep_utils.WideDeepModel method)</a>
 </li>
       </ul></li>
       <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender.recommend_top_k_items">recommend_top_k_items() (recommenders.models.tfidf.tfidf_utils.TfidfRecommender method)</a>
@@ -1779,17 +1688,17 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    recommenders.models.deeprec.io.dkn_item2item_iterator
+    recommenders.models.deeprec.io.dkn_dataset
 
       <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_item2item_iterator">module</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_dataset">module</a>
 </li>
       </ul></li>
       <li>
-    recommenders.models.deeprec.io.dkn_iterator
+    recommenders.models.deeprec.io.ffm_dataset
 
       <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.io.dkn_iterator">module</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.io.ffm_dataset">module</a>
 </li>
       </ul></li>
       <li>
@@ -1821,24 +1730,38 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    recommenders.models.deeprec.models.dkn
-
-      <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.dkn">module</a>
-</li>
-      </ul></li>
-      <li>
-    recommenders.models.deeprec.models.dkn_item2item
-
-      <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.dkn_item2item">module</a>
-</li>
-      </ul></li>
-      <li>
     recommenders.models.deeprec.models.graphrec.lightgcn
 
       <ul>
         <li><a href="models.html#module-recommenders.models.deeprec.models.graphrec.lightgcn">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.pytorch.dkn
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.dkn">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.pytorch.dkn_item2item
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.dkn_item2item">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.pytorch.fcn_net
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.fcn_net">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.pytorch.xdeepfm
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.pytorch.xdeepfm">module</a>
 </li>
       </ul></li>
       <li>
@@ -1863,10 +1786,31 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    recommenders.models.deeprec.models.sequential.rnn_cell_implement
+    recommenders.models.deeprec.models.sequential.pytorch.caser
 
       <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.rnn_cell_implement">module</a>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.caser">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.sequential.pytorch.rnn_cell
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.rnn_cell">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.sequential.pytorch.sequential_base
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.sequential_base">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.deeprec.models.sequential.pytorch.sli_rec
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.pytorch.sli_rec">module</a>
 </li>
       </ul></li>
       <li>
@@ -1874,20 +1818,6 @@ document.write(`
 
       <ul>
         <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.sequential_base_model">module</a>
-</li>
-      </ul></li>
-      <li>
-    recommenders.models.deeprec.models.sequential.sli_rec
-
-      <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.sequential.sli_rec">module</a>
-</li>
-      </ul></li>
-      <li>
-    recommenders.models.deeprec.models.xDeepFM
-
-      <ul>
-        <li><a href="models.html#module-recommenders.models.deeprec.models.xDeepFM">module</a>
 </li>
       </ul></li>
       <li>
@@ -1921,17 +1851,10 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    recommenders.models.newsrec.io.mind_all_iterator
+    recommenders.models.newsrec.io.mind_dataset
 
       <ul>
-        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_all_iterator">module</a>
-</li>
-      </ul></li>
-      <li>
-    recommenders.models.newsrec.io.mind_iterator
-
-      <ul>
-        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_iterator">module</a>
+        <li><a href="models.html#module-recommenders.models.newsrec.io.mind_dataset">module</a>
 </li>
       </ul></li>
       <li>
@@ -2040,6 +1963,34 @@ document.write(`
 </li>
       </ul></li>
       <li>
+    recommenders.models.two_tower.data_loader
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.two_tower.data_loader">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.two_tower.model
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.two_tower.model">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.two_tower.training_utils
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.two_tower.training_utils">module</a>
+</li>
+      </ul></li>
+      <li>
+    recommenders.models.two_tower.utils
+
+      <ul>
+        <li><a href="models.html#module-recommenders.models.two_tower.utils">module</a>
+</li>
+      </ul></li>
+      <li>
     recommenders.models.vae.multinomial_vae
 
       <ul>
@@ -2131,13 +2082,6 @@ document.write(`
 </li>
       </ul></li>
       <li>
-    recommenders.utils.tf_utils
-
-      <ul>
-        <li><a href="utils.html#module-recommenders.utils.tf_utils">module</a>
-</li>
-      </ul></li>
-      <li>
     recommenders.utils.timer
 
       <ul>
@@ -2152,12 +2096,16 @@ document.write(`
 </li>
       <li><a href="utils.html#recommenders.utils.python_utils.rescale">rescale() (in module recommenders.utils.python_utils)</a>
 </li>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.reset_parameters">reset_parameters() (recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell method)</a>
+</li>
       <li><a href="datasets.html#recommenders.datasets.covid_utils.retrieve_text">retrieve_text() (in module recommenders.datasets.covid_utils)</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.rmse">rmse() (in module recommenders.evaluation.python_evaluation)</a>
 
       <ul>
         <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRatingEvaluation.rmse">(recommenders.evaluation.spark_evaluation.SparkRatingEvaluation method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.rbm.rbm.RBM.rmse">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
       </ul></li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.rsquared">rsquared() (in module recommenders.evaluation.python_evaluation)</a>
@@ -2169,16 +2117,22 @@ document.write(`
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.run_eval">run_eval() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.dkn_item2item.DKNItem2Item.run_eval">(recommenders.models.deeprec.models.dkn_item2item.DKNItem2Item method)</a>
-</li>
         <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.run_eval">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKN.run_eval">(recommenders.models.deeprec.models.pytorch.dkn.DKN method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item.run_eval">(recommenders.models.deeprec.models.pytorch.dkn_item2item.DKNItem2Item method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel.run_eval">(recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel method)</a>
+</li>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel.run_eval">(recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel method)</a>
 </li>
         <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel.run_eval">(recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel method)</a>
 </li>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.run_eval">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
+        <li><a href="models.html#recommenders.models.newsrec.models.base_model.NewsRecModel.run_eval">(recommenders.models.newsrec.models.base_model.NewsRecModel method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.deeprec.models.dkn.DKN.run_get_embedding">run_get_embedding() (recommenders.models.deeprec.models.dkn.DKN method)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.dkn.DKNBase.run_get_embedding">run_get_embedding() (recommenders.models.deeprec.models.pytorch.dkn.DKNBase method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -2205,21 +2159,27 @@ document.write(`
       <ul>
         <li><a href="models.html#recommenders.models.rbm.rbm.RBM.save">(recommenders.models.rbm.rbm.RBM method)</a>
 </li>
+        <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.save">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
+</li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.score">score() (recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
+      <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.score">score() (in module recommenders.models.vowpal_wabbit.vw)</a>
 
       <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.score">(recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN method)</a>
+</li>
         <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.score">(recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
       </ul></li>
       <li><a href="datasets.html#recommenders.datasets.wikidata.search_wikidata">search_wikidata() (in module recommenders.datasets.wikidata)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.seed">seed (recommenders.models.newsrec.models.base_model.BaseModel attribute)</a>
-</li>
       <li><a href="models.html#recommenders.models.newsrec.models.layers.SelfAttention">SelfAttention (class in recommenders.models.newsrec.models.layers)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel">SequentialBaseModel (class in recommenders.models.deeprec.models.sequential.sequential_base_model)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sequential_base.SequentialBaseModel">SequentialBaseModel (class in recommenders.models.deeprec.models.sequential.pytorch.sequential_base)</a>
+
+      <ul>
+        <li><a href="models.html#recommenders.models.deeprec.models.sequential.sequential_base_model.SequentialBaseModel">(class in recommenders.models.deeprec.models.sequential.sequential_base_model)</a>
 </li>
+      </ul></li>
       <li><a href="models.html#recommenders.models.deeprec.io.sequential_iterator.SequentialIterator">SequentialIterator (class in recommenders.models.deeprec.io.sequential_iterator)</a>
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.python_evaluation.serendipity">serendipity() (in module recommenders.evaluation.python_evaluation)</a>
@@ -2230,13 +2190,13 @@ document.write(`
       </ul></li>
       <li><a href="models.html#recommenders.models.sar.sar_singlenode.SARSingleNode.set_index">set_index() (recommenders.models.sar.sar_singlenode.SARSingleNode method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.similar_items">similar_items() (in module recommenders.models.lightfm.lightfm_utils)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.similar_items">similar_items() (in module recommenders.models.lightfm.lightfm_utils)</a>
+</li>
       <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.similar_users">similar_users() (in module recommenders.models.lightfm.lightfm_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.sli_rec.SLI_RECModel">SLI_RECModel (class in recommenders.models.deeprec.models.sequential.sli_rec)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.sli_rec.SLiRecModel">SLiRecModel (class in recommenders.models.deeprec.models.sequential.pytorch.sli_rec)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.spark_splitters.spark_chrono_split">spark_chrono_split() (in module recommenders.datasets.spark_splitters)</a>
 </li>
@@ -2252,6 +2212,8 @@ document.write(`
 </li>
       <li><a href="evaluation.html#recommenders.evaluation.spark_evaluation.SparkRatingEvaluation">SparkRatingEvaluation (class in recommenders.evaluation.spark_evaluation)</a>
 </li>
+      <li><a href="models.html#recommenders.models.sasrec.util.SASRecDataSet.split">split() (recommenders.models.sasrec.util.SASRecDataSet method)</a>
+</li>
       <li><a href="datasets.html#recommenders.datasets.split_utils.split_pandas_data_with_ratios">split_pandas_data_with_ratios() (in module recommenders.datasets.split_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.sasrec.ssept.SSEPT">SSEPT (class in recommenders.models.sasrec.ssept)</a>
@@ -2264,12 +2226,6 @@ document.write(`
 </li>
       <li><a href="utils.html#recommenders.utils.notebook_memory_management.start_watching_memory">start_watching_memory() (in module recommenders.utils.notebook_memory_management)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell.state_size">state_size (recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell property)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell.state_size">(recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell property)</a>
-</li>
-      </ul></li>
       <li><a href="utils.html#recommenders.utils.timer.Timer.stop">stop() (recommenders.utils.timer.Timer method)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.notebook_memory_management.stop_watching_memory">stop_watching_memory() (in module recommenders.utils.notebook_memory_management)</a>
@@ -2284,43 +2240,41 @@ document.write(`
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.test_iterator">test_iterator (recommenders.models.newsrec.models.base_model.BaseModel attribute)</a>
-</li>
       <li><a href="models.html#recommenders.models.ncf.dataset.Dataset.test_loader">test_loader() (recommenders.models.ncf.dataset.Dataset method)</a>
 </li>
       <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender">TfidfRecommender (class in recommenders.models.tfidf.tfidf_utils)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4ALSTMCell">Time4ALSTMCell (class in recommenders.models.deeprec.models.sequential.rnn_cell_implement)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.time4lstm_scan">time4lstm_scan() (in module recommenders.models.deeprec.models.sequential.pytorch.rnn_cell)</a>
 </li>
-      <li><a href="models.html#recommenders.models.deeprec.models.sequential.rnn_cell_implement.Time4LSTMCell">Time4LSTMCell (class in recommenders.models.deeprec.models.sequential.rnn_cell_implement)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell">Time4LSTMCell (class in recommenders.models.deeprec.models.sequential.pytorch.rnn_cell)</a>
 </li>
       <li><a href="utils.html#recommenders.utils.timer.Timer">Timer (class in recommenders.utils.timer)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator.title_size">title_size (recommenders.models.newsrec.io.mind_all_iterator.MINDAllIterator attribute)</a>
+      <li><a href="models.html#recommenders.models.rbm.rbm.RBM.to_one_hot">to_one_hot() (recommenders.models.rbm.rbm.RBM method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.to_vw_file">to_vw_file() (in module recommenders.models.vowpal_wabbit.vw)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.newsrec.io.mind_iterator.MINDIterator.title_size">(recommenders.models.newsrec.io.mind_iterator.MINDIterator attribute)</a>
+        <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.to_vw_file">(recommenders.models.vowpal_wabbit.vw.VW method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.to_vw_cmd">to_vw_cmd() (recommenders.models.vowpal_wabbit.vw.VW static method)</a>
+      <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.to_vw_params">to_vw_params() (recommenders.models.vowpal_wabbit.vw.VW static method)</a>
 </li>
-      <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW.to_vw_file">to_vw_file() (recommenders.models.vowpal_wabbit.vw.VW method)</a>
+      <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender.tokenize_text">tokenize_text() (recommenders.models.tfidf.tfidf_utils.TfidfRecommender method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.model.Tower">Tower (class in recommenders.models.two_tower.model)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.tfidf.tfidf_utils.TfidfRecommender.tokenize_text">tokenize_text() (recommenders.models.tfidf.tfidf_utils.TfidfRecommender method)</a>
-</li>
       <li><a href="models.html#recommenders.models.lightfm.lightfm_utils.track_model_metrics">track_model_metrics() (in module recommenders.models.lightfm.lightfm_utils)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.models.base_model.BaseModel.train">train() (recommenders.models.deeprec.models.base_model.BaseModel method)</a>
 
       <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.train">(recommenders.models.newsrec.models.base_model.BaseModel method)</a>
-</li>
         <li><a href="models.html#recommenders.models.sasrec.model.SASREC.train">(recommenders.models.sasrec.model.SASREC method)</a>
 </li>
       </ul></li>
-      <li><a href="models.html#recommenders.models.newsrec.models.base_model.BaseModel.train_iterator">train_iterator (recommenders.models.newsrec.models.base_model.BaseModel attribute)</a>
+      <li><a href="models.html#recommenders.models.two_tower.training_utils.Trainer.train_epoch">train_epoch() (recommenders.models.two_tower.training_utils.Trainer method)</a>
 </li>
       <li><a href="models.html#recommenders.models.deeprec.DataModel.ImplicitCF.ImplicitCF.train_loader">train_loader() (recommenders.models.deeprec.DataModel.ImplicitCF.ImplicitCF method)</a>
 
@@ -2328,18 +2282,28 @@ document.write(`
         <li><a href="models.html#recommenders.models.ncf.dataset.Dataset.train_loader">(recommenders.models.ncf.dataset.Dataset method)</a>
 </li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.sasrec.model.SASREC.train_model">train_model() (recommenders.models.sasrec.model.SASREC method)</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.training_utils.Trainer">Trainer (class in recommenders.models.two_tower.training_utils)</a>
+</li>
       <li><a href="datasets.html#recommenders.datasets.pandas_df_utils.LibffmConverter.transform">transform() (recommenders.datasets.pandas_df_utils.LibffmConverter method)</a>
 
       <ul>
         <li><a href="models.html#recommenders.models.lightgbm.lightgbm_utils.NumEncoder.transform">(recommenders.models.lightgbm.lightgbm_utils.NumEncoder method)</a>
 </li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.two_tower.data_loader.TwoTowerData">TwoTowerData (class in recommenders.models.two_tower.data_loader)</a>
+</li>
+      <li><a href="models.html#recommenders.models.two_tower.model.TwoTowerModel">TwoTowerModel (class in recommenders.models.two_tower.model)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.ua_embeddings">ua_embeddings (recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN property)</a>
+</li>
       <li><a href="models.html#recommenders.models.lightgbm.lightgbm_utils.unpackbits">unpackbits() (in module recommenders.models.lightgbm.lightgbm_utils)</a>
 </li>
       <li><a href="datasets.html#recommenders.datasets.download_utils.unzip_file">unzip_file() (in module recommenders.datasets.download_utils)</a>
@@ -2384,16 +2348,20 @@ document.write(`
         <li><a href="models.html#recommenders.models.sasrec.util.SASRecDataSet.usernum">(recommenders.models.sasrec.util.SASRecDataSet attribute)</a>
 </li>
       </ul></li>
+      <li><a href="models.html#recommenders.models.newsrec.io.mind_dataset.MINDDataset.users">users (recommenders.models.newsrec.io.mind_dataset.MINDDataset attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="V">V</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.HParams.values">values() (recommenders.models.deeprec.deeprec_utils.HParams method)</a>
+      <li><a href="models.html#recommenders.models.two_tower.training_utils.Trainer.validate">validate() (recommenders.models.two_tower.training_utils.Trainer method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.deeprec.deeprec_utils.HParams.values">values() (recommenders.models.deeprec.deeprec_utils.HParams method)</a>
+</li>
       <li><a href="models.html#recommenders.models.vowpal_wabbit.vw.VW">VW (class in recommenders.models.vowpal_wabbit.vw)</a>
 </li>
   </ul></td>
@@ -2406,18 +2374,10 @@ document.write(`
 </li>
       <li><a href="utils.html#recommenders.utils.notebook_memory_management.watch_memory">watch_memory() (in module recommenders.utils.notebook_memory_management)</a>
 </li>
-      <li><a href="models.html#recommenders.models.newsrec.models.lstur.LSTURModel.word2vec_embedding">word2vec_embedding (recommenders.models.newsrec.models.lstur.LSTURModel attribute)</a>
-
-      <ul>
-        <li><a href="models.html#recommenders.models.newsrec.models.naml.NAMLModel.word2vec_embedding">(recommenders.models.newsrec.models.naml.NAMLModel attribute)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.npa.NPAModel.word2vec_embedding">(recommenders.models.newsrec.models.npa.NPAModel attribute)</a>
-</li>
-        <li><a href="models.html#recommenders.models.newsrec.models.nrms.NRMSModel.word2vec_embedding">(recommenders.models.newsrec.models.nrms.NRMSModel attribute)</a>
-</li>
-      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="models.html#recommenders.models.wide_deep.wide_deep_utils.WideDeepModel">WideDeepModel (class in recommenders.models.wide_deep.wide_deep_utils)</a>
+</li>
       <li><a href="datasets.html#recommenders.datasets.mind.word_tokenize">word_tokenize() (in module recommenders.datasets.mind)</a>
 
       <ul>
@@ -2430,7 +2390,7 @@ document.write(`
 <h2 id="X">X</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="models.html#recommenders.models.deeprec.models.xDeepFM.XDeepFMModel">XDeepFMModel (class in recommenders.models.deeprec.models.xDeepFM)</a>
+      <li><a href="models.html#recommenders.models.deeprec.models.pytorch.xdeepfm.XDeepFMModel">XDeepFMModel (class in recommenders.models.deeprec.models.pytorch.xdeepfm)</a>
 </li>
   </ul></td>
 </tr></table>

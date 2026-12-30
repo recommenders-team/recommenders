@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -342,42 +342,42 @@ document.write(`
 <div class="viewcode-block" id="model_perf_plots">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightfm.lightfm_utils.model_perf_plots">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">model_perf_plots</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to plot model performance metrics.</span>
+<span class="w">    </span><span class="sd">"""Function to plot model performance metrics.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        df (pandas.DataFrame): Dataframe in tidy format, with [&#39;epoch&#39;,&#39;level&#39;,&#39;value&#39;] columns</span>
+<span class="sd">        df (pandas.DataFrame): Dataframe in tidy format, with ['epoch','level','value'] columns</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        object: matplotlib axes</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">g</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">&quot;metric&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;stage&quot;</span><span class="p">,</span> <span class="n">col_wrap</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">g</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">&quot;epoch&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">add_legend</span><span class="p">()</span></div>
+<span class="sd">    """</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">FacetGrid</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="s2">"metric"</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">"stage"</span><span class="p">,</span> <span class="n">col_wrap</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">sns</span><span class="o">.</span><span class="n">scatterplot</span><span class="p">,</span> <span class="s2">"epoch"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">)</span><span class="o">.</span><span class="n">add_legend</span><span class="p">()</span></div>
 
 
 
 <div class="viewcode-block" id="compare_metric">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightfm.lightfm_utils.compare_metric">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">compare_metric</span><span class="p">(</span><span class="n">df_list</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">&quot;prec&quot;</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">&quot;test&quot;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to combine and prepare list of dataframes into tidy format.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compare_metric</span><span class="p">(</span><span class="n">df_list</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"prec"</span><span class="p">,</span> <span class="n">stage</span><span class="o">=</span><span class="s2">"test"</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Function to combine and prepare list of dataframes into tidy format.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        df_list (list): List of dataframes</span>
-<span class="sd">        metrics (str): name of metric to be extracted, optional</span>
+<span class="sd">        metric (str): name of metric to be extracted, optional</span>
 <span class="sd">        stage (str): name of model fitting stage to be extracted, optional</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: Metrics</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">colnames</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;model&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_list</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))]</span>
+<span class="sd">    """</span>
+    <span class="n">colnames</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"model"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_list</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))]</span>
     <span class="n">models</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;stage&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">stage</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;metric&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="n">metric</span><span class="p">)][</span><span class="s2">&quot;value&quot;</span><span class="p">]</span>
+        <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"stage"</span><span class="p">]</span> <span class="o">==</span> <span class="n">stage</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">==</span> <span class="n">metric</span><span class="p">)][</span><span class="s2">"value"</span><span class="p">]</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="o">.</span><span class="n">values</span>
         <span class="k">for</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">df_list</span>
     <span class="p">]</span>
 
     <span class="n">output</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">models</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="n">colnames</span><span class="p">)</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-    <span class="n">output</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;epoch&quot;</span><span class="p">,</span> <span class="s2">&quot;data&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">]</span>
+    <span class="n">output</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"epoch"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">output</span></div>
 
 
@@ -394,7 +394,7 @@ document.write(`
     <span class="n">show_plot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to record model&#39;s performance at each epoch, formats the performance into tidy format,</span>
+<span class="w">    </span><span class="sd">"""Function to record model's performance at each epoch, formats the performance into tidy format,</span>
 <span class="sd">    plots the performance and outputs the performance data.</span>
 
 <span class="sd">    Args:</span>
@@ -411,7 +411,7 @@ document.write(`
 <span class="sd">        - Performance traces of the fitted model</span>
 <span class="sd">        - Fitted model</span>
 <span class="sd">        - Side effect of the method</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># initialising temp data storage</span>
     <span class="n">model_prec_train</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">no_epochs</span>
     <span class="n">model_prec_test</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">no_epochs</span>
@@ -442,22 +442,22 @@ document.write(`
     <span class="n">fitting_metrics</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
         <span class="nb">zip</span><span class="p">(</span><span class="n">model_prec_train</span><span class="p">,</span> <span class="n">model_prec_test</span><span class="p">,</span> <span class="n">model_rec_train</span><span class="p">,</span> <span class="n">model_rec_test</span><span class="p">),</span>
         <span class="n">columns</span><span class="o">=</span><span class="p">[</span>
-            <span class="s2">&quot;model_prec_train&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;model_prec_test&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;model_rec_train&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;model_rec_test&quot;</span><span class="p">,</span>
+            <span class="s2">"model_prec_train"</span><span class="p">,</span>
+            <span class="s2">"model_prec_test"</span><span class="p">,</span>
+            <span class="s2">"model_rec_train"</span><span class="p">,</span>
+            <span class="s2">"model_rec_test"</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">)</span>
     <span class="c1"># convert into tidy format</span>
     <span class="n">fitting_metrics</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">stack</span><span class="p">()</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
-    <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;epoch&quot;</span><span class="p">,</span> <span class="s2">&quot;level&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">]</span>
+    <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"epoch"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">]</span>
     <span class="c1"># exact the labels for each observation</span>
-    <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">&quot;stage&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">&quot;metric&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;_&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-    <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;level&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">"stage"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">level</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"_"</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">"level"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="c1"># replace the metric keys to improve visualisation</span>
-    <span class="n">metric_keys</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;prec&quot;</span><span class="p">:</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;rec&quot;</span><span class="p">:</span> <span class="s2">&quot;Recall&quot;</span><span class="p">}</span>
-    <span class="n">fitting_metrics</span><span class="o">.</span><span class="n">metric</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">metric_keys</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">metric_keys</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"prec"</span><span class="p">:</span> <span class="s2">"Precision"</span><span class="p">,</span> <span class="s2">"rec"</span><span class="p">:</span> <span class="s2">"Recall"</span><span class="p">}</span>
+    <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">=</span> <span class="n">fitting_metrics</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">metric_keys</span><span class="p">)</span>
     <span class="c1"># plots the performance data</span>
     <span class="k">if</span> <span class="n">show_plot</span><span class="p">:</span>
         <span class="n">model_perf_plots</span><span class="p">(</span><span class="n">fitting_metrics</span><span class="p">)</span>
@@ -468,7 +468,7 @@ document.write(`
 <div class="viewcode-block" id="similar_users">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightfm.lightfm_utils.similar_users">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">similar_users</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">user_features</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to return top N similar users based on https://github.com/lyst/lightfm/issues/244#issuecomment-355305681</span>
+<span class="w">    </span><span class="sd">"""Function to return top N similar users based on https://github.com/lyst/lightfm/issues/244#issuecomment-355305681</span>
 
 <span class="sd">     Args:</span>
 <span class="sd">        user_id (int): id of user to be used as reference</span>
@@ -478,7 +478,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: top N most similar users with score</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">user_representations</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_user_representations</span><span class="p">(</span><span class="n">features</span><span class="o">=</span><span class="n">user_features</span><span class="p">)</span>
 
     <span class="c1"># Cosine similarity</span>
@@ -488,9 +488,10 @@ document.write(`
     <span class="n">scores</span> <span class="o">/=</span> <span class="n">user_norms</span>
 
     <span class="n">best</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))[</span><span class="o">-</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">:]</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">best</span><span class="p">[</span><span class="n">best</span> <span class="o">!=</span> <span class="n">user_id</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">scores</span><span class="p">[</span><span class="n">best</span><span class="p">]</span> <span class="o">/</span> <span class="n">user_norms</span><span class="p">[</span><span class="n">user_id</span><span class="p">]),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">1</span><span class="p">:],</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;userID&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">],</span>
+        <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">scores</span><span class="p">[</span><span class="n">best</span><span class="p">]</span> <span class="o">/</span> <span class="n">user_norms</span><span class="p">[</span><span class="n">user_id</span><span class="p">]),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])[:</span><span class="n">N</span><span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"userID"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">],</span>
     <span class="p">)</span></div>
 
 
@@ -498,7 +499,7 @@ document.write(`
 <div class="viewcode-block" id="similar_items">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightfm.lightfm_utils.similar_items">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">similar_items</span><span class="p">(</span><span class="n">item_id</span><span class="p">,</span> <span class="n">item_features</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">10</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to return top N similar items</span>
+<span class="w">    </span><span class="sd">"""Function to return top N similar items</span>
 <span class="sd">    based on https://github.com/lyst/lightfm/issues/244#issuecomment-355305681</span>
 
 <span class="sd">    Args:</span>
@@ -509,7 +510,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: top N most similar items with score</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">_</span><span class="p">,</span> <span class="n">item_representations</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">get_item_representations</span><span class="p">(</span><span class="n">features</span><span class="o">=</span><span class="n">item_features</span><span class="p">)</span>
 
     <span class="c1"># Cosine similarity</span>
@@ -519,9 +520,10 @@ document.write(`
     <span class="n">scores</span> <span class="o">/=</span> <span class="n">item_norms</span>
 
     <span class="n">best</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="o">-</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))[</span><span class="o">-</span><span class="p">(</span><span class="n">N</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="p">:]</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">best</span><span class="p">[</span><span class="n">best</span> <span class="o">!=</span> <span class="n">item_id</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">scores</span><span class="p">[</span><span class="n">best</span><span class="p">]</span> <span class="o">/</span> <span class="n">item_norms</span><span class="p">[</span><span class="n">item_id</span><span class="p">]),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])[</span><span class="mi">1</span><span class="p">:],</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;itemID&quot;</span><span class="p">,</span> <span class="s2">&quot;score&quot;</span><span class="p">],</span>
+        <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">best</span><span class="p">,</span> <span class="n">scores</span><span class="p">[</span><span class="n">best</span><span class="p">]</span> <span class="o">/</span> <span class="n">item_norms</span><span class="p">[</span><span class="n">item_id</span><span class="p">]),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="o">-</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])[:</span><span class="n">N</span><span class="p">],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"itemID"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">],</span>
     <span class="p">)</span></div>
 
 
@@ -529,7 +531,7 @@ document.write(`
 <div class="viewcode-block" id="prepare_test_df">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.lightfm.lightfm_utils.prepare_test_df">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">prepare_test_df</span><span class="p">(</span><span class="n">test_idx</span><span class="p">,</span> <span class="n">uids</span><span class="p">,</span> <span class="n">iids</span><span class="p">,</span> <span class="n">uid_map</span><span class="p">,</span> <span class="n">iid_map</span><span class="p">,</span> <span class="n">weights</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to prepare test df for evaluation</span>
+<span class="w">    </span><span class="sd">"""Function to prepare test df for evaluation</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        test_idx (slice): slice of test indices</span>
@@ -541,21 +543,25 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: user-item selected for testing</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
+    <span class="n">test_uids</span> <span class="o">=</span> <span class="n">uids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]</span>
+    <span class="n">test_iids</span> <span class="o">=</span> <span class="n">iids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]</span>
+
+    <span class="n">uid_map_keys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">uid_map</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+    <span class="n">iid_map_keys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">iid_map</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+
+    <span class="n">csr_weights</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">ratings</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">csr_weights</span><span class="p">[</span><span class="n">test_uids</span><span class="p">,</span> <span class="n">test_iids</span><span class="p">])</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
     <span class="n">test_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-        <span class="nb">zip</span><span class="p">(</span>
-            <span class="n">uids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">],</span>
-            <span class="n">iids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">],</span>
-            <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">uid_map</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="n">x</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">uids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]],</span>
-            <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">iid_map</span><span class="o">.</span><span class="n">keys</span><span class="p">())[</span><span class="n">x</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">iids</span><span class="p">[</span><span class="n">test_idx</span><span class="p">]],</span>
-        <span class="p">),</span>
-        <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;uid&quot;</span><span class="p">,</span> <span class="s2">&quot;iid&quot;</span><span class="p">,</span> <span class="s2">&quot;userID&quot;</span><span class="p">,</span> <span class="s2">&quot;itemID&quot;</span><span class="p">],</span>
+        <span class="p">{</span>
+            <span class="s2">"userID"</span><span class="p">:</span> <span class="n">uid_map_keys</span><span class="p">[</span><span class="n">test_uids</span><span class="p">],</span>
+            <span class="s2">"itemID"</span><span class="p">:</span> <span class="n">iid_map_keys</span><span class="p">[</span><span class="n">test_iids</span><span class="p">],</span>
+            <span class="s2">"rating"</span><span class="p">:</span> <span class="n">ratings</span><span class="p">,</span>
+        <span class="p">}</span>
     <span class="p">)</span>
 
-    <span class="n">dok_weights</span> <span class="o">=</span> <span class="n">weights</span><span class="o">.</span><span class="n">todok</span><span class="p">()</span>
-    <span class="n">test_df</span><span class="p">[</span><span class="s2">&quot;rating&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">test_df</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">dok_weights</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">iid</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">test_df</span><span class="p">[[</span><span class="s2">&quot;userID&quot;</span><span class="p">,</span> <span class="s2">&quot;itemID&quot;</span><span class="p">,</span> <span class="s2">&quot;rating&quot;</span><span class="p">]]</span></div>
+    <span class="k">return</span> <span class="n">test_df</span></div>
 
 
 
@@ -571,7 +577,7 @@ document.write(`
     <span class="n">user_features</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">item_features</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Function to prepare all predictions for evaluation.</span>
+<span class="w">    </span><span class="sd">"""Function to prepare all predictions for evaluation.</span>
 <span class="sd">    Args:</span>
 <span class="sd">        data (pandas df): dataframe of all users, items and ratings as loaded</span>
 <span class="sd">        uid_map (dict): Keys to map internal user indices to external ids.</span>
@@ -583,29 +589,29 @@ document.write(`
 <span class="sd">        item_features (np.float32 csr_matrix):  Item weights over features</span>
 <span class="sd">    Returns:</span>
 <span class="sd">        pandas.DataFrame: all predictions</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">users</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">preds</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>  <span class="c1"># noqa: F841</span>
     <span class="n">item</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">itemID</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
     <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">userID</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
         <span class="n">user</span> <span class="o">=</span> <span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
         <span class="n">users</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
         <span class="n">items</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
-    <span class="n">all_predictions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;userID&quot;</span><span class="p">:</span> <span class="n">users</span><span class="p">,</span> <span class="s2">&quot;itemID&quot;</span><span class="p">:</span> <span class="n">items</span><span class="p">})</span>
-    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">&quot;uid&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">userID</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">uid_map</span><span class="p">)</span>
-    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">&quot;iid&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">itemID</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">iid_map</span><span class="p">)</span>
+    <span class="n">all_predictions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="p">{</span><span class="s2">"userID"</span><span class="p">:</span> <span class="n">users</span><span class="p">,</span> <span class="s2">"itemID"</span><span class="p">:</span> <span class="n">items</span><span class="p">})</span>
+    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">"uid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">userID</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">uid_map</span><span class="p">)</span>
+    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">"iid"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">itemID</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">iid_map</span><span class="p">)</span>
 
     <span class="n">dok_weights</span> <span class="o">=</span> <span class="n">interactions</span><span class="o">.</span><span class="n">todok</span><span class="p">()</span>
-    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">&quot;rating&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">"rating"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
         <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">dok_weights</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">uid</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">iid</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span>
     <span class="p">)</span>
 
     <span class="n">all_predictions</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="p">[</span><span class="n">all_predictions</span><span class="o">.</span><span class="n">rating</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">all_predictions</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;rating&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">all_predictions</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">&quot;prediction&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
+    <span class="n">all_predictions</span><span class="p">[</span><span class="s2">"prediction"</span><span class="p">]</span> <span class="o">=</span> <span class="n">all_predictions</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span>
         <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
-            <span class="n">user_ids</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;uid&quot;</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
-            <span class="n">item_ids</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="s2">&quot;iid&quot;</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
+            <span class="n">user_ids</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="s2">"uid"</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
+            <span class="n">item_ids</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">x</span><span class="p">[</span><span class="s2">"iid"</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
             <span class="n">user_features</span><span class="o">=</span><span class="n">user_features</span><span class="p">,</span>
             <span class="n">item_features</span><span class="o">=</span><span class="n">item_features</span><span class="p">,</span>
             <span class="n">num_threads</span><span class="o">=</span><span class="n">num_threads</span><span class="p">,</span>
@@ -613,7 +619,7 @@ document.write(`
         <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">all_predictions</span><span class="p">[[</span><span class="s2">&quot;userID&quot;</span><span class="p">,</span> <span class="s2">&quot;itemID&quot;</span><span class="p">,</span> <span class="s2">&quot;prediction&quot;</span><span class="p">]]</span></div>
+    <span class="k">return</span> <span class="n">all_predictions</span><span class="p">[[</span><span class="s2">"userID"</span><span class="p">,</span> <span class="s2">"itemID"</span><span class="p">,</span> <span class="s2">"prediction"</span><span class="p">]]</span></div>
 
 </pre></div>
 

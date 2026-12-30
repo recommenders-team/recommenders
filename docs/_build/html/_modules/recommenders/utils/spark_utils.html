@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -340,25 +340,25 @@ document.write(`
 <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
     <span class="k">pass</span>  <span class="c1"># skip this import if we are in pure python environment</span>
 
-<span class="n">MMLSPARK_PACKAGE</span> <span class="o">=</span> <span class="s2">&quot;com.microsoft.azure:synapseml_2.12:0.9.5&quot;</span>
-<span class="n">MMLSPARK_REPO</span> <span class="o">=</span> <span class="s2">&quot;https://mmlspark.azureedge.net/maven&quot;</span>
+<span class="n">MMLSPARK_PACKAGE</span> <span class="o">=</span> <span class="s2">"com.microsoft.azure:synapseml_2.12:0.9.5"</span>
+<span class="n">MMLSPARK_REPO</span> <span class="o">=</span> <span class="s2">"https://mmlspark.azureedge.net/maven"</span>
 <span class="c1"># We support Spark v3, but in case you wish to use v2, set</span>
-<span class="c1"># MMLSPARK_PACKAGE = &quot;com.microsoft.ml.spark:mmlspark_2.11:0.18.1&quot;</span>
-<span class="c1"># MMLSPARK_REPO = &quot;https://mvnrepository.com/artifact&quot;</span>
+<span class="c1"># MMLSPARK_PACKAGE = "com.microsoft.ml.spark:mmlspark_2.11:0.18.1"</span>
+<span class="c1"># MMLSPARK_REPO = "https://mvnrepository.com/artifact"</span>
 
 
 <div class="viewcode-block" id="start_or_get_spark">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.spark_utils.start_or_get_spark">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">start_or_get_spark</span><span class="p">(</span>
-    <span class="n">app_name</span><span class="o">=</span><span class="s2">&quot;Sample&quot;</span><span class="p">,</span>
-    <span class="n">url</span><span class="o">=</span><span class="s2">&quot;local[*]&quot;</span><span class="p">,</span>
-    <span class="n">memory</span><span class="o">=</span><span class="s2">&quot;10g&quot;</span><span class="p">,</span>
+    <span class="n">app_name</span><span class="o">=</span><span class="s2">"Sample"</span><span class="p">,</span>
+    <span class="n">url</span><span class="o">=</span><span class="s2">"local[*]"</span><span class="p">,</span>
+    <span class="n">memory</span><span class="o">=</span><span class="s2">"10g"</span><span class="p">,</span>
     <span class="n">config</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">packages</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">jars</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">repositories</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Start Spark if not started</span>
+<span class="w">    </span><span class="sd">"""Start Spark if not started</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        app_name (str): set name of the application</span>
@@ -371,39 +371,39 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        object: Spark context.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="n">submit_args</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">submit_args</span> <span class="o">=</span> <span class="s2">""</span>
     <span class="k">if</span> <span class="n">packages</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">submit_args</span> <span class="o">=</span> <span class="s2">&quot;--packages </span><span class="si">{}</span><span class="s2"> &quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">packages</span><span class="p">))</span>
+        <span class="n">submit_args</span> <span class="o">=</span> <span class="s2">"--packages </span><span class="si">{}</span><span class="s2"> "</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">packages</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">jars</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">submit_args</span> <span class="o">+=</span> <span class="s2">&quot;--jars </span><span class="si">{}</span><span class="s2"> &quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">jars</span><span class="p">))</span>
+        <span class="n">submit_args</span> <span class="o">+=</span> <span class="s2">"--jars </span><span class="si">{}</span><span class="s2"> "</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">jars</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">repositories</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">submit_args</span> <span class="o">+=</span> <span class="s2">&quot;--repositories </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repositories</span><span class="p">))</span>
+        <span class="n">submit_args</span> <span class="o">+=</span> <span class="s2">"--repositories </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">repositories</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">submit_args</span><span class="p">:</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PYSPARK_SUBMIT_ARGS&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> pyspark-shell&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">submit_args</span><span class="p">)</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"PYSPARK_SUBMIT_ARGS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{}</span><span class="s2"> pyspark-shell"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">submit_args</span><span class="p">)</span>
 
     <span class="n">spark_opts</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;SparkSession.builder.appName(&quot;</span><span class="si">{}</span><span class="s1">&quot;)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">app_name</span><span class="p">),</span>
-        <span class="s1">&#39;master(&quot;</span><span class="si">{}</span><span class="s1">&quot;)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">url</span><span class="p">),</span>
+        <span class="s1">'SparkSession.builder.appName("</span><span class="si">{}</span><span class="s1">")'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">app_name</span><span class="p">),</span>
+        <span class="s1">'master("</span><span class="si">{}</span><span class="s1">")'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">url</span><span class="p">),</span>
     <span class="p">]</span>
 
     <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">raw_value</span> <span class="ow">in</span> <span class="n">config</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">value</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s1">&#39;&quot;</span><span class="si">{}</span><span class="s1">&quot;&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">raw_value</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw_value</span>
+                <span class="s1">'"</span><span class="si">{}</span><span class="s1">"'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">raw_value</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw_value</span>
             <span class="p">)</span>
-            <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;config(&quot;</span><span class="si">{key}</span><span class="s1">&quot;, </span><span class="si">{value}</span><span class="s1">)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">))</span>
+            <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'config("</span><span class="si">{key}</span><span class="s1">", </span><span class="si">{value}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="n">value</span><span class="p">))</span>
 
-    <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="s2">&quot;spark.driver.memory&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
-        <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;config(&quot;spark.driver.memory&quot;, &quot;</span><span class="si">{}</span><span class="s1">&quot;)&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">memory</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="s2">"spark.driver.memory"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+        <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'config("spark.driver.memory", "</span><span class="si">{}</span><span class="s1">")'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">memory</span><span class="p">))</span>
 
     <span class="c1"># Set larger stack size</span>
-    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;config(&quot;spark.executor.extraJavaOptions&quot;, &quot;-Xss4m&quot;)&#39;</span><span class="p">)</span>
-    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">&#39;config(&quot;spark.driver.extraJavaOptions&quot;, &quot;-Xss4m&quot;)&#39;</span><span class="p">)</span>
+    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'config("spark.executor.extraJavaOptions", "-Xss4m")'</span><span class="p">)</span>
+    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s1">'config("spark.driver.extraJavaOptions", "-Xss4m")'</span><span class="p">)</span>
 
-    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;getOrCreate()&quot;</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">spark_opts</span><span class="p">))</span></div>
+    <span class="n">spark_opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"getOrCreate()"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">eval</span><span class="p">(</span><span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">spark_opts</span><span class="p">))</span></div>
 
 </pre></div>
 

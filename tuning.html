@@ -30,9 +30,9 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -50,7 +50,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -401,23 +401,23 @@ document.write(`
 <dd><p>Generator of parameter grids.
 Generate parameter lists from a parameter dictionary in the form of:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-    <span class="s2">&quot;param1&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">value1</span><span class="p">,</span> <span class="n">value2</span><span class="p">],</span>
-    <span class="s2">&quot;param2&quot;</span><span class="p">:</span> <span class="p">[</span><span class="n">value1</span><span class="p">,</span> <span class="n">value2</span><span class="p">]</span>
+    <span class="s2">"param1"</span><span class="p">:</span> <span class="p">[</span><span class="n">value1</span><span class="p">,</span> <span class="n">value2</span><span class="p">],</span>
+    <span class="s2">"param2"</span><span class="p">:</span> <span class="p">[</span><span class="n">value1</span><span class="p">,</span> <span class="n">value2</span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
 <p>to:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
-    <span class="p">{</span><span class="s2">&quot;param1&quot;</span><span class="p">:</span> <span class="n">value1</span><span class="p">,</span> <span class="s2">&quot;param2&quot;</span><span class="p">:</span> <span class="n">value1</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;param1&quot;</span><span class="p">:</span> <span class="n">value2</span><span class="p">,</span> <span class="s2">&quot;param2&quot;</span><span class="p">:</span> <span class="n">value1</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;param1&quot;</span><span class="p">:</span> <span class="n">value1</span><span class="p">,</span> <span class="s2">&quot;param2&quot;</span><span class="p">:</span> <span class="n">value2</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;param1&quot;</span><span class="p">:</span> <span class="n">value2</span><span class="p">,</span> <span class="s2">&quot;param2&quot;</span><span class="p">:</span> <span class="n">value2</span><span class="p">}</span>
+    <span class="p">{</span><span class="s2">"param1"</span><span class="p">:</span> <span class="n">value1</span><span class="p">,</span> <span class="s2">"param2"</span><span class="p">:</span> <span class="n">value1</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"param1"</span><span class="p">:</span> <span class="n">value2</span><span class="p">,</span> <span class="s2">"param2"</span><span class="p">:</span> <span class="n">value1</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"param1"</span><span class="p">:</span> <span class="n">value1</span><span class="p">,</span> <span class="s2">"param2"</span><span class="p">:</span> <span class="n">value2</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"param1"</span><span class="p">:</span> <span class="n">value2</span><span class="p">,</span> <span class="s2">"param2"</span><span class="p">:</span> <span class="n">value2</span><span class="p">}</span>
 <span class="p">]</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>param_dict</strong> (<em>dict</em>) – dictionary of parameters and values (in a list).</p>
+<dd class="field-odd"><p><strong>params</strong> (<em>dict</em>) – dictionary of parameters and values (in a list).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A list of parameter dictionary string that can be fed directly into

@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>recommenders.models.deeprec.models.sequential.pytorch.rnn_cell &#8212; Recommenders documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../../../../../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../../../../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../../../../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/recommenders/models/deeprec/models/sequential/pytorch/rnn_cell';</script>
+    <link rel="canonical" href="https://recommenders-team.github.io/recommenders/_modules/recommenders/models/deeprec/models/sequential/pytorch/rnn_cell.html" />
+    <link rel="icon" href="https://raw.githubusercontent.com/recommenders-team/artwork/main/icon/recommenders_color_icon.svg"/>
+    <link rel="index" title="Index" href="../../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="https://raw.githubusercontent.com/recommenders-team/artwork/main/color/recommenders_color.svg" class="logo__image only-light" alt="Recommenders documentation - Home"/>
+    <script>document.write(`<img src="https://raw.githubusercontent.com/recommenders-team/artwork/main/color/recommenders_color.svg" class="logo__image only-dark" alt="Recommenders documentation - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Recommenders API Documentation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../datasets.html">Dataset module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../evaluation.html">Evaluation module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../models.html">Recommender algorithms module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../tuning.html">Hyperparameter tuning module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../../../../utils.html">Common utilities module</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/recommenders-team/recommenders" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/recommenders-team/recommenders/issues/new?title=Issue%20on%20page%20%2F_modules/recommenders/models/deeprec/models/sequential/pytorch/rnn_cell.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for recommenders.models.deeprec.models.sequential.pytorch.rnn_cell</h1><div class="highlight"><pre>
+<span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
+<span class="c1"># Licensed under the MIT License.</span>
+
+<span class="sd">"""PyTorch port of the time-aware LSTM cell used by SLi-Rec.</span>
+
+<span class="sd">This reproduces ``Time4LSTMCell`` from</span>
+<span class="sd">``recommenders/models/deeprec/models/sequential/rnn_cell_implement.py`` (a TF-1.x</span>
+<span class="sd">``RNNCell``) together with the ``tf.compat.v1.nn.dynamic_rnn`` driver that runs it</span>
+<span class="sd">over a padded, variable-length history.</span>
+
+<span class="sd">The cell modulates a vanilla LSTM's cell-state update with two "time gates" derived</span>
+<span class="sd">from two scalar time features (``time_from_first_action`` and ``time_to_now``) that</span>
+<span class="sd">SLi-Rec appends to each step's item embedding. Per-step input layout is</span>
+<span class="sd">``[item_embedding (d) | time_from_first_action (1) | time_to_now (1)]`` so</span>
+<span class="sd">``inputs[:, -1]`` is ``time_to_now`` (feeds the input gate) and ``inputs[:, -2]`` is</span>
+<span class="sd">``time_from_first_action`` (feeds the forget gate).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Time4LSTMCell"</span><span class="p">,</span> <span class="s2">"time4lstm_scan"</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="Time4LSTMCell">
+<a class="viewcode-back" href="../../../../../../../models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Time4LSTMCell</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""Time-aware LSTM cell (SLi-Rec).</span>
+
+<span class="sd">    Gate equations (``use_peepholes=False``, ``num_proj=None``, ``cell_clip=None`` —</span>
+<span class="sd">    the configuration SLi-Rec uses)::</span>
+
+<span class="sd">        x        = inputs[:, :d]            # item embedding</span>
+<span class="sd">        t_last   = inputs[:, d:d+1]         # time_from_first_action  (scalar)</span>
+<span class="sd">        t_now    = inputs[:, d+1:d+2]       # time_to_now             (scalar)</span>
+
+<span class="sd">        t_now_in  = tanh(t_now  * time_input_w1 + time_input_bias1)   # [B, H]</span>
+<span class="sd">        t_last_in = tanh(t_last * time_input_w2 + time_input_bias2)   # [B, H]</span>
+
+<span class="sd">        t_now_state  = x @ time_kernel_w1 + t_now_in  @ time_kernel_t1 + time_bias1</span>
+<span class="sd">        t_last_state = x @ time_kernel_w2 + t_last_in @ time_kernel_t2 + time_bias2</span>
+
+<span class="sd">        i, j, f, o = split(concat([x, m_prev]) @ W_lstm + b_lstm, 4)  # order i,j,f,o</span>
+<span class="sd">        o = o + t_now_in @ o_kernel_t1 + t_last_in @ o_kernel_t2</span>
+
+<span class="sd">        c = sigmoid(f + forget_bias) * sigmoid(t_last_state) * c_prev</span>
+<span class="sd">            + sigmoid(i) * sigmoid(t_now_state) * tanh(j)</span>
+<span class="sd">        m = sigmoid(o) * tanh(c)</span>
+
+<span class="sd">    All ``@`` are ``x @ kernel`` with kernels stored ``[in, out]`` to mirror TF's</span>
+<span class="sd">    ``math_ops.matmul``, so the trained TF variables can be loaded without transpose</span>
+<span class="sd">    confusion. In TF these cell variables use the default ``glorot_uniform``</span>
+<span class="sd">    initializer (the ``initializer`` argument is ``None`` in SLi-Rec); the LSTM bias</span>
+<span class="sd">    is zero and the ``forget_bias=1.0`` is added at runtime inside the sigmoid.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="Time4LSTMCell.__init__">
+<a class="viewcode-back" href="../../../../../../../models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">num_units</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">forget_bias</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the cell.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            input_size (int): Item-embedding dimension ``d`` (the RNN input is the item</span>
+<span class="sd">                embedding only, NOT concatenated with the category embedding).</span>
+<span class="sd">            num_units (int): Hidden size ``H``.</span>
+<span class="sd">            forget_bias (float): Added to the forget gate pre-activation (TF default 1.0).</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_size</span> <span class="o">=</span> <span class="n">input_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">num_units</span> <span class="o">=</span> <span class="n">num_units</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">forget_bias</span> <span class="o">=</span> <span class="n">forget_bias</span>
+
+        <span class="n">d</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">num_units</span>
+
+        <span class="c1"># Vanilla-LSTM gate projection over concat([x, m_prev]) -&gt; [i, j, f, o].</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W_lstm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">d</span> <span class="o">+</span> <span class="n">h</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">b_lstm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">h</span><span class="p">))</span>
+
+        <span class="c1"># Per-unit affine of the scalar time value (broadcast [B,1] * [H]).</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+
+        <span class="c1"># Time-gate pre-activation kernels.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_bias1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">time_bias2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">))</span>
+
+        <span class="c1"># Output-gate time contribution (no bias).</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">h</span><span class="p">))</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">reset_parameters</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Time4LSTMCell.reset_parameters">
+<a class="viewcode-back" href="../../../../../../../models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.reset_parameters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Initialize weights to match TF's default ``glorot_uniform``.</span>
+
+<span class="sd">        TF's ``get_variable`` with ``initializer=None`` falls back to</span>
+<span class="sd">        ``glorot_uniform_initializer`` for every float variable. For 1-D vectors of</span>
+<span class="sd">        shape ``[H]`` TF computes ``fan_in = fan_out = H`` so the uniform limit is</span>
+<span class="sd">        ``sqrt(6 / (H + H)) = sqrt(3 / H)``. Biases inside the gate follow the same</span>
+<span class="sd">        rule (they are ``get_variable``, not zero-init) except the LSTM ``b_lstm``</span>
+<span class="sd">        which TF zero-inits.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">W_lstm</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w2</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t2</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t2</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">xavier_uniform_</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+
+        <span class="n">limit</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">3.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_units</span><span class="p">)</span>  <span class="c1"># glorot_uniform with fan_in=fan_out=H</span>
+        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w2</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias2</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_bias1</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">time_bias2</span><span class="p">,</span>
+        <span class="p">):</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">uniform_</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="o">-</span><span class="n">limit</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">b_lstm</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Time4LSTMCell.forward">
+<a class="viewcode-back" href="../../../../../../../models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.Time4LSTMCell.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">inputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">state</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">],</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]]:</span>
+<span class="w">        </span><span class="sd">"""Run one step.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            inputs (torch.Tensor): ``[B, d + 2]`` = ``[item_emb | t_last | t_now]``.</span>
+<span class="sd">            state (tuple): ``(c_prev, m_prev)``, each ``[B, H]``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple: ``(m, (c, m))`` with ``m`` the cell output ``[B, H]``.</span>
+<span class="sd">        """</span>
+        <span class="n">c_prev</span><span class="p">,</span> <span class="n">m_prev</span> <span class="o">=</span> <span class="n">state</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_size</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[:,</span> <span class="p">:</span><span class="n">d</span><span class="p">]</span>
+        <span class="n">t_last_score</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[:,</span> <span class="n">d</span> <span class="p">:</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">t_now_score</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[:,</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span> <span class="p">:</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+
+        <span class="n">t_now_input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span>
+            <span class="n">t_now_score</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w1</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias1</span>
+        <span class="p">)</span>
+        <span class="n">t_last_input</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span>
+            <span class="n">t_last_score</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_input_w2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_input_bias2</span>
+        <span class="p">)</span>
+
+        <span class="n">t_now_state</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">x</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w1</span>
+            <span class="o">+</span> <span class="n">t_now_input</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t1</span>
+            <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_bias1</span>
+        <span class="p">)</span>
+        <span class="n">t_last_state</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">x</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_w2</span>
+            <span class="o">+</span> <span class="n">t_last_input</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_kernel_t2</span>
+            <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">time_bias2</span>
+        <span class="p">)</span>
+
+        <span class="n">lstm_matrix</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">x</span><span class="p">,</span> <span class="n">m_prev</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_lstm</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">b_lstm</span>
+        <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">o</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">lstm_matrix</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_units</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">o</span> <span class="o">=</span> <span class="n">o</span> <span class="o">+</span> <span class="n">t_now_input</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t1</span> <span class="o">+</span> <span class="n">t_last_input</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">o_kernel_t2</span>
+
+        <span class="n">c</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">f</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">forget_bias</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span>
+            <span class="n">t_last_state</span>
+        <span class="p">)</span> <span class="o">*</span> <span class="n">c_prev</span> <span class="o">+</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">t_now_state</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">j</span><span class="p">)</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">o</span><span class="p">)</span> <span class="o">*</span> <span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">m</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="time4lstm_scan">
+<a class="viewcode-back" href="../../../../../../../models.html#recommenders.models.deeprec.models.sequential.pytorch.rnn_cell.time4lstm_scan">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">time4lstm_scan</span><span class="p">(</span>
+    <span class="n">cell</span><span class="p">:</span> <span class="n">Time4LSTMCell</span><span class="p">,</span>
+    <span class="n">inputs</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="n">sequence_length</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Batch-major dynamic unroll matching ``tf.compat.v1.nn.dynamic_rnn``.</span>
+
+<span class="sd">    For steps ``t &gt;= sequence_length[b]`` the output is exactly zero and the carried</span>
+<span class="sd">    state is frozen (copied forward), reproducing ``dynamic_rnn``'s padding semantics.</span>
+<span class="sd">    The shared padding tail is filled without running the cell.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cell (Time4LSTMCell): The cell to run.</span>
+<span class="sd">        inputs (torch.Tensor): ``[B, T, d + 2]``.</span>
+<span class="sd">        sequence_length (torch.Tensor): ``[B]`` int, number of valid steps per row.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        torch.Tensor: ``rnn_outputs`` of shape ``[B, T, H]`` (zeros past ``seq_len``).</span>
+<span class="sd">    """</span>
+    <span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">inputs</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">cell</span><span class="o">.</span><span class="n">num_units</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="n">inputs</span><span class="o">.</span><span class="n">device</span>
+
+    <span class="n">c</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">inputs</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">inputs</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+    <span class="n">seq_len</span> <span class="o">=</span> <span class="n">sequence_length</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Keep one step for all-padding batches so backward still produces zero</span>
+    <span class="c1"># input and parameter gradients. Empty batches retain the full-width path.</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="nb">min</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">seq_len</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())))</span> <span class="k">if</span> <span class="n">b</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">seq_len</span><span class="o">.</span><span class="n">is_meta</span> <span class="k">else</span> <span class="n">t</span>
+    <span class="p">)</span>
+
+    <span class="n">outputs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">steps</span><span class="p">):</span>
+        <span class="n">m_t</span><span class="p">,</span> <span class="p">(</span><span class="n">c_t</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="o">=</span> <span class="n">cell</span><span class="p">(</span><span class="n">inputs</span><span class="p">[:,</span> <span class="n">step</span><span class="p">,</span> <span class="p">:],</span> <span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+        <span class="n">valid</span> <span class="o">=</span> <span class="p">(</span><span class="n">step</span> <span class="o">&lt;</span> <span class="n">seq_len</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">inputs</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>  <span class="c1"># [B, 1]</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">*</span> <span class="n">m_t</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">valid</span><span class="p">)</span> <span class="o">*</span> <span class="n">m</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">valid</span> <span class="o">*</span> <span class="n">c_t</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">valid</span><span class="p">)</span> <span class="o">*</span> <span class="n">c</span>
+        <span class="n">outputs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">valid</span> <span class="o">*</span> <span class="n">m_t</span><span class="p">)</span>  <span class="c1"># zero output on padded steps</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">steps</span> <span class="o">&lt;</span> <span class="n">t</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">result</span><span class="p">,</span> <span class="n">inputs</span><span class="o">.</span><span class="n">new_zeros</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span> <span class="o">-</span> <span class="n">steps</span><span class="p">,</span> <span class="n">h</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">result</span></div>
+
+</pre></div>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Recommenders contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2018-2024.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

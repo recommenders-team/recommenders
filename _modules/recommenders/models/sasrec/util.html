@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -338,7 +338,7 @@ document.write(`
 <div class="viewcode-block" id="SASRecDataSet">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.sasrec.util.SASRecDataSet">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">SASRecDataSet</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for creating SASRec specific dataset used during</span>
 <span class="sd">    train, validation and testing.</span>
 
@@ -352,7 +352,7 @@ document.write(`
 <span class="sd">        user_test: dict, subset of User that are used for testing</span>
 <span class="sd">        col_sep: column separator in the data file</span>
 <span class="sd">        filename: data filename</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">=</span> <span class="mi">0</span>
@@ -362,11 +362,12 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;col_sep&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;filename&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"col_sep"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"filename"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">with_time</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">:</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">fr</span><span class="p">:</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">fr</span><span class="p">:</span>
                 <span class="n">sample</span> <span class="o">=</span> <span class="n">fr</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
             <span class="n">ncols</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span><span class="p">))</span>
             <span class="k">if</span> <span class="n">ncols</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
@@ -374,54 +375,120 @@ document.write(`
             <span class="k">elif</span> <span class="n">ncols</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">with_time</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;3 or 2 columns must be in dataset. Given </span><span class="si">{</span><span class="n">ncols</span><span class="si">}</span><span class="s2"> columns&quot;</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"3 or 2 columns must be in dataset. Given </span><span class="si">{</span><span class="n">ncols</span><span class="si">}</span><span class="s2"> columns"</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;filename&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+<div class="viewcode-block" id="SASRecDataSet.split">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.sasrec.util.SASRecDataSet.split">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">valid_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">min_interactions</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Split user interactions into train/valid/test sets using leave-k-out strategy.</span>
+
+<span class="sd">        For each user with enough interactions, the last `test_size` items go to test,</span>
+<span class="sd">        the previous `valid_size` items go to validation, and the rest go to training.</span>
+<span class="sd">        Users with fewer than `min_interactions` only get training data.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            valid_size (int): Number of items per user for validation. Default: 1.</span>
+<span class="sd">            test_size (int): Number of items per user for testing. Default: 1.</span>
+<span class="sd">            min_interactions (int): Minimum interactions required for a user to have</span>
+<span class="sd">                valid/test splits. Users with fewer interactions only get training data.</span>
+<span class="sd">                Must be &gt;= valid_size + test_size + 1. Default: 3.</span>
+<span class="sd">            verbose (bool): If True, print split statistics. Default: False.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            dict: Statistics about the split containing:</span>
+<span class="sd">                - num_users: Total number of users</span>
+<span class="sd">                - num_items: Total number of items</span>
+<span class="sd">                - users_with_splits: Number of users with train/valid/test splits</span>
+<span class="sd">                - users_train_only: Number of users with only training data</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If filename is not set or min_interactions is too small.</span>
+<span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Filename is required&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Filename is required. Set it in __init__ or pass as kwarg."</span><span class="p">)</span>
+
+        <span class="c1"># Validate parameters</span>
+        <span class="n">required_min</span> <span class="o">=</span> <span class="n">valid_size</span> <span class="o">+</span> <span class="n">test_size</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">min_interactions</span> <span class="o">&lt;</span> <span class="n">required_min</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"min_interactions (</span><span class="si">{</span><span class="n">min_interactions</span><span class="si">}</span><span class="s2">) must be &gt;= valid_size + test_size + 1 "</span>
+                <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">required_min</span><span class="si">}</span><span class="s2">) to have at least 1 training item."</span>
+            <span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_time</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">data_partition_with_time</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_data_partition_with_time</span><span class="p">(</span><span class="n">valid_size</span><span class="p">,</span> <span class="n">test_size</span><span class="p">,</span> <span class="n">min_interactions</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">data_partition</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_data_partition</span><span class="p">(</span><span class="n">valid_size</span><span class="p">,</span> <span class="n">test_size</span><span class="p">,</span> <span class="n">min_interactions</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">data_partition</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Compute statistics</span>
+        <span class="n">users_with_splits</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span>
+            <span class="mi">1</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">u</span><span class="p">]</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">u</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">users_train_only</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">-</span> <span class="n">users_with_splits</span>
+
+        <span class="n">stats</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"num_users"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span><span class="p">,</span>
+            <span class="s2">"num_items"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span><span class="p">,</span>
+            <span class="s2">"users_with_splits"</span><span class="p">:</span> <span class="n">users_with_splits</span><span class="p">,</span>
+            <span class="s2">"users_train_only"</span><span class="p">:</span> <span class="n">users_train_only</span><span class="p">,</span>
+            <span class="s2">"valid_size"</span><span class="p">:</span> <span class="n">valid_size</span><span class="p">,</span>
+            <span class="s2">"test_size"</span><span class="p">:</span> <span class="n">test_size</span><span class="p">,</span>
+            <span class="s2">"min_interactions"</span><span class="p">:</span> <span class="n">min_interactions</span><span class="p">,</span>
+        <span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">verbose</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Split complete:"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Total users: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'num_users'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Total items: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'num_items'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Users with train/valid/test: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'users_with_splits'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Users with train only: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'users_train_only'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Valid size per user: </span><span class="si">{</span><span class="n">valid_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Test size per user: </span><span class="si">{</span><span class="n">test_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">stats</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_data_partition</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">valid_size</span><span class="p">,</span> <span class="n">test_size</span><span class="p">,</span> <span class="n">min_interactions</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Internal method to partition data without timestamps."""</span>
         <span class="c1"># assume user/item index starting from 1</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">u</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span><span class="p">)</span>
-            <span class="n">u</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-            <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">u</span><span class="p">,</span> <span class="n">i</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span><span class="p">)</span>
+                <span class="n">u</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">:</span>
             <span class="n">nfeedback</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">nfeedback</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">nfeedback</span> <span class="o">&lt;</span> <span class="n">min_interactions</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+                <span class="c1"># Slice with positive bounds: a negative bound of -0 would select</span>
+                <span class="c1"># nothing (or everything) when valid_size or test_size is 0.</span>
+                <span class="n">valid_start</span> <span class="o">=</span> <span class="n">nfeedback</span> <span class="o">-</span> <span class="n">valid_size</span> <span class="o">-</span> <span class="n">test_size</span>
+                <span class="n">test_start</span> <span class="o">=</span> <span class="n">nfeedback</span> <span class="o">-</span> <span class="n">test_size</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][:</span><span class="n">valid_start</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="n">valid_start</span><span class="p">:</span><span class="n">test_start</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="n">test_start</span><span class="p">:]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">data_partition_with_time</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_data_partition_with_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">valid_size</span><span class="p">,</span> <span class="n">test_size</span><span class="p">,</span> <span class="n">min_interactions</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Internal method to partition data with timestamps (sorts by time first)."""</span>
         <span class="c1"># assume user/item index starting from 1</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
-            <span class="n">u</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span><span class="p">)</span>
-            <span class="n">u</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
-            <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">Items</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">u</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">col_sep</span><span class="p">)</span>
+                <span class="n">u</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                <span class="n">t</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">usernum</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">itemnum</span><span class="p">)</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">i</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">Items</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
             <span class="c1"># sort by time</span>
@@ -430,16 +497,18 @@ document.write(`
             <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="n">items</span>
             <span class="n">nfeedback</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">nfeedback</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">nfeedback</span> <span class="o">&lt;</span> <span class="n">min_interactions</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="o">-</span><span class="mi">2</span><span class="p">])</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span></div>
+                <span class="c1"># Slice with positive bounds: a negative bound of -0 would select</span>
+                <span class="c1"># nothing (or everything) when valid_size or test_size is 0.</span>
+                <span class="n">valid_start</span> <span class="o">=</span> <span class="n">nfeedback</span> <span class="o">-</span> <span class="n">valid_size</span> <span class="o">-</span> <span class="n">test_size</span>
+                <span class="n">test_start</span> <span class="o">=</span> <span class="n">nfeedback</span> <span class="o">-</span> <span class="n">test_size</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_train</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][:</span><span class="n">valid_start</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_valid</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="n">valid_start</span><span class="p">:</span><span class="n">test_start</span><span class="p">]</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">user_test</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">User</span><span class="p">[</span><span class="n">user</span><span class="p">][</span><span class="n">test_start</span><span class="p">:]</span></div>
 
 </pre></div>
 

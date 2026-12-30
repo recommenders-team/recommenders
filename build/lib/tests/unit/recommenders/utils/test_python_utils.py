@@ -4,16 +4,19 @@
 
 import pytest
 import numpy as np
+from scipy import sparse
 
 from recommenders.utils.python_utils import (
     exponential_decay,
+    cosine_similarity,
+    inclusion_index,
     jaccard,
     lift,
+    lexicographers_mutual_information,
     get_top_k_scored_items,
     binarize,
     rescale,
 )
-
 
 TOL = 0.0001
 
@@ -88,6 +91,53 @@ def test_python_lift(cooccurrence1, cooccurrence2, target_matrices):
     assert L2 == target_matrices["lift2"]
 
 
+@pytest.mark.parametrize(
+    "dtype, count", [(np.uint8, 200), (np.int32, 50000), (np.int64, 4000000000)]
+)
+@pytest.mark.parametrize("as_sparse", [False, True])
+@pytest.mark.parametrize("metric", [cosine_similarity, inclusion_index, jaccard, lift])
+def test_similarity_normalization_does_not_overflow_integer_counts(
+    dtype, count, as_sparse, metric
+):
+    values = np.array([[count, count // 2], [count // 2, count]], dtype=dtype)
+    data = sparse.csr_matrix(values) if as_sparse else values.copy()
+    if metric is jaccard:
+        expected = [[1, 1 / 3], [1 / 3, 1]]
+    elif metric is lift:
+        expected = np.array([[1, 0.5], [0.5, 1]]) / count
+    else:
+        expected = [[1, 0.5], [0.5, 1]]
+
+    result = metric(data)
+
+    assert np.isfinite(result).all()
+    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=0)
+    np.testing.assert_array_equal(data.toarray() if as_sparse else data, values)
+
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+@pytest.mark.parametrize("metric", [cosine_similarity, inclusion_index, jaccard, lift])
+def test_floating_count_precision_is_unchanged(dtype, metric):
+    values = np.array([[4, 2], [2, 4]], dtype=dtype)
+    result = metric(values)
+    assert result.dtype == values.dtype
+
+
+def test_python_lexicographers_mutual_information(cooccurrence1):
+    # C_ij * log2(n_items * C_ij / (C_ii * C_jj)), and 0 for pairs that never co-occur
+    expected = np.array(
+        [
+            [1.58496, 0.0, 0.58496],
+            [0.0, 1.16993, -0.41504],
+            [0.58496, -0.41504, 1.16993],
+        ]
+    )
+    for cooccurrence in (cooccurrence1, sparse.csr_matrix(cooccurrence1)):
+        lmi = lexicographers_mutual_information(cooccurrence)
+        assert type(lmi) == np.ndarray
+        assert lmi == pytest.approx(expected, TOL)
+
+
 def test_exponential_decay():
     values = np.array([1, 2, 3, 4, 5, 6])
     expected = np.array([0.25, 0.35355339, 0.5, 0.70710678, 1.0, 1.0])
@@ -102,6 +152,34 @@ def test_get_top_k_scored_items(scores):
 
     assert np.array_equal(top_items, np.array([[4, 3, 2], [0, 1, 2], [1, 3, 2]]))
     assert np.array_equal(top_scores, np.array([[5, 4, 3], [5, 4, 3], [5, 4, 3]]))
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+@pytest.mark.parametrize("sparse_input", [False, True])
+@pytest.mark.parametrize("sort_top_k", [False, True])
+def test_get_top_k_scored_items_invalid_k(scores, top_k, sparse_input, sort_top_k):
+    if sparse_input:
+        scores = sparse.csr_matrix(scores)
+    with pytest.raises(ValueError, match=f"top_k must be at least 1, got {top_k}"):
+        get_top_k_scored_items(scores, top_k, sort_top_k)
+
+
+@pytest.mark.parametrize("top_k", [1, 2, 5, 7])
+def test_get_top_k_scored_items_positive_k(scores, top_k):
+    indices, values = get_top_k_scored_items(scores, top_k, sort_top_k=True)
+    expected = np.argsort(-scores, axis=1)[:, : min(top_k, scores.shape[1])]
+    np.testing.assert_array_equal(indices, expected)
+    np.testing.assert_array_equal(values, np.take_along_axis(scores, expected, axis=1))
+
+
+@pytest.mark.parametrize("shape", [(2, 0), (0, 3), (0, 0)])
+@pytest.mark.parametrize("sort_top_k", [False, True])
+def test_get_top_k_scored_items_empty_axes(shape, sort_top_k):
+    scores = np.empty(shape, dtype=np.float32)
+    indices, values = get_top_k_scored_items(scores, top_k=2, sort_top_k=sort_top_k)
+    assert indices.shape == values.shape == (shape[0], min(2, shape[1]))
+    assert indices.dtype.kind in "iu"
+    assert values.dtype == scores.dtype
 
 
 def test_binarize():

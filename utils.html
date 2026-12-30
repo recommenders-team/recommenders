@@ -30,9 +30,9 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -50,7 +50,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -423,20 +423,6 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.spark_utils.start_or_get_spark"><code class="docutils literal notranslate"><span class="pre">start_or_get_spark()</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.utils.tf_utils">Tensorflow utilities</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger"><code class="docutils literal notranslate"><span class="pre">MetricsLogger</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.__init__"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.get_log"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.get_log()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.log"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.log()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.build_optimizer"><code class="docutils literal notranslate"><span class="pre">build_optimizer()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.evaluation_log_hook"><code class="docutils literal notranslate"><span class="pre">evaluation_log_hook()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.export_model"><code class="docutils literal notranslate"><span class="pre">export_model()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.pandas_input_fn"><code class="docutils literal notranslate"><span class="pre">pandas_input_fn()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.pandas_input_fn_for_saved_model"><code class="docutils literal notranslate"><span class="pre">pandas_input_fn_for_saved_model()</span></code></a></li>
-</ul>
-</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.utils.timer">Timer</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.timer.Timer"><code class="docutils literal notranslate"><span class="pre">Timer</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.timer.Timer.__init__"><code class="docutils literal notranslate"><span class="pre">Timer.__init__()</span></code></a></li>
@@ -531,10 +517,10 @@ repeated values, the inversion can take different keys</p>
 <dd><p>Get CUDA version</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Version of the library.</p>
+<dd class="field-odd"><p>Version of the library, or None if PyTorch was built without CUDA.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
+<dd class="field-even"><p>str or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -545,10 +531,10 @@ repeated values, the inversion can take different keys</p>
 <dd><p>Get the CuDNN version</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Version of the library.</p>
+<dd class="field-odd"><p>Version of the library, or None if cuDNN is not available.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>str</p>
+<dd class="field-even"><p>str or None</p>
 </dd>
 </dl>
 </dd></dl>
@@ -655,7 +641,7 @@ your service call takes</p></li>
 <span id="notebook-utilities"></span><h2>Notebook utilities<a class="headerlink" href="#module-recommenders.utils.notebook_utils" title="Link to this heading">#</a></h2>
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.utils.notebook_utils.execute_notebook">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.notebook_utils.</span></span><span class="sig-name descname"><span class="pre">execute_notebook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_notebook</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_notebook</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'python3'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2200</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/notebook_utils.html#execute_notebook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.notebook_utils.execute_notebook" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">recommenders.utils.notebook_utils.</span></span><span class="sig-name descname"><span class="pre">execute_notebook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_notebook</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_notebook</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'python3'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5400</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/notebook_utils.html#execute_notebook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.notebook_utils.execute_notebook" title="Link to this definition">#</a></dt>
 <dd><p>Execute a notebook while passing parameters to it.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -834,7 +820,7 @@ and j-th item.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>scores</strong> (<em>numpy.ndarray</em>) – Score matrix (users x items).</p></li>
-<li><p><strong>top_k</strong> (<em>int</em>) – Number of top items to recommend.</p></li>
+<li><p><strong>top_k</strong> (<em>int</em>) – Number of top items to recommend. Must be at least 1.</p></li>
 <li><p><strong>sort_top_k</strong> (<em>bool</em>) – Flag to sort top k results.</p></li>
 </ul>
 </dd>
@@ -847,6 +833,9 @@ and j-th item.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>numpy.ndarray, numpy.ndarray</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>ValueError</strong> – If top_k is less than 1.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1015,183 +1004,6 @@ the min/max of the old scale.</p>
 </dd></dl>
 
 </section>
-<section id="module-recommenders.utils.tf_utils">
-<span id="tensorflow-utilities"></span><h2>Tensorflow utilities<a class="headerlink" href="#module-recommenders.utils.tf_utils" title="Link to this heading">#</a></h2>
-<dl class="py class">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.MetricsLogger">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">MetricsLogger</span></span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#MetricsLogger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.MetricsLogger" title="Link to this definition">#</a></dt>
-<dd><p>Metrics logger</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.MetricsLogger.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#MetricsLogger.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.MetricsLogger.__init__" title="Link to this definition">#</a></dt>
-<dd><p>Initializer</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.MetricsLogger.get_log">
-<span class="sig-name descname"><span class="pre">get_log</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#MetricsLogger.get_log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.MetricsLogger.get_log" title="Link to this definition">#</a></dt>
-<dd><p>Getter</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Log metrics.</p>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>dict</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.MetricsLogger.log">
-<span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#MetricsLogger.log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.MetricsLogger.log" title="Link to this definition">#</a></dt>
-<dd><p>Log metrics. Each metric’s log will be stored in the corresponding list.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>metric</strong> (<em>str</em>) – Metric name.</p></li>
-<li><p><strong>value</strong> (<em>float</em>) – Value.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.build_optimizer">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">build_optimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#build_optimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.build_optimizer" title="Link to this definition">#</a></dt>
-<dd><p>Get an optimizer for TensorFlow high-level API Estimator.</p>
-<p>Available options are: <cite>adadelta</cite>, <cite>adagrad</cite>, <cite>adam</cite>, <cite>ftrl</cite>, <cite>momentum</cite>, <cite>rmsprop</cite> or <cite>sgd</cite>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>name</strong> (<em>str</em>) – Optimizer name.</p></li>
-<li><p><strong>lr</strong> (<em>float</em>) – Learning rate</p></li>
-<li><p><strong>kwargs</strong> – Optimizer arguments as key-value pairs</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Tensorflow optimizer.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tf.train.Optimizer</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.evaluation_log_hook">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">evaluation_log_hook</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">true_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eval_df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">every_n_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">256</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eval_fns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">eval_kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#evaluation_log_hook"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.evaluation_log_hook" title="Link to this definition">#</a></dt>
-<dd><p>Evaluation log hook for TensorFlow high-level API Estimator.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>TensorFlow Estimator model uses the last checkpoint weights for evaluation or prediction.
-In order to get the most up-to-date evaluation results while training,
-set model’s <cite>save_checkpoints_steps</cite> to be equal or greater than hook’s <cite>every_n_iter</cite>.</p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>estimator</strong> (<em>tf.estimator.Estimator</em>) – Model to evaluate.</p></li>
-<li><p><strong>logger</strong> (<em>Logger</em>) – Custom logger to log the results.
-E.g., define a subclass of Logger for AzureML logging.</p></li>
-<li><p><strong>true_df</strong> (<em>pd.DataFrame</em>) – Ground-truth data.</p></li>
-<li><p><strong>y_col</strong> (<em>str</em>) – Label column name in true_df</p></li>
-<li><p><strong>eval_df</strong> (<em>pd.DataFrame</em>) – Evaluation data without label column.</p></li>
-<li><p><strong>every_n_iter</strong> (<em>int</em>) – Evaluation frequency (steps).</p></li>
-<li><p><strong>model_dir</strong> (<em>str</em>) – Model directory to save the summaries to. If None, does not record.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em>) – Number of samples fed into the model at a time.
-Note, the batch size doesn’t affect on evaluation results.</p></li>
-<li><p><strong>eval_fns</strong> (<em>iterable</em><em> of </em><em>functions</em>) – List of evaluation functions that have signature of
-<cite>(true_df, prediction_df, **eval_kwargs)</cite>-&gt;`float`. If None, loss is calculated on <cite>true_df</cite>.</p></li>
-<li><p><strong>eval_kwargs</strong> – Evaluation function’s keyword arguments.
-Note, prediction column name should be ‘prediction’</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Session run hook to evaluate the model while training.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tf.train.SessionRunHook</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.export_model">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">export_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_input_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eval_input_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tf_feat_cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#export_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.export_model" title="Link to this definition">#</a></dt>
-<dd><p>Export TensorFlow estimator (model).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>model</strong> (<em>tf.estimator.Estimator</em>) – Model to export.</p></li>
-<li><p><strong>train_input_fn</strong> (<em>function</em>) – Training input function to create data receiver spec.</p></li>
-<li><p><strong>eval_input_fn</strong> (<em>function</em>) – Evaluation input function to create data receiver spec.</p></li>
-<li><p><strong>tf_feat_cols</strong> (<em>list</em><em>(</em><em>tf.feature_column</em><em>)</em>) – Feature columns.</p></li>
-<li><p><strong>base_dir</strong> (<em>str</em>) – Base directory to export the model.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Exported model path</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>str</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.pandas_input_fn">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">pandas_input_fn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">batch_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">128</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_epochs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shuffle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#pandas_input_fn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.pandas_input_fn" title="Link to this definition">#</a></dt>
-<dd><p>Pandas input function for TensorFlow high-level API Estimator.
-This function returns a <cite>tf.data.Dataset</cite> function.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><cite>tf.estimator.inputs.pandas_input_fn</cite> cannot handle array/list column properly.
-For more information, see <a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/estimator/inputs/numpy_input_fn">https://www.tensorflow.org/api_docs/python/tf/estimator/inputs/numpy_input_fn</a></p>
-</div>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – Data containing features.</p></li>
-<li><p><strong>y_col</strong> (<em>str</em>) – Label column name if df has it.</p></li>
-<li><p><strong>batch_size</strong> (<em>int</em>) – Batch size for the input function.</p></li>
-<li><p><strong>num_epochs</strong> (<em>int</em>) – Number of epochs to iterate over data. If <cite>None</cite>, it will run forever.</p></li>
-<li><p><strong>shuffle</strong> (<em>bool</em>) – If True, shuffles the data queue.</p></li>
-<li><p><strong>seed</strong> (<em>int</em>) – Random seed for shuffle.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Function.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>tf.data.Dataset</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="recommenders.utils.tf_utils.pandas_input_fn_for_saved_model">
-<span class="sig-prename descclassname"><span class="pre">recommenders.utils.tf_utils.</span></span><span class="sig-name descname"><span class="pre">pandas_input_fn_for_saved_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">feat_name_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/utils/tf_utils.html#pandas_input_fn_for_saved_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.utils.tf_utils.pandas_input_fn_for_saved_model" title="Link to this definition">#</a></dt>
-<dd><p>Pandas input function for TensorFlow SavedModel.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>df</strong> (<em>pandas.DataFrame</em>) – Data containing features.</p></li>
-<li><p><strong>feat_name_type</strong> (<em>dict</em>) – Feature name and type spec. E.g.
-<cite>{‘userID’: int, ‘itemID’: int, ‘rating’: float}</cite></p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Input function</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>func</p>
-</dd>
-</dl>
-</dd></dl>
-
-</section>
 <section id="module-recommenders.utils.timer">
 <span id="timer"></span><h2>Timer<a class="headerlink" href="#module-recommenders.utils.timer" title="Link to this heading">#</a></h2>
 <dl class="py class">
@@ -1211,8 +1023,8 @@ For more information, see <a class="reference external" href="https://www.tensor
 <span class="gp">... </span>  <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">t</span><span class="o">.</span><span class="n">interval</span> <span class="o">&lt;</span> <span class="mi">1</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">&quot;Time elapsed </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> 
-<span class="go">&#39;Time elapsed 1...&#39;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"Time elapsed </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> 
+<span class="go">'Time elapsed 1...'</span>
 </pre></div>
 </div>
 <dl class="py method">
@@ -1381,20 +1193,6 @@ pass <cite>(1,2,1)</cite> for the first subplot and <cite>(1,2,2)</cite> for the
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.utils.spark_utils">Spark utilities</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.spark_utils.start_or_get_spark"><code class="docutils literal notranslate"><span class="pre">start_or_get_spark()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.utils.tf_utils">Tensorflow utilities</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger"><code class="docutils literal notranslate"><span class="pre">MetricsLogger</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.__init__"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.__init__()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.get_log"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.get_log()</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.MetricsLogger.log"><code class="docutils literal notranslate"><span class="pre">MetricsLogger.log()</span></code></a></li>
-</ul>
-</li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.build_optimizer"><code class="docutils literal notranslate"><span class="pre">build_optimizer()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.evaluation_log_hook"><code class="docutils literal notranslate"><span class="pre">evaluation_log_hook()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.export_model"><code class="docutils literal notranslate"><span class="pre">export_model()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.pandas_input_fn"><code class="docutils literal notranslate"><span class="pre">pandas_input_fn()</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.utils.tf_utils.pandas_input_fn_for_saved_model"><code class="docutils literal notranslate"><span class="pre">pandas_input_fn_for_saved_model()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-recommenders.utils.timer">Timer</a><ul class="nav section-nav flex-column">

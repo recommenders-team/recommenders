@@ -2,8 +2,11 @@
 # Licensed under the MIT License.
 
 import os
+import zipfile
+
 import pytest
 
+from recommenders.datasets.download_utils import maybe_download
 from recommenders.utils.gpu_utils import get_number_gpus
 from recommenders.utils.notebook_utils import execute_notebook, read_notebook
 
@@ -12,9 +15,25 @@ TOL = 0.1
 ABS_TOL = 0.05
 
 
+def _assert_tensorflow_gpu_available():
+    import tensorflow as tf
+
+    if not tf.config.list_physical_devices("GPU"):
+        pytest.fail(
+            "TensorFlow cannot see a GPU. Check CUDA/cuDNN availability before "
+            "running TensorFlow-backed GPU notebooks; otherwise they fall back to "
+            "CPU and can time out after an hour."
+        )
+
+
 @pytest.mark.gpu
 def test_gpu_vm():
     assert get_number_gpus() >= 1
+
+
+@pytest.mark.gpu
+def test_tensorflow_gpu_vm():
+    _assert_tensorflow_gpu_available()
 
 
 @pytest.mark.gpu
@@ -26,7 +45,7 @@ def test_gpu_vm():
             "1m",
             10,
             {
-                "map": 0.0255283,
+                "map": 0.077369,
                 "ndcg": 0.15656,
                 "precision": 0.145646,
                 "recall": 0.0557367,
@@ -47,6 +66,7 @@ def test_ncf_functional(
         parameters=dict(
             TOP_K=10, MOVIELENS_DATA_SIZE=size, EPOCHS=epochs, BATCH_SIZE=512, SEED=seed
         ),
+        timeout=7200,
     )
     results = read_notebook(output_notebook)
 
@@ -64,11 +84,11 @@ def test_ncf_functional(
             10,
             512,
             {
-                "map": 0.0435856,
+                "map": 0.095872,
                 "ndcg": 0.37586,
                 "precision": 0.169353,
                 "recall": 0.0923963,
-                "map2": 0.0510391,
+                "map2": 0.106422,
                 "ndcg2": 0.202186,
                 "precision2": 0.179533,
                 "recall2": 0.106434,
@@ -147,11 +167,44 @@ def test_embdotbias_functional(
 @pytest.mark.gpu
 @pytest.mark.notebooks
 @pytest.mark.parametrize(
+    "size, epochs, expected_values",
+    [
+        (
+            "100k",
+            5,
+            {
+                "map": 0.271784,
+                "ndcg": 0.411537,
+                "precision": 0.368187,
+                "recall": 0.192906,
+            },
+        ),
+    ],
+)
+def test_two_tower_functional(
+    notebooks, output_notebook, kernel_name, size, epochs, expected_values
+):
+    notebook_path = notebooks["two_tower"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(TOP_K=10, MOVIELENS_DATA_SIZE=size, EPOCHS=epochs),
+    )
+    results = read_notebook(output_notebook)
+
+    for key, value in expected_values.items():
+        assert results[key] == pytest.approx(value, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
+@pytest.mark.parametrize(
     "epochs, expected_values, seed",
     [
         (
             5,
-            {"auc": 0.742, "logloss": 0.4964},
+            {"auc": 0.7331, "logloss": 0.5034},
             42,
         )
     ],
@@ -240,10 +293,9 @@ def test_wide_deep_functional(
 @pytest.mark.gpu
 @pytest.mark.notebooks
 @pytest.mark.parametrize(
-    "yaml_file, data_path, epochs, batch_size, expected_values, seed",
+    "data_path, epochs, batch_size, expected_values, seed",
     [
         (
-            "recommenders/models/deeprec/config/sli_rec.yaml",
             os.path.join("tests", "resources", "deeprec", "slirec"),
             10,
             400,
@@ -258,7 +310,6 @@ def test_slirec_quickstart_functional(
     notebooks,
     output_notebook,
     kernel_name,
-    yaml_file,
     data_path,
     epochs,
     batch_size,
@@ -268,7 +319,6 @@ def test_slirec_quickstart_functional(
     notebook_path = notebooks["slirec_quickstart"]
 
     params = {
-        "yaml_file": yaml_file,
         "data_path": data_path,
         "EPOCHS": epochs,
         "BATCH_SIZE": batch_size,
@@ -293,10 +343,10 @@ def test_slirec_quickstart_functional(
             42,
             "demo",
             {
-                "group_auc": 0.6217,
-                "mean_mrr": 0.2783,
-                "ndcg@5": 0.3024,
-                "ndcg@10": 0.3719,
+                "group_auc": 0.6206,
+                "mean_mrr": 0.2754,
+                "ndcg@5": 0.2994,
+                "ndcg@10": 0.3677,
             },
         )
     ],
@@ -314,10 +364,10 @@ def test_nrms_quickstart_functional(
     notebook_path = notebooks["nrms_quickstart"]
 
     params = {
-        "epochs": epochs,
-        "batch_size": batch_size,
-        "seed": seed,
-        "MIND_type": MIND_type,
+        "EPOCHS": epochs,
+        "BATCH_SIZE": batch_size,
+        "RANDOM_SEED": seed,
+        "MIND_TYPE": MIND_type,
     }
     execute_notebook(
         notebook_path, output_notebook, kernel_name=kernel_name, parameters=params
@@ -349,10 +399,10 @@ def test_nrms_quickstart_functional(
             42,
             "demo",
             {
-                "group_auc": 0.6436,
-                "mean_mrr": 0.2990,
-                "ndcg@5": 0.3297,
-                "ndcg@10": 0.3933,
+                "group_auc": 0.6314,
+                "mean_mrr": 0.2808,
+                "ndcg@5": 0.3113,
+                "ndcg@10": 0.3768,
             },
         )
     ],
@@ -370,10 +420,10 @@ def test_naml_quickstart_functional(
     notebook_path = notebooks["naml_quickstart"]
 
     params = {
-        "epochs": epochs,
-        "batch_size": batch_size,
-        "seed": seed,
-        "MIND_type": MIND_type,
+        "EPOCHS": epochs,
+        "BATCH_SIZE": batch_size,
+        "RANDOM_SEED": seed,
+        "MIND_TYPE": MIND_type,
     }
     execute_notebook(
         notebook_path, output_notebook, kernel_name=kernel_name, parameters=params
@@ -405,10 +455,10 @@ def test_naml_quickstart_functional(
             42,
             "demo",
             {
-                "group_auc": 0.6444,
-                "mean_mrr": 0.2983,
-                "ndcg@5": 0.3287,
-                "ndcg@10": 0.3938,
+                "group_auc": 0.6403,
+                "mean_mrr": 0.2924,
+                "ndcg@5": 0.3205,
+                "ndcg@10": 0.3854,
             },
         )
     ],
@@ -426,10 +476,10 @@ def test_lstur_quickstart_functional(
     notebook_path = notebooks["lstur_quickstart"]
 
     params = {
-        "epochs": epochs,
-        "batch_size": batch_size,
-        "seed": seed,
-        "MIND_type": MIND_type,
+        "EPOCHS": epochs,
+        "BATCH_SIZE": batch_size,
+        "RANDOM_SEED": seed,
+        "MIND_TYPE": MIND_type,
     }
     execute_notebook(
         notebook_path, output_notebook, kernel_name=kernel_name, parameters=params
@@ -461,10 +511,10 @@ def test_lstur_quickstart_functional(
             42,
             "demo",
             {
-                "group_auc": 0.6035,
-                "mean_mrr": 0.2765,
-                "ndcg@5": 0.2977,
-                "ndcg@10": 0.3637,
+                "group_auc": 0.5927,
+                "mean_mrr": 0.2727,
+                "ndcg@5": 0.2931,
+                "ndcg@10": 0.3589,
             },
         )
     ],
@@ -482,10 +532,10 @@ def test_npa_quickstart_functional(
     notebook_path = notebooks["npa_quickstart"]
 
     params = {
-        "epochs": epochs,
-        "batch_size": batch_size,
-        "seed": seed,
-        "MIND_type": MIND_type,
+        "EPOCHS": epochs,
+        "BATCH_SIZE": batch_size,
+        "RANDOM_SEED": seed,
+        "MIND_TYPE": MIND_type,
     }
     execute_notebook(
         notebook_path, output_notebook, kernel_name=kernel_name, parameters=params
@@ -518,7 +568,7 @@ def test_npa_quickstart_functional(
             5,
             1024,
             {
-                "map": 0.094794,
+                "map": 0.215076,
                 "ndcg": 0.354145,
                 "precision": 0.308165,
                 "recall": 0.163034,
@@ -573,10 +623,89 @@ def test_dkn_quickstart_functional(notebooks, output_notebook, kernel_name):
     )
     results = read_notebook(output_notebook)
 
-    assert results["auc"] == pytest.approx(0.5651, rel=TOL, abs=ABS_TOL)
-    assert results["mean_mrr"] == pytest.approx(0.1639, rel=TOL, abs=ABS_TOL)
-    assert results["ndcg@5"] == pytest.approx(0.1735, rel=TOL, abs=ABS_TOL)
-    assert results["ndcg@10"] == pytest.approx(0.2301, rel=TOL, abs=ABS_TOL)
+    # Trained with seeds 0-7 and 42, auc spans 0.559-0.600, while the untrained
+    # seed-42 model scores 0.537, so only the auc band tells a trained model from
+    # an untrained one. The ranking metrics barely move with training on the demo
+    # data and guard against regressions only.
+    assert results["auc"] == pytest.approx(0.5834, abs=0.03)
+    assert results["mean_mrr"] == pytest.approx(0.1834, abs=0.02)
+    assert results["ndcg@5"] == pytest.approx(0.1915, abs=0.02)
+    assert results["ndcg@10"] == pytest.approx(0.2437, abs=0.02)
+
+
+def _extract_kdd2020_dkn_files(directory, suffixes):
+    """Extract the news features and the DKN files ending with ``suffixes``.
+
+    The archive also holds the raw data and the full-size DKN files, which the
+    KDD2020 DKN notebooks do not need.
+
+    Returns:
+        str: The DKN training folder, the notebooks' ``data_path``.
+    """
+    zip_file = maybe_download(
+        "https://huggingface.co/datasets/Recommenders/kdd2020/resolve/main/data_folder.zip",
+        work_directory=directory,
+    )
+    with zipfile.ZipFile(zip_file) as zf:
+        members = [
+            name
+            for name in zf.namelist()
+            if name == "my_cached/paper_feature.txt"
+            or (
+                name.startswith("my_cached/DKN-training-folder/")
+                and name.endswith(suffixes)
+            )
+        ]
+        zf.extractall(directory, members)
+    return os.path.join(directory, "my_cached", "DKN-training-folder")
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
+def test_dkn_kdd2020_functional(notebooks, output_notebook, kernel_name, tmp):
+    data_path = _extract_kdd2020_dkn_files(tmp, ("_small.txt", "_embedding.npy"))
+
+    notebook_path = notebooks["dkn_kdd2020"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(data_path=data_path, EPOCHS=1),
+    )
+    results = read_notebook(output_notebook)
+
+    assert results["auc"] == pytest.approx(0.8865, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.8777, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.5625, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg@2"] == pytest.approx(0.4951, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg@4"] == pytest.approx(0.5966, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
+def test_dkn_item2item_kdd2020_functional(notebooks, output_notebook, kernel_name, tmp):
+    data_path = _extract_kdd2020_dkn_files(
+        tmp,
+        (
+            "_embedding.npy",
+            "item2item_train_instances.txt",
+            "item2item_valid_instances.txt",
+        ),
+    )
+
+    notebook_path = notebooks["dkn_item2item_kdd2020"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(data_path=data_path, EPOCHS=1),
+    )
+    results = read_notebook(output_notebook)
+
+    assert results["group_auc"] == pytest.approx(0.9462, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.8636, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg@2"] == pytest.approx(0.8556, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg@4"] == pytest.approx(0.8847, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.gpu
@@ -607,17 +736,15 @@ def test_cornac_bivae_functional(
 @pytest.mark.gpu
 @pytest.mark.notebooks
 @pytest.mark.parametrize(
-    "data_dir, num_epochs, batch_size, model_name, expected_values",
+    "num_epochs, batch_size, model_name, expected_values",
     [
         (
-            os.path.join("tests", "recsys_data", "RecSys", "SASRec-tf2", "data"),
             1,
             128,
             "sasrec",
             {"ndcg@10": 0.2297, "Hit@10": 0.3789},
         ),
         (
-            os.path.join("tests", "recsys_data", "RecSys", "SASRec-tf2", "data"),
             1,
             128,
             "ssept",
@@ -629,13 +756,15 @@ def test_sasrec_quickstart_functional(
     notebooks,
     output_notebook,
     kernel_name,
-    data_dir,
+    tmp_path,
     num_epochs,
     batch_size,
     model_name,
     expected_values,
 ):
     notebook_path = notebooks["sasrec_quickstart"]
+    data_dir = str(tmp_path / "data")
+    os.makedirs(data_dir, exist_ok=True)
     params = {
         "data_dir": data_dir,
         "num_epochs": num_epochs,

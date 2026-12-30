@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,6 +332,7 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -351,13 +352,13 @@ document.write(`
 <div class="viewcode-block" id="get_review_data">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.amazon_reviews.get_review_data">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_review_data</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloads amazon review data (only), prepares in the required format</span>
+<span class="w">    </span><span class="sd">"""Downloads amazon review data (only), prepares in the required format</span>
 <span class="sd">    and stores in the same location</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        reviews_file (str): Filename for downloaded reviews dataset.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">reviews_name</span> <span class="o">=</span> <span class="n">reviews_file</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># *.json (for url)</span>
+<span class="sd">    """</span>
+    <span class="n">reviews_name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">)</span>  <span class="c1"># *.json (for url)</span>
     <span class="n">download_and_extract</span><span class="p">(</span><span class="n">reviews_name</span><span class="p">,</span> <span class="n">reviews_file</span><span class="p">)</span>
     <span class="n">reviews_output</span> <span class="o">=</span> <span class="n">_reviews_preprocessing</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">reviews_output</span></div>
@@ -380,12 +381,12 @@ document.write(`
     <span class="n">test_num_ngs</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span>
     <span class="n">is_history_expanding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create data for training, validation and testing from original dataset</span>
+<span class="w">    </span><span class="sd">"""Create data for training, validation and testing from original dataset</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        reviews_file (str): Reviews dataset downloaded from former operations.</span>
 <span class="sd">        meta_file (str): Meta dataset downloaded from former operations.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">reviews_output</span> <span class="o">=</span> <span class="n">_reviews_preprocessing</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">)</span>
     <span class="n">meta_output</span> <span class="o">=</span> <span class="n">_meta_preprocessing</span><span class="p">(</span><span class="n">meta_file</span><span class="p">)</span>
     <span class="n">instance_output</span> <span class="o">=</span> <span class="n">_create_instance</span><span class="p">(</span><span class="n">reviews_output</span><span class="p">,</span> <span class="n">meta_output</span><span class="p">)</span>
@@ -407,15 +408,15 @@ document.write(`
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_create_vocab</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="n">user_vocab</span><span class="p">,</span> <span class="n">item_vocab</span><span class="p">,</span> <span class="n">cate_vocab</span><span class="p">):</span>
 
-    <span class="n">f_train</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
+    <span class="n">f_train</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
 
     <span class="n">user_dict</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">item_dict</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">cat_dict</span> <span class="o">=</span> <span class="p">{}</span>
 
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;vocab generating...&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"vocab generating..."</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_train</span><span class="p">:</span>
-        <span class="n">arr</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">uid</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
         <span class="n">mid</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">cat</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
@@ -433,11 +434,11 @@ document.write(`
         <span class="n">cat_dict</span><span class="p">[</span><span class="n">cat</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mid_list</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">continue</span>
-        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mid_list</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">mid_list</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">m</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">item_dict</span><span class="p">:</span>
                 <span class="n">item_dict</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="n">item_dict</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cat_list</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cat_list</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cat_dict</span><span class="p">:</span>
                 <span class="n">cat_dict</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="n">cat_dict</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -453,42 +454,54 @@ document.write(`
         <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="n">mid_voc</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="n">mid_voc</span><span class="p">[</span><span class="s2">&quot;default_mid&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">mid_voc</span><span class="p">[</span><span class="s2">"default_mid"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">index</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">sorted_item_dict</span><span class="p">:</span>
         <span class="n">mid_voc</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
         <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="n">cat_voc</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="n">cat_voc</span><span class="p">[</span><span class="s2">&quot;default_cat&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">cat_voc</span><span class="p">[</span><span class="s2">"default_cat"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">index</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">sorted_cat_dict</span><span class="p">:</span>
         <span class="n">cat_voc</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">index</span>
         <span class="n">index</span> <span class="o">+=</span> <span class="mi">1</span>
 
-    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">uid_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">user_vocab</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">))</span>
-    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">mid_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">item_vocab</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">))</span>
-    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">cat_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">cate_vocab</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">))</span>
+    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">uid_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">user_vocab</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">))</span>
+    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">mid_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">item_vocab</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">))</span>
+    <span class="n">cPickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">cat_voc</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">cate_vocab</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">))</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_negative_sampling_offline</span><span class="p">(</span>
     <span class="n">instance_input_file</span><span class="p">,</span> <span class="n">valid_file</span><span class="p">,</span> <span class="n">test_file</span><span class="p">,</span> <span class="n">valid_neg_nums</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">test_neg_nums</span><span class="o">=</span><span class="mi">49</span>
 <span class="p">):</span>
 
-    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;item_id&quot;</span><span class="p">,</span> <span class="s2">&quot;timestamp&quot;</span><span class="p">,</span> <span class="s2">&quot;cate_id&quot;</span><span class="p">]</span>
-    <span class="n">ns_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">instance_input_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
-    <span class="n">items_with_popular</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">&quot;item_id&quot;</span><span class="p">])</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"label"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"cate_id"</span><span class="p">]</span>
+    <span class="n">ns_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">instance_input_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">items_with_popular</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">"item_id"</span><span class="p">])</span>
 
     <span class="k">global</span> <span class="n">item2cate</span>
 
-    <span class="c1"># valid negative sampling</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start valid negative sampling&quot;</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">valid_lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-    <span class="n">write_valid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">test_lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+
+    <span class="c1"># The negatives of each line are distinct and different from the positive item</span>
+    <span class="n">num_items</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">items_with_popular</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">lines</span><span class="p">,</span> <span class="n">neg_nums</span> <span class="ow">in</span> <span class="p">((</span><span class="n">valid_lines</span><span class="p">,</span> <span class="n">valid_neg_nums</span><span class="p">),</span> <span class="p">(</span><span class="n">test_lines</span><span class="p">,</span> <span class="n">test_neg_nums</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">lines</span> <span class="ow">and</span> <span class="n">num_items</span> <span class="o">&lt;=</span> <span class="n">neg_nums</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Cannot sample </span><span class="si">{</span><span class="n">neg_nums</span><span class="si">}</span><span class="s2"> negatives per positive from </span><span class="si">{</span><span class="n">num_items</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="s2">"distinct items. Increase the sample rate or reduce the number of negatives."</span>
+            <span class="p">)</span>
+
+    <span class="c1"># valid negative sampling</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start valid negative sampling"</span><span class="p">)</span>
+    <span class="n">write_valid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">valid_lines</span><span class="p">:</span>
         <span class="n">write_valid</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-        <span class="n">words</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">positive_item</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">neg_items</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -498,19 +511,17 @@ document.write(`
                 <span class="k">continue</span>
             <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">neg_items</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">neg_item</span><span class="p">)</span>
-            <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
+            <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"0"</span>
             <span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">neg_item</span>
             <span class="n">words</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">item2cate</span><span class="p">[</span><span class="n">neg_item</span><span class="p">]</span>
-            <span class="n">write_valid</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">write_valid</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="c1"># test negative sampling</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start test negative sampling&quot;</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">test_lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-    <span class="n">write_test</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start test negative sampling"</span><span class="p">)</span>
+    <span class="n">write_test</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">test_lines</span><span class="p">:</span>
         <span class="n">write_test</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-        <span class="n">words</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">positive_item</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
         <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">neg_items</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
@@ -520,26 +531,26 @@ document.write(`
                 <span class="k">continue</span>
             <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="n">neg_items</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">neg_item</span><span class="p">)</span>
-            <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span>
+            <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"0"</span>
             <span class="n">words</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">neg_item</span>
             <span class="n">words</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">item2cate</span><span class="p">[</span><span class="n">neg_item</span><span class="p">]</span>
-            <span class="n">write_test</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">write_test</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_data_generating</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">train_file</span><span class="p">,</span> <span class="n">valid_file</span><span class="p">,</span> <span class="n">test_file</span><span class="p">,</span> <span class="n">min_sequence</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;produce train, valid and test file from processed_output file</span>
-<span class="sd">    Each user&#39;s behavior sequence will be unfolded and produce multiple lines in trian file.</span>
-<span class="sd">    Like, user&#39;s behavior sequence: 12345, and this function will write into train file:</span>
+<span class="w">    </span><span class="sd">"""produce train, valid and test file from processed_output file</span>
+<span class="sd">    Each user's behavior sequence will be unfolded and produce multiple lines in trian file.</span>
+<span class="sd">    Like, user's behavior sequence: 12345, and this function will write into train file:</span>
 <span class="sd">    1, 12, 123, 1234, 12345</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">f_input</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-    <span class="n">f_train</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">f_valid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">f_test</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;data generating...&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">f_input</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+    <span class="n">f_train</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="n">f_valid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="n">f_test</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"data generating..."</span><span class="p">)</span>
     <span class="n">last_user_id</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_input</span><span class="p">:</span>
-        <span class="n">line_split</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">line_split</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">tfile</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
         <span class="n">label</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line_split</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="n">user_id</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
@@ -547,11 +558,11 @@ document.write(`
         <span class="n">date_time</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
         <span class="n">category</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
 
-        <span class="k">if</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;train&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">"train"</span><span class="p">:</span>
             <span class="n">fo</span> <span class="o">=</span> <span class="n">f_train</span>
-        <span class="k">elif</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;valid&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">"valid"</span><span class="p">:</span>
             <span class="n">fo</span> <span class="o">=</span> <span class="n">f_valid</span>
-        <span class="k">elif</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span>
+        <span class="k">elif</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">"test"</span><span class="p">:</span>
             <span class="n">fo</span> <span class="o">=</span> <span class="n">f_test</span>
         <span class="k">if</span> <span class="n">user_id</span> <span class="o">!=</span> <span class="n">last_user_id</span><span class="p">:</span>
             <span class="n">movie_id_list</span> <span class="o">=</span> <span class="p">[]</span>
@@ -559,15 +570,15 @@ document.write(`
             <span class="n">dt_list</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">history_clk_num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">movie_id_list</span><span class="p">)</span>
-            <span class="n">cat_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-            <span class="n">mid_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-            <span class="n">dt_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+            <span class="n">cat_str</span> <span class="o">=</span> <span class="s2">""</span>
+            <span class="n">mid_str</span> <span class="o">=</span> <span class="s2">""</span>
+            <span class="n">dt_str</span> <span class="o">=</span> <span class="s2">""</span>
             <span class="k">for</span> <span class="n">c1</span> <span class="ow">in</span> <span class="n">cate_list</span><span class="p">:</span>
-                <span class="n">cat_str</span> <span class="o">+=</span> <span class="n">c1</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
+                <span class="n">cat_str</span> <span class="o">+=</span> <span class="n">c1</span> <span class="o">+</span> <span class="s2">","</span>
             <span class="k">for</span> <span class="n">mid</span> <span class="ow">in</span> <span class="n">movie_id_list</span><span class="p">:</span>
-                <span class="n">mid_str</span> <span class="o">+=</span> <span class="n">mid</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
+                <span class="n">mid_str</span> <span class="o">+=</span> <span class="n">mid</span> <span class="o">+</span> <span class="s2">","</span>
             <span class="k">for</span> <span class="n">dt_time</span> <span class="ow">in</span> <span class="n">dt_list</span><span class="p">:</span>
-                <span class="n">dt_str</span> <span class="o">+=</span> <span class="n">dt_time</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
+                <span class="n">dt_str</span> <span class="o">+=</span> <span class="n">dt_time</span> <span class="o">+</span> <span class="s2">","</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cat_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">cat_str</span> <span class="o">=</span> <span class="n">cat_str</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mid_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -577,21 +588,21 @@ document.write(`
             <span class="k">if</span> <span class="n">history_clk_num</span> <span class="o">&gt;=</span> <span class="n">min_sequence</span><span class="p">:</span>
                 <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
                     <span class="n">line_split</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">user_id</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">movie_id</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">category</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">date_time</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">mid_str</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">cat_str</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
                     <span class="o">+</span> <span class="n">dt_str</span>
-                    <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
                 <span class="p">)</span>
         <span class="n">last_user_id</span> <span class="o">=</span> <span class="n">user_id</span>
         <span class="k">if</span> <span class="n">label</span><span class="p">:</span>
@@ -603,149 +614,118 @@ document.write(`
 <span class="k">def</span><span class="w"> </span><span class="nf">_data_generating_no_history_expanding</span><span class="p">(</span>
     <span class="n">input_file</span><span class="p">,</span> <span class="n">train_file</span><span class="p">,</span> <span class="n">valid_file</span><span class="p">,</span> <span class="n">test_file</span><span class="p">,</span> <span class="n">min_sequence</span><span class="o">=</span><span class="mi">1</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Produce train, valid and test file from processed_output file</span>
-<span class="sd">    Each user&#39;s behavior sequence will only produce one line in train file.</span>
-<span class="sd">    Like, user&#39;s behavior sequence: 12345, and this function will write into train file: 12345</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">f_input</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-    <span class="n">f_train</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">f_valid</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">valid_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">f_test</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;data generating...&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Produce train, valid and test file from processed_output file</span>
+<span class="sd">    Each user's behavior sequence will only produce one line in train file.</span>
+<span class="sd">    Like, user's behavior sequence: 12345, and this function will write into train file: 12345</span>
+<span class="sd">    """</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"data generating..."</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f_input</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">train_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f_train</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span>
+        <span class="n">valid_file</span><span class="p">,</span> <span class="s2">"w"</span>
+    <span class="p">)</span> <span class="k">as</span> <span class="n">f_valid</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">test_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f_test</span><span class="p">:</span>
+        <span class="n">output_files</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"train"</span><span class="p">:</span> <span class="n">f_train</span><span class="p">,</span> <span class="s2">"valid"</span><span class="p">:</span> <span class="n">f_valid</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">:</span> <span class="n">f_test</span><span class="p">}</span>
 
-    <span class="n">last_user_id</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">last_movie_id</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">last_category</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">last_datetime</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">last_tfile</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_input</span><span class="p">:</span>
-        <span class="n">line_split</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="n">tfile</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">line_split</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-        <span class="n">user_id</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
-        <span class="n">movie_id</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
-        <span class="n">date_time</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span>
-        <span class="n">category</span> <span class="o">=</span> <span class="n">line_split</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
-
-        <span class="k">if</span> <span class="n">last_tfile</span> <span class="o">==</span> <span class="s2">&quot;train&quot;</span><span class="p">:</span>
-            <span class="n">fo</span> <span class="o">=</span> <span class="n">f_train</span>
-        <span class="k">elif</span> <span class="n">last_tfile</span> <span class="o">==</span> <span class="s2">&quot;valid&quot;</span><span class="p">:</span>
-            <span class="n">fo</span> <span class="o">=</span> <span class="n">f_valid</span>
-        <span class="k">elif</span> <span class="n">last_tfile</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span>
-            <span class="n">fo</span> <span class="o">=</span> <span class="n">f_test</span>
-        <span class="k">if</span> <span class="n">user_id</span> <span class="o">!=</span> <span class="n">last_user_id</span> <span class="ow">or</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;valid&quot;</span> <span class="ow">or</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;test&quot;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">last_user_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">history_clk_num</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span>
-                    <span class="n">movie_id_list</span>  <span class="c1"># noqa: F821 undefined name &#39;movie_id_list&#39;</span>
-                <span class="p">)</span>
-                <span class="n">cat_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-                <span class="n">mid_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-                <span class="n">dt_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-                <span class="k">for</span> <span class="n">c1</span> <span class="ow">in</span> <span class="n">cate_list</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>  <span class="c1"># noqa: F821 undefined name &#39;cate_list&#39;</span>
-                    <span class="n">cat_str</span> <span class="o">+=</span> <span class="n">c1</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
-                <span class="k">for</span> <span class="n">mid</span> <span class="ow">in</span> <span class="n">movie_id_list</span><span class="p">[</span>  <span class="c1"># noqa: F821 undefined name &#39;movie_id_list&#39;</span>
-                    <span class="p">:</span><span class="o">-</span><span class="mi">1</span>
-                <span class="p">]:</span>
-                    <span class="n">mid_str</span> <span class="o">+=</span> <span class="n">mid</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
-                <span class="k">for</span> <span class="n">dt_time</span> <span class="ow">in</span> <span class="n">dt_list</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]:</span>  <span class="c1"># noqa: F821 undefined name &#39;dt_list&#39;</span>
-                    <span class="n">dt_str</span> <span class="o">+=</span> <span class="n">dt_time</span> <span class="o">+</span> <span class="s2">&quot;,&quot;</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cat_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">cat_str</span> <span class="o">=</span> <span class="n">cat_str</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">mid_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">mid_str</span> <span class="o">=</span> <span class="n">mid_str</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dt_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="n">dt_str</span> <span class="o">=</span> <span class="n">dt_str</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-                <span class="k">if</span> <span class="n">history_clk_num</span> <span class="o">&gt;</span> <span class="n">min_sequence</span><span class="p">:</span>
-                    <span class="n">fo</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-                        <span class="n">line_split</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">last_user_id</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">last_movie_id</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">last_category</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">last_datetime</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">mid_str</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">cat_str</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-                        <span class="o">+</span> <span class="n">dt_str</span>
-                        <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">write_last_event</span><span class="p">():</span>
+            <span class="c1"># The last event is the target and the previous ones are its history</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">movie_id_list</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">min_sequence</span><span class="p">:</span>
+                <span class="n">output_files</span><span class="p">[</span><span class="n">last_tfile</span><span class="p">]</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
+                    <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                        <span class="p">[</span>
+                            <span class="n">last_label</span><span class="p">,</span>
+                            <span class="n">last_user_id</span><span class="p">,</span>
+                            <span class="n">movie_id_list</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                            <span class="n">cate_list</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                            <span class="n">dt_list</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+                            <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">movie_id_list</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                            <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cate_list</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                            <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dt_list</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span>
+                        <span class="p">]</span>
                     <span class="p">)</span>
-            <span class="k">if</span> <span class="n">tfile</span> <span class="o">==</span> <span class="s2">&quot;train&quot;</span> <span class="ow">or</span> <span class="n">last_user_id</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="p">)</span>
+
+        <span class="n">last_user_id</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">last_tfile</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">last_label</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">movie_id_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">cate_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">dt_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_input</span><span class="p">:</span>
+            <span class="n">tfile</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">movie_id</span><span class="p">,</span> <span class="n">date_time</span><span class="p">,</span> <span class="n">category</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
+                <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">user_id</span> <span class="o">!=</span> <span class="n">last_user_id</span> <span class="ow">or</span> <span class="n">tfile</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"valid"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">):</span>
+                <span class="n">write_last_event</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">user_id</span> <span class="o">!=</span> <span class="n">last_user_id</span><span class="p">:</span>
                 <span class="n">movie_id_list</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="n">cate_list</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="n">dt_list</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">last_user_id</span> <span class="o">=</span> <span class="n">user_id</span>
-        <span class="n">last_movie_id</span> <span class="o">=</span> <span class="n">movie_id</span>
-        <span class="n">last_category</span> <span class="o">=</span> <span class="n">category</span>
-        <span class="n">last_datetime</span> <span class="o">=</span> <span class="n">date_time</span>
-        <span class="n">last_tfile</span> <span class="o">=</span> <span class="n">tfile</span>
-        <span class="k">if</span> <span class="n">label</span><span class="p">:</span>
+            <span class="n">last_user_id</span> <span class="o">=</span> <span class="n">user_id</span>
+            <span class="n">last_tfile</span> <span class="o">=</span> <span class="n">tfile</span>
+            <span class="n">last_label</span> <span class="o">=</span> <span class="n">label</span>
             <span class="n">movie_id_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">movie_id</span><span class="p">)</span>
             <span class="n">cate_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">category</span><span class="p">)</span>
             <span class="n">dt_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">date_time</span><span class="p">)</span>
+        <span class="c1"># There is no next line to trigger the writing of the last user's last event</span>
+        <span class="n">write_last_event</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_create_item2cate</span><span class="p">(</span><span class="n">instance_file</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;creating item2cate dict&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"creating item2cate dict"</span><span class="p">)</span>
     <span class="k">global</span> <span class="n">item2cate</span>
     <span class="n">instance_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
         <span class="n">instance_file</span><span class="p">,</span>
-        <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span>
-        <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;item_id&quot;</span><span class="p">,</span> <span class="s2">&quot;timestamp&quot;</span><span class="p">,</span> <span class="s2">&quot;cate_id&quot;</span><span class="p">],</span>
+        <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s2">"label"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"cate_id"</span><span class="p">],</span>
     <span class="p">)</span>
-    <span class="n">item2cate</span> <span class="o">=</span> <span class="n">instance_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;item_id&quot;</span><span class="p">)[</span><span class="s2">&quot;cate_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="n">item2cate</span> <span class="o">=</span> <span class="n">instance_df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"item_id"</span><span class="p">)[</span><span class="s2">"cate_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_sampled_data</span><span class="p">(</span><span class="n">instance_file</span><span class="p">,</span> <span class="n">sample_rate</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;getting sampled data...&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"getting sampled data..."</span><span class="p">)</span>
     <span class="k">global</span> <span class="n">item2cate</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="n">instance_file</span> <span class="o">+</span> <span class="s2">&quot;_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">)</span>
-    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;user_id&quot;</span><span class="p">,</span> <span class="s2">&quot;item_id&quot;</span><span class="p">,</span> <span class="s2">&quot;timestamp&quot;</span><span class="p">,</span> <span class="s2">&quot;cate_id&quot;</span><span class="p">]</span>
-    <span class="n">ns_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">instance_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
-    <span class="n">items_num</span> <span class="o">=</span> <span class="n">ns_df</span><span class="p">[</span><span class="s2">&quot;item_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
-    <span class="n">items_with_popular</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">&quot;item_id&quot;</span><span class="p">])</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">instance_file</span> <span class="o">+</span> <span class="s2">"_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">sample_rate</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"label"</span><span class="p">,</span> <span class="s2">"user_id"</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">,</span> <span class="s2">"cate_id"</span><span class="p">]</span>
+    <span class="n">ns_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">instance_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">items_num</span> <span class="o">=</span> <span class="n">ns_df</span><span class="p">[</span><span class="s2">"item_id"</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+    <span class="n">items_with_popular</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">"item_id"</span><span class="p">])</span>
     <span class="n">items_sample</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="mi">0</span>
     <span class="k">while</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="nb">int</span><span class="p">(</span><span class="n">items_num</span> <span class="o">*</span> <span class="n">sample_rate</span><span class="p">):</span>
         <span class="n">random_item</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">items_with_popular</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">random_item</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">items_sample</span><span class="p">:</span>
             <span class="n">items_sample</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">random_item</span><span class="p">)</span>
             <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
-    <span class="n">ns_df_sample</span> <span class="o">=</span> <span class="n">ns_df</span><span class="p">[</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">&quot;item_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">items_sample</span><span class="p">)]</span>
-    <span class="n">ns_df_sample</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">ns_df_sample</span> <span class="o">=</span> <span class="n">ns_df</span><span class="p">[</span><span class="n">ns_df</span><span class="p">[</span><span class="s2">"item_id"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">items_sample</span><span class="p">)]</span>
+    <span class="n">ns_df_sample</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">output_file</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_meta_preprocessing</span><span class="p">(</span><span class="n">meta_readfile</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start meta preprocessing...&quot;</span><span class="p">)</span>
-    <span class="n">meta_writefile</span> <span class="o">=</span> <span class="n">meta_readfile</span> <span class="o">+</span> <span class="s2">&quot;_output&quot;</span>
-    <span class="n">meta_r</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_readfile</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-    <span class="n">meta_w</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_writefile</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start meta preprocessing..."</span><span class="p">)</span>
+    <span class="n">meta_writefile</span> <span class="o">=</span> <span class="n">meta_readfile</span> <span class="o">+</span> <span class="s2">"_output"</span>
+    <span class="n">meta_r</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_readfile</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+    <span class="n">meta_w</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_writefile</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">meta_r</span><span class="p">:</span>
-        <span class="n">line_new</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
-        <span class="n">meta_w</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">&quot;asin&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line_new</span><span class="p">[</span><span class="s2">&quot;categories&quot;</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">line_new</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+        <span class="n">meta_w</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">"asin"</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line_new</span><span class="p">[</span><span class="s2">"categories"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">meta_r</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">meta_w</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="k">return</span> <span class="n">meta_writefile</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_reviews_preprocessing</span><span class="p">(</span><span class="n">reviews_readfile</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start reviews preprocessing...&quot;</span><span class="p">)</span>
-    <span class="n">reviews_writefile</span> <span class="o">=</span> <span class="n">reviews_readfile</span> <span class="o">+</span> <span class="s2">&quot;_output&quot;</span>
-    <span class="n">reviews_r</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_readfile</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-    <span class="n">reviews_w</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_writefile</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start reviews preprocessing..."</span><span class="p">)</span>
+    <span class="n">reviews_writefile</span> <span class="o">=</span> <span class="n">reviews_readfile</span> <span class="o">+</span> <span class="s2">"_output"</span>
+    <span class="n">reviews_r</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_readfile</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+    <span class="n">reviews_w</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_writefile</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">reviews_r</span><span class="p">:</span>
-        <span class="n">line_new</span> <span class="o">=</span> <span class="nb">eval</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="n">line_new</span> <span class="o">=</span> <span class="n">ast</span><span class="o">.</span><span class="n">literal_eval</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
         <span class="n">reviews_w</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-            <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">&quot;reviewerID&quot;</span><span class="p">])</span>
-            <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">&quot;asin&quot;</span><span class="p">])</span>
-            <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span>
-            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">&quot;unixReviewTime&quot;</span><span class="p">])</span>
-            <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">"reviewerID"</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">"asin"</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span>
+            <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">line_new</span><span class="p">[</span><span class="s2">"unixReviewTime"</span><span class="p">])</span>
+            <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
         <span class="p">)</span>
     <span class="n">reviews_r</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">reviews_w</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -753,39 +733,39 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_create_instance</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">,</span> <span class="n">meta_file</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start create instances...&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start create instances..."</span><span class="p">)</span>
     <span class="n">dirs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">)</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirs</span><span class="p">,</span> <span class="s2">&quot;instance_output&quot;</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirs</span><span class="p">,</span> <span class="s2">"instance_output"</span><span class="p">)</span>
 
-    <span class="n">f_reviews</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
+    <span class="n">f_reviews</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">reviews_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
     <span class="n">user_dict</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">item_list</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_reviews</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">reviews_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">reviews_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">reviews_things</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">user_dict</span><span class="p">:</span>
             <span class="n">user_dict</span><span class="p">[</span><span class="n">reviews_things</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">user_dict</span><span class="p">[</span><span class="n">reviews_things</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">line</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">reviews_things</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])))</span>
         <span class="n">item_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reviews_things</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
 
-    <span class="n">f_meta</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
+    <span class="n">f_meta</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">meta_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
     <span class="n">meta_dict</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_meta</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">meta_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">meta_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">meta_things</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">meta_dict</span><span class="p">:</span>
             <span class="n">meta_dict</span><span class="p">[</span><span class="n">meta_things</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">=</span> <span class="n">meta_things</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
 
-    <span class="n">f_output</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="n">f_output</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">user_behavior</span> <span class="ow">in</span> <span class="n">user_dict</span><span class="p">:</span>
         <span class="n">sorted_user_behavior</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">user_dict</span><span class="p">[</span><span class="n">user_behavior</span><span class="p">],</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">line</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">sorted_user_behavior</span><span class="p">:</span>
-            <span class="n">user_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="n">user_things</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">asin</span> <span class="o">=</span> <span class="n">user_things</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">asin</span> <span class="ow">in</span> <span class="n">meta_dict</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;1&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">meta_dict</span><span class="p">[</span><span class="n">asin</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"1"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">meta_dict</span><span class="p">[</span><span class="n">asin</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;1&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;default_cat&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"1"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="s2">"default_cat"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="n">f_reviews</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
     <span class="n">f_meta</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -794,16 +774,16 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_data_processing</span><span class="p">(</span><span class="n">input_file</span><span class="p">):</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;start data processing...&quot;</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"start data processing..."</span><span class="p">)</span>
     <span class="n">dirs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">input_file</span><span class="p">)</span>
-    <span class="n">output_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirs</span><span class="p">,</span> <span class="s2">&quot;preprocessed_output&quot;</span><span class="p">)</span>
+    <span class="n">output_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dirs</span><span class="p">,</span> <span class="s2">"preprocessed_output"</span><span class="p">)</span>
 
-    <span class="n">f_input</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">)</span>
-    <span class="n">f_output</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span>
+    <span class="n">f_input</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+    <span class="n">f_output</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">output_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
     <span class="n">user_count</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_input</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">user</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">user</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">user_count</span><span class="p">:</span>
             <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
         <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -812,23 +792,23 @@ document.write(`
     <span class="n">last_user</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f_input</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-        <span class="n">user</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">user</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">user</span> <span class="o">==</span> <span class="n">last_user</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;train&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"train"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;valid&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"valid"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;test&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"test"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">last_user</span> <span class="o">=</span> <span class="n">user</span>
             <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
             <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">-</span> <span class="mi">2</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;train&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"train"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">user_count</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;valid&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"valid"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;test&quot;</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\t</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+                <span class="n">f_output</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"test"</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\t</span><span class="s2">"</span> <span class="o">+</span> <span class="n">line</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
     <span class="k">return</span> <span class="n">output_file</span>
 
@@ -836,7 +816,7 @@ document.write(`
 <div class="viewcode-block" id="download_and_extract">
 <a class="viewcode-back" href="../../../datasets.html#recommenders.datasets.amazon_reviews.download_and_extract">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">download_and_extract</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">dest_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloads and extracts Amazon reviews and meta datafiles if they don’t already exist</span>
+<span class="w">    </span><span class="sd">"""Downloads and extracts Amazon reviews and meta datafiles if they don’t already exist</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        name (str): Category of reviews.</span>
@@ -844,7 +824,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: File path for the extracted file.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">dirs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">dest_path</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dirs</span><span class="p">)</span>
@@ -859,34 +839,34 @@ document.write(`
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_download_reviews</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">dest_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Downloads Amazon reviews datafile.</span>
+<span class="w">    </span><span class="sd">"""Downloads Amazon reviews datafile.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        name (str): Category of reviews</span>
 <span class="sd">        dest_path (str): File path for the downloaded file</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">url</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s2">&quot;http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/&quot;</span>
+        <span class="s2">"https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/"</span>
         <span class="o">+</span> <span class="n">name</span>
-        <span class="o">+</span> <span class="s2">&quot;.gz&quot;</span>
+        <span class="o">+</span> <span class="s2">".gz"</span>
     <span class="p">)</span>
 
     <span class="n">dirs</span><span class="p">,</span> <span class="n">file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">dest_path</span><span class="p">)</span>
-    <span class="n">maybe_download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">file</span> <span class="o">+</span> <span class="s2">&quot;.gz&quot;</span><span class="p">,</span> <span class="n">work_directory</span><span class="o">=</span><span class="n">dirs</span><span class="p">)</span>
+    <span class="n">maybe_download</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">file</span> <span class="o">+</span> <span class="s2">".gz"</span><span class="p">,</span> <span class="n">work_directory</span><span class="o">=</span><span class="n">dirs</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_extract_reviews</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">zip_path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract Amazon reviews and meta datafiles from the raw zip files.</span>
+<span class="w">    </span><span class="sd">"""Extract Amazon reviews and meta datafiles from the raw zip files.</span>
 
 <span class="sd">    To extract all files,</span>
-<span class="sd">    use ZipFile&#39;s extractall(path) instead.</span>
+<span class="sd">    use ZipFile's extractall(path) instead.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        file_path (str): Destination path for datafile</span>
 <span class="sd">        zip_path (str): zipfile path</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">zip_path</span> <span class="o">+</span> <span class="s2">&quot;.gz&quot;</span><span class="p">,</span> <span class="s2">&quot;rb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">zf</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">&quot;wb&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">zip_path</span> <span class="o">+</span> <span class="s2">".gz"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">zf</span><span class="p">,</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">shutil</span><span class="o">.</span><span class="n">copyfileobj</span><span class="p">(</span><span class="n">zf</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
 </pre></div>
 

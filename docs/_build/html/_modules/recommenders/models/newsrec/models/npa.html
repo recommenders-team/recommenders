@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,227 +332,105 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">keras</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">tensorflow.keras</span><span class="w"> </span><span class="kn">import</span> <span class="n">layers</span>
+<span class="sd">"""NPA (Neural News Recommendation with Personalized Attention).</span>
 
+<span class="sd">The news encoder runs a CNN over the title words and the user encoder takes the</span>
+<span class="sd">news vectors of the clicked articles. Both pool with attention whose query comes</span>
+<span class="sd">from the user embedding, so a news vector depends on the user it is scored for.</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.newsrec.models.base_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.newsrec.models.layers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PersonalizedAttentivePooling</span>
+<span class="sd">:Citation:</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;NPAModel&quot;</span><span class="p">]</span>
+<span class="sd">    C. Wu, F. Wu, M. An, J. Huang, Y. Huang and X. Xie, "NPA: Neural News</span>
+<span class="sd">    Recommendation with Personalized Attention", in Proceedings of the 25th ACM</span>
+<span class="sd">    SIGKDD International Conference on Knowledge Discovery &amp; Data Mining, KDD 2019.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.newsrec.models.base_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">NewsRecModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.newsrec.models.layers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">PersonalizedAttentivePooling</span><span class="p">,</span>
+    <span class="n">conv1d</span><span class="p">,</span>
+    <span class="n">dense</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"NPAModel"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="NPAModel">
 <a class="viewcode-back" href="../../../../../models.html#recommenders.models.newsrec.models.npa.NPAModel">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">NPAModel</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NPA model(Neural News Recommendation with Attentive Multi-View Learning)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NPAModel</span><span class="p">(</span><span class="n">NewsRecModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""NPA model."""</span>
 
-<span class="sd">    Chuhan Wu, Fangzhao Wu, Mingxiao An, Jianqiang Huang, Yongfeng Huang and Xing Xie:</span>
-<span class="sd">    NPA: Neural News Recommendation with Personalized Attention, KDD 2019, ADS track.</span>
-
-<span class="sd">    Attributes:</span>
-<span class="sd">        word2vec_embedding (numpy.ndarray): Pretrained word embedding matrix.</span>
-<span class="sd">        hparam (object): Global hyper-parameters.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">personalized_news</span> <span class="o">=</span> <span class="kc">True</span>
 
 <div class="viewcode-block" id="NPAModel.__init__">
 <a class="viewcode-back" href="../../../../../models.html#recommenders.models.newsrec.models.npa.NPAModel.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hparams</span><span class="p">,</span> <span class="n">iterator_creator</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialization steps for MANL.</span>
-<span class="sd">        Compared with the BaseModel, NPA need word embedding.</span>
-<span class="sd">        After creating word embedding matrix, BaseModel&#39;s __init__ method will be called.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">word_embedding_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">word_dict_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">user_dict_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">title_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">his_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="n">user_emb_dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="n">filter_num</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">400</span><span class="p">,</span>
+        <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">attention_hidden_dim</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span>
+        <span class="n">dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the NPA model.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            hparams (object): Global hyper-parameters. Some key setttings such as filter_num are there.</span>
-<span class="sd">            iterator_creator_train (object): NPA data loader class for train data.</span>
-<span class="sd">            iterator_creator_test (object): NPA data loader class for test and validation data</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            user_emb_dim (int): User embedding size.</span>
+<span class="sd">            filter_num (int): CNN filters, the size of the news and user vectors.</span>
+<span class="sd">            window_size (int): CNN window size.</span>
+<span class="sd">            attention_hidden_dim (int): Size of the attention queries.</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">word2vec_embedding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_embedding</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">wordEmb_file</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">hparam</span> <span class="o">=</span> <span class="n">hparams</span>
-
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">hparams</span><span class="p">,</span> <span class="n">iterator_creator</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">)</span></div>
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_get_input_label_from_iter</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">batch_data</span><span class="p">):</span>
-        <span class="n">input_feat</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">batch_data</span><span class="p">[</span><span class="s2">&quot;user_index_batch&quot;</span><span class="p">],</span>
-            <span class="n">batch_data</span><span class="p">[</span><span class="s2">&quot;clicked_title_batch&quot;</span><span class="p">],</span>
-            <span class="n">batch_data</span><span class="p">[</span><span class="s2">&quot;candidate_title_batch&quot;</span><span class="p">],</span>
-        <span class="p">]</span>
-        <span class="n">input_label</span> <span class="o">=</span> <span class="n">batch_data</span><span class="p">[</span><span class="s2">&quot;labels&quot;</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">input_feat</span><span class="p">,</span> <span class="n">input_label</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Build NPA model and scorer.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            object: a model used to train.</span>
-<span class="sd">            object: a model used to evaluate and inference.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-
-        <span class="n">model</span><span class="p">,</span> <span class="n">scorer</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_npa</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">scorer</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_userencoder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">titleencoder</span><span class="p">,</span> <span class="n">user_embedding_layer</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to create user encoder of NPA.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            titleencoder (object): the news encoder of NPA.</span>
-
-<span class="sd">        Return:</span>
-<span class="sd">            object: the user encoder of NPA.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">hparams</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hparams</span>
-
-        <span class="n">his_input_title</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">his_size</span><span class="p">,</span> <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span>
+<span class="sd">        See :class:`NewsRecModel` for the other arguments.</span>
+<span class="sd">        """</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="n">word_embedding_file</span><span class="p">,</span>
+            <span class="n">word_dict_file</span><span class="p">,</span>
+            <span class="n">title_size</span><span class="p">,</span>
+            <span class="n">his_size</span><span class="p">,</span>
+            <span class="n">dropout</span><span class="p">,</span>
+            <span class="n">seed</span><span class="p">,</span>
+            <span class="n">user_dict_file</span><span class="o">=</span><span class="n">user_dict_file</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="n">user_indexes</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">)</span>
-
-        <span class="n">nuser_id</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))(</span><span class="n">user_indexes</span><span class="p">)</span>
-        <span class="n">repeat_uids</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Concatenate</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">)([</span><span class="n">nuser_id</span><span class="p">]</span> <span class="o">*</span> <span class="n">hparams</span><span class="o">.</span><span class="n">his_size</span><span class="p">)</span>
-        <span class="n">his_title_uid</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Concatenate</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)([</span><span class="n">his_input_title</span><span class="p">,</span> <span class="n">repeat_uids</span><span class="p">])</span>
-
-        <span class="n">click_title_presents</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">TimeDistributed</span><span class="p">(</span><span class="n">titleencoder</span><span class="p">)(</span><span class="n">his_title_uid</span><span class="p">)</span>
-
-        <span class="n">u_emb</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="n">hparams</span><span class="o">.</span><span class="n">user_emb_dim</span><span class="p">,))(</span>
-            <span class="n">user_embedding_layer</span><span class="p">(</span><span class="n">user_indexes</span><span class="p">)</span>
+        <span class="c1"># User indices start at 1, so the table keeps row 0 for unknown users.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">uid2index</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">user_emb_dim</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">zeros_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">title_conv</span> <span class="o">=</span> <span class="n">conv1d</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span><span class="o">.</span><span class="n">embedding_dim</span><span class="p">,</span> <span class="n">filter_num</span><span class="p">,</span> <span class="n">window_size</span>
         <span class="p">)</span>
-        <span class="n">user_present</span> <span class="o">=</span> <span class="n">PersonalizedAttentivePooling</span><span class="p">(</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">his_size</span><span class="p">,</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">filter_num</span><span class="p">,</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">attention_hidden_dim</span><span class="p">,</span>
-            <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span>
-        <span class="p">)([</span><span class="n">click_title_presents</span><span class="p">,</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">attention_hidden_dim</span><span class="p">)(</span><span class="n">u_emb</span><span class="p">)])</span>
-
-        <span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">his_input_title</span><span class="p">,</span> <span class="n">user_indexes</span><span class="p">],</span> <span class="n">user_present</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;user_encoder&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">word_query</span> <span class="o">=</span> <span class="n">dense</span><span class="p">(</span><span class="n">user_emb_dim</span><span class="p">,</span> <span class="n">attention_hidden_dim</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">word_pooling</span> <span class="o">=</span> <span class="n">PersonalizedAttentivePooling</span><span class="p">(</span>
+            <span class="n">filter_num</span><span class="p">,</span> <span class="n">attention_hidden_dim</span><span class="p">,</span> <span class="n">dropout</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">model</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_newsencoder</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">embedding_layer</span><span class="p">,</span> <span class="n">user_embedding_layer</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to create news encoder of NPA.</span>
-
-<span class="sd">        Args:</span>
-<span class="sd">            embedding_layer (object): a word embedding layer.</span>
-
-<span class="sd">        Return:</span>
-<span class="sd">            object: the news encoder of NPA.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">hparams</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hparams</span>
-        <span class="n">sequence_title_uindex</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">news_query</span> <span class="o">=</span> <span class="n">dense</span><span class="p">(</span><span class="n">user_emb_dim</span><span class="p">,</span> <span class="n">attention_hidden_dim</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">news_pooling</span> <span class="o">=</span> <span class="n">PersonalizedAttentivePooling</span><span class="p">(</span>
+            <span class="n">filter_num</span><span class="p">,</span> <span class="n">attention_hidden_dim</span><span class="p">,</span> <span class="n">dropout</span>
         <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span></div>
 
-        <span class="n">sequences_input_title</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Lambda</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">])(</span>
-            <span class="n">sequence_title_uindex</span>
-        <span class="p">)</span>
-        <span class="n">user_index</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Lambda</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[:,</span> <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span> <span class="p">:])(</span>
-            <span class="n">sequence_title_uindex</span>
-        <span class="p">)</span>
 
-        <span class="n">u_emb</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="n">hparams</span><span class="o">.</span><span class="n">user_emb_dim</span><span class="p">,))(</span>
-            <span class="n">user_embedding_layer</span><span class="p">(</span><span class="n">user_index</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">embedded_sequences_title</span> <span class="o">=</span> <span class="n">embedding_layer</span><span class="p">(</span><span class="n">sequences_input_title</span><span class="p">)</span>
+<div class="viewcode-block" id="NPAModel.encode_news">
+<a class="viewcode-back" href="../../../../../models.html#recommenders.models.newsrec.models.npa.NPAModel.encode_news">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode_news</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">news</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">users</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Title words ``[N, title_size]`` of users ``[N]`` -&gt; ``[N, filter_num]``."""</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">word_embedding</span><span class="p">(</span><span class="n">news</span><span class="p">[</span><span class="s2">"title"</span><span class="p">]))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">title_conv</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">word_pooling</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">word_query</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="p">(</span><span class="n">users</span><span class="p">)))</span></div>
 
-        <span class="n">y</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">dropout</span><span class="p">)(</span><span class="n">embedded_sequences_title</span><span class="p">)</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Conv1D</span><span class="p">(</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">filter_num</span><span class="p">,</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">window_size</span><span class="p">,</span>
-            <span class="n">activation</span><span class="o">=</span><span class="n">hparams</span><span class="o">.</span><span class="n">cnn_activation</span><span class="p">,</span>
-            <span class="n">padding</span><span class="o">=</span><span class="s2">&quot;same&quot;</span><span class="p">,</span>
-            <span class="n">bias_initializer</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">Zeros</span><span class="p">(),</span>
-            <span class="n">kernel_initializer</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">glorot_uniform</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">),</span>
-        <span class="p">)(</span><span class="n">y</span><span class="p">)</span>
-        <span class="n">y</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">dropout</span><span class="p">)(</span><span class="n">y</span><span class="p">)</span>
 
-        <span class="n">pred_title</span> <span class="o">=</span> <span class="n">PersonalizedAttentivePooling</span><span class="p">(</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">,</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">filter_num</span><span class="p">,</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">attention_hidden_dim</span><span class="p">,</span>
-            <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">,</span>
-        <span class="p">)([</span><span class="n">y</span><span class="p">,</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dense</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">attention_hidden_dim</span><span class="p">)(</span><span class="n">u_emb</span><span class="p">)])</span>
-
-        <span class="c1"># pred_title = Reshape((1, feature_size))(pred_title)</span>
-        <span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span><span class="n">sequence_title_uindex</span><span class="p">,</span> <span class="n">pred_title</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;news_encoder&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">model</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_npa</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to create NPA&#39;s logic. The core of NPA</span>
-<span class="sd">        is a user encoder and a news encoder.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            object: a model used to train.</span>
-<span class="sd">            object: a model used to evaluate and predict.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">hparams</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">hparams</span>
-
-        <span class="n">his_input_title</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">his_size</span><span class="p">,</span> <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span>
-        <span class="p">)</span>
-        <span class="n">pred_input_title</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">npratio</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span>
-        <span class="p">)</span>
-        <span class="n">pred_input_title_one</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">(</span>
-                <span class="mi">1</span><span class="p">,</span>
-                <span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">,</span>
-            <span class="p">),</span>
-            <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
-        <span class="n">pred_title_one_reshape</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="n">hparams</span><span class="o">.</span><span class="n">title_size</span><span class="p">,))(</span>
-            <span class="n">pred_input_title_one</span>
-        <span class="p">)</span>
-        <span class="n">user_indexes</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Input</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;int32&quot;</span><span class="p">)</span>
-
-        <span class="n">nuser_index</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Reshape</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))(</span><span class="n">user_indexes</span><span class="p">)</span>
-        <span class="n">repeat_uindex</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Concatenate</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">2</span><span class="p">)(</span>
-            <span class="p">[</span><span class="n">nuser_index</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">hparams</span><span class="o">.</span><span class="n">npratio</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">pred_title_uindex</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Concatenate</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)(</span>
-            <span class="p">[</span><span class="n">pred_input_title</span><span class="p">,</span> <span class="n">repeat_uindex</span><span class="p">]</span>
-        <span class="p">)</span>
-        <span class="n">pred_title_uindex_one</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Concatenate</span><span class="p">()(</span>
-            <span class="p">[</span><span class="n">pred_title_one_reshape</span><span class="p">,</span> <span class="n">user_indexes</span><span class="p">]</span>
-        <span class="p">)</span>
-
-        <span class="n">embedding_layer</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">word2vec_embedding</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">word_emb_dim</span><span class="p">,</span>
-            <span class="n">weights</span><span class="o">=</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">word2vec_embedding</span><span class="p">],</span>
-            <span class="n">trainable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="n">user_embedding_layer</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span>
-            <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">train_iterator</span><span class="o">.</span><span class="n">uid2index</span><span class="p">),</span>
-            <span class="n">hparams</span><span class="o">.</span><span class="n">user_emb_dim</span><span class="p">,</span>
-            <span class="n">trainable</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-            <span class="n">embeddings_initializer</span><span class="o">=</span><span class="s2">&quot;zeros&quot;</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="n">titleencoder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_newsencoder</span><span class="p">(</span><span class="n">embedding_layer</span><span class="p">,</span> <span class="n">user_embedding_layer</span><span class="p">)</span>
-        <span class="n">userencoder</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_userencoder</span><span class="p">(</span><span class="n">titleencoder</span><span class="p">,</span> <span class="n">user_embedding_layer</span><span class="p">)</span>
-        <span class="n">newsencoder</span> <span class="o">=</span> <span class="n">titleencoder</span>
-
-        <span class="n">user_present</span> <span class="o">=</span> <span class="n">userencoder</span><span class="p">([</span><span class="n">his_input_title</span><span class="p">,</span> <span class="n">user_indexes</span><span class="p">])</span>
-
-        <span class="n">news_present</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">TimeDistributed</span><span class="p">(</span><span class="n">newsencoder</span><span class="p">)(</span><span class="n">pred_title_uindex</span><span class="p">)</span>
-        <span class="n">news_present_one</span> <span class="o">=</span> <span class="n">newsencoder</span><span class="p">(</span><span class="n">pred_title_uindex_one</span><span class="p">)</span>
-
-        <span class="n">preds</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dot</span><span class="p">(</span><span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)([</span><span class="n">news_present</span><span class="p">,</span> <span class="n">user_present</span><span class="p">])</span>
-        <span class="n">preds</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Activation</span><span class="p">(</span><span class="n">activation</span><span class="o">=</span><span class="s2">&quot;softmax&quot;</span><span class="p">)(</span><span class="n">preds</span><span class="p">)</span>
-
-        <span class="n">pred_one</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Dot</span><span class="p">(</span><span class="n">axes</span><span class="o">=-</span><span class="mi">1</span><span class="p">)([</span><span class="n">news_present_one</span><span class="p">,</span> <span class="n">user_present</span><span class="p">])</span>
-        <span class="n">pred_one</span> <span class="o">=</span> <span class="n">layers</span><span class="o">.</span><span class="n">Activation</span><span class="p">(</span><span class="n">activation</span><span class="o">=</span><span class="s2">&quot;sigmoid&quot;</span><span class="p">)(</span><span class="n">pred_one</span><span class="p">)</span>
-
-        <span class="n">model</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">([</span><span class="n">user_indexes</span><span class="p">,</span> <span class="n">his_input_title</span><span class="p">,</span> <span class="n">pred_input_title</span><span class="p">],</span> <span class="n">preds</span><span class="p">)</span>
-        <span class="n">scorer</span> <span class="o">=</span> <span class="n">keras</span><span class="o">.</span><span class="n">Model</span><span class="p">(</span>
-            <span class="p">[</span><span class="n">user_indexes</span><span class="p">,</span> <span class="n">his_input_title</span><span class="p">,</span> <span class="n">pred_input_title_one</span><span class="p">],</span> <span class="n">pred_one</span>
-        <span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">model</span><span class="p">,</span> <span class="n">scorer</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="nf">encode_user</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">clicked</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">users</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">news_pooling</span><span class="p">(</span><span class="n">clicked</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">news_query</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="p">(</span><span class="n">users</span><span class="p">)))</span></div>
 
 </pre></div>
 

@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,356 +332,465 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.evaluation.python_evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">map_at_k</span><span class="p">,</span>
     <span class="n">ndcg_at_k</span><span class="p">,</span>
     <span class="n">precision_at_k</span><span class="p">,</span>
     <span class="n">recall_at_k</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.deeprec.DataModel.ImplicitCF</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImplicitCF</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.utils.python_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_top_k_scored_items</span>
 
-<span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">disable_eager_execution</span><span class="p">()</span>  <span class="c1"># need to disable eager in TF2.x</span>
+<span class="n">MODEL_CHECKPOINT</span> <span class="o">=</span> <span class="s2">"model.pt"</span>
+
+<span class="n">METRIC_OPTIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"map"</span><span class="p">,</span> <span class="s2">"ndcg"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">)</span>
+<span class="n">DEFAULT_METRICS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"recall"</span><span class="p">,</span> <span class="s2">"ndcg"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">,</span> <span class="s2">"map"</span><span class="p">)</span>
+
+<span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="LightGCN">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LightGCN</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;LightGCN model</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LightGCN</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""LightGCN model</span>
 
 <span class="sd">    :Citation:</span>
 
 <span class="sd">        He, Xiangnan, Kuan Deng, Xiang Wang, Yan Li, Yongdong Zhang, and Meng Wang.</span>
-<span class="sd">        &quot;LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation.&quot; arXiv</span>
+<span class="sd">        "LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation." arXiv</span>
 <span class="sd">        preprint arXiv:2002.02126, 2020.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="LightGCN.__init__">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hparams</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initializing the model. Create parameters, placeholders, embeddings and loss function.</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">n_users</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">n_items</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">norm_adj</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+        <span class="n">embed_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span>
+        <span class="n">n_layers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Build the LightGCN model.</span>
+
+<span class="sd">        Only the architectural arguments live on the constructor; training-time</span>
+<span class="sd">        hyperparameters belong on :meth:`fit`.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            hparams (HParams): A HParams object, hold the entire set of hyperparameters.</span>
-<span class="sd">            data (object): A recommenders.models.deeprec.DataModel.ImplicitCF object, load and process data.</span>
-<span class="sd">            seed (int): Seed.</span>
+<span class="sd">            n_users (int): Number of users.</span>
+<span class="sd">            n_items (int): Number of items.</span>
+<span class="sd">            norm_adj (scipy.sparse.spmatrix): Normalized user-item adjacency matrix</span>
+<span class="sd">                ``D^{-1/2} A D^{-1/2}`` of shape ``(n_users + n_items, n_users + n_items)``.</span>
+<span class="sd">                Typically obtained via ``ImplicitCF.get_norm_adj_mat()``.</span>
+<span class="sd">            embed_size (int): Dimension of the user/item embedding tables.</span>
+<span class="sd">            n_layers (int): Number of light graph convolution layers.</span>
+<span class="sd">            seed (int): Random seed for embedding initialization.</span>
+<span class="sd">        """</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
 
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">set_random_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
-        <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">seed</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">manual_seed_all</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">epochs</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">lr</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">learning_rate</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">emb_dim</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">embed_size</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">batch_size</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">n_layers</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">decay</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">decay</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">eval_epoch</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">eval_epoch</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">top_k</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">top_k</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">save_model</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">save_model</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">save_epoch</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">save_epoch</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">metrics</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">metrics</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">MODEL_DIR</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span> <span class="o">=</span> <span class="n">n_users</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">=</span> <span class="n">n_items</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">emb_dim</span> <span class="o">=</span> <span class="n">embed_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span> <span class="o">=</span> <span class="n">n_layers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">norm_adj</span> <span class="o">=</span> <span class="n">norm_adj</span>
 
-        <span class="n">metric_options</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;map&quot;</span><span class="p">,</span> <span class="s2">&quot;ndcg&quot;</span><span class="p">,</span> <span class="s2">&quot;precision&quot;</span><span class="p">,</span> <span class="s2">&quot;recall&quot;</span><span class="p">]</span>
-        <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">metrics</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">metric</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">metric_options</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="s2">&quot;Wrong metric(s), please select one of this list: </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                        <span class="n">metric_options</span>
-                    <span class="p">)</span>
-                <span class="p">)</span>
+        <span class="c1"># Trainable embeddings (matches TF VarianceScaling fan_avg uniform == xavier_uniform)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">n_users</span><span class="p">,</span> <span class="n">embed_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">n_items</span><span class="p">,</span> <span class="n">embed_size</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">xavier_uniform_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">xavier_uniform_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item_embedding</span><span class="o">.</span><span class="n">weight</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Using xavier initialization."</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">norm_adj</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get_norm_adj_mat</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">A_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_convert_sp_mat_to_sp_tensor</span><span class="p">(</span><span class="n">norm_adj</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">n_users</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">n_items</span>
+        <span class="c1"># Populated by fit(); inference methods (score / recommend_k_items /</span>
+        <span class="c1"># run_eval / infer_embedding) read these.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">:</span> <span class="n">ImplicitCF</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Optimizer</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">users</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">pos_items</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">neg_items</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">int32</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="kc">None</span><span class="p">,))</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">weights</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_init_weights</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ua_embeddings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ia_embeddings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_lightgcn_embed</span><span class="p">()</span>
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ua_embeddings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Aggregated (LGC-propagated) user embeddings.</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">u_g_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ua_embeddings</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">users</span>
+<span class="sd">        Each access runs a full K-layer propagation. If you need both</span>
+<span class="sd">        user and item embeddings, call :meth:`_propagate` directly to avoid</span>
+<span class="sd">        recomputing.</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">u_g</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_propagate</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">u_g</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ia_embeddings</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Aggregated (LGC-propagated) item embeddings.</span>
+
+<span class="sd">        Each access runs a full K-layer propagation. If you need both</span>
+<span class="sd">        user and item embeddings, call :meth:`_propagate` directly to avoid</span>
+<span class="sd">        recomputing.</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">i_g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_propagate</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">i_g</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_propagate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Run LightGCN propagation and return averaged user/item embeddings.</span>
+
+<span class="sd">        Uses an iterative sum accumulator (mathematically equivalent to</span>
+<span class="sd">        ``mean(stack([E^0, ..., E^K]))``) which avoids materializing the</span>
+<span class="sd">        ``stack`` tensor and shaves one kernel launch per call.</span>
+<span class="sd">        """</span>
+        <span class="n">ego_embeddings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span>
+            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="o">.</span><span class="n">weight</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding</span><span class="o">.</span><span class="n">weight</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span>
         <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">pos_i_g_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ia_embeddings</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pos_items</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">neg_i_g_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">ia_embeddings</span><span class="p">,</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">neg_items</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">u_g_embeddings_pre</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="s2">&quot;user_embedding&quot;</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">users</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">pos_i_g_embeddings_pre</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="s2">&quot;item_embedding&quot;</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pos_items</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">neg_i_g_embeddings_pre</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">embedding_lookup</span><span class="p">(</span>
-            <span class="n">params</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="s2">&quot;item_embedding&quot;</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">neg_items</span>
-        <span class="p">)</span>
+        <span class="n">sum_embeddings</span> <span class="o">=</span> <span class="n">ego_embeddings</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
+            <span class="n">ego_embeddings</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">A_hat</span><span class="p">,</span> <span class="n">ego_embeddings</span><span class="p">)</span>
+            <span class="n">sum_embeddings</span> <span class="o">=</span> <span class="n">sum_embeddings</span> <span class="o">+</span> <span class="n">ego_embeddings</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">batch_ratings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">u_g_embeddings</span><span class="p">,</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">pos_i_g_embeddings</span><span class="p">,</span>
-            <span class="n">transpose_a</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-            <span class="n">transpose_b</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-        <span class="p">)</span>
+        <span class="n">avg_embeddings</span> <span class="o">=</span> <span class="n">sum_embeddings</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">u_g</span><span class="p">,</span> <span class="n">i_g</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">avg_embeddings</span><span class="p">,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">u_g</span><span class="p">,</span> <span class="n">i_g</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">mf_loss</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emb_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_create_bpr_loss</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">u_g_embeddings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_i_g_embeddings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">neg_i_g_embeddings</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mf_loss</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">emb_loss</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">opt</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">AdamOptimizer</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lr</span><span class="p">)</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">loss</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">saver</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">Saver</span><span class="p">(</span><span class="n">max_to_keep</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-
-        <span class="n">gpu_options</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">GPUOptions</span><span class="p">(</span><span class="n">allow_growth</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span>
-            <span class="n">config</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">ConfigProto</span><span class="p">(</span><span class="n">gpu_options</span><span class="o">=</span><span class="n">gpu_options</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">global_variables_initializer</span><span class="p">())</span></div>
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_init_weights</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize user and item embeddings.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            dict: With keys `user_embedding` and `item_embedding`, embeddings of all users and items.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">all_weights</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-        <span class="n">initializer</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">keras</span><span class="o">.</span><span class="n">initializers</span><span class="o">.</span><span class="n">VarianceScaling</span><span class="p">(</span>
-            <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;fan_avg&quot;</span><span class="p">,</span> <span class="n">distribution</span><span class="o">=</span><span class="s2">&quot;uniform&quot;</span>
-        <span class="p">)</span>
-
-        <span class="n">all_weights</span><span class="p">[</span><span class="s2">&quot;user_embedding&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span>
-            <span class="n">initializer</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emb_dim</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;user_embedding&quot;</span>
-        <span class="p">)</span>
-        <span class="n">all_weights</span><span class="p">[</span><span class="s2">&quot;item_embedding&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">Variable</span><span class="p">(</span>
-            <span class="n">initializer</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emb_dim</span><span class="p">]),</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;item_embedding&quot;</span>
-        <span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Using xavier initialization.&quot;</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">all_weights</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_create_lightgcn_embed</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate the average embeddings of users and items after every layer of the model.</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor: Average user embeddings. Average item embeddings.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">A_hat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_convert_sp_mat_to_sp_tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">norm_adj</span><span class="p">)</span>
-
-        <span class="n">ego_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
-            <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="s2">&quot;user_embedding&quot;</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">weights</span><span class="p">[</span><span class="s2">&quot;item_embedding&quot;</span><span class="p">]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span>
-        <span class="p">)</span>
-        <span class="n">all_embeddings</span> <span class="o">=</span> <span class="p">[</span><span class="n">ego_embeddings</span><span class="p">]</span>
-
-        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_layers</span><span class="p">):</span>
-            <span class="n">ego_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">sparse_dense_matmul</span><span class="p">(</span><span class="n">A_hat</span><span class="p">,</span> <span class="n">ego_embeddings</span><span class="p">)</span>
-            <span class="n">all_embeddings</span> <span class="o">+=</span> <span class="p">[</span><span class="n">ego_embeddings</span><span class="p">]</span>
-
-        <span class="n">all_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">all_embeddings</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">all_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_mean</span><span class="p">(</span>
-            <span class="n">input_tensor</span><span class="o">=</span><span class="n">all_embeddings</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">False</span>
-        <span class="p">)</span>
-        <span class="n">u_g_embeddings</span><span class="p">,</span> <span class="n">i_g_embeddings</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">split</span><span class="p">(</span>
-            <span class="n">all_embeddings</span><span class="p">,</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">],</span> <span class="mi">0</span>
-        <span class="p">)</span>
-        <span class="k">return</span> <span class="n">u_g_embeddings</span><span class="p">,</span> <span class="n">i_g_embeddings</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_create_bpr_loss</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">users</span><span class="p">,</span> <span class="n">pos_items</span><span class="p">,</span> <span class="n">neg_items</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate BPR loss.</span>
+<div class="viewcode-block" id="LightGCN.forward">
+<a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">users</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">pos_items</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">neg_items</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Forward pass returning embeddings used for BPR loss.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            users (tf.Tensor): User embeddings to calculate loss.</span>
-<span class="sd">            pos_items (tf.Tensor): Positive item embeddings to calculate loss.</span>
-<span class="sd">            neg_items (tf.Tensor): Negative item embeddings to calculate loss.</span>
+<span class="sd">            users (torch.LongTensor): User indices.</span>
+<span class="sd">            pos_items (torch.LongTensor): Positive item indices.</span>
+<span class="sd">            neg_items (torch.LongTensor): Negative item indices.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor: Matrix factorization loss. Embedding regularization loss.</span>
+<span class="sd">            tuple: Propagated and pre-propagation embeddings for users, pos and neg items.</span>
+<span class="sd">        """</span>
+        <span class="n">u_g</span><span class="p">,</span> <span class="n">i_g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_propagate</span><span class="p">()</span>
+        <span class="n">u_emb</span> <span class="o">=</span> <span class="n">u_g</span><span class="p">[</span><span class="n">users</span><span class="p">]</span>
+        <span class="n">pos_emb</span> <span class="o">=</span> <span class="n">i_g</span><span class="p">[</span><span class="n">pos_items</span><span class="p">]</span>
+        <span class="n">neg_emb</span> <span class="o">=</span> <span class="n">i_g</span><span class="p">[</span><span class="n">neg_items</span><span class="p">]</span>
+        <span class="n">u_pre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">user_embedding</span><span class="p">(</span><span class="n">users</span><span class="p">)</span>
+        <span class="n">pos_pre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding</span><span class="p">(</span><span class="n">pos_items</span><span class="p">)</span>
+        <span class="n">neg_pre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding</span><span class="p">(</span><span class="n">neg_items</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">u_emb</span><span class="p">,</span> <span class="n">pos_emb</span><span class="p">,</span> <span class="n">neg_emb</span><span class="p">,</span> <span class="n">u_pre</span><span class="p">,</span> <span class="n">pos_pre</span><span class="p">,</span> <span class="n">neg_pre</span></div>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">pos_scores</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">users</span><span class="p">,</span> <span class="n">pos_items</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">neg_scores</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">users</span><span class="p">,</span> <span class="n">neg_items</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-        <span class="n">regularizer</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">l2_loss</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u_g_embeddings_pre</span><span class="p">)</span>
-            <span class="o">+</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">l2_loss</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pos_i_g_embeddings_pre</span><span class="p">)</span>
-            <span class="o">+</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">l2_loss</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">neg_i_g_embeddings_pre</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_bpr_loss</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">u_emb</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">pos_emb</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">neg_emb</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">u_pre</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">pos_pre</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">neg_pre</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Calculate BPR loss.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            tuple: Matrix factorization loss and embedding regularization loss.</span>
+<span class="sd">        """</span>
+        <span class="n">pos_scores</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_emb</span> <span class="o">*</span> <span class="n">pos_emb</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">neg_scores</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_emb</span> <span class="o">*</span> <span class="n">neg_emb</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># tf.nn.l2_loss(x) == 0.5 * sum(x ** 2)</span>
+        <span class="n">regularizer</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span>
+            <span class="n">u_pre</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">pos_pre</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">+</span> <span class="n">neg_pre</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
         <span class="p">)</span>
         <span class="n">regularizer</span> <span class="o">=</span> <span class="n">regularizer</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span>
-        <span class="n">mf_loss</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_mean</span><span class="p">(</span>
-            <span class="n">input_tensor</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">pos_scores</span> <span class="o">-</span> <span class="n">neg_scores</span><span class="p">))</span>
-        <span class="p">)</span>
+
+        <span class="n">mf_loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">softplus</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">pos_scores</span> <span class="o">-</span> <span class="n">neg_scores</span><span class="p">)))</span>
         <span class="n">emb_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">decay</span> <span class="o">*</span> <span class="n">regularizer</span>
         <span class="k">return</span> <span class="n">mf_loss</span><span class="p">,</span> <span class="n">emb_loss</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_convert_sp_mat_to_sp_tensor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Convert a scipy sparse matrix to tf.SparseTensor.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_convert_sp_mat_to_sp_tensor</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">:</span> <span class="n">sp</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Convert a scipy sparse matrix to a torch sparse_coo_tensor.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.SparseTensor: SparseTensor after conversion.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            torch.Tensor: Sparse COO tensor.</span>
+<span class="sd">        """</span>
         <span class="n">coo</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-        <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mat</span><span class="p">([</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">])</span><span class="o">.</span><span class="n">transpose</span><span class="p">()</span>
-        <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">SparseTensor</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">coo</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">coo</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">indices</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">coo</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">Size</span><span class="p">(</span><span class="n">coo</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">sparse_coo_tensor</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">values</span><span class="p">,</span> <span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">coalesce</span><span class="p">()</span>
 
 <div class="viewcode-block" id="LightGCN.fit">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.fit">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fit the model on self.data.train. If eval_epoch is not -1, evaluate the model on `self.data.test`</span>
-<span class="sd">        every `eval_epoch` epoch to observe the training status.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">data</span><span class="p">:</span> <span class="n">ImplicitCF</span><span class="p">,</span>
+        <span class="n">epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+        <span class="n">learning_rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-3</span><span class="p">,</span>
+        <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span>
+        <span class="n">decay</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="p">,</span>
+        <span class="n">eval_epoch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+        <span class="n">top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">save_model</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">save_epoch</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span>
+        <span class="n">model_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"./"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Fit the model on ``data.train``.</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="sd">        Calling ``fit`` multiple times retrains the *same* model (parameters are</span>
+<span class="sd">        not re-initialized). Inference methods (``score``, ``recommend_k_items``,</span>
+<span class="sd">        ``run_eval``, ``infer_embedding``) read ``self.data`` set here.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            data (ImplicitCF): Training/test container.</span>
+<span class="sd">            epochs (int): Number of training epochs.</span>
+<span class="sd">            learning_rate (float): Adam learning rate.</span>
+<span class="sd">            batch_size (int): Mini-batch size for both training and inference scoring.</span>
+<span class="sd">            decay (float): L2 regularization coefficient on the input embeddings.</span>
+<span class="sd">            eval_epoch (int): If positive, run :meth:`run_eval` every ``eval_epoch`` epochs.</span>
+<span class="sd">                ``-1`` disables periodic evaluation.</span>
+<span class="sd">            top_k (int): ``k`` used by periodic evaluation.</span>
+<span class="sd">            metrics (list[str]): Metrics to report during periodic evaluation. Defaults</span>
+<span class="sd">                to ``["recall", "ndcg", "precision", "map"]``.</span>
+<span class="sd">            save_model (bool): If True, dump checkpoints under ``model_dir``.</span>
+<span class="sd">            save_epoch (int): Save a checkpoint every ``save_epoch`` epochs (only used</span>
+<span class="sd">                when ``save_model`` is True).</span>
+<span class="sd">            model_dir (str): Directory to write checkpoints to.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">metrics</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">metrics</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DEFAULT_METRICS</span><span class="p">)</span>
+        <span class="n">_validate_metrics</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">batch_size</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">decay</span> <span class="o">=</span> <span class="n">decay</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">epochs</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
             <span class="n">train_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-            <span class="n">loss</span><span class="p">,</span> <span class="n">mf_loss</span><span class="p">,</span> <span class="n">emb_loss</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
-            <span class="n">n_batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">+</span> <span class="mi">1</span>
-            <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_batch</span><span class="p">):</span>
-                <span class="n">users</span><span class="p">,</span> <span class="n">pos_items</span><span class="p">,</span> <span class="n">neg_items</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">train_loader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">)</span>
-                <span class="n">_</span><span class="p">,</span> <span class="n">batch_loss</span><span class="p">,</span> <span class="n">batch_mf_loss</span><span class="p">,</span> <span class="n">batch_emb_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-                    <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">opt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">loss</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">mf_loss</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">emb_loss</span><span class="p">],</span>
-                    <span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">:</span> <span class="n">users</span><span class="p">,</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">pos_items</span><span class="p">:</span> <span class="n">pos_items</span><span class="p">,</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">neg_items</span><span class="p">:</span> <span class="n">neg_items</span><span class="p">,</span>
-                    <span class="p">},</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+
+            <span class="c1"># Accumulate losses on the device to avoid CPU&lt;-&gt;GPU sync per batch</span>
+            <span class="c1"># (TF v1 sess.run returns all values in one C++ call; the closest</span>
+            <span class="c1"># PyTorch analogue is to defer .item() until end-of-epoch).</span>
+            <span class="n">loss_acc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((),</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">mf_acc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((),</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="n">emb_acc</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">((),</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+            <span class="n">n_batch</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">//</span> <span class="n">batch_size</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_batch</span><span class="p">):</span>
+                <span class="n">users</span><span class="p">,</span> <span class="n">pos_items</span><span class="p">,</span> <span class="n">neg_items</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">train_loader</span><span class="p">(</span><span class="n">batch_size</span><span class="p">)</span>
+                <span class="n">users_t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">users</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">non_blocking</span><span class="o">=</span><span class="kc">True</span>
                 <span class="p">)</span>
-                <span class="n">loss</span> <span class="o">+=</span> <span class="n">batch_loss</span> <span class="o">/</span> <span class="n">n_batch</span>
-                <span class="n">mf_loss</span> <span class="o">+=</span> <span class="n">batch_mf_loss</span> <span class="o">/</span> <span class="n">n_batch</span>
-                <span class="n">emb_loss</span> <span class="o">+=</span> <span class="n">batch_emb_loss</span> <span class="o">/</span> <span class="n">n_batch</span>
+                <span class="n">pos_t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">pos_items</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">non_blocking</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span>
+                <span class="n">neg_t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">neg_items</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">non_blocking</span><span class="o">=</span><span class="kc">True</span>
+                <span class="p">)</span>
+
+                <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">(</span><span class="n">set_to_none</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">u_emb</span><span class="p">,</span> <span class="n">pos_emb</span><span class="p">,</span> <span class="n">neg_emb</span><span class="p">,</span> <span class="n">u_pre</span><span class="p">,</span> <span class="n">pos_pre</span><span class="p">,</span> <span class="n">neg_pre</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward</span><span class="p">(</span>
+                    <span class="n">users_t</span><span class="p">,</span> <span class="n">pos_t</span><span class="p">,</span> <span class="n">neg_t</span>
+                <span class="p">)</span>
+                <span class="n">batch_mf_loss</span><span class="p">,</span> <span class="n">batch_emb_loss</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bpr_loss</span><span class="p">(</span>
+                    <span class="n">u_emb</span><span class="p">,</span> <span class="n">pos_emb</span><span class="p">,</span> <span class="n">neg_emb</span><span class="p">,</span> <span class="n">u_pre</span><span class="p">,</span> <span class="n">pos_pre</span><span class="p">,</span> <span class="n">neg_pre</span>
+                <span class="p">)</span>
+                <span class="n">batch_loss</span> <span class="o">=</span> <span class="n">batch_mf_loss</span> <span class="o">+</span> <span class="n">batch_emb_loss</span>
+
+                <span class="n">batch_loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+                <span class="n">loss_acc</span> <span class="o">+=</span> <span class="n">batch_loss</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+                <span class="n">mf_acc</span> <span class="o">+=</span> <span class="n">batch_mf_loss</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+                <span class="n">emb_acc</span> <span class="o">+=</span> <span class="n">batch_emb_loss</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>
+
+            <span class="c1"># Single CPU sync per epoch</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">loss_acc</span> <span class="o">/</span> <span class="n">n_batch</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">mf_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">mf_acc</span> <span class="o">/</span> <span class="n">n_batch</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+            <span class="n">emb_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">emb_acc</span> <span class="o">/</span> <span class="n">n_batch</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 
             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">loss</span><span class="p">):</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ERROR: loss is nan.&quot;</span><span class="p">)</span>
-                <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
-            <span class="n">train_end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-            <span class="n">train_time</span> <span class="o">=</span> <span class="n">train_end</span> <span class="o">-</span> <span class="n">train_start</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"loss is nan."</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Training diverged: loss is NaN."</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_model</span> <span class="ow">and</span> <span class="n">epoch</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_epoch</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">save_path_str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model_dir</span><span class="p">,</span> <span class="s2">&quot;epoch_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">epoch</span><span class="p">))</span>
+            <span class="n">train_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">train_start</span>
+
+            <span class="k">if</span> <span class="n">save_model</span> <span class="ow">and</span> <span class="n">epoch</span> <span class="o">%</span> <span class="n">save_epoch</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">save_path_str</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_dir</span><span class="p">,</span> <span class="s2">"epoch_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">epoch</span><span class="p">))</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">save_path_str</span><span class="p">):</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">save_path_str</span><span class="p">)</span>
-                <span class="n">checkpoint_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">saver</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>  <span class="c1"># noqa: F841</span>
-                    <span class="n">sess</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="p">,</span> <span class="n">save_path</span><span class="o">=</span><span class="n">save_path_str</span>
+                <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">save_path_str</span><span class="p">,</span> <span class="n">MODEL_CHECKPOINT</span><span class="p">),</span>
                 <span class="p">)</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Save model to path </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">save_path_str</span><span class="p">)))</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Save model to path </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">save_path_str</span><span class="p">))</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_epoch</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">epoch</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_epoch</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span>
-                    <span class="s2">&quot;Epoch </span><span class="si">%d</span><span class="s2"> (train)</span><span class="si">%.1f</span><span class="s2">s: train loss = </span><span class="si">%.5f</span><span class="s2"> = (mf)</span><span class="si">%.5f</span><span class="s2"> + (embed)</span><span class="si">%.5f</span><span class="s2">&quot;</span>
-                    <span class="o">%</span> <span class="p">(</span><span class="n">epoch</span><span class="p">,</span> <span class="n">train_time</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">mf_loss</span><span class="p">,</span> <span class="n">emb_loss</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">eval_epoch</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="ow">or</span> <span class="n">epoch</span> <span class="o">%</span> <span class="n">eval_epoch</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="s2">"Epoch </span><span class="si">%d</span><span class="s2"> (train)</span><span class="si">%.1f</span><span class="s2">s: train loss = </span><span class="si">%.5f</span><span class="s2"> = (mf)</span><span class="si">%.5f</span><span class="s2"> + (embed)</span><span class="si">%.5f</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">epoch</span><span class="p">,</span>
+                    <span class="n">train_time</span><span class="p">,</span>
+                    <span class="n">loss</span><span class="p">,</span>
+                    <span class="n">mf_loss</span><span class="p">,</span>
+                    <span class="n">emb_loss</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">eval_start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-                <span class="n">ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_eval</span><span class="p">()</span>
-                <span class="n">eval_end</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
-                <span class="n">eval_time</span> <span class="o">=</span> <span class="n">eval_end</span> <span class="o">-</span> <span class="n">eval_start</span>
+                <span class="n">ret</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">run_eval</span><span class="p">(</span><span class="n">top_k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span> <span class="n">metrics</span><span class="o">=</span><span class="n">metrics</span><span class="p">)</span>
+                <span class="n">eval_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">eval_start</span>
 
-                <span class="nb">print</span><span class="p">(</span>
-                    <span class="s2">&quot;Epoch </span><span class="si">%d</span><span class="s2"> (train)</span><span class="si">%.1f</span><span class="s2">s + (eval)</span><span class="si">%.1f</span><span class="s2">s: train loss = </span><span class="si">%.5f</span><span class="s2"> = (mf)</span><span class="si">%.5f</span><span class="s2"> + (embed)</span><span class="si">%.5f</span><span class="s2">, </span><span class="si">%s</span><span class="s2">&quot;</span>
-                    <span class="o">%</span> <span class="p">(</span>
-                        <span class="n">epoch</span><span class="p">,</span>
-                        <span class="n">train_time</span><span class="p">,</span>
-                        <span class="n">eval_time</span><span class="p">,</span>
-                        <span class="n">loss</span><span class="p">,</span>
-                        <span class="n">mf_loss</span><span class="p">,</span>
-                        <span class="n">emb_loss</span><span class="p">,</span>
-                        <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
-                            <span class="n">metric</span> <span class="o">+</span> <span class="s2">&quot; = </span><span class="si">%.5f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">r</span><span class="p">)</span>
-                            <span class="k">for</span> <span class="n">metric</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">metrics</span><span class="p">,</span> <span class="n">ret</span><span class="p">)</span>
-                        <span class="p">),</span>
-                    <span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                    <span class="s2">"Epoch </span><span class="si">%d</span><span class="s2"> (train)</span><span class="si">%.1f</span><span class="s2">s + (eval)</span><span class="si">%.1f</span><span class="s2">s: train loss = </span><span class="si">%.5f</span><span class="s2"> = (mf)</span><span class="si">%.5f</span><span class="s2"> + (embed)</span><span class="si">%.5f</span><span class="s2">, </span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span>
+                    <span class="n">epoch</span><span class="p">,</span>
+                    <span class="n">train_time</span><span class="p">,</span>
+                    <span class="n">eval_time</span><span class="p">,</span>
+                    <span class="n">loss</span><span class="p">,</span>
+                    <span class="n">mf_loss</span><span class="p">,</span>
+                    <span class="n">emb_loss</span><span class="p">,</span>
+                    <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+                        <span class="n">metric</span> <span class="o">+</span> <span class="s2">" = </span><span class="si">%.5f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">metric</span><span class="p">,</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">metrics</span><span class="p">,</span> <span class="n">ret</span><span class="p">)</span>
+                    <span class="p">),</span>
                 <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LightGCN.load">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.load">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Load an existing model.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Load an existing model.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            model_path: Model path.</span>
+<span class="sd">            model_path (str): Path to a checkpoint file or a directory containing the</span>
+<span class="sd">                ``model.pt`` checkpoint.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            IOError: if the restore operation failed.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">saver</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="p">,</span> <span class="n">model_path</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">model_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">model_path</span><span class="p">):</span>
+                <span class="n">model_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">MODEL_CHECKPOINT</span><span class="p">)</span>
+            <span class="n">state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span>
+                <span class="n">model_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">state_dict</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">IOError</span><span class="p">(</span>
-                <span class="s2">&quot;Failed to find any matching files for </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">model_path</span><span class="p">)</span>
+                <span class="s2">"Failed to find any matching files for </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">model_path</span><span class="p">)</span>
             <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LightGCN.run_eval">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.run_eval">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run_eval</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Run evaluation on self.data.test.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_eval</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Run evaluation on ``self.data.test``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            top_k (int): Cut-off ``k`` for the ranking metrics.</span>
+<span class="sd">            metrics (list[str]): Metrics to compute. Defaults to</span>
+<span class="sd">                ``["recall", "ndcg", "precision", "map"]``.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            dict: Results of all metrics in `self.metrics`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">topk_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">recommend_k_items</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">,</span> <span class="n">use_id</span><span class="o">=</span><span class="kc">True</span>
-        <span class="p">)</span>
+<span class="sd">            list[float]: Metric values, in the same order as ``metrics``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"run_eval() requires a dataset. Call fit() first or assign self.data."</span>
+            <span class="p">)</span>
+        <span class="k">if</span> <span class="n">metrics</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">metrics</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">DEFAULT_METRICS</span><span class="p">)</span>
+        <span class="n">_validate_metrics</span><span class="p">(</span><span class="n">metrics</span><span class="p">)</span>
+
+        <span class="n">topk_scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">recommend_k_items</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="n">top_k</span><span class="p">,</span> <span class="n">use_id</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">ret</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">metrics</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">&quot;map&quot;</span><span class="p">:</span>
-                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">map_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">&quot;ndcg&quot;</span><span class="p">:</span>
-                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ndcg_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">&quot;precision&quot;</span><span class="p">:</span>
-                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">precision_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">))</span>
-            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">&quot;recall&quot;</span><span class="p">:</span>
-                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">recall_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">top_k</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">"map"</span><span class="p">:</span>
+                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">map_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">"ndcg"</span><span class="p">:</span>
+                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ndcg_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">"precision"</span><span class="p">:</span>
+                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">precision_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">metric</span> <span class="o">==</span> <span class="s2">"recall"</span><span class="p">:</span>
+                <span class="n">ret</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">recall_at_k</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">test</span><span class="p">,</span> <span class="n">topk_scores</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">top_k</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">ret</span></div>
 
 
 <div class="viewcode-block" id="LightGCN.score">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.score">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_ids</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Score all items for test users.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">remove_seen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Score all items for the given users.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            user_ids (np.array): Users to test.</span>
 <span class="sd">            remove_seen (bool): Flag to remove items seen in training from recommendation.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            numpy.ndarray: Value of interest of all items for the users.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            numpy.ndarray: Scores of all items for each user, shape (len(user_ids), n_items).</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"score() requires a dataset. Call fit() first or assign self.data."</span>
+            <span class="p">)</span>
         <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">user_ids</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;LightGCN cannot score users that are not in the training set&quot;</span>
+                <span class="s2">"LightGCN cannot score users that are not in the training set"</span>
             <span class="p">)</span>
+
         <span class="n">u_batch_size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span>
         <span class="n">n_user_batchs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">user_ids</span><span class="p">)</span> <span class="o">//</span> <span class="n">u_batch_size</span> <span class="o">+</span> <span class="mi">1</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
         <span class="n">test_scores</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">u_batch_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_user_batchs</span><span class="p">):</span>
-            <span class="n">start</span> <span class="o">=</span> <span class="n">u_batch_id</span> <span class="o">*</span> <span class="n">u_batch_size</span>
-            <span class="n">end</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_batch_id</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">u_batch_size</span>
-            <span class="n">user_batch</span> <span class="o">=</span> <span class="n">user_ids</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
-            <span class="n">item_batch</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">n_items</span><span class="p">)</span>
-            <span class="n">rate_batch</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">batch_ratings</span><span class="p">,</span> <span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">:</span> <span class="n">user_batch</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_items</span><span class="p">:</span> <span class="n">item_batch</span><span class="p">}</span>
-            <span class="p">)</span>
-            <span class="n">test_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">rate_batch</span><span class="p">))</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">u_g</span><span class="p">,</span> <span class="n">i_g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_propagate</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">u_batch_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_user_batchs</span><span class="p">):</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="n">u_batch_id</span> <span class="o">*</span> <span class="n">u_batch_size</span>
+                <span class="n">end</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_batch_id</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">u_batch_size</span>
+                <span class="n">user_batch</span> <span class="o">=</span> <span class="n">user_ids</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">user_batch</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">user_batch_t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">LongTensor</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">user_batch</span><span class="p">))</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+                <span class="n">rate_batch</span> <span class="o">=</span> <span class="n">u_g</span><span class="p">[</span><span class="n">user_batch_t</span><span class="p">]</span> <span class="o">@</span> <span class="n">i_g</span><span class="o">.</span><span class="n">t</span><span class="p">()</span>
+                <span class="n">test_scores</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rate_batch</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+
         <span class="n">test_scores</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">test_scores</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">remove_seen</span><span class="p">:</span>
             <span class="n">test_scores</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">R</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()[</span><span class="n">user_ids</span><span class="p">,</span> <span class="p">:]</span> <span class="o">*</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span>
@@ -691,9 +800,14 @@ document.write(`
 <div class="viewcode-block" id="LightGCN.recommend_k_items">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.recommend_k_items">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">recommend_k_items</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">test</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">use_id</span><span class="o">=</span><span class="kc">False</span>
-    <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Recommend top K items for all users in the test set.</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">test</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+        <span class="n">top_k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+        <span class="n">sort_top_k</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">remove_seen</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">use_id</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Recommend top K items for all users in the test set.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            test (pandas.DataFrame): Test data.</span>
@@ -703,8 +817,11 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame: Top k recommendation items for each user.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"recommend_k_items() requires a dataset. Call fit() first or assign self.data."</span>
+            <span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">use_id</span><span class="p">:</span>
             <span class="n">user_ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">data</span><span class="o">.</span><span class="n">user2id</span><span class="p">[</span><span class="n">x</span><span class="p">]</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">test</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">col_user</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()])</span>
@@ -732,44 +849,62 @@ document.write(`
         <span class="k">return</span> <span class="n">df</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">output_embeddings</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idmapper</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">user_file</span><span class="p">):</span>
-        <span class="n">embeddings</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">target</span><span class="o">.</span><span class="n">eval</span><span class="p">(</span><span class="n">session</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="p">))</span>
-        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">user_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">wt</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">output_embeddings</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">idmapper</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span>
+        <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">target</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+        <span class="n">user_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">embeddings</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">user_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">wt</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
                 <span class="n">wt</span><span class="o">.</span><span class="n">write</span><span class="p">(</span>
-                    <span class="s2">&quot;</span><span class="si">{0}</span><span class="se">\t</span><span class="si">{1}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                        <span class="n">idmapper</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">embeddings</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span>
+                    <span class="s2">"</span><span class="si">{0}</span><span class="se">\t</span><span class="si">{1}</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                        <span class="n">idmapper</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="nb">str</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">embeddings</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
 
 <div class="viewcode-block" id="LightGCN.infer_embedding">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.graphrec.lightgcn.LightGCN.infer_embedding">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">infer_embedding</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_file</span><span class="p">,</span> <span class="n">item_file</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Export user and item embeddings to csv files.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">infer_embedding</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Export user and item embeddings to csv files.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            user_file (str): Path of file to save user embeddings.</span>
 <span class="sd">            item_file (str): Path of file to save item embeddings.</span>
-
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="c1"># create output directories if they do not exist</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+                <span class="s2">"infer_embedding() requires a dataset. Call fit() first or assign self.data."</span>
+            <span class="p">)</span>
         <span class="n">dirs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">user_file</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">dirs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dirs</span><span class="p">)</span>
         <span class="n">dirs</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">item_file</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">dirs</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">dirs</span><span class="p">):</span>
             <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dirs</span><span class="p">)</span>
 
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">output_embeddings</span><span class="p">(</span>
-            <span class="n">data</span><span class="o">.</span><span class="n">id2user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ua_embeddings</span><span class="p">,</span> <span class="n">user_file</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">output_embeddings</span><span class="p">(</span>
-            <span class="n">data</span><span class="o">.</span><span class="n">id2item</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ia_embeddings</span><span class="p">,</span> <span class="n">item_file</span>
-        <span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">u_g</span><span class="p">,</span> <span class="n">i_g</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_propagate</span><span class="p">()</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_embeddings</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">id2user</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_users</span><span class="p">,</span> <span class="n">u_g</span><span class="p">,</span> <span class="n">user_file</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_embeddings</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">id2item</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_items</span><span class="p">,</span> <span class="n">i_g</span><span class="p">,</span> <span class="n">item_file</span><span class="p">)</span></div>
 </div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_metrics</span><span class="p">(</span><span class="n">metrics</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">metric</span> <span class="ow">in</span> <span class="n">metrics</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">metric</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">METRIC_OPTIONS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"Wrong metric(s), please select one of this list: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="n">METRIC_OPTIONS</span><span class="p">)</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
 </pre></div>
 
                 </article>

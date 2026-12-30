@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -354,46 +354,46 @@ document.write(`
 <div class="viewcode-block" id="EmptyFileException">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.EmptyFileException">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EmptyFileException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised if file is empty&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Exception raised if file is empty"""</span></div>
 
 
 
 <div class="viewcode-block" id="MissingFieldsException">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.MissingFieldsException">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MissingFieldsException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised if file is missing expected fields&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Exception raised if file is missing expected fields"""</span></div>
 
 
 
 <div class="viewcode-block" id="FileNotSortedException">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.FileNotSortedException">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">FileNotSortedException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised if file is not sorted correctly&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Exception raised if file is not sorted correctly"""</span></div>
 
 
 
 <div class="viewcode-block" id="MissingUserException">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.MissingUserException">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MissingUserException</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Exception raised if user is not in file&quot;&quot;&quot;</span></div>
+<span class="w">    </span><span class="sd">"""Exception raised if user is not in file"""</span></div>
 
 
 
 <div class="viewcode-block" id="DataFile">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.DataFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataFile</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    DataFile class for NCF. Iterator to read data from a csv file.</span>
 <span class="sd">    Data must be sorted by user. Includes utilities for loading user data from</span>
 <span class="sd">    file, formatting it and returning a Pandas dataframe.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="DataFile.__init__">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.DataFile.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">,</span> <span class="n">col_user</span><span class="p">,</span> <span class="n">col_item</span><span class="p">,</span> <span class="n">col_rating</span><span class="p">,</span> <span class="n">col_test_batch</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
+<span class="w">        </span><span class="sd">"""Constructor</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            filename (str): Path to file to be processed.</span>
@@ -402,7 +402,7 @@ document.write(`
 <span class="sd">            col_rating (str): Rating column name.</span>
 <span class="sd">            col_test_batch (str): Test batch column name.</span>
 <span class="sd">            binary (bool): If true, set rating &gt; 0 to rating = 1.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">col_user</span> <span class="o">=</span> <span class="n">col_user</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">col_item</span> <span class="o">=</span> <span class="n">col_item</span>
@@ -433,7 +433,7 @@ document.write(`
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;UTF8&quot;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"UTF8"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">file</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_for_missing_fields</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">expected_fields</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">line_num</span> <span class="o">=</span> <span class="mi">0</span>
@@ -452,7 +452,7 @@ document.write(`
         <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">line_num</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_row_data</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reader</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">EmptyFileException</span><span class="p">(</span><span class="s2">&quot;</span><span class="si">{}</span><span class="s2"> is empty.&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">))</span>
+                <span class="k">raise</span> <span class="n">EmptyFileException</span><span class="p">(</span><span class="s2">"</span><span class="si">{}</span><span class="s2"> is empty."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">StopIteration</span>  <span class="c1"># end of file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">next_row</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_extract_row_data</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reader</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
@@ -464,7 +464,7 @@ document.write(`
         <span class="n">missing_fields</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">fields_to_check</span><span class="p">)</span><span class="o">.</span><span class="n">difference</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span><span class="p">))</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">missing_fields</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">MissingFieldsException</span><span class="p">(</span>
-                <span class="s2">&quot;Columns </span><span class="si">{}</span><span class="s2"> not in header of file </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="s2">"Columns </span><span class="si">{}</span><span class="s2"> not in header of file </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                     <span class="n">missing_fields</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span>
                 <span class="p">)</span>
             <span class="p">)</span>
@@ -490,7 +490,7 @@ document.write(`
     <span class="k">def</span><span class="w"> </span><span class="nf">_init_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># Compile lists of unique users and items, assign IDs to users and items,</span>
         <span class="c1"># and ensure file is sorted by user (and batch index if test set)</span>
-        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Indexing </span><span class="si">{}</span><span class="s2"> ...&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">))</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Indexing </span><span class="si">{}</span><span class="s2"> ..."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">))</span>
         <span class="k">with</span> <span class="bp">self</span><span class="p">:</span>
             <span class="n">user_items</span> <span class="o">=</span> <span class="p">[]</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">item2id</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">user2id</span> <span class="o">=</span> <span class="n">OrderedDict</span><span class="p">(),</span> <span class="n">OrderedDict</span><span class="p">()</span>
@@ -506,19 +506,19 @@ document.write(`
                     <span class="bp">self</span><span class="o">.</span><span class="n">item2id</span><span class="p">[</span><span class="n">item</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">item2id</span><span class="p">)</span>
                 <span class="n">user_items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
 
-                <span class="k">if</span> <span class="p">(</span><span class="n">next_user</span> <span class="o">!=</span> <span class="n">user</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_row</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">next_user</span> <span class="o">!=</span> <span class="n">user</span><span class="p">:</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_of_file</span><span class="p">:</span>
                         <span class="k">if</span> <span class="n">next_user</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">users</span><span class="p">:</span>
                             <span class="k">raise</span> <span class="n">FileNotSortedException</span><span class="p">(</span>
-                                <span class="s2">&quot;File </span><span class="si">{}</span><span class="s2"> is not sorted by user&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+                                <span class="s2">"File </span><span class="si">{}</span><span class="s2"> is not sorted by user"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
                             <span class="p">)</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">user2id</span><span class="p">[</span><span class="n">user</span><span class="p">]</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">user2id</span><span class="p">)</span>
                 <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_test_batch</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="p">(</span><span class="n">next_test_batch</span> <span class="o">!=</span> <span class="n">test_batch</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">next_row</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">next_test_batch</span> <span class="o">!=</span> <span class="n">test_batch</span><span class="p">:</span>
                         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_of_file</span><span class="p">:</span>
                             <span class="k">if</span> <span class="n">next_test_batch</span> <span class="o">&lt;</span> <span class="n">batch_index</span><span class="p">:</span>
                                 <span class="k">raise</span> <span class="n">FileNotSortedException</span><span class="p">(</span>
-                                    <span class="s2">&quot;File </span><span class="si">{}</span><span class="s2"> is not sorted by </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                                    <span class="s2">"File </span><span class="si">{}</span><span class="s2"> is not sorted by </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                                         <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_test_batch</span>
                                     <span class="p">)</span>
                                 <span class="p">)</span>
@@ -529,7 +529,7 @@ document.write(`
 <div class="viewcode-block" id="DataFile.load_data">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.DataFile.load_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">by_user</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Load data for a specified user or test batch</span>
+<span class="w">        </span><span class="sd">"""Load data for a specified user or test batch</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            key (int): user or test batch index</span>
@@ -537,7 +537,7 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            pandas.DataFrame</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">records</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">key_col</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_user</span> <span class="k">if</span> <span class="n">by_user</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">col_test_batch</span>
 
@@ -545,7 +545,7 @@ document.write(`
         <span class="k">while</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">line_num</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">key_col</span><span class="p">]</span> <span class="o">!=</span> <span class="n">key</span><span class="p">):</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_of_file</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">MissingUserException</span><span class="p">(</span>
-                    <span class="s2">&quot;User </span><span class="si">{}</span><span class="s2"> not in file </span><span class="si">{}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
+                    <span class="s2">"User </span><span class="si">{}</span><span class="s2"> not in file </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">filename</span><span class="p">)</span>
                 <span class="p">)</span>
             <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="c1"># collect user/test batch data</span>
@@ -566,7 +566,7 @@ document.write(`
 <div class="viewcode-block" id="NegativeSampler">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.NegativeSampler">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">NegativeSampler</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NegativeSampler class for NCF. Samples a subset of negative items from a given population of items.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NegativeSampler class for NCF. Samples a subset of negative items from a given population of items."""</span>
 
 <div class="viewcode-block" id="NegativeSampler.__init__">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.NegativeSampler.__init__">[docs]</a>
@@ -580,7 +580,7 @@ document.write(`
         <span class="n">print_warnings</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
         <span class="n">training</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
+<span class="w">        </span><span class="sd">"""Constructor</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            user (str or int): User to be sampled for.</span>
@@ -592,7 +592,7 @@ document.write(`
 <span class="sd">            print_warnings (bool): If true, prints warnings if sampling without replacement and</span>
 <span class="sd">                there are not enough items to sample from to satisfy n_neg or n_neg_test.</span>
 <span class="sd">            training (bool): Set to true if sampling for the training set or false if for the test set.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user</span> <span class="o">=</span> <span class="n">user</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span> <span class="o">=</span> <span class="n">n_samples</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">user_positive_item_pool</span> <span class="o">=</span> <span class="n">user_positive_item_pool</span>
@@ -615,10 +615,10 @@ document.write(`
 <div class="viewcode-block" id="NegativeSampler.sample">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.NegativeSampler.sample">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Method for sampling uniformly from a population of negative items</span>
+<span class="w">        </span><span class="sd">"""Method for sampling uniformly from a population of negative items</span>
 
 <span class="sd">        Returns: list</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sample</span><span class="p">()</span></div>
 
 
@@ -635,17 +635,17 @@ document.write(`
     <span class="k">def</span><span class="w"> </span><span class="nf">_check_sample_size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="c1"># if sampling without replacement, check sample population is sufficient and reduce</span>
         <span class="c1"># n_samples if not.</span>
-        <span class="n">n_neg_var</span> <span class="o">=</span> <span class="s2">&quot;n_neg&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="k">else</span> <span class="s2">&quot;n_neg_test&quot;</span>
-        <span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">&quot;training&quot;</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="k">else</span> <span class="s2">&quot;test&quot;</span>
+        <span class="n">n_neg_var</span> <span class="o">=</span> <span class="s2">"n_neg"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="k">else</span> <span class="s2">"n_neg_test"</span>
+        <span class="n">dataset_name</span> <span class="o">=</span> <span class="s2">"training"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">training</span> <span class="k">else</span> <span class="s2">"test"</span>
 
         <span class="n">k</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">population_size</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">print_warnings</span><span class="p">:</span>
             <span class="n">warning_string</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="s2">&quot;The population of negative items to sample from is too small for user </span><span class="si">{}</span><span class="s2">. &quot;</span>
-                <span class="s2">&quot;Samples needed = </span><span class="si">{}</span><span class="s2">, negative items = </span><span class="si">{}</span><span class="s2">. &quot;</span>
-                <span class="s2">&quot;Reducing samples to </span><span class="si">{}</span><span class="s2"> for this user.&quot;</span>
-                <span class="s2">&quot;If an equal number of negative samples for each user is required in the </span><span class="si">{}</span><span class="s2"> set, sample with replacement or reduce </span><span class="si">{}</span><span class="s2">. &quot;</span>
-                <span class="s2">&quot;This warning can be turned off by setting print_warnings=False&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="s2">"The population of negative items to sample from is too small for user </span><span class="si">{}</span><span class="s2">. "</span>
+                <span class="s2">"Samples needed = </span><span class="si">{}</span><span class="s2">, negative items = </span><span class="si">{}</span><span class="s2">. "</span>
+                <span class="s2">"Reducing samples to </span><span class="si">{}</span><span class="s2"> for this user."</span>
+                <span class="s2">"If an equal number of negative samples for each user is required in the </span><span class="si">{}</span><span class="s2"> set, sample with replacement or reduce </span><span class="si">{}</span><span class="s2">. "</span>
+                <span class="s2">"This warning can be turned off by setting print_warnings=False"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">user</span><span class="p">,</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="p">,</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">population_size</span><span class="p">,</span>
@@ -662,7 +662,7 @@ document.write(`
 <div class="viewcode-block" id="Dataset">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.Dataset">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="nb">object</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Dataset class for NCF&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Dataset class for NCF"""</span>
 
 <div class="viewcode-block" id="Dataset.__init__">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.Dataset.__init__">[docs]</a>
@@ -682,7 +682,7 @@ document.write(`
         <span class="n">sample_with_replacement</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">print_warnings</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Constructor</span>
+<span class="w">        </span><span class="sd">"""Constructor</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            train_file (str): Path to training dataset file.</span>
@@ -700,7 +700,7 @@ document.write(`
 <span class="sd">                otherwise without replacement.</span>
 <span class="sd">            print_warnings (bool): If true, prints warnings if sampling without replacement and</span>
 <span class="sd">                there are not enough items to sample from to satisfy n_neg or n_neg_test.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">train_file</span> <span class="o">=</span> <span class="n">train_file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">test_file</span> <span class="o">=</span> <span class="n">test_file</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span> <span class="o">=</span> <span class="n">test_file_full</span>
@@ -714,7 +714,7 @@ document.write(`
         <span class="bp">self</span><span class="o">.</span><span class="n">sample_with_replacement</span> <span class="o">=</span> <span class="n">sample_with_replacement</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">print_warnings</span> <span class="o">=</span> <span class="n">print_warnings</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">col_test_batch</span> <span class="o">=</span> <span class="s2">&quot;test_batch&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col_test_batch</span> <span class="o">=</span> <span class="s2">"test_batch"</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">train_datafile</span> <span class="o">=</span> <span class="n">DataFile</span><span class="p">(</span>
             <span class="n">filename</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">train_file</span><span class="p">,</span>
@@ -741,7 +741,7 @@ document.write(`
                 <span class="n">binary</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">binary</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;_full.csv&quot;</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_file</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"_full.csv"</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">overwrite_test_file_full</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span><span class="p">):</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_create_test_file</span><span class="p">()</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">test_full_datafile</span> <span class="o">=</span> <span class="n">DataFile</span><span class="p">(</span>
@@ -770,7 +770,7 @@ document.write(`
     <span class="k">def</span><span class="w"> </span><span class="nf">_create_test_file</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-            <span class="s2">&quot;Creating full leave-one-out test file </span><span class="si">{}</span><span class="s2"> ...&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span><span class="p">)</span>
+            <span class="s2">"Creating full leave-one-out test file </span><span class="si">{}</span><span class="s2"> ..."</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span><span class="p">)</span>
         <span class="p">)</span>
 
         <span class="c1"># create empty csv</span>
@@ -816,7 +816,7 @@ document.write(`
                         <span class="c1"># append user test data to file</span>
                         <span class="n">user_examples</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">user_examples_dfs</span><span class="p">)</span>
                         <span class="n">user_examples</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
-                            <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">test_file_full</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span>
                         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_split_into_batches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shuffle_buffer</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">):</span>
@@ -840,6 +840,8 @@ document.write(`
     <span class="k">def</span><span class="w"> </span><span class="nf">_release_shuffle_buffer</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">shuffle_buffer</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">yield_id</span><span class="p">,</span> <span class="n">write_to</span><span class="o">=</span><span class="kc">None</span>
     <span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">shuffle_buffer</span><span class="p">:</span>
+            <span class="k">return</span>
         <span class="n">prepare_batch</span> <span class="o">=</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_batch_with_id</span> <span class="k">if</span> <span class="n">yield_id</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_batch_without_id</span>
         <span class="p">)</span>
@@ -850,7 +852,7 @@ document.write(`
         <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_split_into_batches</span><span class="p">(</span><span class="n">shuffle_buffer_df</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">batch</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">batch_size</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">write_to</span><span class="p">:</span>
-                    <span class="n">batch</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">write_to</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                    <span class="n">batch</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">write_to</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
                 <span class="k">yield</span> <span class="n">prepare_batch</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">batch</span>
@@ -860,7 +862,7 @@ document.write(`
     <span class="k">def</span><span class="w"> </span><span class="nf">train_loader</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle_size</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">yield_id</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">write_to</span><span class="o">=</span><span class="kc">None</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Generator for serving batches of training data. Positive examples are loaded from the</span>
 <span class="sd">        original training file, to which negative samples are added. Data is loaded in memory into a</span>
 <span class="sd">        shuffle buffer up to a maximum of shuffle_size rows, before the data is shuffled and released.</span>
@@ -874,7 +876,7 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="c1"># if shuffle_size not supplied, use (estimated) full data size i.e. complete in-memory shuffle</span>
         <span class="k">if</span> <span class="n">shuffle_size</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -924,14 +926,14 @@ document.write(`
 <div class="viewcode-block" id="Dataset.test_loader">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.ncf.dataset.Dataset.test_loader">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">test_loader</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">yield_id</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generator for serving batches of test data for leave-one-out evaluation. Data is loaded from test_file_full.</span>
+<span class="w">        </span><span class="sd">"""Generator for serving batches of test data for leave-one-out evaluation. Data is loaded from test_file_full.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            yield_id (bool): If true, return assigned user and item IDs, else return original values.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            list</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">prepare_batch</span> <span class="o">=</span> <span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_batch_with_id</span> <span class="k">if</span> <span class="n">yield_id</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_batch_without_id</span>
         <span class="p">)</span>

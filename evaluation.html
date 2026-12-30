@@ -30,9 +30,9 @@
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -50,7 +50,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -430,6 +430,7 @@ document.write(`
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.map_at_k()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.ndcg_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.ndcg_at_k()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.precision_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.precision_at_k()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.r_precision"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.r_precision()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.recall_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.recall_at_k()</span></code></a></li>
 </ul>
 </li>
@@ -768,15 +769,17 @@ from 0 to 1.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="recommenders.evaluation.python_evaluation.map">
 <span class="sig-prename descclassname"><span class="pre">recommenders.evaluation.python_evaluation.</span></span><span class="sig-name descname"><span class="pre">map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rating_true</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rating_pred</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_user</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'userID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'itemID'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_prediction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'prediction'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relevancy_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'top_k'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/evaluation/python_evaluation.html#map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.evaluation.python_evaluation.map" title="Link to this definition">#</a></dt>
-<dd><p>Mean Average Precision for top k prediction items</p>
+<dd><p>Mean Average Precision</p>
 <p>The implementation of MAP is referenced from Spark MLlib evaluation metrics.
-<a class="reference external" href="https://spark.apache.org/docs/2.3.0/mllib-evaluation-metrics.html#ranking-systems">https://spark.apache.org/docs/2.3.0/mllib-evaluation-metrics.html#ranking-systems</a></p>
+<a class="reference external" href="https://spark.apache.org/docs/latest/mllib-evaluation-metrics.html#ranking-systems">https://spark.apache.org/docs/latest/mllib-evaluation-metrics.html#ranking-systems</a></p>
 <p>A good reference can be found at:
 <a class="reference external" href="http://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-6-per.pdf">http://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-6-per.pdf</a></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The MAP is meant to calculate Avg. Precision for the relevant items, so it is normalized by the number of
-relevant items in the ground truth data, instead of k.</p>
+relevant items in the ground truth data, instead of k. If you want to report MAP&#64;k (the value normalized by
+<code class="docutils literal notranslate"><span class="pre">min(k,</span> <span class="pre">n_relevant)</span></code>, i.e. the variant that pairs naturally with Precision&#64;k / Recall&#64;k / NDCG&#64;k), use
+<a class="reference internal" href="#recommenders.evaluation.python_evaluation.map_at_k" title="recommenders.evaluation.python_evaluation.map_at_k"><code class="xref py py-func docutils literal notranslate"><span class="pre">map_at_k()</span></code></a> instead.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -789,7 +792,9 @@ relevant items in the ground truth data, instead of k.</p>
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -807,6 +812,13 @@ top k items are directly provided, so there is no need to compute the relevancy 
 <dd><p>Mean Average Precision at k</p>
 <p>The implementation of MAP&#64;k is referenced from Spark MLlib evaluation metrics.
 <a class="github reference external" href="https://github.com/apache/spark/blob/b938ff9f520fd4e4997938284ffa0aba9ea271fc/mllib/src/main/scala/org/apache/spark/mllib/evaluation/RankingMetrics.scala#L99">apache/spark</a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike <a class="reference internal" href="#recommenders.evaluation.python_evaluation.map" title="recommenders.evaluation.python_evaluation.map"><code class="xref py py-func docutils literal notranslate"><span class="pre">map()</span></code></a>, the per-user precision sum is normalized by <code class="docutils literal notranslate"><span class="pre">min(k,</span> <span class="pre">n_relevant)</span></code> rather than
+<code class="docutils literal notranslate"><span class="pre">n_relevant</span></code>, so the result is always in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code> and is the variant typically reported alongside
+Precision&#64;k / Recall&#64;k / NDCG&#64;k. <code class="docutils literal notranslate"><span class="pre">map_at_k(...)</span> <span class="pre">&gt;=</span> <span class="pre">map(...)</span></code> for the same inputs, with equality when
+every user has at most <code class="docutils literal notranslate"><span class="pre">k</span></code> relevant items in the ground truth.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -818,7 +830,9 @@ top k items are directly provided, so there is no need to compute the relevancy 
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -845,7 +859,9 @@ top k items are directly provided, so there is no need to compute the relevancy 
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user (optional)</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -901,7 +917,9 @@ numpy.ndarray: Array with the predicted ratings</p>
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 <li><p><strong>score_type</strong> (<em>str</em>) – type of relevance scores [‘binary’, ‘raw’, ‘exp’]. With the default option ‘binary’, the
 relevance score is reduced to either 1 (hit) or 0 (miss). Option ‘raw’ uses the raw relevance score.
 Option ‘exp’ uses (2 ** RAW_RELEVANCE - 1) as the relevance score</p></li>
@@ -909,7 +927,7 @@ Option ‘exp’ uses (2 ** RAW_RELEVANCE - 1) as the relevance score</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>nDCG at k (min=0, max=1).</p>
+<dd class="field-even"><p>nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float</p>
@@ -970,7 +988,9 @@ user in rating_pred is less than k.</p>
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1006,7 +1026,9 @@ precision&#64;k. You might need to raise the k value to get meaningful results.<
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1034,7 +1056,9 @@ k items exist for a user in rating_true.</p>
 <li><p><strong>relevancy_method</strong> (<em>str</em>) – method for determining relevancy [‘top_k’, ‘by_threshold’, None]. None means that the
 top k items are directly provided, so there is no need to compute the relevancy operation.</p></li>
 <li><p><strong>k</strong> (<em>int</em>) – number of top k items per user</p></li>
-<li><p><strong>threshold</strong> (<em>float</em>) – threshold of top items per user (optional)</p></li>
+<li><p><strong>threshold</strong> (<em>float</em>) – minimum prediction score for an item to be considered relevant
+when <code class="docutils literal notranslate"><span class="pre">relevancy_method=&quot;by_threshold&quot;</span></code>. Items with <code class="docutils literal notranslate"><span class="pre">col_prediction</span> <span class="pre">&lt;</span> <span class="pre">threshold</span></code>
+are dropped before the top-k cutoff is applied (optional).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -1507,6 +1531,12 @@ set to “by_threshold”.</p></li>
 <dt class="sig sig-object py" id="recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map">
 <span class="sig-name descname"><span class="pre">map</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/evaluation/spark_evaluation.html#SparkRankingEvaluation.map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map" title="Link to this definition">#</a></dt>
 <dd><p>Get mean average precision.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The per-user precision sum is normalized by the number of relevant items in the ground truth, not by k.
+If you want MAP&#64;k (the variant typically reported alongside Precision&#64;k / Recall&#64;k / NDCG&#64;k), use
+<a class="reference internal" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map_at_k" title="recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map_at_k"><code class="xref py py-meth docutils literal notranslate"><span class="pre">map_at_k()</span></code></a> instead.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>MAP (min=0, max=1).</p>
@@ -1523,7 +1553,9 @@ set to “by_threshold”.</p></li>
 <dd><p>Get mean average precision at k.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>More details <a class="reference external" href="http://spark.apache.org/docs/3.0.0/api/python/pyspark.mllib.html#pyspark.mllib.evaluation.RankingMetrics.meanAveragePrecision">on the meanAveragePrecision PySpark documentation</a>.</p>
+<p>Unlike <a class="reference internal" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map" title="recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">map()</span></code></a>, the per-user precision sum is normalized by <code class="docutils literal notranslate"><span class="pre">min(k,</span> <span class="pre">n_relevant)</span></code> rather than
+<code class="docutils literal notranslate"><span class="pre">n_relevant</span></code>, so this is the variant that pairs naturally with Precision&#64;k / Recall&#64;k / NDCG&#64;k.
+More details <a class="reference external" href="http://spark.apache.org/docs/3.0.0/api/python/pyspark.mllib.html#pyspark.mllib.evaluation.RankingMetrics.meanAveragePrecision">on the meanAveragePrecision PySpark documentation</a>.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -1566,6 +1598,23 @@ set to “by_threshold”.</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>precision at k (min=0, max=1)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.r_precision">
+<span class="sig-name descname"><span class="pre">r_precision</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/recommenders/evaluation/spark_evaluation.html#SparkRankingEvaluation.r_precision"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.r_precision" title="Link to this definition">#</a></dt>
+<dd><p>Calculate R-Precision.</p>
+<p>R-Precision is the fraction of the top R recommended items that are relevant,
+where R is the total number of relevant items for the user.
+Recommendations are limited by the evaluator’s relevancy method and k.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Mean R-Precision across all users.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>float</p>
@@ -1803,6 +1852,7 @@ R squared, and explained variance.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.map_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.map_at_k()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.ndcg_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.ndcg_at_k()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.precision_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.precision_at_k()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.r_precision"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.r_precision()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#recommenders.evaluation.spark_evaluation.SparkRankingEvaluation.recall_at_k"><code class="docutils literal notranslate"><span class="pre">SparkRankingEvaluation.recall_at_k()</span></code></a></li>
 </ul>
 </li>

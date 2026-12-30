@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -336,14 +336,13 @@ document.write(`
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
 
-
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">()</span>
 
 
 <div class="viewcode-block" id="exponential_decay">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.exponential_decay">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">exponential_decay</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">max_val</span><span class="p">,</span> <span class="n">half_life</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute decay factor for a given value based on an exponential decay.</span>
+<span class="w">    </span><span class="sd">"""Compute decay factor for a given value based on an exponential decay.</span>
 
 <span class="sd">    Values greater than `max_val` will be set to 1.</span>
 
@@ -354,20 +353,22 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        float: Decay factor</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">power</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="p">(</span><span class="n">max_val</span> <span class="o">-</span> <span class="n">value</span><span class="p">)</span> <span class="o">/</span> <span class="n">half_life</span><span class="p">))</span></div>
 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_get_row_and_column_matrix</span><span class="p">(</span><span class="n">array</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to get the row and column matrix from an array.</span>
+<span class="w">    </span><span class="sd">"""Helper method to get the row and column matrix from an array.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        array (numpy.ndarray): the array from which to get the row and column matrix.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        (numpy.ndarray, numpy.ndarray): (row matrix, column matrix)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">array</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
+        <span class="n">array</span> <span class="o">=</span> <span class="n">array</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
     <span class="n">row_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">column_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">expand_dims</span><span class="p">(</span><span class="n">array</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">row_matrix</span><span class="p">,</span> <span class="n">column_matrix</span>
@@ -376,7 +377,7 @@ document.write(`
 <div class="viewcode-block" id="jaccard">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.jaccard">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">jaccard</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Jaccard similarity of a matrix of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Jaccard similarity of a matrix of</span>
 <span class="sd">    co-occurrences.  When comparing Jaccard with count co-occurrence</span>
 <span class="sd">    and lift similarity, count favours predictability, meaning that</span>
 <span class="sd">    the most popular items will be recommended most of the time. Lift,</span>
@@ -391,11 +392,11 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of Jaccard similarities between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">diag_rows</span><span class="p">,</span> <span class="n">diag_cols</span> <span class="o">=</span> <span class="n">_get_row_and_column_matrix</span><span class="p">(</span><span class="n">cooccurrence</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">cooccurrence</span> <span class="o">/</span> <span class="p">(</span><span class="n">diag_rows</span> <span class="o">+</span> <span class="n">diag_cols</span> <span class="o">-</span> <span class="n">cooccurrence</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
@@ -405,7 +406,7 @@ document.write(`
 <div class="viewcode-block" id="lift">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.lift">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">lift</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Lift of a matrix of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Lift of a matrix of</span>
 <span class="sd">    co-occurrences. In comparison with basic co-occurrence and Jaccard</span>
 <span class="sd">    similarity, lift favours discoverability and serendipity, as</span>
 <span class="sd">    opposed to co-occurrence that favours the most popular items, and</span>
@@ -417,11 +418,11 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of Lifts between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">diag_rows</span><span class="p">,</span> <span class="n">diag_cols</span> <span class="o">=</span> <span class="n">_get_row_and_column_matrix</span><span class="p">(</span><span class="n">cooccurrence</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">cooccurrence</span> <span class="o">/</span> <span class="p">(</span><span class="n">diag_rows</span> <span class="o">*</span> <span class="n">diag_cols</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
@@ -431,7 +432,7 @@ document.write(`
 <div class="viewcode-block" id="mutual_information">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.mutual_information">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mutual_information</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Mutual Information of a matrix of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Mutual Information of a matrix of</span>
 <span class="sd">    co-occurrences.</span>
 
 <span class="sd">    Mutual information is a measurement of the amount of information</span>
@@ -443,9 +444,9 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of mutual information between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">cooccurrence</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">lift</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
@@ -455,7 +456,7 @@ document.write(`
 <div class="viewcode-block" id="lexicographers_mutual_information">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.lexicographers_mutual_information">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">lexicographers_mutual_information</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Lexicographers Mutual Information of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Lexicographers Mutual Information of</span>
 <span class="sd">    a matrix of co-occurrences.</span>
 
 <span class="sd">    Due to the bias of mutual information for low frequency items,</span>
@@ -468,19 +469,20 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of lexicographers mutual information between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">cooccurrence</span> <span class="o">*</span> <span class="n">mutual_information</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">coo_matrix</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">)</span>
+    <span class="n">c</span><span class="o">.</span><span class="n">eliminate_zeros</span><span class="p">()</span>
+    <span class="n">diag</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">data</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">c</span><span class="o">.</span><span class="n">data</span> <span class="o">/</span> <span class="p">(</span><span class="n">diag</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">row</span><span class="p">]</span> <span class="o">*</span> <span class="n">diag</span><span class="p">[</span><span class="n">c</span><span class="o">.</span><span class="n">col</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">col</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
 
 
 
 <div class="viewcode-block" id="cosine_similarity">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.cosine_similarity">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cosine_similarity</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Cosine similarity of a matrix of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Cosine similarity of a matrix of</span>
 <span class="sd">    co-occurrences.</span>
 
 <span class="sd">    Cosine similarity can be interpreted as the angle between the i-th</span>
@@ -492,11 +494,11 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of cosine similarity between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">diag_rows</span><span class="p">,</span> <span class="n">diag_cols</span> <span class="o">=</span> <span class="n">_get_row_and_column_matrix</span><span class="p">(</span><span class="n">cooccurrence</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">cooccurrence</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">diag_rows</span> <span class="o">*</span> <span class="n">diag_cols</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
@@ -506,7 +508,7 @@ document.write(`
 <div class="viewcode-block" id="inclusion_index">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.inclusion_index">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">inclusion_index</span><span class="p">(</span><span class="n">cooccurrence</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Helper method to calculate the Inclusion Index of a matrix of</span>
+<span class="w">    </span><span class="sd">"""Helper method to calculate the Inclusion Index of a matrix of</span>
 <span class="sd">    co-occurrences.</span>
 
 <span class="sd">    Inclusion index measures the overlap between items.</span>
@@ -517,11 +519,11 @@ document.write(`
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The matrix of inclusion index between any two items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">diag_rows</span><span class="p">,</span> <span class="n">diag_cols</span> <span class="o">=</span> <span class="n">_get_row_and_column_matrix</span><span class="p">(</span><span class="n">cooccurrence</span><span class="o">.</span><span class="n">diagonal</span><span class="p">())</span>
 
-    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">&quot;ignore&quot;</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">errstate</span><span class="p">(</span><span class="n">invalid</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">divide</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">):</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">cooccurrence</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">diag_rows</span><span class="p">,</span> <span class="n">diag_cols</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">result</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="k">else</span> <span class="n">result</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span></div>
@@ -531,29 +533,41 @@ document.write(`
 <div class="viewcode-block" id="get_top_k_scored_items">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.get_top_k_scored_items">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_top_k_scored_items</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">top_k</span><span class="p">,</span> <span class="n">sort_top_k</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Extract top K items from a matrix of scores for each user-item pair, optionally sort results per user.</span>
+<span class="w">    </span><span class="sd">"""Extract top K items from a matrix of scores for each user-item pair, optionally sort results per user.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        scores (numpy.ndarray): Score matrix (users x items).</span>
-<span class="sd">        top_k (int): Number of top items to recommend.</span>
+<span class="sd">        top_k (int): Number of top items to recommend. Must be at least 1.</span>
 <span class="sd">        sort_top_k (bool): Flag to sort top k results.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray, numpy.ndarray:</span>
-<span class="sd">        - Indices into score matrix for each user&#39;s top items.</span>
+<span class="sd">        - Indices into score matrix for each user's top items.</span>
 <span class="sd">        - Scores corresponding to top items.</span>
 
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If top_k is less than 1.</span>
 
-    <span class="c1"># ensure we&#39;re working with a dense ndarray</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="n">top_k</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"top_k must be at least 1, got </span><span class="si">{</span><span class="n">top_k</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># ensure we're working with a dense ndarray</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">):</span>
         <span class="n">scores</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">todense</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">top_k</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-            <span class="s2">&quot;Number of items is less than top_k, limiting top_k to number of items&quot;</span>
+            <span class="s2">"Number of items is less than top_k, limiting top_k to number of items"</span>
         <span class="p">)</span>
     <span class="n">k</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">top_k</span><span class="p">,</span> <span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="c1"># a -0 slice would select every item, so return empty results explicitly</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">),</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">scores</span><span class="o">.</span><span class="n">dtype</span><span class="p">),</span>
+        <span class="p">)</span>
 
     <span class="n">test_user_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">]</span>
 
@@ -574,7 +588,7 @@ document.write(`
 <div class="viewcode-block" id="binarize">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.binarize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">binarize</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">threshold</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Binarize the values.</span>
+<span class="w">    </span><span class="sd">"""Binarize the values.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        a (numpy.ndarray): Input array that needs to be binarized.</span>
@@ -582,7 +596,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: Binarized array.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
 
 
@@ -590,7 +604,7 @@ document.write(`
 <div class="viewcode-block" id="rescale">
 <a class="viewcode-back" href="../../../utils.html#recommenders.utils.python_utils.rescale">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rescale</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">new_min</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">new_max</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">data_min</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">data_max</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Rescale/normalize the data to be within the range `[new_min, new_max]`</span>
+<span class="w">    </span><span class="sd">"""Rescale/normalize the data to be within the range `[new_min, new_max]`</span>
 <span class="sd">    If data_min and data_max are explicitly provided, they will be used</span>
 <span class="sd">    as the old min/max values instead of taken from the data.</span>
 
@@ -607,7 +621,7 @@ document.write(`
 
 <span class="sd">    Returns:</span>
 <span class="sd">        numpy.ndarray: The newly scaled/normalized data.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">data_min</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">data_min</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">data_min</span>
     <span class="n">data_max</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">if</span> <span class="n">data_max</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">data_max</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">data</span> <span class="o">-</span> <span class="n">data_min</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">data_max</span> <span class="o">-</span> <span class="n">data_min</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">new_max</span> <span class="o">-</span> <span class="n">new_min</span><span class="p">)</span> <span class="o">+</span> <span class="n">new_min</span></div>

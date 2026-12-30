@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -333,292 +333,20 @@ document.write(`
 <span class="c1"># Licensed under the MIT License.</span>
 
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">recommenders.models.deeprec.deeprec_utils</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">flat_config</span><span class="p">,</span>
-    <span class="n">HParams</span><span class="p">,</span>
-    <span class="n">load_yaml</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
-
-
-<div class="viewcode-block" id="check_type">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.check_type">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">check_type</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check that the config parameters are the correct type</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        config (dict): Configuration dictionary.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        TypeError: If the parameters are not the correct type.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="n">int_parameters</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;word_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;his_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;title_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;body_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;npratio&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;word_emb_dim&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;epochs&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;batch_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;show_step&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;save_epoch&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;head_num&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;head_dim&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;user_num&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;filter_num&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;window_size&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;gru_unit&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;user_emb_dim&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;vert_emb_dim&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;subvert_emb_dim&quot;</span><span class="p">,</span>
-    <span class="p">]</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">int_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="n">param</span><span class="p">],</span> <span class="nb">int</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be int&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span>
-
-    <span class="n">float_parameters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;learning_rate&quot;</span><span class="p">,</span> <span class="s2">&quot;dropout&quot;</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">float_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="n">param</span><span class="p">],</span> <span class="nb">float</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be float&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span>
-
-    <span class="n">str_parameters</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;wordEmb_file&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;wordDict_file&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;userDict_file&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;vertDict_file&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;subvertDict_file&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;method&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;optimizer&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;cnn_activation&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;dense_activation&quot;</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span>
-    <span class="p">]</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">str_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="n">param</span><span class="p">],</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be str&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span>
-
-    <span class="n">list_parameters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;layer_sizes&quot;</span><span class="p">,</span> <span class="s2">&quot;activation&quot;</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">list_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="n">param</span><span class="p">],</span> <span class="nb">list</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be list&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span>
-
-    <span class="n">bool_parameters</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;support_quick_scoring&quot;</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">bool_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">config</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="n">param</span><span class="p">],</span> <span class="nb">bool</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be bool&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span></div>
-
-
-
-<div class="viewcode-block" id="check_nn_config">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.check_nn_config">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">check_nn_config</span><span class="p">(</span><span class="n">f_config</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check neural networks configuration.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        f_config (dict): Neural network configuration.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValueError: If the parameters are not correct.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-
-    <span class="k">if</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;nrms&quot;</span><span class="p">,</span> <span class="s2">&quot;NRMS&quot;</span><span class="p">]:</span>
-        <span class="n">required_parameters</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;title_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;his_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordEmb_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;userDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;npratio&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;word_emb_dim&quot;</span><span class="p">,</span>
-            <span class="c1"># nrms</span>
-            <span class="s2">&quot;head_num&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;head_dim&quot;</span><span class="p">,</span>
-            <span class="c1"># attention</span>
-            <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dropout&quot;</span><span class="p">,</span>
-        <span class="p">]</span>
-
-    <span class="k">elif</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;naml&quot;</span><span class="p">,</span> <span class="s2">&quot;NAML&quot;</span><span class="p">]:</span>
-        <span class="n">required_parameters</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;title_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;body_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;his_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordEmb_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;subvertDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;vertDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;userDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;npratio&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;word_emb_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;vert_emb_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;subvert_emb_dim&quot;</span><span class="p">,</span>
-            <span class="c1"># naml</span>
-            <span class="s2">&quot;filter_num&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;cnn_activation&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;window_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dense_activation&quot;</span><span class="p">,</span>
-            <span class="c1"># attention</span>
-            <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dropout&quot;</span><span class="p">,</span>
-        <span class="p">]</span>
-    <span class="k">elif</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;lstur&quot;</span><span class="p">,</span> <span class="s2">&quot;LSTUR&quot;</span><span class="p">]:</span>
-        <span class="n">required_parameters</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;title_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;his_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordEmb_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;userDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;npratio&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;word_emb_dim&quot;</span><span class="p">,</span>
-            <span class="c1"># lstur</span>
-            <span class="s2">&quot;gru_unit&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;filter_num&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;cnn_activation&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;window_size&quot;</span><span class="p">,</span>
-            <span class="c1"># attention</span>
-            <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dropout&quot;</span><span class="p">,</span>
-        <span class="p">]</span>
-    <span class="k">elif</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;npa&quot;</span><span class="p">,</span> <span class="s2">&quot;NPA&quot;</span><span class="p">]:</span>
-        <span class="n">required_parameters</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="s2">&quot;title_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;his_size&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordEmb_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;wordDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;userDict_file&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;npratio&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;word_emb_dim&quot;</span><span class="p">,</span>
-            <span class="c1"># npa</span>
-            <span class="s2">&quot;user_emb_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;filter_num&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;cnn_activation&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;window_size&quot;</span><span class="p">,</span>
-            <span class="c1"># attention</span>
-            <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;loss&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;data_format&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;dropout&quot;</span><span class="p">,</span>
-        <span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">required_parameters</span> <span class="o">=</span> <span class="p">[]</span>
-
-    <span class="c1"># check required parameters</span>
-    <span class="k">for</span> <span class="n">param</span> <span class="ow">in</span> <span class="n">required_parameters</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">param</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">f_config</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Parameters </span><span class="si">{0}</span><span class="s2"> must be set&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">param</span><span class="p">))</span>
-
-    <span class="k">if</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;nrms&quot;</span><span class="p">,</span> <span class="s2">&quot;NRMS&quot;</span><span class="p">,</span> <span class="s2">&quot;lstur&quot;</span><span class="p">,</span> <span class="s2">&quot;LSTUR&quot;</span><span class="p">]:</span>
-        <span class="k">if</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;data_format&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;news&quot;</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;For nrms and naml model, data format must be &#39;news&#39;, but your set is </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                    <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;data_format&quot;</span><span class="p">]</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-    <span class="k">elif</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;model_type&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;naml&quot;</span><span class="p">,</span> <span class="s2">&quot;NAML&quot;</span><span class="p">]:</span>
-        <span class="k">if</span> <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;data_format&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;naml&quot;</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">&quot;For nrms and naml model, data format must be &#39;naml&#39;, but your set is </span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-                    <span class="n">f_config</span><span class="p">[</span><span class="s2">&quot;data_format&quot;</span><span class="p">]</span>
-                <span class="p">)</span>
-            <span class="p">)</span>
-
-    <span class="n">check_type</span><span class="p">(</span><span class="n">f_config</span><span class="p">)</span></div>
-
-
-
-<div class="viewcode-block" id="create_hparams">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.create_hparams">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_hparams</span><span class="p">(</span><span class="n">flags</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Create the model hyperparameters.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        flags (dict): Dictionary with the model requirements.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        HParams: Hyperparameter object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">init_dict</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="c1"># data</span>
-        <span class="s2">&quot;support_quick_scoring&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="c1"># models</span>
-        <span class="s2">&quot;dropout&quot;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-        <span class="s2">&quot;attention_hidden_dim&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
-        <span class="c1"># nrms</span>
-        <span class="s2">&quot;head_num&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-        <span class="s2">&quot;head_dim&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="c1"># naml</span>
-        <span class="s2">&quot;filter_num&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
-        <span class="s2">&quot;window_size&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-        <span class="s2">&quot;vert_emb_dim&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="s2">&quot;subvert_emb_dim&quot;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="c1"># lstur</span>
-        <span class="s2">&quot;gru_unit&quot;</span><span class="p">:</span> <span class="mi">400</span><span class="p">,</span>
-        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;ini&quot;</span><span class="p">,</span>
-        <span class="c1"># npa</span>
-        <span class="s2">&quot;user_emb_dim&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="c1"># train</span>
-        <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="mf">0.001</span><span class="p">,</span>
-        <span class="s2">&quot;optimizer&quot;</span><span class="p">:</span> <span class="s2">&quot;adam&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;epochs&quot;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
-        <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="c1"># show info</span>
-        <span class="s2">&quot;show_step&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="p">}</span>
-    <span class="n">init_dict</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">flags</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">HParams</span><span class="p">(</span><span class="n">init_dict</span><span class="p">)</span></div>
-
-
-
-<div class="viewcode-block" id="prepare_hparams">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.prepare_hparams">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">prepare_hparams</span><span class="p">(</span><span class="n">yaml_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Prepare the model hyperparameters and check that all have the correct value.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        yaml_file (str): YAML file as configuration.</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        HParams: Hyperparameter object.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">yaml_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="n">load_yaml</span><span class="p">(</span><span class="n">yaml_file</span><span class="p">)</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="n">flat_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
-
-    <span class="n">config</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
-
-    <span class="n">check_nn_config</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">create_hparams</span><span class="p">(</span><span class="n">config</span><span class="p">)</span></div>
-
 
 
 <div class="viewcode-block" id="word_tokenize">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.word_tokenize">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">word_tokenize</span><span class="p">(</span><span class="n">sent</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Split sentence into word list using regex.</span>
+<span class="w">    </span><span class="sd">"""Split sentence into word list using regex.</span>
 <span class="sd">    Args:</span>
 <span class="sd">        sent (str): Input sentence</span>
 
 <span class="sd">    Return:</span>
 <span class="sd">        list: word list</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[\w]+|[.,!?;|]&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">pat</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[\w]+|[.,!?;|]"</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sent</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">pat</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">sent</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
     <span class="k">else</span><span class="p">:</span>
@@ -626,61 +354,41 @@ document.write(`
 
 
 
-<div class="viewcode-block" id="newsample">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.newsample">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">newsample</span><span class="p">(</span><span class="n">news</span><span class="p">,</span> <span class="n">ratio</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Sample ratio samples from news list.</span>
-<span class="sd">    If length of news is less than ratio, pad zeros.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        news (list): input news list</span>
-<span class="sd">        ratio (int): sample number</span>
-
-<span class="sd">    Returns:</span>
-<span class="sd">        list: output of sample list.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">news</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">news</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">ratio</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">news</span><span class="p">))</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">news</span><span class="p">,</span> <span class="n">ratio</span><span class="p">)</span></div>
-
-
-
 <div class="viewcode-block" id="get_mind_data_set">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.newsrec.newsrec_utils.get_mind_data_set">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_mind_data_set</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get MIND dataset address</span>
+<span class="w">    </span><span class="sd">"""Get MIND dataset address</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        type (str): type of mind dataset, must be in [&#39;large&#39;, &#39;small&#39;, &#39;demo&#39;]</span>
+<span class="sd">        type (str): type of mind dataset, must be in ['large', 'small', 'demo']</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        list: data url and train valid dataset name</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">assert</span> <span class="nb">type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;large&quot;</span><span class="p">,</span> <span class="s2">&quot;small&quot;</span><span class="p">,</span> <span class="s2">&quot;demo&quot;</span><span class="p">]</span>
+<span class="sd">    """</span>
+    <span class="k">assert</span> <span class="nb">type</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"large"</span><span class="p">,</span> <span class="s2">"small"</span><span class="p">,</span> <span class="s2">"demo"</span><span class="p">]</span>
 
-    <span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">&quot;large&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">"large"</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="s2">&quot;https://recodatasets.z20.web.core.windows.net/newsrec/&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDlarge_train.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDlarge_dev.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDlarge_utils.zip&quot;</span><span class="p">,</span>
+            <span class="s2">"https://huggingface.co/datasets/Recommenders/MIND/resolve/main/"</span><span class="p">,</span>
+            <span class="s2">"MINDlarge_train.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDlarge_dev.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDlarge_utils.zip"</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">&quot;small&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">"small"</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="s2">&quot;https://recodatasets.z20.web.core.windows.net/newsrec/&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDsmall_train.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDsmall_dev.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDsmall_utils.zip&quot;</span><span class="p">,</span>
+            <span class="s2">"https://huggingface.co/datasets/Recommenders/MIND/resolve/main/"</span><span class="p">,</span>
+            <span class="s2">"MINDsmall_train.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDsmall_dev.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDsmall_utils.zip"</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">&quot;demo&quot;</span><span class="p">:</span>
+    <span class="k">elif</span> <span class="nb">type</span> <span class="o">==</span> <span class="s2">"demo"</span><span class="p">:</span>
         <span class="k">return</span> <span class="p">(</span>
-            <span class="s2">&quot;https://recodatasets.z20.web.core.windows.net/newsrec/&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDdemo_train.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDdemo_dev.zip&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;MINDdemo_utils.zip&quot;</span><span class="p">,</span>
+            <span class="s2">"https://huggingface.co/datasets/Recommenders/MIND/resolve/main/"</span><span class="p">,</span>
+            <span class="s2">"MINDdemo_train.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDdemo_dev.zip"</span><span class="p">,</span>
+            <span class="s2">"MINDdemo_utils.zip"</span><span class="p">,</span>
         <span class="p">)</span></div>
 
 </pre></div>

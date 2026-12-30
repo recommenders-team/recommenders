@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -337,30 +337,30 @@ document.write(`
     <span class="n">SequentialBaseModel</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;CaserModel&quot;</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CaserModel"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="CaserModel">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.sequential.caser.CaserModel">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CaserModel</span><span class="p">(</span><span class="n">SequentialBaseModel</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Caser Model</span>
+<span class="w">    </span><span class="sd">"""Caser Model</span>
 
 <span class="sd">    :Citation:</span>
 
-<span class="sd">        J. Tang and K. Wang, &quot;Personalized top-n sequential recommendation via convolutional</span>
-<span class="sd">        sequence embedding&quot;, in Proceedings of the Eleventh ACM International Conference on</span>
+<span class="sd">        J. Tang and K. Wang, "Personalized top-n sequential recommendation via convolutional</span>
+<span class="sd">        sequence embedding", in Proceedings of the Eleventh ACM International Conference on</span>
 <span class="sd">        Web Search and Data Mining, ACM, 2018.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
 <div class="viewcode-block" id="CaserModel.__init__">
 <a class="viewcode-back" href="../../../../../../models.html#recommenders.models.deeprec.models.sequential.caser.CaserModel.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hparams</span><span class="p">,</span> <span class="n">iterator_creator</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialization of variables for caser</span>
+<span class="w">        </span><span class="sd">"""Initialization of variables for caser</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            hparams (HParams): A HParams object, hold the entire set of hyperparameters.</span>
 <span class="sd">            iterator_creator (object): An iterator to load the data.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">hparams</span> <span class="o">=</span> <span class="n">hparams</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">L</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">L</span>  <span class="c1"># history sequence that involved in convolution shape</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">T</span> <span class="o">=</span> <span class="n">hparams</span><span class="o">.</span><span class="n">T</span>  <span class="c1"># prediction shape</span>
@@ -373,19 +373,19 @@ document.write(`
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_seq_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to create caser model.</span>
+<span class="w">        </span><span class="sd">"""The main function to create caser model.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            object: The output of caser section.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;caser&quot;</span><span class="p">):</span>
+<span class="sd">        """</span>
+        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">"caser"</span><span class="p">):</span>
             <span class="n">cnn_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_caser_cnn</span><span class="p">()</span>
             <span class="n">model_output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">cnn_output</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target_item_embedding</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;model_output&quot;</span><span class="p">,</span> <span class="n">model_output</span><span class="p">)</span>
+            <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"model_output"</span><span class="p">,</span> <span class="n">model_output</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">model_output</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_cnn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">hist_matrix</span><span class="p">,</span> <span class="n">vertical_dim</span><span class="p">,</span> <span class="n">scope</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to use CNN at both vertical and horizonal aspects.</span>
+<span class="w">        </span><span class="sd">"""The main function to use CNN at both vertical and horizonal aspects.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            hist_matrix (object): The output of history sequential embeddings</span>
@@ -394,53 +394,53 @@ document.write(`
 
 <span class="sd">        Returns:</span>
 <span class="sd">            object: The output of CNN layers.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="n">scope</span><span class="p">):</span>
-            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;vertical&quot;</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">"vertical"</span><span class="p">):</span>
                 <span class="n">embedding_T</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">hist_matrix</span><span class="p">,</span> <span class="n">perm</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
                 <span class="n">out_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_cnn</span><span class="p">(</span><span class="n">embedding_T</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_v</span><span class="p">,</span> <span class="n">vertical_dim</span><span class="p">)</span>
                 <span class="n">out_v</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">flatten</span><span class="p">(</span><span class="n">out_v</span><span class="p">)</span>
-            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;horizonal&quot;</span><span class="p">):</span>
+            <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">"horizonal"</span><span class="p">):</span>
                 <span class="n">out_hs</span> <span class="o">=</span> <span class="p">[]</span>
                 <span class="k">for</span> <span class="n">h</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">lengths</span><span class="p">:</span>
                     <span class="n">conv_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_cnn</span><span class="p">(</span><span class="n">hist_matrix</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_h</span><span class="p">,</span> <span class="n">h</span><span class="p">)</span>
                     <span class="n">max_pool_out</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_max</span><span class="p">(</span>
-                        <span class="n">input_tensor</span><span class="o">=</span><span class="n">conv_out</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;max_pool_</span><span class="si">{0}</span><span class="s2">&quot;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+                        <span class="n">input_tensor</span><span class="o">=</span><span class="n">conv_out</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"max_pool_</span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
                     <span class="p">)</span>
                     <span class="n">out_hs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">max_pool_out</span><span class="p">)</span>
                 <span class="n">out_h</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">out_hs</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">out_v</span><span class="p">,</span> <span class="n">out_h</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_caser_cnn</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;The main function to use CNN at both item and category aspects.</span>
+<span class="w">        </span><span class="sd">"""The main function to use CNN at both item and category aspects.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            object: The concatenated output of two parts of item and category.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">item_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_cnn</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">item_history_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding_dim</span><span class="p">,</span> <span class="s2">&quot;item&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">item_history_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">item_embedding_dim</span><span class="p">,</span> <span class="s2">"item"</span>
         <span class="p">)</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;item_out&quot;</span><span class="p">,</span> <span class="n">item_out</span><span class="p">)</span>
+        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"item_out"</span><span class="p">,</span> <span class="n">item_out</span><span class="p">)</span>
         <span class="n">cate_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_add_cnn</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">cate_history_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cate_embedding_dim</span><span class="p">,</span> <span class="s2">&quot;cate&quot;</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">cate_history_embedding</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cate_embedding_dim</span><span class="p">,</span> <span class="s2">"cate"</span>
         <span class="p">)</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;cate_out&quot;</span><span class="p">,</span> <span class="n">cate_out</span><span class="p">)</span>
+        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"cate_out"</span><span class="p">,</span> <span class="n">cate_out</span><span class="p">)</span>
         <span class="n">cnn_output</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">item_out</span><span class="p">,</span> <span class="n">cate_out</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">&quot;cnn_output&quot;</span><span class="p">,</span> <span class="n">cnn_output</span><span class="p">)</span>
+        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">summary</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="s2">"cnn_output"</span><span class="p">,</span> <span class="n">cnn_output</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">cnn_output</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_cnn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">history_matrix</span><span class="p">,</span> <span class="n">nums</span><span class="p">,</span> <span class="n">shape</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call a CNN layer.</span>
+<span class="w">        </span><span class="sd">"""Call a CNN layer.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            object: The output of cnn section.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">layers</span><span class="o">.</span><span class="n">conv1d</span><span class="p">(</span>
             <span class="n">history_matrix</span><span class="p">,</span>
             <span class="n">nums</span><span class="p">,</span>
             <span class="n">shape</span><span class="p">,</span>
             <span class="n">activation</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">relu</span><span class="p">,</span>
-            <span class="n">name</span><span class="o">=</span><span class="s2">&quot;conv_&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span>
+            <span class="n">name</span><span class="o">=</span><span class="s2">"conv_"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span>
         <span class="p">)</span></div>
 
 </pre></div>

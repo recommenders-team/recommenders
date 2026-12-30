@@ -29,9 +29,9 @@
 
     <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -49,7 +49,7 @@
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script src="../../../../_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
@@ -332,20 +332,22 @@ document.write(`
 <span></span><span class="c1"># Copyright (c) Recommenders contributors.</span>
 <span class="c1"># Licensed under the MIT License.</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">tensorflow</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tf</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">disable_eager_execution</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+
 <span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="RBM">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">RBM</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Restricted  Boltzmann Machine&quot;&quot;&quot;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">RBM</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Restricted Boltzmann Machine for collaborative filtering."""</span>
 
 <div class="viewcode-block" id="RBM.__init__">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.__init__">[docs]</a>
@@ -354,31 +356,35 @@ document.write(`
         <span class="n">possible_ratings</span><span class="p">,</span>
         <span class="n">visible_units</span><span class="p">,</span>
         <span class="n">hidden_units</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
-        <span class="n">keep_prob</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
         <span class="n">init_stdv</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
-        <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.004</span><span class="p">,</span>
-        <span class="n">minibatch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
-        <span class="n">training_epoch</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
-        <span class="n">display_epoch</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-        <span class="n">sampling_protocol</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
-        <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="n">with_metrics</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Implementation of a multinomial Restricted Boltzmann Machine for collaborative filtering</span>
-<span class="sd">        in numpy/pandas/tensorflow</span>
+<span class="w">        </span><span class="sd">"""Implementation of the multinomial (softmax) Restricted Boltzmann Machine for</span>
+<span class="sd">        collaborative filtering in numpy/pandas/pytorch.</span>
 
 <span class="sd">        Based on the article by Ruslan Salakhutdinov, Andriy Mnih and Geoffrey Hinton</span>
 <span class="sd">        https://www.cs.toronto.edu/~rsalakhu/papers/rbmcf.pdf</span>
 
-<span class="sd">        In this implementation we use multinomial units instead of the one-hot-encoded used in</span>
-<span class="sd">        the paper. This means that the weights are rank 2 (matrices) instead of rank 3 tensors.</span>
+<span class="sd">        Following the paper, each visible unit is a **one-hot softmax unit** over the</span>
+<span class="sd">        rating scale: an item rated ``l`` is encoded as a vector of ``n_ratings`` binary</span>
+<span class="sd">        units with a single 1 in position ``l``. Consequently the weights are a rank 3</span>
+<span class="sd">        tensor ``w[i, l, j]`` and the visible bias a matrix ``bv[i, l]``, i.e. every</span>
+<span class="sd">        rating value of every item has its own weights and bias. This is what allows the</span>
+<span class="sd">        model to represent an arbitrary rating distribution per item; a single scalar</span>
+<span class="sd">        unit with ``p(v=l) ~ exp(l * phi)`` can only represent monotone distributions and</span>
+<span class="sd">        cannot express, e.g., "most users rate this movie a 3".</span>
+
+<span class="sd">        Only the properties that define the model itself (its architecture and how its</span>
+<span class="sd">        parameters are initialized) are set here. Everything that controls *how the model</span>
+<span class="sd">        is trained* (number of epochs, minibatch size, learning rate, dropout, Gibbs</span>
+<span class="sd">        sampling protocol, metrics) is passed to :meth:`fit` instead.</span>
 
 <span class="sd">        Basic mechanics:</span>
 
-<span class="sd">        1) A computational graph is created when the RBM class is instantiated.</span>
-<span class="sd">        For an item based recommender this consists of:</span>
-<span class="sd">        visible units: The number n_visible of visible units equals the number of items</span>
+<span class="sd">        1) The model parameters (a weight tensor and two biases) are created when the RBM</span>
+<span class="sd">        class is instantiated. For an item based recommender:</span>
+<span class="sd">        visible units: The number n_visible of visible units equals the number of items,</span>
+<span class="sd">        each of them being a softmax unit over n_ratings classes</span>
 <span class="sd">        hidden units : hyperparameter to fix during training</span>
 
 <span class="sd">        2) Gibbs Sampling:</span>
@@ -390,112 +396,192 @@ document.write(`
 <span class="sd">        value of the hidden units.</span>
 
 <span class="sd">        2.3) The probability P(v=l|phi_h) is evaluated, where l=1,..,r are the ratings (e.g.</span>
-<span class="sd">        r=5 for the movielens dataset). In general, this is a multinomial distribution,</span>
-<span class="sd">        from which we sample the value of v.</span>
+<span class="sd">        r=5 for the movielens dataset). This is a categorical distribution over the r</span>
+<span class="sd">        classes, from which we sample the value of v.</span>
 
 <span class="sd">        2.4) This step is repeated k times, where k increases as optimization converges. It is</span>
 <span class="sd">        essential to fix to zero the original unrated items during the all learning process.</span>
 
 <span class="sd">        3) Optimization:</span>
 <span class="sd">        The free energy of the visible units given the hidden is evaluated at the beginning (F_0)</span>
-<span class="sd">        and after k steps of Bernoulli sampling (F_k). The weights and biases are updated by</span>
-<span class="sd">        minimizing the differene F_0 - F_k.</span>
+<span class="sd">        and after k steps of Gibbs sampling (F_k). The weights and biases are updated by</span>
+<span class="sd">        minimizing the difference F_0 - F_k.</span>
 
 <span class="sd">        4) Inference:</span>
 <span class="sd">        Once the joint probability distribution P(v,h) is learned, this is used to generate ratings</span>
-<span class="sd">        for unrated items for all users</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        for unrated items for all users. The inferred rating of an item is the *expected* rating</span>
+<span class="sd">        under the learned distribution, sum_l l * P(v=l|h), as in the paper.</span>
 
-        <span class="c1"># RBM parameters</span>
+<span class="sd">        Args:</span>
+<span class="sd">            possible_ratings (list or numpy.ndarray): Sorted list of the unique rating values</span>
+<span class="sd">                (e.g. ``[1, 2, 3, 4, 5]``). Its length is the number of softmax classes</span>
+<span class="sd">                of each visible unit.</span>
+<span class="sd">            visible_units (int): Number of visible units, i.e. the number of items.</span>
+<span class="sd">            hidden_units (int): Number of hidden units (latent variables of the model).</span>
+<span class="sd">            init_stdv (float): Standard deviation used to initialize the weight tensor.</span>
+<span class="sd">            seed (int): Random seed for reproducible parameter initialization and training.</span>
+<span class="sd">        """</span>
+
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+
+        <span class="c1"># ----------------------Model properties---------------------------------</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span> <span class="o">=</span> <span class="n">hidden_units</span>  <span class="c1"># number of hidden units</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">keep</span> <span class="o">=</span> <span class="n">keep_prob</span>  <span class="c1"># keep probability for dropout regularization</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span> <span class="o">=</span> <span class="n">visible_units</span>  <span class="c1"># number of items</span>
 
         <span class="c1"># standard deviation used to initialize the weights matrices</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stdv</span> <span class="o">=</span> <span class="n">init_stdv</span>
 
-        <span class="c1"># learning rate used in the update method of the optimizer</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">learning_rate</span> <span class="o">=</span> <span class="n">learning_rate</span>
-
-        <span class="c1"># size of the minibatch used in the random minibatches training; setting to 1 corresponds to</span>
-        <span class="c1"># stochastic gradient descent, and it is considerably slower. Good performance is achieved</span>
-        <span class="c1"># for a size of ~100.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span> <span class="o">=</span> <span class="n">minibatch_size</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">training_epoch</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># number of epochs used to train the model</span>
-
-        <span class="c1"># number of epochs to show the mse error during training</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">display_epoch</span> <span class="o">=</span> <span class="n">display_epoch</span>
-
-        <span class="c1"># protocol to increase Gibbs sampling&#39;s step. Array containing the</span>
-        <span class="c1"># percentage of the total training epoch when the step increases by 1</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span> <span class="o">=</span> <span class="n">sampling_protocol</span>
-
-        <span class="c1"># if true, functions print their control paramters and/or outputs</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">debug</span>
-
-        <span class="c1"># if true, compute msre and accuracy during training</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">with_metrics</span> <span class="o">=</span> <span class="n">with_metrics</span>
-
         <span class="c1"># Seed</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">seed</span> <span class="o">=</span> <span class="n">seed</span>
         <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">set_random_seed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span> <span class="o">=</span> <span class="n">visible_units</span>  <span class="c1"># number of items</span>
-
-        <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">reset_default_graph</span><span class="p">()</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">manual_seed_all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
 
         <span class="c1"># ----------------------Initializers-------------------------------------</span>
 
         <span class="c1"># create a sorted list of all the unique ratings (of float type)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">possible_ratings</span> <span class="o">=</span> <span class="n">possible_ratings</span>
+        <span class="c1"># python-side list of the ratings, used when building the categorical distribution</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ratings_list</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">possible_ratings</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ratings_list</span><span class="p">)</span>
 
-        <span class="c1"># create a lookup table to map integer indices to float ratings</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">ratings_lookup_table</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">lookup</span><span class="o">.</span><span class="n">StaticHashTable</span><span class="p">(</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">lookup</span><span class="o">.</span><span class="n">KeyValueTensorInitializer</span><span class="p">(</span>
-                <span class="n">tf</span><span class="o">.</span><span class="n">constant</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">possible_ratings</span><span class="p">))),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">int32</span><span class="p">),</span>
-                <span class="n">tf</span><span class="o">.</span><span class="n">constant</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">possible_ratings</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
-            <span class="p">),</span>
-            <span class="n">default_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+
+        <span class="c1"># lookup table mapping the integer index of a class to its float rating value.</span>
+        <span class="c1"># It replaces the tf.lookup.StaticHashTable of the original implementation and is</span>
+        <span class="c1"># also used, in reverse, to one-hot encode the input ratings.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span>
+            <span class="s2">"ratings_lookup_table"</span><span class="p">,</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ratings_list</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span>
         <span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">generate_graph</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">init_metrics</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">init_gpu</span><span class="p">()</span>
-        <span class="n">init_graph</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">global_variables_initializer</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">init_parameters</span><span class="p">()</span>
 
-        <span class="c1"># Start TF training session on default graph</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">Session</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">config_gpu</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">init_graph</span><span class="p">)</span></div>
+        <span class="c1"># Dropout is disabled at inference (eval mode), so this default only matters if</span>
+        <span class="c1"># fit() is never called; fit() overwrites it with the requested keep probability.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keep</span> <span class="o">=</span> <span class="mf">1.0</span>
 
+        <span class="c1"># Training state, populated by fit().</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="RBM.init_parameters">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.init_parameters">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">init_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize the parameters of the model.</span>
+
+<span class="sd">        The model has one softmax visible unit per item, so the weights are a rank 3</span>
+<span class="sd">        tensor and the visible bias is a matrix, one entry per (item, rating) pair.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.nn.Parameter, torch.nn.Parameter, torch.nn.Parameter:</span>
+<span class="sd">            - `w` of size (n_visible, n_ratings, n_hidden): correlation tensor initialized by sampling from a normal distribution with zero mean and given variance init_stdv.</span>
+<span class="sd">            - `bv` of size (n_visible, n_ratings): visible units' bias, initialized to zero.</span>
+<span class="sd">            - `bh` of size (1, n_hidden): hidden units' bias, initiliazed to zero.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
+            <span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">init</span><span class="o">.</span><span class="n">normal_</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">mean</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">std</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stdv</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">bv</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span>
+            <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">bh</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+
+        <span class="c1"># flag recording whether bv already holds the empirical rating frequencies. It</span>
+        <span class="c1"># lives in the state dict so that loading a checkpoint and calling fit() again to</span>
+        <span class="c1"># resume training does not overwrite the learned bias.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="s2">"bv_initialized"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">))</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># Encoding helpers</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="RBM.to_one_hot">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.to_one_hot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_one_hot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""One-hot encode a user/affinity matrix of ratings.</span>
+
+<span class="sd">        A rating ``l`` of item ``i`` becomes a vector with a single 1 in the position of</span>
+<span class="sd">        ``l`` within ``possible_ratings``. Unrated items (encoded as 0 in the affinity</span>
+<span class="sd">        matrix) become an all-zero vector, so they contribute neither to the hidden</span>
+<span class="sd">        activations nor to the gradients, as required by the paper.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x (torch.Tensor, float32): (m, n_visible) matrix of ratings, 0 meaning unrated.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor, torch.Tensor:</span>
+<span class="sd">            - `v`: (m, n_visible, n_ratings) float32 one-hot encoding of the ratings.</span>
+<span class="sd">            - `mask`: (m, n_visible, 1) float32 indicator of the rated items.</span>
+<span class="sd">        """</span>
+
+        <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="c1"># index of the rating value inside possible_ratings. bucketize returns, for an</span>
+        <span class="c1"># exact match, the index of the matching boundary; unrated entries map to 0 and</span>
+        <span class="c1"># are zeroed out by the mask right after.</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">bucketize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings_lookup_table</span><span class="p">)</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">clamp_</span><span class="p">(</span><span class="nb">max</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">v</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">one_hot</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">v</span> <span class="o">*</span> <span class="n">mask</span><span class="p">,</span> <span class="n">mask</span></div>
+
+
+<div class="viewcode-block" id="RBM.expected_rating">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.expected_rating">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">expected_rating</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pvh</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Expected value of a rating under the categorical distribution `pvh`.</span>
+
+<span class="sd">        This is the deterministic estimator used at inference time, ``sum_l l * P(v=l|h)``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pvh (torch.Tensor, float32): (m, n_visible, n_ratings) normalized distribution.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor: (m, n_visible) float32 tensor of expected ratings.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">pvh</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ratings_lookup_table</span><span class="p">)</span></div>
+
+
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># Sampling</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
 
 <div class="viewcode-block" id="RBM.binomial_sampling">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.binomial_sampling">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">binomial_sampling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pr</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Binomial sampling of hidden units activations using a rejection method.</span>
+<span class="w">        </span><span class="sd">"""Binomial sampling of hidden units activations using a rejection method.</span>
 
 <span class="sd">        Basic mechanics:</span>
 
 <span class="sd">        1) Extract a random number from a uniform distribution (g) and compare it with</span>
-<span class="sd">        the unit&#39;s probability (pr)</span>
+<span class="sd">        the unit's probability (pr)</span>
 
 <span class="sd">        2) Choose 0 if pr&lt;g, 1 otherwise. It is convenient to implement this condtion using</span>
 <span class="sd">        the relu function.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            pr (tf.Tensor, float32): Input conditional probability.</span>
-<span class="sd">            g  (numpy.ndarray, float32):  Uniform probability used for comparison.</span>
+<span class="sd">            pr (torch.Tensor, float32): Input conditional probability.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor: Float32 tensor of sampled units. The value is 1 if pr&gt;g and 0 otherwise.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            torch.Tensor: Float32 tensor of sampled units. The value is 1 if pr&gt;g and 0 otherwise.</span>
+<span class="sd">        """</span>
 
         <span class="c1"># sample from a Bernoulli distribution with same dimensions as input distribution</span>
-        <span class="n">g</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">convert_to_tensor</span><span class="p">(</span>
-            <span class="n">value</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">pr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span>
-        <span class="p">)</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">rand_like</span><span class="p">(</span><span class="n">pr</span><span class="p">)</span>
 
         <span class="c1"># sample the value of the hidden units</span>
-        <span class="n">h_sampled</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">pr</span> <span class="o">-</span> <span class="n">g</span><span class="p">))</span>
+        <span class="n">h_sampled</span> <span class="o">=</span> <span class="p">(</span><span class="n">pr</span> <span class="o">&gt;</span> <span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">h_sampled</span></div>
 
@@ -503,151 +589,98 @@ document.write(`
 <div class="viewcode-block" id="RBM.multinomial_sampling">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.multinomial_sampling">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">multinomial_sampling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pr</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Multinomial Sampling of ratings</span>
+<span class="w">        </span><span class="sd">"""Categorical sampling of the ratings.</span>
 
-<span class="sd">        Basic mechanics:</span>
-<span class="sd">        For r classes, we sample r binomial distributions using the rejection method. This is possible</span>
-<span class="sd">        since each class is statistically independent from the other. Note that this is the same method</span>
-<span class="sd">        used in numpy&#39;s random.multinomial() function.</span>
-
-<span class="sd">        1) extract a size r array of random numbers from a uniform distribution (g). As pr is normalized,</span>
-<span class="sd">        we need to normalize g as well.</span>
-
-<span class="sd">        2) For each user and item, compare pr with the reference distribution. Note that the latter needs</span>
-<span class="sd">        to be the same for ALL the user/item pairs in the dataset, as by assumptions they are sampled</span>
-<span class="sd">        from a common distribution.</span>
+<span class="sd">        Each (user, item) pair is an independent categorical draw over the r rating</span>
+<span class="sd">        classes, performed with ``torch.multinomial``. Note that this is a genuine</span>
+<span class="sd">        categorical sample: every pair gets its own random number, unlike a rejection</span>
+<span class="sd">        method that compares the whole distribution against a single shared threshold.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            pr (tf.Tensor, float32): A distributions of shape (m, n, r), where m is the number of examples, n the number</span>
-<span class="sd">                 of features and r the number of classes. pr needs to be normalized, i.e. sum_k p(k) = 1 for all m, at fixed n.</span>
-<span class="sd">            f (tf.Tensor, float32): Normalized, uniform probability used for comparison.</span>
+<span class="sd">            pr (torch.Tensor, float32): A distribution of shape (m, n, r), where m is the number of examples, n the number</span>
+<span class="sd">                of features and r the number of classes. pr needs to be normalized, i.e. sum_k p(k) = 1 for all m, at fixed n.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor: An (m,n) float32 tensor of sampled rankings from 1 to r.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">pr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># sample from a uniform distribution</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">convert_to_tensor</span><span class="p">(</span>
-            <span class="n">value</span><span class="o">=</span><span class="n">g</span> <span class="o">/</span> <span class="n">g</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">float32</span>
-        <span class="p">)</span>  <span class="c1"># normalize and convert to tensor</span>
+<span class="sd">            torch.Tensor: An (m, n, r) float32 one-hot tensor of sampled ratings.</span>
+<span class="sd">        """</span>
 
-        <span class="n">samp</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">pr</span> <span class="o">-</span> <span class="n">f</span><span class="p">))</span>  <span class="c1"># apply rejection method</span>
+        <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">r</span> <span class="o">=</span> <span class="n">pr</span><span class="o">.</span><span class="n">shape</span>
 
-        <span class="c1"># get integer index of the rating to be sampled</span>
-        <span class="n">v_argmax</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="nb">input</span><span class="o">=</span><span class="n">samp</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="s2">&quot;int32&quot;</span><span class="p">)</span>
+        <span class="c1"># torch.multinomial works on 2D inputs, so the user and item axes are flattened</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">pr</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">r</span><span class="p">),</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
 
-        <span class="c1"># lookup the rating using integer index</span>
-        <span class="n">v_samp</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">cast</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ratings_lookup_table</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span><span class="n">v_argmax</span><span class="p">),</span> <span class="s2">&quot;float32&quot;</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">v_samp</span></div>
+        <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">one_hot</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="RBM.multinomial_distribution">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.multinomial_distribution">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">multinomial_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">phi</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Probability that unit v has value l given phi: P(v=l|phi)</span>
+<span class="w">        </span><span class="sd">"""Probability that unit v has value l given phi: P(v=l|phi).</span>
+
+<span class="sd">        With one-hot softmax units this is simply a softmax over the r classes of each</span>
+<span class="sd">        visible unit, each class having its own linear combination phi[i, l].</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            phi (tf.Tensor): linear combination of values of the previous layer</span>
-<span class="sd">            r (float): rating scale, corresponding to the number of classes</span>
+<span class="sd">            phi (torch.Tensor): (m, n_visible, n_ratings) linear combination of the values</span>
+<span class="sd">                of the previous layer.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor:</span>
-<span class="sd">            - A tensor of shape (r, m, Nv): This needs to be reshaped as (m, Nv, r) in the last step to allow for faster sampling when used in the multinomial function.</span>
+<span class="sd">            torch.Tensor: A (m, n_visible, n_ratings) tensor of normalized probabilities.</span>
+<span class="sd">        """</span>
 
-<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">phi</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span></div>
 
-        <span class="n">numerator</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">constant</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">),</span> <span class="n">phi</span><span class="p">))</span>
-            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">possible_ratings</span>
-        <span class="p">]</span>
 
-        <span class="n">denominator</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">numerator</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># Conditional distributions</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
 
-        <span class="n">prob</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">div</span><span class="p">(</span><span class="n">numerator</span><span class="p">,</span> <span class="n">denominator</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_phi_v</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Linear combination of the visible units feeding the hidden layer."""</span>
 
-        <span class="k">return</span> <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">prob</span><span class="p">,</span> <span class="n">perm</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span></div>
+        <span class="c1"># (m, n_visible * n_ratings) @ (n_visible * n_ratings, n_hidden)</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span>
+            <span class="n">v</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">)</span>
+        <span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_phi_h</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Linear combination of the hidden units feeding the visible layer."""</span>
+
+        <span class="c1"># (m, n_hidden) @ (n_hidden, n_visible * n_ratings)</span>
+        <span class="n">phi</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">())</span>
+
+        <span class="k">return</span> <span class="n">phi</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv</span>
 
 <div class="viewcode-block" id="RBM.free_energy">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.free_energy">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">free_energy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Free energy of the visible units given the hidden units. Since the sum is over the hidden units&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">free_energy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Free energy of the visible units given the hidden units. Since the sum is over the hidden units'</span>
 <span class="sd">        states, the functional form of the visible units Free energy is the same as the one for the binary model.</span>
 
-<span class="sd">        Args:</span>
-<span class="sd">            x (tf.Tensor): This can be either the sampled value of the visible units (v_k) or the input data</span>
-
-<span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor: Free energy of the model.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-
-        <span class="n">bias</span> <span class="o">=</span> <span class="o">-</span><span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bv</span><span class="p">)))</span>
-
-        <span class="n">phi_x</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span>
-        <span class="n">f</span> <span class="o">=</span> <span class="o">-</span><span class="n">tf</span><span class="o">.</span><span class="n">reduce_sum</span><span class="p">(</span><span class="n">input_tensor</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">softplus</span><span class="p">(</span><span class="n">phi_x</span><span class="p">))</span>
-
-        <span class="n">F</span> <span class="o">=</span> <span class="n">bias</span> <span class="o">+</span> <span class="n">f</span>  <span class="c1"># free energy density per training example</span>
-
-        <span class="k">return</span> <span class="n">F</span></div>
-
-
-<div class="viewcode-block" id="RBM.placeholder">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.placeholder">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">placeholder</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the placeholders for the visible units&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">vu</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">placeholder</span><span class="p">(</span>
-            <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span>
-        <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="RBM.init_parameters">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.init_parameters">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the parameters of the model.</span>
-
-<span class="sd">        This is a single layer model with two biases. So we have a rectangular matrix w_{ij} and</span>
-<span class="sd">        two bias vectors to initialize.</span>
+<span class="sd">        It is averaged over the examples of the minibatch so that the scale of the</span>
+<span class="sd">        gradients, and therefore the meaning of the learning rate, does not depend on the</span>
+<span class="sd">        minibatch size.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            n_visible (int): number of visible units (input layer)</span>
-<span class="sd">            n_hidden (int): number of hidden units (latent variables of the model)</span>
+<span class="sd">            v (torch.Tensor): One-hot encoded visible units. This can be either the sampled</span>
+<span class="sd">                value of the visible units (v_k) or the input data.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor, tf.Tensor:</span>
-<span class="sd">            - `w` of size (n_visible, n_hidden): correlation matrix initialized by sampling from a normal distribution with zero mean and given variance init_stdv.</span>
-<span class="sd">            - `bv` of size (1, n_visible): visible units&#39; bias, initialized to zero.</span>
-<span class="sd">            - `bh` of size (1, n_hidden): hidden units&#39; bias, initiliazed to zero.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;Network_parameters&quot;</span><span class="p">):</span>
+<span class="sd">            torch.Tensor: Free energy of the model.</span>
+<span class="sd">        """</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">w</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
-                <span class="s2">&quot;weight&quot;</span><span class="p">,</span>
-                <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">],</span>
-                <span class="n">initializer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">random_normal_initializer</span><span class="p">(</span>
-                    <span class="n">stddev</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">stdv</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span>
-                <span class="p">),</span>
-                <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span>
-            <span class="p">)</span>
+        <span class="n">bias</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">v</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">bv</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
-                <span class="s2">&quot;v_bias&quot;</span><span class="p">,</span>
-                <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_visible</span><span class="p">],</span>
-                <span class="n">initializer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">zeros_initializer</span><span class="p">(),</span>
-                <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span>
-            <span class="p">)</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="o">-</span><span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">softplus</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_phi_v</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span><span class="p">),</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">bh</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">get_variable</span><span class="p">(</span>
-                <span class="s2">&quot;h_bias&quot;</span><span class="p">,</span>
-                <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_hidden</span><span class="p">],</span>
-                <span class="n">initializer</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">zeros_initializer</span><span class="p">(),</span>
-                <span class="n">dtype</span><span class="o">=</span><span class="s2">&quot;float32&quot;</span><span class="p">,</span>
-            <span class="p">)</span></div>
+        <span class="c1"># free energy density per training example</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">bias</span> <span class="o">+</span> <span class="n">f</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="RBM.sample_hidden_units">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.sample_hidden_units">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">sample_hidden_units</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vv</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sampling: In RBM we use Contrastive divergence to sample the parameter space. In order to do that we need</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_hidden_units</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Sampling: In RBM we use Contrastive divergence to sample the parameter space. In order to do that we need</span>
 <span class="sd">        to initialize the two conditional probabilities:</span>
 
 <span class="sd">        P(h|phi_v) --&gt; returns the probability that the i-th hidden unit is active</span>
@@ -657,122 +690,111 @@ document.write(`
 <span class="sd">        Sample hidden units given the visibles. This can be thought of as a Forward pass step in a FFN</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            vv (tf.Tensor, float32): visible units</span>
+<span class="sd">            v (torch.Tensor, float32): (m, n_visible, n_ratings) one-hot encoded visible units.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor:</span>
+<span class="sd">            torch.Tensor, torch.Tensor:</span>
 <span class="sd">            - `phv`: The activation probability of the hidden unit.</span>
 <span class="sd">            - `h_`: The sampled value of the hidden unit from a Bernoulli distributions having success probability `phv`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s2">&quot;sample_hidden_units&quot;</span><span class="p">):</span>
+        <span class="n">phi_v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phi_v</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span>  <span class="c1"># create a linear combination</span>
+        <span class="n">phv</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">phi_v</span><span class="p">)</span>  <span class="c1"># conditional probability of h given v</span>
+        <span class="c1"># dropout regularization; only active while the module is in training mode</span>
+        <span class="n">phv_reg</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">phv</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">keep</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="p">)</span>
 
-            <span class="n">phi_v</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">vv</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bh</span>  <span class="c1"># create a linear combination</span>
-            <span class="n">phv</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">phi_v</span><span class="p">)</span>  <span class="c1"># conditional probability of h given v</span>
-            <span class="n">phv_reg</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">phv</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keep</span><span class="p">))</span>
-
-            <span class="c1"># Sampling</span>
-            <span class="n">h_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binomial_sampling</span><span class="p">(</span>
-                <span class="n">phv_reg</span>
-            <span class="p">)</span>  <span class="c1"># obtain the value of the hidden units via Bernoulli sampling</span>
+        <span class="c1"># Sampling</span>
+        <span class="n">h_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">binomial_sampling</span><span class="p">(</span>
+            <span class="n">phv_reg</span>
+        <span class="p">)</span>  <span class="c1"># obtain the value of the hidden units via Bernoulli sampling</span>
 
         <span class="k">return</span> <span class="n">phv</span><span class="p">,</span> <span class="n">h_</span></div>
 
 
 <div class="viewcode-block" id="RBM.sample_visible_units">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.sample_visible_units">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">sample_visible_units</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Sample the visible units given the hiddens. This can be thought of as a Backward pass in a FFN</span>
-<span class="sd">        (negative phase). Each visible unit can take values in [1,rating], while the zero is reserved</span>
-<span class="sd">        for missing data; as such the value of the hidden unit is sampled from a multinomial distribution.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sample_visible_units</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">mask</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Sample the visible units given the hiddens. This can be thought of as a Backward pass in a FFN</span>
+<span class="sd">        (negative phase). Each visible unit is a softmax over the rating scale [1, r], while an all-zero</span>
+<span class="sd">        vector is reserved for missing data; as such the value of the visible unit is sampled from a</span>
+<span class="sd">        categorical distribution.</span>
 
 <span class="sd">        Basic mechanics:</span>
 
-<span class="sd">        1) For every training example we first sample Nv Multinomial distributions. The result is of the</span>
-<span class="sd">        form [0,1,0,0,0,...,0] where the index of the 1 element corresponds to the rth rating. The index</span>
-<span class="sd">        is extracted using the argmax function and we need to add 1 at the end since array indeces starts</span>
-<span class="sd">        from 0.</span>
+<span class="sd">        1) For every training example we sample n_visible categorical distributions. The result is of the</span>
+<span class="sd">        form [0,1,0,0,0] where the index of the 1 element corresponds to the sampled rating.</span>
 
-<span class="sd">        2) Selects only those units that have been sampled. During the training phase it is important to not</span>
-<span class="sd">        use the reconstructed inputs, so we beed to enforce a zero value in the reconstructed ratings in</span>
-<span class="sd">        the same position as the original input.</span>
+<span class="sd">        2) Selects only those units that have been rated in the input. During the training phase it is</span>
+<span class="sd">        important to not reconstruct the unrated items, so the reconstruction is zeroed in the same</span>
+<span class="sd">        positions as the original input.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            h (tf.Tensor, float32): visible units.</span>
+<span class="sd">            h (torch.Tensor, float32): hidden units.</span>
+<span class="sd">            mask (torch.Tensor, float32): (m, n_visible, 1) indicator of the items rated in the</span>
+<span class="sd">                original input, used to mask the unrated items in the reconstruction.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor:</span>
+<span class="sd">            torch.Tensor, torch.Tensor:</span>
 <span class="sd">            - `pvh`: The activation probability of the visible unit given the hidden.</span>
-<span class="sd">            - `v_`: The sampled value of the visible unit from a Multinomial distributions having success probability `pvh`.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            - `v_`: The sampled one-hot value of the visible unit from a categorical distribution having success probability `pvh`.</span>
+<span class="sd">        """</span>
 
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s2">&quot;sample_visible_units&quot;</span><span class="p">):</span>
+        <span class="n">phi_h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_phi_h</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>  <span class="c1"># linear combination</span>
+        <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_distribution</span><span class="p">(</span>
+            <span class="n">phi_h</span>
+        <span class="p">)</span>  <span class="c1"># conditional probability of v given h</span>
 
-            <span class="n">phi_h</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">))</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv</span>  <span class="c1"># linear combination</span>
-            <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_distribution</span><span class="p">(</span>
-                <span class="n">phi_h</span>
-            <span class="p">)</span>  <span class="c1"># conditional probability of v given h</span>
+        <span class="c1"># Sampling</span>
+        <span class="n">v_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_sampling</span><span class="p">(</span><span class="n">pvh</span><span class="p">)</span>  <span class="c1"># sample the value of the visible units</span>
 
-            <span class="c1"># Sampling (modify here )</span>
-            <span class="n">v_tmp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_sampling</span><span class="p">(</span>
-                <span class="n">pvh</span>
-            <span class="p">)</span>  <span class="c1"># sample the value of the visible units</span>
-
-            <span class="n">mask</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">equal</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># selects the inactive units in the input vector</span>
-
-            <span class="n">v_</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
-                <span class="n">mask</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">v_tmp</span>
-            <span class="p">)</span>  <span class="c1"># enforce inactive units in the reconstructed vector</span>
-
-        <span class="k">return</span> <span class="n">pvh</span><span class="p">,</span> <span class="n">v_</span></div>
+        <span class="c1"># enforce inactive units in the reconstructed vector</span>
+        <span class="k">return</span> <span class="n">pvh</span><span class="p">,</span> <span class="n">v_</span> <span class="o">*</span> <span class="n">mask</span></div>
 
 
 <div class="viewcode-block" id="RBM.gibbs_sampling">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.gibbs_sampling">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">gibbs_sampling</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gibbs sampling: Determines an estimate of the model configuration via sampling. In the binary</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">gibbs_sampling</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">v0</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Gibbs sampling: Determines an estimate of the model configuration via sampling. In the binary</span>
 <span class="sd">        RBM we need to impose that unseen movies stay as such, i.e. the sampling phase should not modify</span>
 <span class="sd">        the elements where v=0.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            k (scalar, integer): iterator. Number of sampling steps.</span>
-<span class="sd">            v (tf.Tensor, float32): visible units.</span>
+<span class="sd">            v0 (torch.Tensor, float32): one-hot visible units clamped on the data (step k=0).</span>
+<span class="sd">            mask (torch.Tensor, float32): indicator of the items rated in the input.</span>
+<span class="sd">            k (int): number of sampling steps.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            tf.Tensor, tf.Tensor:</span>
-<span class="sd">            - `h_k`: The sampled value of the hidden unit at step k, float32.</span>
+<span class="sd">            torch.Tensor:</span>
 <span class="sd">            - `v_k`: The sampled value of the visible unit at step k, float32.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s2">&quot;gibbs_sampling&quot;</span><span class="p">):</span>
+        <span class="n">v_k</span> <span class="o">=</span> <span class="n">v0</span>  <span class="c1"># initialize the value of the visible units at step k=0 on the data</span>
 
-            <span class="bp">self</span><span class="o">.</span><span class="n">v_k</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">v</span>
-            <span class="p">)</span>  <span class="c1"># initialize the value of the visible units at step k=0 on the data</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">debug</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"CD step"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">debug</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;CD step&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">k</span><span class="p">):</span>  <span class="c1"># k_sampling</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">h_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_hidden_units</span><span class="p">(</span><span class="n">v_k</span><span class="p">)</span>
+            <span class="n">_</span><span class="p">,</span> <span class="n">v_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_visible_units</span><span class="p">(</span><span class="n">h_k</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
 
-            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">):</span>  <span class="c1"># k_sampling</span>
-                <span class="n">_</span><span class="p">,</span> <span class="n">h_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_hidden_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v_k</span><span class="p">)</span>
-                <span class="n">_</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_visible_units</span><span class="p">(</span><span class="n">h_k</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">v_k</span></div>
 
 
 <div class="viewcode-block" id="RBM.losses">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.losses">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">losses</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vv</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Calculate contrastive divergence, which is the difference between</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">losses</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vv</span><span class="p">,</span> <span class="n">v_k</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Calculate contrastive divergence, which is the difference between</span>
 <span class="sd">        the free energy clamped on the data (v) and the model Free energy (v_k).</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            vv (tf.Tensor, float32): empirical input</span>
+<span class="sd">            vv (torch.Tensor, float32): empirical input</span>
+<span class="sd">            v_k (torch.Tensor, float32): sampled visible units after k Gibbs steps</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            obj: contrastive divergence</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            torch.Tensor: contrastive divergence</span>
+<span class="sd">        """</span>
 
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">variable_scope</span><span class="p">(</span><span class="s2">&quot;losses&quot;</span><span class="p">):</span>
-            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_energy</span><span class="p">(</span><span class="n">vv</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_energy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v_k</span><span class="p">)</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_energy</span><span class="p">(</span><span class="n">vv</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_energy</span><span class="p">(</span><span class="n">v_k</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">obj</span></div>
 
@@ -780,164 +802,124 @@ document.write(`
 <div class="viewcode-block" id="RBM.gibbs_protocol">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.gibbs_protocol">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">gibbs_protocol</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Gibbs protocol.</span>
+<span class="w">        </span><span class="sd">"""Gibbs protocol.</span>
 
 <span class="sd">        Basic mechanics:</span>
 
 <span class="sd">        If the current epoch i is in the interval specified in the training protocol,</span>
-<span class="sd">        the number of steps in Gibbs sampling (k) is incremented by one and gibbs_sampling is updated</span>
-<span class="sd">        accordingly.</span>
+<span class="sd">        the number of steps in Gibbs sampling (k) is incremented by one.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            i (int): Current epoch in the loop</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="k">with</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">name_scope</span><span class="p">(</span><span class="s2">&quot;gibbs_protocol&quot;</span><span class="p">):</span>
+        <span class="n">epoch_percentage</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">i</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span>
+        <span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># current percentage of the total #epochs</span>
 
-            <span class="n">epoch_percentage</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="n">i</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span>
-            <span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># current percentage of the total #epochs</span>
+        <span class="k">if</span> <span class="n">epoch_percentage</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="n">epoch_percentage</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="p">]</span>
+                <span class="ow">and</span> <span class="n">epoch_percentage</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># noqa: E741 ambiguous variable name 'l'</span>
 
-            <span class="k">if</span> <span class="n">epoch_percentage</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="k">if</span> <span class="p">(</span>
-                    <span class="n">epoch_percentage</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">l</span><span class="p">]</span>
-                    <span class="ow">and</span> <span class="n">epoch_percentage</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
-                <span class="p">):</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">+=</span> <span class="mi">1</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">+=</span> <span class="mi">1</span>  <span class="c1"># noqa: E741 ambiguous variable name &#39;l&#39;</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">gibbs_sampling</span><span class="p">()</span>
-
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">debug</span><span class="p">:</span>
-                <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;percentage of epochs covered so far </span><span class="si">%f</span><span class="s2">2&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">epoch_percentage</span><span class="p">))</span></div>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">debug</span><span class="p">:</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"percentage of epochs covered so far </span><span class="si">%f</span><span class="s2">2"</span> <span class="o">%</span> <span class="p">(</span><span class="n">epoch_percentage</span><span class="p">))</span></div>
 
 
-<div class="viewcode-block" id="RBM.data_pipeline">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.data_pipeline">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">data_pipeline</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Define the data pipeline&quot;&quot;&quot;</span>
-
-        <span class="c1"># placeholder for the batch_size</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">placeholder</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
-
-        <span class="c1"># Create the data pipeline for faster training</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">Dataset</span><span class="o">.</span><span class="n">from_tensor_slices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vu</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span>
-            <span class="n">buffer_size</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">reshuffle_each_iteration</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span>
-        <span class="p">)</span>  <span class="c1"># randomize the batch</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="o">.</span><span class="n">batch</span><span class="p">(</span><span class="n">batch_size</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">)</span><span class="o">.</span><span class="n">repeat</span><span class="p">()</span>
-
-        <span class="c1"># define iterator</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">iter</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">make_initializable_iterator</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="o">.</span><span class="n">get_next</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="RBM.init_metrics">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.init_metrics">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init_metrics</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize metrics&quot;&quot;&quot;</span>
-
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_metrics</span><span class="p">:</span>  <span class="c1"># if true (default) returns evaluation metrics</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">rmse</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span>
-                <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">mean_squared_error</span><span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v_k</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-                <span class="p">)</span>
-            <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="RBM.generate_graph">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.generate_graph">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">generate_graph</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call the different RBM modules to generate the computational graph&quot;&quot;&quot;</span>
-
-        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Creating the computational graph&quot;</span><span class="p">)</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">placeholder</span><span class="p">()</span>  <span class="c1"># create the visible units placeholder</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">data_pipeline</span><span class="p">()</span>  <span class="c1"># data_pipeline</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">init_parameters</span><span class="p">()</span>  <span class="c1"># initialize Network parameters</span>
-
-        <span class="c1"># --------------Initialize protocol for Gibbs sampling------------------</span>
-        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Initialize Gibbs protocol&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># initialize the G_sampling step</span>
-        <span class="c1"># initialize epoch_sample index</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># noqa: E741 ambiguous variable name &#39;l&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">gibbs_sampling</span><span class="p">()</span>  <span class="c1"># returns the sampled value of the visible units</span>
-
-        <span class="c1"># ---Instantiate loss function and optimizer----------------------------</span>
-        <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">losses</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>  <span class="c1"># objective function</span>
-
-        <span class="n">rate</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">learning_rate</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span>
-        <span class="p">)</span>  <span class="c1"># learning rate rescaled by the batch size</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">opt</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">AdamOptimizer</span><span class="p">(</span><span class="n">learning_rate</span><span class="o">=</span><span class="n">rate</span><span class="p">)</span><span class="o">.</span><span class="n">minimize</span><span class="p">(</span>
-            <span class="n">loss</span><span class="o">=</span><span class="n">obj</span>
-        <span class="p">)</span>  <span class="c1"># Instantiate the optimizer</span></div>
-
-
-<div class="viewcode-block" id="RBM.init_gpu">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.init_gpu">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init_gpu</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Config GPU memory&quot;&quot;&quot;</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">config_gpu</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">ConfigProto</span><span class="p">(</span>
-            <span class="n">log_device_placement</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">allow_soft_placement</span><span class="o">=</span><span class="kc">True</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">config_gpu</span><span class="o">.</span><span class="n">gpu_options</span><span class="o">.</span><span class="n">allow_growth</span> <span class="o">=</span> <span class="kc">True</span>  <span class="c1"># dynamic memory allocation</span></div>
-
-
-<div class="viewcode-block" id="RBM.init_training_session">
-<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.init_training_session">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">init_training_session</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xtr</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Initialize the TF session on training data</span>
+<div class="viewcode-block" id="RBM.rmse">
+<a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.rmse">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rmse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">pvh</span><span class="p">,</span> <span class="n">mask</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Root mean squared error of the reconstruction, evaluated only on the observed</span>
+<span class="sd">        (rated) entries and against the expected rating, not a sampled one.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            xtr (numpy.ndarray, int32): The user/affinity matrix for the train set.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            x (torch.Tensor, float32): (m, n_visible) empirical ratings.</span>
+<span class="sd">            pvh (torch.Tensor, float32): (m, n_visible, n_ratings) reconstructed distribution.</span>
+<span class="sd">            mask (torch.Tensor, float32): (m, n_visible, 1) indicator of the rated items.</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="o">.</span><span class="n">initializer</span><span class="p">,</span>
-            <span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vu</span><span class="p">:</span> <span class="n">xtr</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span><span class="p">},</span>
-        <span class="p">)</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            float: masked RMSE between the input and its reconstruction.</span>
+<span class="sd">        """</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">tables_initializer</span><span class="p">())</span></div>
+        <span class="n">mask2d</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">pred</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected_rating</span><span class="p">(</span><span class="n">pvh</span><span class="p">)</span>
+        <span class="n">mse</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(((</span><span class="n">x</span> <span class="o">-</span> <span class="n">pred</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">mask2d</span><span class="p">)</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">mask2d</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mse</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="RBM.batch_training">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.batch_training">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">batch_training</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_minibatches</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Perform training over input minibatches. If `self.with_metrics` is False,</span>
-<span class="sd">        no online metrics are evaluated.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">batch_training</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xtr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Perform a single training epoch over the input minibatches. If `self.with_metrics`</span>
+<span class="sd">        is False, no online metrics are evaluated.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            num_minibatches (scalar, int32): Number of training minibatches.</span>
+<span class="sd">            xtr (torch.Tensor, float32): the user/affinity matrix for the train set.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            float: Training error per single epoch. If `self.with_metrics` is False, this is zero.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            float: Training error for the epoch. If `self.with_metrics` is False, this is zero.</span>
+<span class="sd">        """</span>
+
+        <span class="n">n_users</span> <span class="o">=</span> <span class="n">xtr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">num_minibatches</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_users</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span><span class="p">)</span>
+
+        <span class="c1"># randomize the order of the training examples for this epoch</span>
+        <span class="n">perm</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randperm</span><span class="p">(</span><span class="n">n_users</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">xtr</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
         <span class="n">epoch_tr_err</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># initialize the training error for each epoch to zero</span>
 
         <span class="c1"># minibatch loop</span>
-        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_minibatches</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_minibatches</span><span class="p">):</span>
+            <span class="n">idx</span> <span class="o">=</span> <span class="n">perm</span><span class="p">[</span><span class="n">b</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span> <span class="p">:</span> <span class="p">(</span><span class="n">b</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span><span class="p">]</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">xtr</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+            <span class="n">v</span><span class="p">,</span> <span class="n">mask</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_one_hot</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+            <span class="c1"># negative phase: sample the model configuration (no gradient flows through</span>
+            <span class="c1"># the sampling steps, so it is computed under no_grad to save memory)</span>
+            <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+                <span class="n">v_k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">gibbs_sampling</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">mask</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+
+            <span class="n">obj</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">losses</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">v_k</span><span class="p">)</span>
+
+            <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_metrics</span><span class="p">:</span>
-                <span class="n">_</span><span class="p">,</span> <span class="n">batch_err</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">opt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmse</span><span class="p">])</span>
-
+                <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+                    <span class="c1"># one-step mean-field reconstruction, using the activation</span>
+                    <span class="c1"># probabilities rather than a sample, so that the reported error</span>
+                    <span class="c1"># measures the model and not the sampling noise</span>
+                    <span class="n">phv</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_hidden_units</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+                    <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_distribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_phi_h</span><span class="p">(</span><span class="n">phv</span><span class="p">))</span>
+                    <span class="n">batch_err</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">rmse</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pvh</span><span class="p">,</span> <span class="n">mask</span><span class="p">)</span>
                 <span class="c1"># average msr error per minibatch</span>
                 <span class="n">epoch_tr_err</span> <span class="o">+=</span> <span class="n">batch_err</span> <span class="o">/</span> <span class="n">num_minibatches</span>
-
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opt</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">epoch_tr_err</span></div>
 
 
 <div class="viewcode-block" id="RBM.fit">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.fit">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xtr</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Fit method</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">xtr</span><span class="p">,</span>
+        <span class="n">training_epoch</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">minibatch_size</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
+        <span class="n">learning_rate</span><span class="o">=</span><span class="mf">0.001</span><span class="p">,</span>
+        <span class="n">keep_prob</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+        <span class="n">l2</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>
+        <span class="n">sampling_protocol</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span>
+        <span class="n">display_epoch</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">with_metrics</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Fit method</span>
 
 <span class="sd">        Training in generative models takes place in two steps:</span>
 
@@ -945,24 +927,74 @@ document.write(`
 <span class="sd">        2) Gradient evaluation and parameters update</span>
 
 <span class="sd">        This estimate is later used in the weight update step by minimizing the distance between the</span>
-<span class="sd">        model and the empirical free energy. Note that while the unit&#39;s configuration space is sampled,</span>
+<span class="sd">        model and the empirical free energy. Note that while the unit's configuration space is sampled,</span>
 <span class="sd">        the weights are determined via maximum likelihood (saddle point).</span>
 
-<span class="sd">        Main component of the algo; once instantiated, it generates the computational graph and performs</span>
-<span class="sd">        model training</span>
+<span class="sd">        All the arguments below control the training process only; the model architecture is</span>
+<span class="sd">        fixed at construction time.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            xtr (numpy.ndarray, integers): the user/affinity matrix for the train set</span>
-<span class="sd">            xtst (numpy.ndarray, integers): the user/affinity matrix for the test set</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">            xtr (numpy.ndarray, integers): the user/affinity matrix for the train set.</span>
+<span class="sd">            training_epoch (int): number of epochs used to train the model. Contrastive</span>
+<span class="sd">                divergence converges slowly, so the model should be trained until the</span>
+<span class="sd">                training rmse (``with_metrics=True``) flattens out; on the MovieLens</span>
+<span class="sd">                datasets this takes of the order of a hundred epochs.</span>
+<span class="sd">            minibatch_size (int): size of the minibatch used in training. Setting it to 1</span>
+<span class="sd">                corresponds to stochastic gradient descent and is considerably slower. Good</span>
+<span class="sd">                performance is achieved for a size of ~100.</span>
+<span class="sd">            learning_rate (float): learning rate used by the optimizer. The contrastive</span>
+<span class="sd">                divergence objective is averaged over the minibatch, so this value does not</span>
+<span class="sd">                need to be rescaled by the minibatch size.</span>
+<span class="sd">            keep_prob (float): keep probability for dropout regularization of the hidden units.</span>
+<span class="sd">            l2 (float): L2 weight decay applied by the optimizer.</span>
+<span class="sd">            sampling_protocol (list): percentages of the total training epochs at which the</span>
+<span class="sd">                number of Gibbs sampling steps is incremented by one.</span>
+<span class="sd">            display_epoch (int): number of epochs after which the training rmse is logged.</span>
+<span class="sd">            with_metrics (bool): if True, compute the rmse during training (stored in</span>
+<span class="sd">                ``self.rmse_train``).</span>
+<span class="sd">            debug (bool): if True, functions print their control parameters and/or outputs.</span>
+<span class="sd">        """</span>
 
-        <span class="c1"># keep the position of the items in the train set so that they can be optionally exluded from recommendation</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">seen_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">not_equal</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-
+        <span class="c1"># A minibatch larger than the train set yields zero minibatches per epoch, which</span>
+        <span class="c1"># would silently return an untrained model. Fail fast instead.</span>
         <span class="n">n_users</span> <span class="o">=</span> <span class="n">xtr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">num_minibatches</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">n_users</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span><span class="p">)</span>  <span class="c1"># number of minibatches</span>
+        <span class="k">if</span> <span class="n">minibatch_size</span> <span class="o">&gt;</span> <span class="n">n_users</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"minibatch_size (</span><span class="si">{</span><span class="n">minibatch_size</span><span class="si">}</span><span class="s2">) cannot be larger than the number of "</span>
+                <span class="sa">f</span><span class="s2">"users in the train set (</span><span class="si">{</span><span class="n">n_users</span><span class="si">}</span><span class="s2">), otherwise no minibatch is created "</span>
+                <span class="sa">f</span><span class="s2">"and the model is never updated."</span>
+            <span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">init_training_session</span><span class="p">(</span><span class="n">xtr</span><span class="p">)</span>
+        <span class="c1"># store the training hyperparameters on the instance for the training helpers</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">epochs</span> <span class="o">=</span> <span class="n">training_epoch</span>  <span class="c1"># number of epochs used to train the model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">minibatch</span> <span class="o">=</span> <span class="n">minibatch_size</span>  <span class="c1"># size of the training minibatches</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">learning_rate</span> <span class="o">=</span> <span class="n">learning_rate</span>  <span class="c1"># optimizer learning rate</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">keep</span> <span class="o">=</span> <span class="n">keep_prob</span>  <span class="c1"># keep probability for dropout regularization</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">l2</span> <span class="o">=</span> <span class="n">l2</span>  <span class="c1"># weight decay</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sampling_protocol</span> <span class="o">=</span> <span class="n">sampling_protocol</span>  <span class="c1"># Gibbs sampling step protocol</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">display_epoch</span> <span class="o">=</span> <span class="n">display_epoch</span>  <span class="c1"># epochs between rmse logs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">with_metrics</span> <span class="o">=</span> <span class="n">with_metrics</span>  <span class="c1"># whether to compute rmse during training</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">debug</span> <span class="o">=</span> <span class="n">debug</span>  <span class="c1"># verbose control parameters/outputs</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">weight_decay</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">l2</span>
+        <span class="p">)</span>
+
+        <span class="c1"># move the training data to the compute device once</span>
+        <span class="n">xtr_t</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span><span class="n">xtr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="c1"># initialize the visible bias to the log frequency of each rating value. This is</span>
+        <span class="c1"># the maximum likelihood solution of a model with no hidden units and gives the</span>
+        <span class="c1"># optimizer a sensible starting point instead of a uniform rating distribution.</span>
+        <span class="c1"># Skipped when resuming the training of an already fitted model.</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv_initialized</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_init_visible_bias</span><span class="p">(</span><span class="n">xtr_t</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>  <span class="c1"># enable dropout during training</span>
+
+        <span class="c1"># --------------Initialize protocol for Gibbs sampling------------------</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">k</span> <span class="o">=</span> <span class="mi">1</span>  <span class="c1"># initialize the G_sampling step</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">l</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># noqa: E741 initialize epoch_sample index</span>
 
         <span class="n">rmse_train</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># List to collect the metrics across epochs</span>
 
@@ -970,89 +1002,135 @@ document.write(`
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">epochs</span><span class="p">):</span>
 
             <span class="bp">self</span><span class="o">.</span><span class="n">gibbs_protocol</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="c1"># Gibbs sampling update</span>
-            <span class="n">epoch_tr_err</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_training</span><span class="p">(</span><span class="n">num_minibatches</span><span class="p">)</span>  <span class="c1"># model train</span>
+            <span class="n">epoch_tr_err</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">batch_training</span><span class="p">(</span><span class="n">xtr_t</span><span class="p">)</span>  <span class="c1"># model train</span>
 
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_metrics</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">display_epoch</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;training epoch </span><span class="si">%i</span><span class="s2"> rmse </span><span class="si">%f</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">epoch_tr_err</span><span class="p">))</span>
+                <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"training epoch </span><span class="si">%i</span><span class="s2"> rmse </span><span class="si">%f</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">epoch_tr_err</span><span class="p">))</span>
 
             <span class="n">rmse_train</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">epoch_tr_err</span><span class="p">)</span>  <span class="c1"># mse training error per training epoch</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">rmse_train</span> <span class="o">=</span> <span class="n">rmse_train</span></div>
 
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_init_visible_bias</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">xtr</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Initialize the visible bias to the empirical log-frequency of the ratings.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            xtr (torch.Tensor, float32): the user/affinity matrix for the train set.</span>
+<span class="sd">        """</span>
+
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">counts</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">bv</span><span class="p">)</span>
+
+            <span class="c1"># accumulate in chunks to keep the one-hot encoding of a large train set out</span>
+            <span class="c1"># of memory in one go</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">xtr</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1000</span><span class="p">):</span>
+                <span class="n">v</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_one_hot</span><span class="p">(</span><span class="n">xtr</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1000</span><span class="p">])</span>
+                <span class="n">counts</span> <span class="o">+=</span> <span class="n">v</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+            <span class="c1"># Laplace smoothing, so that a rating value never seen for an item does not</span>
+            <span class="c1"># produce a -inf bias</span>
+            <span class="n">freq</span> <span class="o">=</span> <span class="p">(</span><span class="n">counts</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_ratings</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bv</span><span class="o">.</span><span class="n">copy_</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">freq</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">bv_initialized</span><span class="o">.</span><span class="n">fill_</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="c1"># ------------------------------------------------------------------</span>
+    <span class="c1"># Inference</span>
+    <span class="c1"># ------------------------------------------------------------------</span>
+
 <div class="viewcode-block" id="RBM.eval_out">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.eval_out">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">eval_out</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Implement multinomial sampling from a trained model&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">eval_out</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Conditional distribution of the ratings given the input, for a trained model.</span>
 
-        <span class="c1"># Sampling</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_hidden_units</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vu</span><span class="p">)</span>  <span class="c1"># sample h</span>
+<span class="sd">        The hidden units are set to their activation probabilities (mean field) rather</span>
+<span class="sd">        than to a sample, and no masking is applied to the visible layer, so that the</span>
+<span class="sd">        distribution is defined for the unrated items too. Both choices make inference</span>
+<span class="sd">        deterministic.</span>
 
-        <span class="c1"># sample v</span>
-        <span class="n">phi_h</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">tf</span><span class="o">.</span><span class="n">matmul</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w</span><span class="p">,</span> <span class="n">tf</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="n">h</span><span class="p">)))</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">bv</span>
-        <span class="p">)</span>  <span class="c1"># linear combination</span>
-        <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_distribution</span><span class="p">(</span>
-            <span class="n">phi_h</span>
-        <span class="p">)</span>  <span class="c1"># conditional probability of v given h</span>
+<span class="sd">        Args:</span>
+<span class="sd">            x (torch.Tensor, float32): (m, n_visible) input user/affinity matrix.</span>
 
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_sampling</span><span class="p">(</span><span class="n">pvh</span><span class="p">)</span>  <span class="c1"># sample the value of the visible units</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            torch.Tensor, torch.Tensor:</span>
+<span class="sd">            - `v`: (m, n_visible) the expected ratings.</span>
+<span class="sd">            - `pvh`: (m, n_visible, n_ratings) the associated probabilities.</span>
+<span class="sd">        """</span>
 
-        <span class="k">return</span> <span class="n">v</span><span class="p">,</span> <span class="n">pvh</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>  <span class="c1"># disable dropout for inference</span>
 
+        <span class="n">v_in</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">to_one_hot</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+        <span class="n">phv</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sample_hidden_units</span><span class="p">(</span><span class="n">v_in</span><span class="p">)</span>  <span class="c1"># activation probability of h</span>
+
+        <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">multinomial_distribution</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_phi_h</span><span class="p">(</span><span class="n">phv</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">expected_rating</span><span class="p">(</span><span class="n">pvh</span><span class="p">),</span> <span class="n">pvh</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_infer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1000</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Run :meth:`eval_out` over the users in chunks.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x (numpy.ndarray): (m, n_visible) input user/affinity matrix.</span>
+<span class="sd">            batch_size (int): number of users evaluated at a time.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            numpy.ndarray, numpy.ndarray: the expected ratings and their distributions.</span>
+<span class="sd">        """</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+
+        <span class="n">v_chunks</span><span class="p">,</span> <span class="n">p_chunks</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">batch_size</span><span class="p">):</span>
+                <span class="n">chunk</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">as_tensor</span><span class="p">(</span>
+                    <span class="n">x</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="n">batch_size</span><span class="p">],</span>
+                    <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+                    <span class="n">device</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span>
+                <span class="p">)</span>
+                <span class="n">v_</span><span class="p">,</span> <span class="n">pvh_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_out</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+                <span class="n">v_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v_</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+                <span class="n">p_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pvh_</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">())</span>
+
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">v_chunks</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">p_chunks</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
 <div class="viewcode-block" id="RBM.recommend_k_items">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.recommend_k_items">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">recommend_k_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">remove_seen</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the top-k items ordered by a relevancy score.</span>
+<span class="w">        </span><span class="sd">"""Returns the top-k items ordered by a relevancy score.</span>
 
 <span class="sd">        Basic mechanics:</span>
 
-<span class="sd">        The method samples new ratings from the learned joint distribution, together with their</span>
-<span class="sd">        probabilities. The input x must have the same number of columns as the one used for training</span>
-<span class="sd">        the model (i.e. the same number of items) but it can have an arbitrary number of rows (users).</span>
+<span class="sd">        The method infers the ratings from the learned joint distribution. The input x must</span>
+<span class="sd">        have the same number of columns as the one used for training the model (i.e. the same</span>
+<span class="sd">        number of items) but it can have an arbitrary number of rows (users).</span>
 
-<span class="sd">        A recommendation score is evaluated by taking the element-wise product between the ratings and</span>
-<span class="sd">        the associated probabilities. For example, we could have the following situation:</span>
-
-<span class="sd">        .. code-block:: python</span>
-
-<span class="sd">                    rating     probability     score</span>
-<span class="sd">            item1     5           0.5          2.5</span>
-<span class="sd">            item2     4           0.8          3.2</span>
-
-<span class="sd">        then item2 will be recommended.</span>
+<span class="sd">        The recommendation score of an item is its expected rating under the learned</span>
+<span class="sd">        distribution, ``sum_l l * P(v=l|h)``. Note that x must be the *observed* ratings of</span>
+<span class="sd">        the users (e.g. the train set); passing the held-out ratings leaks the ground truth</span>
+<span class="sd">        into the input and produces meaningless ranking metrics.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x (numpy.ndarray, int32): input user/affinity matrix. Note that this can be a single vector, i.e. the ratings</span>
-<span class="sd">            of a single user.</span>
+<span class="sd">                of a single user.</span>
 <span class="sd">            top_k (scalar, int32): the number of items to recommend.</span>
+<span class="sd">            remove_seen (bool): if True, items already rated in ``x`` are not recommended.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            numpy.ndarray, float:</span>
 <span class="sd">            - A sparse matrix containing the top_k elements ordered by their score.</span>
-<span class="sd">            - The time taken to recommend k items.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="c1"># evaluate the ratings and the associated probabilities</span>
-        <span class="n">v_</span><span class="p">,</span> <span class="n">pvh_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_out</span><span class="p">()</span>
+        <span class="n">score</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_infer</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-        <span class="c1"># evaluate v_ and pvh_ on the input data</span>
-        <span class="n">vp</span><span class="p">,</span> <span class="n">pvh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">v_</span><span class="p">,</span> <span class="n">pvh_</span><span class="p">],</span> <span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vu</span><span class="p">:</span> <span class="n">x</span><span class="p">})</span>
-        <span class="c1"># returns only the probabilities for the predicted ratings in vp</span>
-        <span class="n">pv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">pvh</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-
-        <span class="c1"># evaluate the score</span>
-        <span class="n">score</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span><span class="n">vp</span><span class="p">,</span> <span class="n">pv</span><span class="p">)</span>
-        <span class="c1"># ----------------------Return the results as a P dataframe------------------------------------</span>
-
-        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Extracting top </span><span class="si">%i</span><span class="s2"> elements&quot;</span> <span class="o">%</span> <span class="n">top_k</span><span class="p">)</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Extracting top </span><span class="si">%i</span><span class="s2"> elements"</span> <span class="o">%</span> <span class="n">top_k</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">remove_seen</span><span class="p">:</span>
-            <span class="c1"># if true, it removes items from the train set by setting them to zero</span>
-            <span class="n">vp</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">seen_mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="n">pv</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">seen_mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
-            <span class="n">score</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">seen_mask</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="c1"># if true, it removes the items already rated in the input by setting their</span>
+            <span class="c1"># score to zero. The mask is derived from the input itself so that the method</span>
+            <span class="c1"># also works on users that were not part of the train set.</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
 
         <span class="n">top_items</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argpartition</span><span class="p">(</span><span class="o">-</span><span class="n">score</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="n">top_k</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)[</span>
             <span class="p">:,</span> <span class="p">:</span><span class="n">top_k</span>
@@ -1060,9 +1138,9 @@ document.write(`
 
         <span class="n">score_c</span> <span class="o">=</span> <span class="n">score</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>  <span class="c1"># get a copy of the score matrix</span>
 
-        <span class="n">score_c</span><span class="p">[</span>
-            <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">score_c</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">top_items</span>
-        <span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># set to zero the top_k elements</span>
+        <span class="n">score_c</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">score_c</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">top_items</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="mi">0</span>  <span class="c1"># set to zero the top_k elements</span>
+        <span class="p">)</span>
 
         <span class="n">top_scores</span> <span class="o">=</span> <span class="n">score</span> <span class="o">-</span> <span class="n">score_c</span>  <span class="c1"># set to zeros all elements other then the top_k</span>
 
@@ -1072,72 +1150,67 @@ document.write(`
 <div class="viewcode-block" id="RBM.predict">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.predict">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Returns the inferred ratings. This method is similar to recommend_k_items() with the</span>
+<span class="w">        </span><span class="sd">"""Returns the inferred ratings. This method is similar to recommend_k_items() with the</span>
 <span class="sd">        exceptions that it returns all the inferred ratings</span>
 
 <span class="sd">        Basic mechanics:</span>
 
-<span class="sd">        The method samples new ratings from the learned joint distribution, together with</span>
-<span class="sd">        their probabilities. The input x must have the same number of columns as the one used</span>
-<span class="sd">        for training the model, i.e. the same number of items, but it can have an arbitrary number</span>
+<span class="sd">        The method infers the ratings from the learned joint distribution. The returned value</span>
+<span class="sd">        of an item is its expected rating ``sum_l l * P(v=l|h)``, which is the minimum mean</span>
+<span class="sd">        squared error estimator and, unlike a sample from the same distribution, is</span>
+<span class="sd">        deterministic. The input x must have the same number of columns as the one used for</span>
+<span class="sd">        training the model, i.e. the same number of items, but it can have an arbitrary number</span>
 <span class="sd">        of rows (users).</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            x (numpy.ndarray, int32): Input user/affinity matrix. Note that this can be a single vector, i.e.</span>
-<span class="sd">            the ratings of a single user.</span>
+<span class="sd">                the ratings of a single user.</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            numpy.ndarray, float:</span>
 <span class="sd">            - A matrix with the inferred ratings.</span>
-<span class="sd">            - The elapsed time for predediction.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">v_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">eval_out</span><span class="p">()</span>  <span class="c1"># evaluate the ratings and the associated probabilities</span>
-        <span class="n">vp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">v_</span><span class="p">,</span> <span class="n">feed_dict</span><span class="o">=</span><span class="p">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vu</span><span class="p">:</span> <span class="n">x</span><span class="p">})</span>
+        <span class="n">v_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_infer</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">vp</span></div>
+        <span class="k">return</span> <span class="n">v_</span></div>
 
 
 <div class="viewcode-block" id="RBM.save">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.save">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="s2">&quot;./rbm_model.ckpt&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Save model parameters to `file_path`</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="s2">"./rbm_model.pt"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Save model parameters to `file_path`</span>
 
-<span class="sd">        This function saves the current tensorflow session to a specified path.</span>
+<span class="sd">        This function saves the current model state dictionary to a specified path.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            file_path (str): output file path for the RBM model checkpoint</span>
 <span class="sd">                we will create a new directory if not existing.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
         <span class="n">f_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-        <span class="n">dir_name</span><span class="p">,</span> <span class="n">file_name</span> <span class="o">=</span> <span class="n">f_path</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">f_path</span><span class="o">.</span><span class="n">name</span>
+        <span class="n">dir_name</span> <span class="o">=</span> <span class="n">f_path</span><span class="o">.</span><span class="n">parent</span>
 
         <span class="c1"># create the directory if it does not exist</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">dir_name</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="c1"># save trained model</span>
-        <span class="n">saver</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">Saver</span><span class="p">()</span>
-        <span class="n">saver</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_name</span><span class="p">,</span> <span class="n">file_name</span><span class="p">))</span></div>
+        <span class="n">torch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state_dict</span><span class="p">(),</span> <span class="n">file_path</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="RBM.load">
 <a class="viewcode-back" href="../../../../models.html#recommenders.models.rbm.rbm.RBM.load">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="s2">&quot;./rbm_model.ckpt&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Load model parameters for further use.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="o">=</span><span class="s2">"./rbm_model.pt"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Load model parameters for further use.</span>
 
-<span class="sd">        This function loads a saved tensorflow session.</span>
+<span class="sd">        This function loads a saved model state dictionary.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            file_path (str): file path for RBM model checkpoint</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
 
-        <span class="n">f_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-        <span class="n">dir_name</span><span class="p">,</span> <span class="n">file_name</span> <span class="o">=</span> <span class="n">f_path</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span> <span class="n">f_path</span><span class="o">.</span><span class="n">name</span>
-
-        <span class="c1"># load pre-trained model</span>
-        <span class="n">saver</span> <span class="o">=</span> <span class="n">tf</span><span class="o">.</span><span class="n">compat</span><span class="o">.</span><span class="n">v1</span><span class="o">.</span><span class="n">train</span><span class="o">.</span><span class="n">Saver</span><span class="p">()</span>
-        <span class="n">saver</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">sess</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_name</span><span class="p">,</span> <span class="n">file_name</span><span class="p">))</span></div>
+        <span class="n">state_dict</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">state_dict</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
