@@ -70,6 +70,8 @@ class NumEncoder:
     def fit_transform(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
         """Input a training set and return the converted 2 numpy.ndarray (x, y).
 
+        Fitting again rebuilds the generated target-encoding feature columns.
+
         Args:
             df: Input dataframe.
 
@@ -78,6 +80,7 @@ class NumEncoder:
         """
         df = df.astype(dtype=self.dtype_dict)
         self.samples = df.shape[0]
+        self.tgt_nume_cols = []
         logging.info("Filtering and fillna features")
         for item in tqdm(self.cate_cols):
             value_counts = df[item].value_counts()
@@ -154,6 +157,9 @@ class NumEncoder:
     def transform(self, df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
         """Input a testing / validation set and return the converted 2 numpy.ndarray (x, y).
 
+        Unseen categories use a fitted rare-value bucket when available, or an
+        all-zero binary code otherwise.
+
         Args:
             df: Input dataframe.
 
@@ -197,7 +203,8 @@ class NumEncoder:
             del feats
             gc.collect()
         for item in tqdm(self.cate_cols):
-            feats = df[item].values
+            # Unknown ordinal categories are negative and may make the column float.
+            feats = df[item].clip(lower=0).to_numpy(dtype=np.int64)
             bit_len = self.Max_len[item]
             res = unpackbits(feats, bit_len).reshape((samples, -1))
             rows = np.concatenate([rows, res], axis=1)

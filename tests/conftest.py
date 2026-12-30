@@ -11,8 +11,10 @@
 import calendar
 import datetime
 import os
+import pickle
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -27,6 +29,7 @@ from recommenders.utils.constants import (
 )
 from recommenders.datasets.python_splitters import numpy_stratified_split
 from recommenders.datasets.python_splitters import python_chrono_split
+from recommenders.models.deeprec.deeprec_utils import download_deeprec_resources
 from recommenders.utils.spark_utils import start_or_get_spark
 
 
@@ -228,6 +231,9 @@ def notebooks():
         ),
         "embdotbias": os.path.join(
             folder_notebooks, "00_quick_start", "embdotbias_movielens.ipynb"
+        ),
+        "two_tower": os.path.join(
+            folder_notebooks, "00_quick_start", "two_tower_movielens.ipynb"
         ),
         "xdeepfm_quickstart": os.path.join(
             folder_notebooks, "00_quick_start", "xdeepfm_criteo.ipynb"
@@ -547,6 +553,40 @@ def mind_resource_path(deeprec_resource_path):
     return Path(__file__).absolute().parent.joinpath("resources", "mind")
 
 
+@pytest.fixture(scope="session")
+def mind_demo(mind_resource_path):
+    """Paths of the MIND demo split, downloaded on first use."""
+    for folder, zip_name, check in [
+        ("train", "MINDdemo_train.zip", "news.tsv"),
+        ("valid", "MINDdemo_dev.zip", "news.tsv"),
+        ("utils", "MINDdemo_utils.zip", "embedding_all.npy"),
+    ]:
+        if not os.path.exists(os.path.join(mind_resource_path, folder, check)):
+            download_deeprec_resources(
+                "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/",
+                os.path.join(mind_resource_path, folder),
+                zip_name,
+            )
+    utils = os.path.join(mind_resource_path, "utils")
+    return {
+        "train": (
+            os.path.join(mind_resource_path, "train", "news.tsv"),
+            os.path.join(mind_resource_path, "train", "behaviors.tsv"),
+        ),
+        "valid": (
+            os.path.join(mind_resource_path, "valid", "news.tsv"),
+            os.path.join(mind_resource_path, "valid", "behaviors.tsv"),
+        ),
+        "embedding": os.path.join(utils, "embedding.npy"),
+        "word_dict": os.path.join(utils, "word_dict.pkl"),
+        "embedding_all": os.path.join(utils, "embedding_all.npy"),
+        "word_dict_all": os.path.join(utils, "word_dict_all.pkl"),
+        "uid2index": os.path.join(utils, "uid2index.pkl"),
+        "vert_dict": os.path.join(utils, "vert_dict.pkl"),
+        "subvert_dict": os.path.join(utils, "subvert_dict.pkl"),
+    }
+
+
 @pytest.fixture(scope="module")
 def deeprec_config_path():
     return (
@@ -554,4 +594,41 @@ def deeprec_config_path():
         .absolute()
         .parents[1]
         .joinpath("recommenders", "models", "deeprec", "config")
+    )
+
+
+def _write_sequences(path, item_vocab, targets):
+    vocabs = {
+        "user_vocab": {"default": 0},
+        "item_vocab": item_vocab,
+        "cate_vocab": {"default": 0},
+    }
+    paths = {}
+    for name, vocab in vocabs.items():
+        paths[name] = str(path / f"{name}.pkl")
+        with open(paths[name], "wb") as f:
+            pickle.dump(vocab, f)
+    data = path / "train_data"
+    data.write_text(
+        "".join(
+            f"1\tuser_a\t{target}\tfiction\t200\tbook_x\tfiction\t100\n"
+            for target in targets
+        )
+    )
+    return SimpleNamespace(**paths, data=str(data), max_seq_length=3, batch_size=5)
+
+
+@pytest.fixture
+def mismatched_vocab_sequences(tmp_path):
+    """Sequence data whose items are all unknown to the item vocabulary."""
+    return _write_sequences(tmp_path, {"default": 0}, [f"book_{i}" for i in range(5)])
+
+
+@pytest.fixture
+def skewed_sequences(tmp_path):
+    """Sequence data where one of the two batches holds a single distinct item."""
+    return _write_sequences(
+        tmp_path,
+        {"default": 0, "book_hot": 1, "book_rare": 2},
+        ["book_hot"] * 9 + ["book_rare"],
     )

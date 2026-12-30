@@ -7,7 +7,6 @@ import pytest
 from recommenders.utils.gpu_utils import get_number_gpus
 from recommenders.utils.notebook_utils import execute_notebook, read_notebook
 
-
 TOL = 0.5
 ABS_TOL = 0.05
 
@@ -29,7 +28,7 @@ def test_ncf_smoke(notebooks, output_notebook, kernel_name):
     )
     results = read_notebook(output_notebook)
 
-    assert results["map"] == pytest.approx(0.0409234, rel=TOL, abs=ABS_TOL)
+    assert results["map"] == pytest.approx(0.088572, rel=TOL, abs=ABS_TOL)
     assert results["ndcg"] == pytest.approx(0.1773, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.160127, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.0879193, rel=TOL, abs=ABS_TOL)
@@ -48,11 +47,11 @@ def test_ncf_deep_dive_smoke(notebooks, output_notebook, kernel_name):
     results = read_notebook(output_notebook)
 
     # There is too much variability to do an approx equal, just adding top values
-    assert results["map"] == pytest.approx(0.0370396, rel=TOL, abs=ABS_TOL)
+    assert results["map"] == pytest.approx(0.091111, rel=TOL, abs=ABS_TOL)
     assert results["ndcg"] == pytest.approx(0.29423, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.144539, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.0730272, rel=TOL, abs=ABS_TOL)
-    assert results["map2"] == pytest.approx(0.028952, rel=TOL, abs=ABS_TOL)
+    assert results["map2"] == pytest.approx(0.072007, rel=TOL, abs=ABS_TOL)
     assert results["ndcg2"] == pytest.approx(0.143744, rel=TOL, abs=ABS_TOL)
     assert results["precision2"] == pytest.approx(0.127041, rel=TOL, abs=ABS_TOL)
     assert results["recall2"] == pytest.approx(0.0584491, rel=TOL, abs=ABS_TOL)
@@ -78,6 +77,24 @@ def test_embdotbias_smoke(notebooks, output_notebook, kernel_name):
     assert results["ndcg"] == pytest.approx(0.148380, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.138494, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.058747, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.notebooks
+@pytest.mark.gpu
+def test_two_tower_smoke(notebooks, output_notebook, kernel_name):
+    notebook_path = notebooks["two_tower"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(TOP_K=10, MOVIELENS_DATA_SIZE="100k", EPOCHS=3),
+    )
+    results = read_notebook(output_notebook)
+
+    assert results["map"] == pytest.approx(0.247348, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg"] == pytest.approx(0.381564, rel=TOL, abs=ABS_TOL)
+    assert results["precision"] == pytest.approx(0.337222, rel=TOL, abs=ABS_TOL)
+    assert results["recall"] == pytest.approx(0.172431, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks
@@ -134,14 +151,12 @@ def test_naml_smoke(notebooks, output_notebook, kernel_name):
         notebook_path,
         output_notebook,
         kernel_name=kernel_name,
-        parameters=dict(epochs=1, batch_size=64, seed=42, MIND_type="demo"),
+        parameters=dict(EPOCHS=1, BATCH_SIZE=64, RANDOM_SEED=42, MIND_TYPE="demo"),
     )
     results = read_notebook(output_notebook)
 
-    assert results["group_auc"] == pytest.approx(
-        0.5801, rel=TOL, abs=ABS_TOL
-    )
-    assert results["mean_mrr"] == pytest.approx(0.2512, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.5848, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.255, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks
@@ -152,14 +167,12 @@ def test_nrms_smoke(notebooks, output_notebook, kernel_name):
         notebook_path,
         output_notebook,
         kernel_name=kernel_name,
-        parameters=dict(epochs=1, seed=42, MIND_type="demo"),
+        parameters=dict(EPOCHS=1, RANDOM_SEED=42, MIND_TYPE="demo"),
     )
     results = read_notebook(output_notebook)
 
-    assert results["group_auc"] == pytest.approx(
-        0.5768, rel=TOL, abs=ABS_TOL
-    )
-    assert results["mean_mrr"] == pytest.approx(0.2457, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.5782, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.2459, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks
@@ -170,14 +183,12 @@ def test_npa_smoke(notebooks, output_notebook, kernel_name):
         notebook_path,
         output_notebook,
         kernel_name=kernel_name,
-        parameters=dict(epochs=1, batch_size=64, seed=42, MIND_type="demo"),
+        parameters=dict(EPOCHS=1, BATCH_SIZE=64, RANDOM_SEED=42, MIND_TYPE="demo"),
     )
     results = read_notebook(output_notebook)
 
-    assert results["group_auc"] == pytest.approx(
-        0.5861, rel=TOL, abs=ABS_TOL
-    )
-    assert results["mean_mrr"] == pytest.approx(0.255, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.5691, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.2468, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks
@@ -188,14 +199,12 @@ def test_lstur_smoke(notebooks, output_notebook, kernel_name):
         notebook_path,
         output_notebook,
         kernel_name=kernel_name,
-        parameters=dict(epochs=1, batch_size=64, seed=40, MIND_type="demo"),
+        parameters=dict(EPOCHS=1, BATCH_SIZE=64, RANDOM_SEED=40, MIND_TYPE="demo"),
     )
     results = read_notebook(output_notebook)
 
-    assert results["group_auc"] == pytest.approx(
-        0.5977, rel=TOL, abs=ABS_TOL
-    )
-    assert results["mean_mrr"] == pytest.approx(0.2618, rel=TOL, abs=ABS_TOL)
+    assert results["group_auc"] == pytest.approx(0.5949, rel=TOL, abs=ABS_TOL)
+    assert results["mean_mrr"] == pytest.approx(0.2576, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks

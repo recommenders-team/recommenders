@@ -101,6 +101,9 @@ Caser
 .. automodule:: recommenders.models.deeprec.models.sequential.caser
     :members:
     :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.caser
+    :members:
+    :special-members: __init__
 
 
 GRU
@@ -185,12 +188,9 @@ Base model
     :members:
     :special-members: __init__
 
-Iterators
+Dataset
 ==============================
-.. automodule:: recommenders.models.newsrec.io.mind_iterator
-    :members:
-    :special-members: __init__
-.. automodule:: recommenders.models.newsrec.io.mind_all_iterator
+.. automodule:: recommenders.models.newsrec.io.mind_dataset
     :members:
     :special-members: __init__
 
@@ -304,6 +304,21 @@ Surprise utilities
 TF-IDF utilities
 ******************************
 .. automodule:: recommenders.models.tfidf.tfidf_utils
+    :members:
+
+
+Two-Tower
+******************************
+.. automodule:: recommenders.models.two_tower.data_loader
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.model
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.training_utils
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.utils
     :members:
 
 

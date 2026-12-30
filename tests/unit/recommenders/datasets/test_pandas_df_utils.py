@@ -14,6 +14,7 @@ from recommenders.datasets.pandas_df_utils import (
     has_columns,
     lru_cache_df,
     negative_feedback_sampler,
+    user_item_pairs,
 )
 
 
@@ -140,6 +141,34 @@ def test_negative_feedback_sampler_does_not_bias_toward_low_item_ids(seed):
     assert negatives["itemID"].mean() > 22
 
 
+def test_user_item_pairs_keeps_key_column():
+    """A feature column named "key" is kept, and the inputs are not changed."""
+    user_df = pd.DataFrame({"user_id": [1, 2], "age": [20, 30]})
+    item_df = pd.DataFrame({"item_id": [10, 20], "key": [5, 7]})
+    user_copy = user_df.copy()
+    item_copy = item_df.copy()
+
+    user_item = user_item_pairs(
+        user_df=user_df,
+        item_df=item_df,
+        user_col="user_id",
+        item_col="item_id",
+        shuffle=False,
+    )
+
+    expected = pd.DataFrame(
+        {
+            "user_id": [1, 1, 2, 2],
+            "age": [20, 20, 30, 30],
+            "item_id": [10, 20, 10, 20],
+            "key": [5, 7, 5, 7],
+        }
+    )
+    pd.testing.assert_frame_equal(user_item, expected)
+    pd.testing.assert_frame_equal(user_df, user_copy)
+    pd.testing.assert_frame_equal(item_df, item_copy)
+
+
 def test_filter_by():
     user_df = pd.DataFrame(
         {"user_id": [1, 9, 3, 5, 5, 1], "item_id": [1, 6, 7, 6, 8, 9]}
@@ -157,6 +186,41 @@ def test_filter_by():
     assert len(filtered_df) == len(user_df) - 2
     # Check filtered out record
     assert len(filtered_df.loc[(user_df["user_id"] == 1)]) == 0
+
+
+def test_libffm_transform_does_not_modify_input():
+    df_feature = pd.DataFrame(
+        {
+            "rating": [1, 0],
+            "field1": ["xxx1", "xxx2"],
+            "field2": [1.0, 2.0],
+        }
+    )
+    df_original = df_feature.copy()
+
+    converter = LibffmConverter().fit(df_feature)
+    df_feature_libffm = converter.transform(df_feature)
+
+    pd.testing.assert_frame_equal(df_feature, df_original)
+    assert df_feature_libffm["field1"].tolist() == ["1:1:1", "1:2:1"]
+    # Transforming the same data again gives the same result
+    pd.testing.assert_frame_equal(converter.transform(df_feature), df_feature_libffm)
+
+
+def test_libffm_transform_without_copy_overwrites_input():
+    df_feature = pd.DataFrame(
+        {
+            "rating": [1, 0],
+            "field1": ["xxx1", "xxx2"],
+            "field2": [1.0, 2.0],
+        }
+    )
+
+    converter = LibffmConverter().fit(df_feature)
+    df_feature_libffm = converter.transform(df_feature, copy=False)
+
+    assert df_feature_libffm["field1"].tolist() == ["1:1:1", "1:2:1"]
+    assert df_feature["field1"].tolist() == ["1:1:1", "1:2:1"]
 
 
 def test_csv_to_libffm():
@@ -330,3 +394,45 @@ def test_lru_cache_df():
     assert "CacheInfo(hits=0, misses=0, maxsize=2, currsize=0)" == str(
         cached_func.cache_info()
     )
+
+
+def test_lru_cache_df_preserves_values_and_index():
+    @lru_cache_df(maxsize=2)
+    def cached_copy(df):
+        return df.copy()
+
+    df = pd.DataFrame({"item": [2**53], "score": [0.5]})
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    pd.testing.assert_frame_equal(cached_copy(df.copy()), df)
+    assert cached_copy.cache_info().hits == 1
+
+    # Adjacent large integers can look identical when cast to float.
+    df.loc[0, "item"] += 1
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    reindexed = df.rename(index={0: 10})
+    pd.testing.assert_frame_equal(cached_copy(reindexed), reindexed)
+
+    df.rename(columns={"item": "item_id"}, inplace=True)
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+    df["item_id"] = df["item_id"].astype("uint64")
+    pd.testing.assert_frame_equal(cached_copy(df), df)
+
+    # pandas can hash the number 1 and the string "1" alike in object columns.
+    mixed = pd.DataFrame({"item": pd.Series([1, "other"], dtype=object)})
+    pd.testing.assert_frame_equal(cached_copy(mixed), mixed)
+    mixed.loc[0, "item"] = "1"
+    pd.testing.assert_frame_equal(cached_copy(mixed), mixed)
+    assert cached_copy.cache_info().misses == 7
+
+
+def test_lru_cache_df_accepts_array_cells():
+    @lru_cache_df(maxsize=1)
+    def feature_sum(df):
+        return df["features"].iloc[0].sum()
+
+    vector = np.array([1, 2])
+    df = pd.DataFrame({"features": [vector]})
+    assert feature_sum(df=df) == 3
+    vector[0] = 4
+    assert feature_sum(df=df) == 6
+    assert feature_sum.cache_info().currsize == 0

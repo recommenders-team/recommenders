@@ -27,6 +27,19 @@ from recommenders.models.deeprec.deeprec_utils import load_dict
 __all__ = ["SequentialDataset"]
 
 
+def select_negative_pool(item_list, item_cate_list, lines):
+    """Items and categories to draw negatives from: the batch, or the file if the batch has one item."""
+    if len(set(item_list)) > 1:
+        return item_list, item_cate_list
+    items = [line[2] for line in lines if line]
+    if len(set(items)) < 2:
+        raise ValueError(
+            "Negative sampling needs at least two distinct items in the file. "
+            "Check that the item vocabulary matches the training file."
+        )
+    return items, [line[3] for line in lines if line]
+
+
 class SequentialDataset:
     """Parse sequential-recommendation files into padded NumPy batches.
 
@@ -221,6 +234,7 @@ class SequentialDataset:
                     time_from_first_action_list,
                     time_to_now_list,
                     batch_num_ngs,
+                    lines,
                 )
                 label_list = []
                 user_list = []
@@ -246,6 +260,7 @@ class SequentialDataset:
                 time_from_first_action_list,
                 time_to_now_list,
                 batch_num_ngs,
+                lines,
             )
 
     def _convert_data(
@@ -261,6 +276,7 @@ class SequentialDataset:
         time_from_first_action_list,
         time_to_now_list,
         batch_num_ngs,
+        lines,
     ):
         """Assemble padded NumPy arrays for one batch.
 
@@ -271,6 +287,9 @@ class SequentialDataset:
             instance_cnt = len(label_list)
             if instance_cnt < 5:
                 return None
+            negative_items, negative_cates = select_negative_pool(
+                item_list, item_cate_list, lines
+            )
 
             label_list_all = []
             item_list_all = []
@@ -334,13 +353,13 @@ class SequentialDataset:
                 item_cate_list_all.append(item_cate_list[i])
                 count = 0
                 while batch_num_ngs:
-                    random_value = random.randint(0, instance_cnt - 1)
-                    negative_item = item_list[random_value]
+                    random_value = random.randint(0, len(negative_items) - 1)
+                    negative_item = negative_items[random_value]
                     if negative_item == positive_item:
                         continue
                     label_list_all.append(0)
                     item_list_all.append(negative_item)
-                    item_cate_list_all.append(item_cate_list[random_value])
+                    item_cate_list_all.append(negative_cates[random_value])
                     count += 1
                     if count == batch_num_ngs:
                         break

@@ -33,6 +33,8 @@ def _get_row_and_column_matrix(array):
     Returns:
         (numpy.ndarray, numpy.ndarray): (row matrix, column matrix)
     """
+    if np.issubdtype(array.dtype, np.integer):
+        array = array.astype(np.float64)
     row_matrix = np.expand_dims(array, axis=0)
     column_matrix = np.expand_dims(array, axis=1)
     return row_matrix, column_matrix
@@ -124,10 +126,11 @@ def lexicographers_mutual_information(cooccurrence):
 
     """
 
-    with np.errstate(invalid="ignore", divide="ignore"):
-        result = cooccurrence * mutual_information(cooccurrence)
-
-    return np.array(result) if isinstance(result, np.ndarray) else result.toarray()
+    c = sparse.coo_matrix(cooccurrence)
+    c.eliminate_zeros()
+    diag = c.diagonal()
+    data = c.data * np.log2(c.shape[0] * c.data / (diag[c.row] * diag[c.col]))
+    return sparse.csr_matrix((data, (c.row, c.col)), shape=c.shape).toarray()
 
 
 def cosine_similarity(cooccurrence):
