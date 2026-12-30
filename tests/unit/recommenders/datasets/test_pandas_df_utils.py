@@ -14,6 +14,7 @@ from recommenders.datasets.pandas_df_utils import (
     has_columns,
     lru_cache_df,
     negative_feedback_sampler,
+    user_item_pairs,
 )
 
 
@@ -138,6 +139,34 @@ def test_negative_feedback_sampler_does_not_bias_toward_low_item_ids(seed):
     )
     negatives = sample_df[(sample_df.userID > 0) & (sample_df.feedback == 0)]
     assert negatives["itemID"].mean() > 22
+
+
+def test_user_item_pairs_keeps_key_column():
+    """A feature column named "key" is kept, and the inputs are not changed."""
+    user_df = pd.DataFrame({"user_id": [1, 2], "age": [20, 30]})
+    item_df = pd.DataFrame({"item_id": [10, 20], "key": [5, 7]})
+    user_copy = user_df.copy()
+    item_copy = item_df.copy()
+
+    user_item = user_item_pairs(
+        user_df=user_df,
+        item_df=item_df,
+        user_col="user_id",
+        item_col="item_id",
+        shuffle=False,
+    )
+
+    expected = pd.DataFrame(
+        {
+            "user_id": [1, 1, 2, 2],
+            "age": [20, 20, 30, 30],
+            "item_id": [10, 20, 10, 20],
+            "key": [5, 7, 5, 7],
+        }
+    )
+    pd.testing.assert_frame_equal(user_item, expected)
+    pd.testing.assert_frame_equal(user_df, user_copy)
+    pd.testing.assert_frame_equal(item_df, item_copy)
 
 
 def test_filter_by():
