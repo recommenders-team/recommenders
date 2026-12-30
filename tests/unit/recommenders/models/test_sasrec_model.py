@@ -238,6 +238,78 @@ def test_split_returns_stats(temp_data_file):
     assert stats["users_train_only"] == 1  # User 3
 
 
+@pytest.fixture
+def temp_data_file_with_time(tmp_path):
+    """Same interactions as temp_data_file, with timestamps in reverse file order."""
+    data = [
+        "1\t105\t5",
+        "1\t104\t4",
+        "1\t103\t3",
+        "1\t102\t2",
+        "1\t101\t1",
+        "2\t203\t3",
+        "2\t202\t2",
+        "2\t201\t1",
+        "3\t302\t2",
+        "3\t301\t1",
+    ]
+    filepath = tmp_path / "test_data_with_time.txt"
+    filepath.write_text("\n".join(data))
+    return str(filepath)
+
+
+@pytest.mark.parametrize("data_file", ["temp_data_file", "temp_data_file_with_time"])
+def test_split_without_test_set(data_file, request):
+    """Test that test_size=0 keeps the validation items."""
+    data = SASRecDataSet(filename=request.getfixturevalue(data_file), col_sep="\t")
+    stats = data.split(valid_size=2, test_size=0, min_interactions=3)
+
+    # User 1 (5 items): train=3, valid=2, test=0
+    assert data.user_train[1] == [101, 102, 103]
+    assert data.user_valid[1] == [104, 105]
+    assert data.user_test[1] == []
+
+    # User 2 (3 items): train=1, valid=2, test=0
+    assert data.user_train[2] == [201]
+    assert data.user_valid[2] == [202, 203]
+    assert data.user_test[2] == []
+
+    # User 3 (2 items): below min_interactions, train only
+    assert data.user_train[3] == [301, 302]
+    assert data.user_valid[3] == []
+    assert data.user_test[3] == []
+
+    assert stats["users_with_splits"] == 2  # Users 1 and 2
+    assert stats["users_train_only"] == 1  # User 3
+
+
+@pytest.mark.parametrize("data_file", ["temp_data_file", "temp_data_file_with_time"])
+def test_split_without_validation_set(data_file, request):
+    """Test that valid_size=0 leaves the validation set empty."""
+    data = SASRecDataSet(filename=request.getfixturevalue(data_file), col_sep="\t")
+    data.split(valid_size=0, test_size=2, min_interactions=3)
+
+    assert data.user_train[1] == [101, 102, 103]
+    assert data.user_valid[1] == []
+    assert data.user_test[1] == [104, 105]
+
+
+@pytest.mark.parametrize("data_file", ["temp_data_file", "temp_data_file_with_time"])
+def test_split_without_holdout(data_file, request):
+    """Test that valid_size=0 and test_size=0 keep every item for training."""
+    data = SASRecDataSet(filename=request.getfixturevalue(data_file), col_sep="\t")
+    stats = data.split(valid_size=0, test_size=0, min_interactions=1)
+
+    assert data.user_train[1] == [101, 102, 103, 104, 105]
+    assert data.user_train[2] == [201, 202, 203]
+    assert data.user_train[3] == [301, 302]
+    for user in (1, 2, 3):
+        assert data.user_valid[user] == []
+        assert data.user_test[user] == []
+    assert stats["users_with_splits"] == 0
+    assert stats["users_train_only"] == 3
+
+
 def test_split_invalid_min_interactions(temp_data_file):
     """Test that split raises error for invalid min_interactions."""
     data = SASRecDataSet(filename=temp_data_file, col_sep="\t")

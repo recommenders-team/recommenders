@@ -87,7 +87,9 @@ class SASRecDataSet:
             self._data_partition(valid_size, test_size, min_interactions)
 
         # Compute statistics
-        users_with_splits = sum(1 for u in self.user_test if len(self.user_test[u]) > 0)
+        users_with_splits = sum(
+            1 for u in self.user_train if self.user_valid[u] or self.user_test[u]
+        )
         users_train_only = self.usernum - users_with_splits
 
         stats = {
@@ -130,10 +132,13 @@ class SASRecDataSet:
                 self.user_valid[user] = []
                 self.user_test[user] = []
             else:
-                split_point = valid_size + test_size
-                self.user_train[user] = self.User[user][:-split_point]
-                self.user_valid[user] = self.User[user][-split_point:-test_size] if valid_size > 0 else []
-                self.user_test[user] = self.User[user][-test_size:] if test_size > 0 else []
+                # Slice with positive bounds: a negative bound of -0 would select
+                # nothing (or everything) when valid_size or test_size is 0.
+                valid_start = nfeedback - valid_size - test_size
+                test_start = nfeedback - test_size
+                self.user_train[user] = self.User[user][:valid_start]
+                self.user_valid[user] = self.User[user][valid_start:test_start]
+                self.user_test[user] = self.User[user][test_start:]
 
     def _data_partition_with_time(self, valid_size, test_size, min_interactions):
         """Internal method to partition data with timestamps (sorts by time first)."""
@@ -161,7 +166,10 @@ class SASRecDataSet:
                 self.user_valid[user] = []
                 self.user_test[user] = []
             else:
-                split_point = valid_size + test_size
-                self.user_train[user] = self.User[user][:-split_point]
-                self.user_valid[user] = self.User[user][-split_point:-test_size] if valid_size > 0 else []
-                self.user_test[user] = self.User[user][-test_size:] if test_size > 0 else []
+                # Slice with positive bounds: a negative bound of -0 would select
+                # nothing (or everything) when valid_size or test_size is 0.
+                valid_start = nfeedback - valid_size - test_size
+                test_start = nfeedback - test_size
+                self.user_train[user] = self.User[user][:valid_start]
+                self.user_valid[user] = self.User[user][valid_start:test_start]
+                self.user_test[user] = self.User[user][test_start:]
