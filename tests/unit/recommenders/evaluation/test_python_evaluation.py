@@ -939,6 +939,29 @@ def test_item_feature_vector_custom_similarity_column(diversity_data, metric, ex
     ) == pytest.approx(expected, TOL)
 
 
+@pytest.mark.parametrize("metric, expected", [(diversity, 0.5), (serendipity, 0.4028)])
+@pytest.mark.parametrize("include_default", [False, True])
+def test_item_feature_vector_custom_feature_column(
+    diversity_data, metric, expected, include_default
+):
+    train_df, reco_df, features = diversity_data
+    features = features.rename(columns={"features": "embedding"})
+    if include_default:
+        # The default column would make every pair of items orthogonal.
+        features["features"] = list(np.eye(len(features)))
+
+    assert metric(
+        train_df=train_df,
+        reco_df=reco_df,
+        item_feature_df=features,
+        item_sim_measure="item_feature_vector",
+        col_item_features="embedding",
+        col_user="UserId",
+        col_item="ItemId",
+        col_relevance="Relevance",
+    ) == pytest.approx(expected, TOL)
+
+
 @pytest.mark.parametrize("item_type", ["int64", str])
 def test_cooccurrence_similarity_matches_pairwise_count(item_type):
     rng = np.random.default_rng(42)
