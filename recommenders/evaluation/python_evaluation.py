@@ -4,6 +4,7 @@
 import numpy as np
 import pandas as pd
 from functools import wraps
+from scipy import sparse
 from sklearn.metrics import (
     mean_squared_error,
     mean_absolute_error,
@@ -645,7 +646,7 @@ def _ndcg_at_k_with_duplicate_items(
     elif score_type == "raw":
         df_dcg["rel"] = df_dcg[col_rating]
     else:
-        df_dcg["rel"] = 2 ** df_dcg[col_rating] - 1
+        df_dcg["rel"] = 2.0 ** df_dcg[col_rating].astype(float) - 1
 
     df_dcg["dcg"] = df_dcg["rel"] / discfun(1 + df_dcg["rank"])
     df_idcg = df_dcg.sort_values([col_user, col_rating], ascending=False)
@@ -773,7 +774,9 @@ def ndcg_at_k(
             on=[col_user, col_item],
         )
         gains = (
-            actual[col_rating] if score_type == "raw" else 2 ** actual[col_rating] - 1
+            actual[col_rating]
+            if score_type == "raw"
+            else 2.0 ** actual[col_rating].astype(float) - 1
         )
         dcg = (
             (gains / discfun(1 + actual["rank"]))
@@ -791,7 +794,7 @@ def ndcg_at_k(
         ideal_gains = (
             ideal_items[col_rating]
             if score_type == "raw"
-            else 2 ** ideal_items[col_rating] - 1
+            else 2.0 ** ideal_items[col_rating].astype(float) - 1
         )
         ideal_gain = (
             (ideal_gains / discfun(1 + ideal_rank))
@@ -1215,7 +1218,7 @@ def _get_cosine_similarity(
     elif item_sim_measure == "item_feature_vector":
         # calculdf_cosine_similarity = ate item-item similarity based on item feature vectors
         df_cosine_similarity = _get_item_feature_similarity(
-            item_feature_df, col_item_features, col_user, col_item
+            item_feature_df, col_item_features, col_user, col_item, col_sim
         )
     else:
         raise Exception(
@@ -1240,42 +1243,28 @@ def _get_cooccurrence_similarity(
 
     The item indexes in the result are such that i1 <= i2.
     """
-    pairs = _get_pairwise_items(train_df, col_user, col_item)
-    pairs_count = pd.DataFrame(
-        {"count": pairs.groupby(["i1", "i2"]).size()}
-    ).reset_index()
-    item_count = pd.DataFrame(
-        {"count": train_df.groupby([col_item]).size()}
-    ).reset_index()
-    item_count["item_sqrt_count"] = item_count["count"] ** 0.5
-    item_co_occur = pairs_count.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i1"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
+    # Missing users match each other, as in a pandas merge. Missing items are ignored.
+    user_codes, _ = pd.factorize(train_df[col_user], use_na_sentinel=False)
+    item_codes, items = pd.factorize(train_df[col_item], sort=True)
+    known = item_codes >= 0
+    user_codes, item_codes = user_codes[known], item_codes[known]
 
-    item_co_occur.columns = ["i1", "i2", "count", "i1_sqrt_count"]
+    user_item = sparse.coo_matrix(
+        (np.ones(len(item_codes), dtype=np.int64), (user_codes, item_codes)),
+        shape=(len(train_df), len(items)),
+    ).tocsr()
+    cooccurrence = sparse.triu(user_item.T @ user_item, format="csr")
+    cooccurrence.sort_indices()
+    cooccurrence = cooccurrence.tocoo()
 
-    item_co_occur = item_co_occur.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i2"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
-    item_co_occur.columns = [
-        "i1",
-        "i2",
-        "count",
-        "i1_sqrt_count",
-        "i2_sqrt_count",
-    ]
-
-    item_co_occur[col_sim] = item_co_occur["count"] / (
-        item_co_occur["i1_sqrt_count"] * item_co_occur["i2_sqrt_count"]
-    )
-    df_cosine_similarity = (
-        item_co_occur[["i1", "i2", col_sim]]
-        .sort_values(["i1", "i2"])
-        .reset_index(drop=True)
+    i1, i2 = cooccurrence.row, cooccurrence.col
+    item_sqrt_count = np.bincount(item_codes, minlength=len(items)) ** 0.5
+    df_cosine_similarity = pd.DataFrame(
+        {
+            "i1": items.take(i1),
+            "i2": items.take(i2),
+            col_sim: cooccurrence.data / (item_sqrt_count[i1] * item_sqrt_count[i2]),
+        }
     )
 
     return df_cosine_similarity
@@ -1355,7 +1344,7 @@ def _get_intralist_similarity(
     # e.g. i1 and i2 have never occurred together.
 
     item_pair_sim = pairs.merge(similarity_df, on=["i1", "i2"], how="left")
-    item_pair_sim[col_sim].fillna(0, inplace=True)
+    item_pair_sim[col_sim] = item_pair_sim[col_sim].fillna(0)
     item_pair_sim = item_pair_sim.loc[
         item_pair_sim["i1"] != item_pair_sim["i2"]
     ].reset_index(drop=True)
@@ -1470,7 +1459,7 @@ def diversity(
         col_item,
         col_sim,
     )
-    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"})[0]
+    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"}).iloc[0]
     return avg_diversity
 
 
@@ -1557,7 +1546,7 @@ def novelty(train_df, reco_df, col_user=DEFAULT_USER_COL, col_item=DEFAULT_ITEM_
     reco_item_novelty["product"] = (
         reco_item_novelty["count"] * reco_item_novelty["item_novelty"]
     )
-    avg_novelty = reco_item_novelty.agg({"product": "sum"})[0] / n_recommendations
+    avg_novelty = reco_item_novelty.agg({"product": "sum"}).iloc[0] / n_recommendations
 
     return avg_novelty
 
@@ -1633,7 +1622,7 @@ def user_item_serendipity(
     reco_train_user_item_sim = reco_train_user_item.merge(
         df_cosine_similarity, on=["i1", "i2"], how="left"
     )
-    reco_train_user_item_sim[col_sim].fillna(0, inplace=True)
+    reco_train_user_item_sim[col_sim] = reco_train_user_item_sim[col_sim].fillna(0)
 
     reco_user_item_avg_sim = (
         reco_train_user_item_sim.groupby([col_user, col_item])
@@ -1761,7 +1750,7 @@ def serendipity(
         col_sim,
         col_relevance,
     )
-    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"})[0]
+    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"}).iloc[0]
     return avg_serendipity
 
 
@@ -1836,6 +1825,6 @@ def distributional_coverage(
     df_entropy["p(i)"] = df_entropy["count"] / count_row_reco
     df_entropy["entropy(i)"] = df_entropy["p(i)"] * np.log2(df_entropy["p(i)"])
 
-    d_coverage = -df_entropy.agg({"entropy(i)": "sum"})[0]
+    d_coverage = -df_entropy.agg({"entropy(i)": "sum"}).iloc[0]
 
     return d_coverage

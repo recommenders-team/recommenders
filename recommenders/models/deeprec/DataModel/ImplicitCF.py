@@ -84,7 +84,6 @@ class ImplicitCF(object):
             user_idx = df[[self.col_user]].drop_duplicates().reindex()
             user_idx[self.col_user + "_idx"] = np.arange(len(user_idx))
             self.n_users = len(user_idx)
-            self.n_users_in_train = train[self.col_user].nunique()
             self.user_idx = user_idx
 
             self.user2id = dict(
@@ -146,6 +145,8 @@ class ImplicitCF(object):
             .reset_index()
             .rename(columns={self.col_item: self.col_item + "_interacted"})
         )
+        # Users without any positive rating in train are not in interact_status
+        self.n_users_in_train = len(self.interact_status)
         self.R = sp.dok_matrix((self.n_users, self.n_items), dtype=np.float32)
         self.R[self.train[self.col_user], self.train[self.col_item]] = 1.0
 
@@ -218,17 +219,20 @@ class ImplicitCF(object):
                     return neg_id
 
         indices = range(self.n_users_in_train)
-        if self.n_users < batch_size:
-            users = [random.choice(indices) for _ in range(batch_size)]
+        if self.n_users_in_train < batch_size:
+            rows = [random.choice(indices) for _ in range(batch_size)]
         else:
-            users = random.sample(indices, batch_size)
+            rows = random.sample(indices, batch_size)
 
-        interact = self.interact_status.iloc[users]
+        interact = self.interact_status.iloc[rows]
         pos_items = interact[self.col_item + "_interacted"].apply(
             lambda x: random.choice(list(x))
         )
         neg_items = interact[self.col_item + "_interacted"].apply(
             lambda x: sample_neg(x)
         )
+
+        # The row position differs from the user id when some users have no positive rating
+        users = interact[self.col_user]
 
         return np.array(users), np.array(pos_items), np.array(neg_items)

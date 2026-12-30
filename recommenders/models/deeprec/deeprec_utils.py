@@ -469,6 +469,19 @@ def dcg_score(y_true, y_score, k=10):
     return np.sum(gains / discounts)
 
 
+def _flatten_metric_values(values):
+    """Flatten a flat or grouped array-like of metric values to one dimension."""
+    if isinstance(values, np.ndarray):
+        if values.dtype != object:
+            return values.ravel()
+        values = list(values)
+    elif not isinstance(values, (list, tuple)):
+        values = list(values)
+    if values and np.ndim(values[0]) > 0:
+        return np.concatenate([np.asarray(value).ravel() for value in values])
+    return np.asarray(values)
+
+
 def cal_metric(labels, preds, metrics):
     """Calculate metrics.
 
@@ -476,8 +489,8 @@ def cal_metric(labels, preds, metrics):
     `ndcg` (format like: ndcg@2;4;6;8), `hit` (format like: hit@2;4;6;8), `group_auc`.
 
     Args:
-        labels (array-like): Labels.
-        preds (array-like): Predictions.
+        labels (array-like): Labels, flat or grouped by impression.
+        preds (array-like): Predictions matching labels, flat or grouped by impression.
         metrics (list): List of metric names.
 
     Return:
@@ -497,9 +510,11 @@ def cal_metric(labels, preds, metrics):
             rmse = mean_squared_error(np.asarray(labels), np.asarray(preds))
             res["rmse"] = np.sqrt(round(rmse, 4))
         elif metric == "logloss":
-            # avoid logloss nan
-            preds = [max(min(p, 1.0 - 10e-12), 10e-12) for p in preds]
-            logloss = log_loss(np.asarray(labels), np.asarray(preds))
+            # Grouped callers provide one array per impression; logloss is
+            # computed over all candidates without altering later group metrics.
+            flat_labels = _flatten_metric_values(labels)
+            flat_preds = np.clip(_flatten_metric_values(preds), 10e-12, 1.0 - 10e-12)
+            logloss = log_loss(flat_labels, flat_preds)
             res["logloss"] = round(logloss, 4)
         elif metric == "acc":
             pred = np.asarray(preds)

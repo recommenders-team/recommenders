@@ -23,15 +23,16 @@ ABS_TOL = 0.05
                 "recall": 0.104350,
             },
         ),
-        (
-            "10m",
-            {
-                "map": 0.203722,
-                "ndcg": 0.319625,
-                "precision": 0.275756,
-                "recall": 0.154014,
-            },
-        ),
+        # It needs a machine with at least 48 GB of memory.
+        # (
+        #     "10m",
+        #     {
+        #         "map": 0.203722,
+        #         "ndcg": 0.319625,
+        #         "precision": 0.275756,
+        #         "recall": 0.154014,
+        #     },
+        # ),
     ],
 )
 def test_sar_single_node_functional(
