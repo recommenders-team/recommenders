@@ -226,7 +226,9 @@ class SLiRecModel(SequentialBaseModel):
         ).sum(dim=1)
 
         # The loader left-aligns history, so its final column may be padding.
-        latest_time = batch["time_to_now"].gather(1, seq_len.unsqueeze(1) - 1)
+        # An empty history has no last event and reads the padding in column 0.
+        last_index = (seq_len.unsqueeze(1) - 1).clamp(min=0)
+        latest_time = batch["time_to_now"].gather(1, last_index)
 
         # Alpha ensemble.
         concat_all = torch.cat(
