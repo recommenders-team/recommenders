@@ -114,6 +114,13 @@ def test_split_pandas_data(pandas_dummy_timestamp):
         )
 
 
+def test_random_split_normalized_ratios_with_rounding_error(pandas_dummy_timestamp):
+    # [1, 6, 15] normalizes to ratios whose float sum is 0.9999999999999999
+    splits = python_random_split(pandas_dummy_timestamp, ratio=[1, 6, 15])
+    assert len(splits) == 3
+    assert sum(len(s) for s in splits) == len(pandas_dummy_timestamp)
+
+
 def test_min_rating_filter():
     python_dataset = pd.DataFrame(
         {
