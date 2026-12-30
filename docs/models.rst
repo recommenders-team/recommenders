@@ -128,6 +128,9 @@ SUM
 .. automodule:: recommenders.models.deeprec.models.sequential.sum_cells
     :members:
     :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.sum
+    :members:
+    :special-members: __init__
 
 
 SLIRec
