@@ -5,6 +5,8 @@
 import numpy as np
 import pandas as pd
 import pytest
+import tracemalloc
+from itertools import product
 from unittest.mock import Mock
 from sklearn.preprocessing import minmax_scale
 from pandas.testing import assert_frame_equal
@@ -17,6 +19,7 @@ from recommenders.utils.constants import (
 )
 from recommenders.evaluation.python_evaluation import (
     _check_column_dtypes,
+    _get_cooccurrence_similarity,
     merge_rating_true_pred,
     merge_ranking_true_pred,
     rmse,
@@ -934,3 +937,57 @@ def test_item_feature_vector_custom_similarity_column(diversity_data, metric, ex
         col_sim="custom_similarity",
         col_relevance="Relevance",
     ) == pytest.approx(expected, TOL)
+
+
+@pytest.mark.parametrize("item_type", ["int64", str])
+def test_cooccurrence_similarity_matches_pairwise_count(item_type):
+    rng = np.random.default_rng(42)
+    train_df = pd.DataFrame(
+        {
+            "UserId": rng.integers(0, 15, 120),
+            "ItemId": rng.integers(0, 12, 120).astype(item_type),
+        }
+    )
+    assert train_df.duplicated().any()
+
+    counts = pd.crosstab(train_df["UserId"], train_df["ItemId"])
+    expected = [
+        (
+            i1,
+            i2,
+            (counts[i1] @ counts[i2]) / np.sqrt(counts[i1].sum() * counts[i2].sum()),
+        )
+        for i1, i2 in product(counts.columns, repeat=2)
+        if i1 <= i2 and counts[i1] @ counts[i2] > 0
+    ]
+
+    assert_frame_equal(
+        _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim"),
+        pd.DataFrame(expected, columns=["i1", "i2", "sim"]),
+    )
+
+
+def test_cooccurrence_similarity_ignores_missing_items():
+    train_df = pd.DataFrame({"UserId": [1, 1, 1, 2], "ItemId": [1, 2, None, None]})
+    actual = _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim")
+    assert actual[["i1", "i2"]].values.tolist() == [[1, 1], [1, 2], [2, 2]]
+    assert actual["sim"].tolist() == [1, 1, 1]
+
+
+def test_cooccurrence_similarity_memory_does_not_scale_with_user_pairs():
+    # Joining each user's items with themselves would create 16 million rows.
+    n_users, n_items = 400, 200
+    train_df = pd.DataFrame(
+        {
+            "UserId": np.repeat(np.arange(n_users), n_items),
+            "ItemId": np.tile(np.arange(n_items), n_users),
+        }
+    )
+    tracemalloc.start()
+    try:
+        actual = _get_cooccurrence_similarity(train_df, "UserId", "ItemId", "sim")
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert len(actual) == n_items * (n_items + 1) / 2
+    assert peak < 50e6
