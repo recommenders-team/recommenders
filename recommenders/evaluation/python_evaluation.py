@@ -1200,14 +1200,25 @@ def _get_item_feature_similarity(
 ):
     """Cosine similarity metric based on item feature vectors
 
+    Boolean, integer and float16 arrays are promoted to float64 for this calculation.
+
     The item indexes in the result are such that i1 <= i2.
     """
-    df1 = item_feature_df[[col_item, col_item_features]]
+
+    def promote_vector(vector):
+        # Promote once per item, before dot products or norms can overflow.
+        # A Boolean dot product also loses the number of shared features.
+        if isinstance(vector, np.ndarray) and (
+            vector.dtype.kind in "biu" or vector.dtype.type is np.float16
+        ):
+            return vector.astype(np.float64)
+        return vector
+
+    df1 = item_feature_df[[col_item, col_item_features]].copy()
     df1.columns = ["i1", "f1"]
+    df1["f1"] = df1["f1"].map(promote_vector)
     df1["key"] = 0
-    df2 = item_feature_df[[col_item, col_item_features]]
-    df2.columns = ["i2", "f2"]
-    df2["key"] = 0
+    df2 = df1.rename(columns={"i1": "i2", "f1": "f2"})
 
     df = pd.merge(df1, df2, on="key", how="outer").drop("key", axis=1)
     df_item_feature_pair = df[(df["i1"] <= df["i2"])].reset_index(drop=True)
