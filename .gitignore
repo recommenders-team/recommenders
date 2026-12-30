@@ -161,6 +161,7 @@ ml-20m/
 *.mml
 nohup.out
 *.svg
+!tests/*.svg
 *.html
 *.js
 *.css
@@ -168,6 +169,7 @@ nohup.out
 *.woff
 *.woff2
 *.eot
+uv.lock
 
 #####  kdd 2020 tutorial data folder
 examples/07_tutorials/KDD2020-tutorial/data_folder/
@@ -175,9 +177,26 @@ examples/07_tutorials/KDD2020-tutorial/data_folder/
 *.vec
 *.tsv
 *.sh
+!.github/workflows/tools/**/*.sh
 
 tests/**/resources/
 reports/
 
 ### pip folders
 pip-wheel*
+
+# AI agents
+CLAUDE.md
+.claude/
+AGENTS.md
+
+# Superpowers specs / design docs
+docs/superpowers/
+
+# Terraform files
+.terraform/
+*.hcl
+*.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*

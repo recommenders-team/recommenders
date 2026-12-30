@@ -150,7 +150,7 @@ def split_pandas_data_with_ratios(data, ratios, seed=42, shuffle=False):
     Returns:
         list: List of pd.DataFrame split by the given specifications.
     """
-    if math.fsum(ratios) != 1.0:
+    if not math.isclose(math.fsum(ratios), 1.0):
         raise ValueError("The ratios have to sum to 1")
 
     split_index = np.cumsum(ratios).tolist()[:-1]
@@ -158,11 +158,13 @@ def split_pandas_data_with_ratios(data, ratios, seed=42, shuffle=False):
     if shuffle:
         data = data.sample(frac=1, random_state=seed)
 
-    splits = np.split(data, [round(x * len(data)) for x in split_index])
-
-    # Add split index (this makes splitting by group more efficient).
-    for i in range(len(ratios)):
-        splits[i]["split_index"] = i
+    # Use iloc slicing instead of np.split to speed up the process
+    split_points = [round(x * len(data)) for x in split_index]
+    splits = []
+    prev = 0
+    for point in split_points + [len(data)]:
+        splits.append(data.iloc[prev:point])
+        prev = point
 
     return splits
 
@@ -179,10 +181,18 @@ def filter_k_core(data, core_num=0, col_user="userID", col_item="itemID"):
     if core_num > 0:
         while True:
             df_inp = min_rating_filter_pandas(
-                df_inp, min_rating=core_num, filter_by="item"
+                df_inp,
+                min_rating=core_num,
+                filter_by="item",
+                col_user=col_user,
+                col_item=col_item,
             )
             df_inp = min_rating_filter_pandas(
-                df_inp, min_rating=core_num, filter_by="user"
+                df_inp,
+                min_rating=core_num,
+                filter_by="user",
+                col_user=col_user,
+                col_item=col_item,
             )
             count_u = df_inp.groupby(col_user)[col_item].count()
             count_i = df_inp.groupby(col_item)[col_user].count()

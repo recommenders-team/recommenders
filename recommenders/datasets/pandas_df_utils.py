@@ -42,13 +42,7 @@ def user_item_pairs(
     """
 
     # Get all user-item pairs
-    user_df["key"] = 1
-    item_df["key"] = 1
-    users_items = user_df.merge(item_df, on="key")
-
-    user_df.drop("key", axis=1, inplace=True)
-    item_df.drop("key", axis=1, inplace=True)
-    users_items.drop("key", axis=1, inplace=True)
+    users_items = user_df.merge(item_df, how="cross")
 
     # Filter
     if user_item_filter_df is not None:
@@ -130,7 +124,7 @@ class LibffmConverter:
                 'field4': ['1', '2', '3', '4', '5']
             })
         >>> converter = LibffmConverter().fit(df_feature, col_rating='rating')
-        >>> df_out = converter.transform(df_feature)
+        >>> df_out = converter.transform(df_feature, copy=True)
         >>> df_out
             rating field1 field2   field3 field4
         0       1  1:1:1  2:4:3  3:5:1.0  4:6:1
@@ -179,12 +173,13 @@ class LibffmConverter:
 
         return self
 
-    def transform(self, df):
+    def transform(self, df, copy=True):
         """Tranform an input dataset with the same schema (column names and dtypes) to libffm format
         by using the fitted converter.
 
         Args:
             df (pandas.DataFrame): input Pandas dataframe.
+            copy (bool): If False, overwrite the input dataframe instead of copying it.
 
         Return:
             pandas.DataFrame: Output libffm format dataframe.
@@ -201,18 +196,20 @@ class LibffmConverter:
                 "Not all columns in the input dataset appear in the fitting dataset"
             )
 
+        df_new = df.copy() if copy else df
+
         # Encode field-feature.
         idx = 1
         self.field_feature_dict = {}
         for field in self.field_names:
-            for feature in df[field].values:
+            for feature in df_new[field].values:
                 # Check whether (field, feature) tuple exists in the dict or not.
                 # If not, put them into the key-values of the dict and count the index.
                 if (field, feature) not in self.field_feature_dict:
                     self.field_feature_dict[(field, feature)] = idx
-                    if df[field].dtype == object:
+                    if df_new[field].dtype == object:
                         idx += 1
-            if df[field].dtype != object:
+            if df_new[field].dtype != object:
                 idx += 1
 
         self.field_count = len(self.field_names)
@@ -225,31 +222,19 @@ class LibffmConverter:
             return "{}:{}:{}".format(field_index, field_feature_index, feature)
 
         for col_index, col in enumerate(self.field_names):
-            df[col] = df[col].apply(
+            df_new[col] = df_new[col].apply(
                 lambda x: _convert(col, x, col_index + 1, self.field_feature_dict)
             )
 
         # Move rating column to the first.
         column_names = self.field_names[:]
         column_names.insert(0, self.col_rating)
-        df = df[column_names]
+        df_new = df_new[column_names]
 
         if self.filepath is not None:
-            np.savetxt(self.filepath, df.values, delimiter=" ", fmt="%s")
+            np.savetxt(self.filepath, df_new.values, delimiter=" ", fmt="%s")
 
-        return df
-
-    def fit_transform(self, df, col_rating=DEFAULT_RATING_COL):
-        """Do fit and transform in a row
-
-        Args:
-            df (pandas.DataFrame): input Pandas dataframe.
-            col_rating (str): rating of the data.
-
-        Return:
-            pandas.DataFrame: Output libffm format dataframe.
-        """
-        return self.fit(df, col_rating=col_rating).transform(df)
+        return df_new
 
     def get_params(self):
         """Get parameters (attributes) of the libffm converter
@@ -271,6 +256,7 @@ def negative_feedback_sampler(
     col_label=DEFAULT_LABEL_COL,
     col_feedback="feedback",
     ratio_neg_per_user=1,
+    n_neg_per_user=None,
     pos_value=1,
     neg_value=0,
     seed=42,
@@ -295,9 +281,11 @@ def negative_feedback_sampler(
         ratio_neg_per_user (int): ratio of negative feedback w.r.t to the number of positive feedback for each user.
             If the samples exceed the number of total possible negative feedback samples, it will be reduced to the
             number of all the possible samples.
+        n_neg_per_user (int): fixed number of negative feedback samples per user. If specified, overrides
+            ratio_neg_per_user. If the samples exceed the number of total possible negative feedback samples,
+            it will be reduced to the number of all the possible samples.
         pos_value (float): value of positive feedback.
         neg_value (float): value of negative feedback.
-        inplace (bool):
         seed (int): seed for the random state of the sampling function.
 
     Returns:
@@ -329,13 +317,19 @@ def negative_feedback_sampler(
     def sample_items(user_df):
         # Sample negative items for the data frame restricted to a specific user
         n_u = len(user_df)
-        neg_sample_size = max(round(n_u * ratio_neg_per_user), 1)
+        neg_sample_size = (
+            n_neg_per_user
+            if n_neg_per_user is not None
+            else max(round(n_u * ratio_neg_per_user), 1)
+        )
         # Draw (n_u + neg_sample_size) items and keep neg_sample_size of these
         # that are not already in user_df. This requires a set difference from items_sample
         # instead of items, which is more efficient when len(items) is large.
         sample_size = min(n_u + neg_sample_size, len(items))
         items_sample = rng.choice(items, sample_size, replace=False)
-        new_items = np.setdiff1d(items_sample, user_df[col_item])[:neg_sample_size]
+        new_items = items_sample[~np.isin(items_sample, user_df[col_item])][
+            :neg_sample_size
+        ]
         new_df = pd.DataFrame(
             data={
                 col_user: user_df.name,
@@ -343,12 +337,16 @@ def negative_feedback_sampler(
                 col_label: neg_value,
             }
         )
-        return pd.concat([user_df, new_df], ignore_index=True)
+        combined = pd.concat(
+            [user_df.assign(**{col_user: user_df.name}), new_df], ignore_index=True
+        )
+        return combined[[col_user, col_item, col_label]]
 
     res_df = df.copy()
     res_df[col_label] = pos_value
+
     return (
-        res_df.groupby(col_user)
+        res_df.groupby(col_user)[[col_item, col_label]]
         .apply(sample_items)
         .reset_index(drop=True)
         .rename(columns={col_label: col_feedback})
@@ -407,8 +405,7 @@ def has_same_base_dtype(df_1, df_2, columns=None):
 class PandasHash:
     """Wrapper class to allow pandas objects (DataFrames or Series) to be hashable"""
 
-    # reserve space just for a single pandas object
-    __slots__ = "pandas_object"
+    __slots__ = ("pandas_object", "_hash")
 
     def __init__(self, pandas_object):
         """Initialize class
@@ -420,32 +417,26 @@ class PandasHash:
         if not isinstance(pandas_object, (pd.DataFrame, pd.Series)):
             raise TypeError("Can only wrap pandas DataFrame or Series objects")
         self.pandas_object = pandas_object
+        row_hashes = pd.util.hash_pandas_object(pandas_object).to_numpy(copy=False)
+        name = pandas_object.name if isinstance(pandas_object, pd.Series) else None
+        self._hash = hash((name, row_hashes.tobytes()))
 
     def __eq__(self, other):
-        """Overwrite equality comparison
+        """Check the pandas objects for equality when their hashes match."""
+        if not isinstance(other, PandasHash):
+            return NotImplemented
 
-        Args:
-            other (pandas.DataFrame|pandas.Series): pandas object to compare
-
-        Returns:
-            bool: whether other object is the same as this one
-        """
-
-        return hash(self) == hash(other)
+        obj = self.pandas_object
+        other_obj = other.pandas_object
+        return (
+            self._hash == other._hash
+            and obj.equals(other_obj)
+            and (not isinstance(obj, pd.Series) or (obj.name,) == (other_obj.name,))
+        )
 
     def __hash__(self):
-        """Overwrite hash operator for use with pandas objects
-
-        Returns:
-            int: hashed value of object
-        """
-
-        hashable = tuple(self.pandas_object.values.tobytes())
-        if isinstance(self.pandas_object, pd.DataFrame):
-            hashable += tuple(self.pandas_object.columns)
-        else:
-            hashable += tuple(self.pandas_object.name)
-        return hash(hashable)
+        """Return the hash computed when the object was wrapped."""
+        return self._hash
 
 
 def lru_cache_df(maxsize, typed=False):
@@ -453,6 +444,7 @@ def lru_cache_df(maxsize, typed=False):
 
     Decorator to wrap a function with a memoizing callable that saves up to the maxsize most recent calls. It can
     save time when an expensive or I/O bound function is periodically called with the same arguments.
+    DataFrames that pandas cannot hash, such as those with array-valued cells, bypass the cache.
 
     Inspired in the `lru_cache function <https://docs.python.org/3/library/functools.html#functools.lru_cache>`_.
 
@@ -465,23 +457,28 @@ def lru_cache_df(maxsize, typed=False):
         """Return PandaHash object if input is a DataFrame otherwise return input unchanged"""
         return PandasHash(val) if isinstance(val, pd.DataFrame) else val
 
-    def from_pandas_hash(val):
-        """Extract DataFrame if input is PandaHash object otherwise return input unchanged"""
-        return val.pandas_object if isinstance(val, PandasHash) else val
+    def unwrap_and_snapshot(val):
+        if not isinstance(val, PandasHash):
+            return val
+        obj = val.pandas_object
+        # Cache misses store a copy so later caller edits cannot change the key.
+        val.pandas_object = obj.copy()
+        return obj
 
     def decorating_function(user_function):
         @wraps(user_function)
         def wrapper(*args, **kwargs):
-            # convert DataFrames in args and kwargs to PandaHash objects
-            args = tuple([to_pandas_hash(a) for a in args])
-            kwargs = {k: to_pandas_hash(v) for k, v in kwargs.items()}
-            return cached_wrapper(*args, **kwargs)
+            try:
+                hash_args = tuple(to_pandas_hash(a) for a in args)
+                hash_kwargs = {k: to_pandas_hash(v) for k, v in kwargs.items()}
+            except (TypeError, ValueError):
+                return user_function(*args, **kwargs)
+            return cached_wrapper(*hash_args, **hash_kwargs)
 
         @lru_cache(maxsize=maxsize, typed=typed)
         def cached_wrapper(*args, **kwargs):
-            # get DataFrames from PandaHash objects in args and kwargs
-            args = tuple([from_pandas_hash(a) for a in args])
-            kwargs = {k: from_pandas_hash(v) for k, v in kwargs.items()}
+            args = tuple(unwrap_and_snapshot(a) for a in args)
+            kwargs = {k: unwrap_and_snapshot(v) for k, v in kwargs.items()}
             return user_function(*args, **kwargs)
 
         # retain lru_cache attributes

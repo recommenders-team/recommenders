@@ -13,6 +13,7 @@ from recommenders.utils.constants import (
     DEFAULT_TIMESTAMP_COL,
 )
 from recommenders.datasets.split_utils import (
+    filter_k_core,
     min_rating_filter_pandas,
     split_pandas_data_with_ratios,
 )
@@ -113,6 +114,13 @@ def test_split_pandas_data(pandas_dummy_timestamp):
         )
 
 
+def test_random_split_normalized_ratios_with_rounding_error(pandas_dummy_timestamp):
+    # [1, 6, 15] normalizes to ratios whose float sum is 0.9999999999999999
+    splits = python_random_split(pandas_dummy_timestamp, ratio=[1, 6, 15])
+    assert len(splits) == 3
+    assert sum(len(s) for s in splits) == len(pandas_dummy_timestamp)
+
+
 def test_min_rating_filter():
     python_dataset = pd.DataFrame(
         {
@@ -140,6 +148,20 @@ def test_min_rating_filter():
 
     assert all(u >= 3 for u in user_rating_counts)
     assert all(i >= 2 for i in item_rating_counts)
+
+
+def test_filter_k_core_custom_columns():
+    data = pd.DataFrame(
+        {
+            "uid": ["a", "a", "b", "b", "c", "c", "d", "e"],
+            "iid": ["p", "q", "p", "q", "q", "r", "r", "s"],
+            "rating": list(range(8)),
+        }
+    )
+    original = data.copy(deep=True)
+    result = filter_k_core(data, core_num=2, col_user="uid", col_item="iid")
+    pd.testing.assert_frame_equal(result, data.iloc[:4])
+    pd.testing.assert_frame_equal(data, original)
 
 
 def test_random_splitter(test_specs, python_dataset):
@@ -345,6 +367,77 @@ def test_stratified_splitter(test_specs, python_dataset):
 
     for split in splits:
         assert set(split.columns) == set(python_dataset.columns)
+
+
+@pytest.mark.parametrize(
+    "splitter",
+    [python_stratified_split, numpy_stratified_split],
+    ids=["pandas", "numpy"],
+)
+@pytest.mark.parametrize(
+    "seed",
+    [0, 123, None, np.array([1, 2, 3, 4], dtype=np.uint32)],
+    ids=["zero", "integer", "none", "uint32-array"],
+)
+def test_stratified_splitters_preserve_global_random_state(splitter, seed):
+    original_state = np.random.get_state()
+    try:
+        np.random.seed(971)
+        np.random.standard_normal()  # Populate the cached Gaussian value.
+        before = np.random.get_state()
+
+        if splitter is python_stratified_split:
+            data = pd.DataFrame(
+                {"userID": [1, 2] * 4, "itemID": range(8)},
+                index=[5, 5, 2, 2, 7, 7, 1, 1],
+            )
+        else:
+            data = np.array([[1, 0, 2, 3, 0, 4, 5, 6], [0, 2, 4, 0, 6, 8, 0, 10]])
+        original = data.copy()
+        splits = splitter(data, ratio=0.5, seed=seed)
+        after = np.random.get_state()
+
+        if splitter is python_stratified_split:
+            assert [len(split) for split in splits] == [4, 4]
+            pd.testing.assert_frame_equal(data, original)
+            pd.testing.assert_frame_equal(
+                pd.concat(splits).sort_values("itemID"),
+                original.sort_values("itemID"),
+            )
+        else:
+            assert [np.count_nonzero(split) for split in splits] == [6, 5]
+            np.testing.assert_array_equal(data, original)
+            np.testing.assert_array_equal(splits[0] + splits[1], original)
+            assert not np.any((splits[0] != 0) & (splits[1] != 0))
+
+        assert after[0] == before[0]
+        np.testing.assert_array_equal(after[1], before[1])
+        assert after[2:] == before[2:]
+    finally:
+        np.random.set_state(original_state)
+
+
+@pytest.mark.parametrize(
+    "seed, expected_train",
+    [
+        (0, [[1, 0, 0, 0, 0, 4, 5, 0], [0, 2, 0, 0, 6, 0, 0, 10]]),
+        (123, [[1, 0, 0, 3, 0, 0, 0, 6], [0, 0, 4, 0, 6, 8, 0, 0]]),
+        (
+            np.array([1, 2, 3, 4], dtype=np.uint32),
+            [[0, 0, 2, 3, 0, 0, 0, 6], [0, 0, 4, 0, 6, 8, 0, 0]],
+        ),
+    ],
+    ids=["zero", "integer", "uint32-array"],
+)
+def test_numpy_stratified_splitter_preserves_seeded_allocation(seed, expected_train):
+    original_state = np.random.get_state()
+    try:
+        data = np.array([[1, 0, 2, 3, 0, 4, 5, 6], [0, 2, 4, 0, 6, 8, 0, 10]])
+        train, test = numpy_stratified_split(data, ratio=0.5, seed=seed)
+        np.testing.assert_array_equal(train, expected_train)
+        np.testing.assert_array_equal(test, data - expected_train)
+    finally:
+        np.random.set_state(original_state)
 
 
 def test_int_numpy_stratified_splitter(test_specs, python_int_dataset):

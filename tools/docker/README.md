@@ -8,8 +8,11 @@ tests included in this repository.  It is also used by
   [VS Code Dev Contianers](https://code.visualstudio.com/docs/devcontainers/containers)
   that can facilitate the development of Recommenders
   (See [Setup Guide](../../SETUP.md)),
-* and [tests/ci/azureml_tests/aml_utils.py](../../tests/ci/azureml_tests/aml_utils.py)
-  to create the environment in [the testing workflows of Recommenders](../../.github/workflows/) (See [Tests](../../tests/README.md)).
+* and
+  [.github/workflows/template.yml](../../.github/workflows/template.yml)
+  to create the environment in [the testing workflows of
+  Recommenders](../../.github/workflows/) (See
+  [Tests](../../tests/README.md)).
 
 Multiple environments are supported by using 
 [multistage builds](https://docs.docker.com/build/building/multi-stage/).
@@ -69,6 +72,7 @@ Build Arg|Description|
 `JDK_VERSION`|OpenJDK version to use (defaults to `>=21`)|
 `PYTHON_VERSION`|Python version to use (defaults to `3.11`)|
 `RECO_DIR`|Path to the copy of Recommenders in the container when `GIT_REF` is empty (defaults to `/root/Recommenders`)|
+`VENV_DIR`|Path to the virtual environments in the container (defaults to `/root/.venvs/Recommenders`)|
 
 Examples:
 * Install Python 3.10 and the Recommenders package from the staging branch.
@@ -97,9 +101,7 @@ Running tests with Docker
   package under [../../recommenders/](../../recommenders/).
 
   ```bash
-  docker run -it recommenders:cpu bash -c 'pip install pytest; \
-  pip install pytest-cov; \
-  pip install pytest-mock; \
+  docker run -it recommenders:cpu bash -c 'uv pip install pytest pytest-cov pytest-mock; \
   apt-get install -y git; \
   git clone https://github.com/recommenders-team/recommenders.git; \
   cd Recommenders; \

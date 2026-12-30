@@ -250,8 +250,9 @@ class TfidfRecommender:
         results = {}
         for idx, row in zip(range(0, len_df_clean), data):
             similar_indices = sorted_idx[idx][: -(len_df_clean + 1) : -1]
+            similar_indices = similar_indices[similar_indices != idx]
             similar_items = [(cosine_sim[idx][i], data[i]) for i in similar_indices]
-            results[row] = similar_items[1:]
+            results[row] = similar_items
 
         # Save to class
         self.recommendations = results
@@ -327,7 +328,7 @@ class TfidfRecommender:
         """
 
         # Return row
-        rec_info = metadata.iloc[int(np.where(metadata[self.id_col] == rec_id)[0])]
+        rec_info = metadata.iloc[int(np.where(metadata[self.id_col] == rec_id)[0][0])]
 
         return rec_info
 
@@ -382,14 +383,14 @@ class TfidfRecommender:
         # Only keep columns of interest
         if len(cols_to_keep) > 0:
             # Insert our recommendation scoring/ranking columns
-            cols_to_keep.insert(0, "similarity_score")
-            cols_to_keep.insert(0, "rank")
-            df = df[cols_to_keep]
+            df = df[["rank", "similarity_score", *cols_to_keep]]
 
         # Make URLs clickable if they exist
-        if "url" in list(map(lambda x: x.lower(), metadata_cols)):
-            format_ = {"url": self.__make_clickable}
-            df = df.head().style.format(format_)
+        url_cols = [col for col in metadata_cols if col.lower() == "url"]
+        if url_cols:
+            df = df.style.format(
+                {col: self.__make_clickable for col in url_cols if col in df.columns}
+            )
 
         if verbose:
             df

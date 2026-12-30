@@ -136,7 +136,9 @@ def _do_stratification_spark(
 
     splits = []
     prev_split = None
-    for split in np.cumsum(ratio):
+    # The cumulative ratios carry floating point errors, e.g. [0.7, 0.2, 0.1] ends at
+    # 0.9999999999999999, so without a tolerance the rows on a boundary are lost or misplaced
+    for split in np.cumsum(ratio) + 1e-12:
         condition = F.col("_rank") <= split
         if prev_split is not None:
             condition &= F.col("_rank") > prev_split

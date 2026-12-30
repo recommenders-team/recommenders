@@ -18,36 +18,36 @@ from recommenders.datasets.download_utils import (
 
 
 URL_MIND_DEMO_TRAIN = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDdemo_train.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDdemo_train.zip"
 )
 URL_MIND_DEMO_VALID = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDdemo_dev.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDdemo_dev.zip"
 )
 URL_MIND_DEMO_UTILS = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDdemo_utils.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDdemo_utils.zip"
 )
 
 URL_MIND_SMALL_TRAIN = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDsmall_train.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_train.zip"
 )
 URL_MIND_SMALL_VALID = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDsmall_dev.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_dev.zip"
 )
 URL_MIND_SMALL_UTILS = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDsmall_utils.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_utils.zip"
 )
 
 URL_MIND_LARGE_TRAIN = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDlarge_train.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDlarge_train.zip"
 )
 URL_MIND_LARGE_VALID = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDlarge_dev.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDlarge_dev.zip"
 )
 URL_MIND_LARGE_TEST = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDlarge_test.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDlarge_test.zip"
 )
 URL_MIND_LARGE_UTILS = (
-    "https://recodatasets.z20.web.core.windows.net/newsrec/MINDlarge_utils.zip"
+    "https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDlarge_utils.zip"
 )
 
 URL_MIND = {
@@ -150,7 +150,7 @@ def get_train_input(session, train_file_path, npratio=4):
     Args:
         session (list): List of user session with user_id, clicks, positive and negative interactions.
         train_file_path (str): Path to file.
-        npration (int): Ratio for negative sampling.
+        npratio (int): Ratio for negative sampling.
     """
     fp_train = open(train_file_path, "w", encoding="utf-8")
     for sess_id in range(len(session)):

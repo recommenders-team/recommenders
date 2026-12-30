@@ -4,6 +4,7 @@
 import numpy as np
 import pandas as pd
 from functools import wraps
+from scipy import sparse
 from sklearn.metrics import (
     mean_squared_error,
     mean_absolute_error,
@@ -398,7 +399,9 @@ def merge_ranking_true_pred(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user (optional)
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         pandas.DataFrame, pandas.DataFrame, int: DataFrame of recommendation hits, sorted by `col_user` and `rank`
@@ -418,7 +421,14 @@ def merge_ranking_true_pred(
     if relevancy_method == "top_k":
         top_k = k
     elif relevancy_method == "by_threshold":
-        top_k = threshold
+        # `threshold` is a score cutoff: only predictions with col_prediction >= threshold
+        # are eligible. The standard `k` cutoff still applies on top, so the resulting
+        # recommendation list always has at most k items per user. This keeps metrics
+        # like precision@k well-defined and bounded by 1.
+        rating_pred_common = rating_pred_common[
+            rating_pred_common[col_prediction] >= threshold
+        ]
+        top_k = k
     elif relevancy_method is None:
         top_k = None
     else:
@@ -474,7 +484,9 @@ def precision_at_k(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         float: precision at k (min=0, max=1)
@@ -518,7 +530,9 @@ def recall_at_k(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         float: recall at k (min=0, max=1). The maximum value is 1 even when fewer than
@@ -572,7 +586,9 @@ def r_precision_at_k(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         float: recall at k (min=0, max=1). The maximum value is 1 even when fewer than
@@ -595,7 +611,13 @@ def r_precision_at_k(
     df_merged = df_hit.merge(df_hit_count[[col_user, 'actual']])
     df_merged = df_merged[df_merged['rank'] <= df_merged['actual']]
 
-    return (df_merged.groupby(col_user).size() / df_hit_count.set_index(col_user)['actual']).mean()
+    # Users without a hit within their first R items get a score of 0, and users
+    # missing from df_hit_count (no hit at all) are counted through n_users
+    r_precision = (
+        df_merged.groupby(col_user).size()
+        / df_hit_count.set_index(col_user)['actual']
+    ).fillna(0)
+    return r_precision.sum() / n_users
 
 
 def ndcg_at_k(
@@ -626,14 +648,16 @@ def ndcg_at_k(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
         score_type (str): type of relevance scores ['binary', 'raw', 'exp']. With the default option 'binary', the
             relevance score is reduced to either 1 (hit) or 0 (miss). Option 'raw' uses the raw relevance score.
             Option 'exp' uses (2 ** RAW_RELEVANCE - 1) as the relevance score
         discfun_type (str): type of discount function ['loge', 'log2'] used to calculate DCG.
 
     Returns:
-        float: nDCG at k (min=0, max=1).
+        float: nDCG at k (min=0, max=1). Users with zero ideal DCG contribute 0.
     """
     df_hit, _, _ = merge_ranking_true_pred(
         rating_true=rating_true,
@@ -649,8 +673,14 @@ def ndcg_at_k(
     if df_hit.shape[0] == 0:
         return 0.0
 
+    # Only users present in both rating_true and rating_pred are evaluated, which is
+    # consistent with the other ranking metrics (see merge_ranking_true_pred).
+    rating_true_common = rating_true[rating_true[col_user].isin(rating_pred[col_user])]
     df_dcg = df_hit.merge(rating_pred, on=[col_user, col_item]).merge(
-        rating_true, on=[col_user, col_item], how="outer", suffixes=("_left", None)
+        rating_true_common,
+        on=[col_user, col_item],
+        how="outer",
+        suffixes=("_left", None),
     )
 
     if score_type == "binary":
@@ -658,7 +688,7 @@ def ndcg_at_k(
     elif score_type == "raw":
         df_dcg["rel"] = df_dcg[col_rating]
     elif score_type == "exp":
-        df_dcg["rel"] = 2 ** df_dcg[col_rating] - 1
+        df_dcg["rel"] = 2.0 ** df_dcg[col_rating].astype(float) - 1
     else:
         raise ValueError("score_type must be one of 'binary', 'raw', 'exp'")
 
@@ -691,9 +721,9 @@ def ndcg_at_k(
         on=col_user,
     )
 
-    # DCG over IDCG is the normalized DCG
-    df_user["ndcg"] = df_user["dcg"] / df_user["idcg"]
-    return df_user["ndcg"].mean()
+    # Count users with zero ideal gain in the mean with a score of zero.
+    ideal_gain = df_user["idcg"]
+    return df_user["dcg"].div(ideal_gain).mask(ideal_gain.eq(0), 0.0).mean()
 
 
 @lru_cache_df(maxsize=1)
@@ -742,17 +772,19 @@ def map(
     threshold=DEFAULT_THRESHOLD,
     **_,
 ):
-    """Mean Average Precision for top k prediction items
+    """Mean Average Precision
 
     The implementation of MAP is referenced from Spark MLlib evaluation metrics.
-    https://spark.apache.org/docs/2.3.0/mllib-evaluation-metrics.html#ranking-systems
+    https://spark.apache.org/docs/latest/mllib-evaluation-metrics.html#ranking-systems
 
     A good reference can be found at:
     http://web.stanford.edu/class/cs276/handouts/EvaluationNew-handout-6-per.pdf
 
     Note:
         The MAP is meant to calculate Avg. Precision for the relevant items, so it is normalized by the number of
-        relevant items in the ground truth data, instead of k.
+        relevant items in the ground truth data, instead of k. If you want to report MAP@k (the value normalized by
+        ``min(k, n_relevant)``, i.e. the variant that pairs naturally with Precision@k / Recall@k / NDCG@k), use
+        :func:`map_at_k` instead.
 
     Args:
         rating_true (pandas.DataFrame): True DataFrame
@@ -763,7 +795,9 @@ def map(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         float: MAP (min=0, max=1)
@@ -801,6 +835,12 @@ def map_at_k(
     The implementation of MAP@k is referenced from Spark MLlib evaluation metrics.
     https://github.com/apache/spark/blob/b938ff9f520fd4e4997938284ffa0aba9ea271fc/mllib/src/main/scala/org/apache/spark/mllib/evaluation/RankingMetrics.scala#L99
 
+    Note:
+        Unlike :func:`map`, the per-user precision sum is normalized by ``min(k, n_relevant)`` rather than
+        ``n_relevant``, so the result is always in ``[0, 1]`` and is the variant typically reported alongside
+        Precision@k / Recall@k / NDCG@k. ``map_at_k(...) >= map(...)`` for the same inputs, with equality when
+        every user has at most ``k`` relevant items in the ground truth.
+
     Args:
         rating_true (pandas.DataFrame): True DataFrame
         rating_pred (pandas.DataFrame): Predicted DataFrame
@@ -810,7 +850,9 @@ def map_at_k(
         relevancy_method (str): method for determining relevancy ['top_k', 'by_threshold', None]. None means that the
             top k items are directly provided, so there is no need to compute the relevancy operation.
         k (int): number of top k items per user
-        threshold (float): threshold of top items per user (optional)
+        threshold (float): minimum prediction score for an item to be considered relevant
+            when ``relevancy_method="by_threshold"``. Items with ``col_prediction < threshold``
+            are dropped before the top-k cutoff is applied (optional).
 
     Returns:
         float: MAP@k (min=0, max=1)
@@ -1096,7 +1138,7 @@ def _get_cosine_similarity(
     elif item_sim_measure == "item_feature_vector":
         # calculdf_cosine_similarity = ate item-item similarity based on item feature vectors
         df_cosine_similarity = _get_item_feature_similarity(
-            item_feature_df, col_item_features, col_user, col_item
+            item_feature_df, col_item_features, col_user, col_item, col_sim
         )
     else:
         raise Exception(
@@ -1121,42 +1163,28 @@ def _get_cooccurrence_similarity(
 
     The item indexes in the result are such that i1 <= i2.
     """
-    pairs = _get_pairwise_items(train_df, col_user, col_item)
-    pairs_count = pd.DataFrame(
-        {"count": pairs.groupby(["i1", "i2"]).size()}
-    ).reset_index()
-    item_count = pd.DataFrame(
-        {"count": train_df.groupby([col_item]).size()}
-    ).reset_index()
-    item_count["item_sqrt_count"] = item_count["count"] ** 0.5
-    item_co_occur = pairs_count.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i1"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
+    # Missing users match each other, as in a pandas merge. Missing items are ignored.
+    user_codes, _ = pd.factorize(train_df[col_user], use_na_sentinel=False)
+    item_codes, items = pd.factorize(train_df[col_item], sort=True)
+    known = item_codes >= 0
+    user_codes, item_codes = user_codes[known], item_codes[known]
 
-    item_co_occur.columns = ["i1", "i2", "count", "i1_sqrt_count"]
+    user_item = sparse.coo_matrix(
+        (np.ones(len(item_codes), dtype=np.int64), (user_codes, item_codes)),
+        shape=(len(train_df), len(items)),
+    ).tocsr()
+    cooccurrence = sparse.triu(user_item.T @ user_item, format="csr")
+    cooccurrence.sort_indices()
+    cooccurrence = cooccurrence.tocoo()
 
-    item_co_occur = item_co_occur.merge(
-        item_count[[col_item, "item_sqrt_count"]],
-        left_on=["i2"],
-        right_on=[col_item],
-    ).drop(columns=[col_item])
-    item_co_occur.columns = [
-        "i1",
-        "i2",
-        "count",
-        "i1_sqrt_count",
-        "i2_sqrt_count",
-    ]
-
-    item_co_occur[col_sim] = item_co_occur["count"] / (
-        item_co_occur["i1_sqrt_count"] * item_co_occur["i2_sqrt_count"]
-    )
-    df_cosine_similarity = (
-        item_co_occur[["i1", "i2", col_sim]]
-        .sort_values(["i1", "i2"])
-        .reset_index(drop=True)
+    i1, i2 = cooccurrence.row, cooccurrence.col
+    item_sqrt_count = np.bincount(item_codes, minlength=len(items)) ** 0.5
+    df_cosine_similarity = pd.DataFrame(
+        {
+            "i1": items.take(i1),
+            "i2": items.take(i2),
+            col_sim: cooccurrence.data / (item_sqrt_count[i1] * item_sqrt_count[i2]),
+        }
     )
 
     return df_cosine_similarity
@@ -1184,9 +1212,15 @@ def _get_item_feature_similarity(
     df = pd.merge(df1, df2, on="key", how="outer").drop("key", axis=1)
     df_item_feature_pair = df[(df["i1"] <= df["i2"])].reset_index(drop=True)
 
+    def _cosine_sim(x):
+        norm_f1 = np.linalg.norm(x.f1, 2)
+        norm_f2 = np.linalg.norm(x.f2, 2)
+        if norm_f1 == 0 or norm_f2 == 0:
+            return 0.0
+        return float(x.f1.dot(x.f2)) / float(norm_f1 * norm_f2)
+
     df_item_feature_pair[col_sim] = df_item_feature_pair.apply(
-        lambda x: float(x.f1.dot(x.f2))
-        / float(np.linalg.norm(x.f1, 2) * np.linalg.norm(x.f2, 2)),
+        _cosine_sim,
         axis=1,
     )
 
@@ -1230,7 +1264,7 @@ def _get_intralist_similarity(
     # e.g. i1 and i2 have never occurred together.
 
     item_pair_sim = pairs.merge(similarity_df, on=["i1", "i2"], how="left")
-    item_pair_sim[col_sim].fillna(0, inplace=True)
+    item_pair_sim[col_sim] = item_pair_sim[col_sim].fillna(0)
     item_pair_sim = item_pair_sim.loc[
         item_pair_sim["i1"] != item_pair_sim["i2"]
     ].reset_index(drop=True)
@@ -1345,7 +1379,7 @@ def diversity(
         col_item,
         col_sim,
     )
-    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"})[0]
+    avg_diversity = df_user_diversity.agg({"user_diversity": "mean"}).iloc[0]
     return avg_diversity
 
 
@@ -1432,7 +1466,7 @@ def novelty(train_df, reco_df, col_user=DEFAULT_USER_COL, col_item=DEFAULT_ITEM_
     reco_item_novelty["product"] = (
         reco_item_novelty["count"] * reco_item_novelty["item_novelty"]
     )
-    avg_novelty = reco_item_novelty.agg({"product": "sum"})[0] / n_recommendations
+    avg_novelty = reco_item_novelty.agg({"product": "sum"}).iloc[0] / n_recommendations
 
     return avg_novelty
 
@@ -1508,7 +1542,7 @@ def user_item_serendipity(
     reco_train_user_item_sim = reco_train_user_item.merge(
         df_cosine_similarity, on=["i1", "i2"], how="left"
     )
-    reco_train_user_item_sim[col_sim].fillna(0, inplace=True)
+    reco_train_user_item_sim[col_sim] = reco_train_user_item_sim[col_sim].fillna(0)
 
     reco_user_item_avg_sim = (
         reco_train_user_item_sim.groupby([col_user, col_item])
@@ -1636,7 +1670,7 @@ def serendipity(
         col_sim,
         col_relevance,
     )
-    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"})[0]
+    avg_serendipity = df_user_serendipity.agg({"user_serendipity": "mean"}).iloc[0]
     return avg_serendipity
 
 
@@ -1711,6 +1745,6 @@ def distributional_coverage(
     df_entropy["p(i)"] = df_entropy["count"] / count_row_reco
     df_entropy["entropy(i)"] = df_entropy["p(i)"] * np.log2(df_entropy["p(i)"])
 
-    d_coverage = -df_entropy.agg({"entropy(i)": "sum"})[0]
+    d_coverage = -df_entropy.agg({"entropy(i)": "sum"}).iloc[0]
 
     return d_coverage

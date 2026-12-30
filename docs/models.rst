@@ -32,12 +32,6 @@ Iterators
 .. automodule:: recommenders.models.deeprec.io.iterator
     :members:
     :special-members: __init__
-.. automodule:: recommenders.models.deeprec.io.dkn_iterator
-    :members:
-    :special-members: __init__
-.. automodule:: recommenders.models.deeprec.io.dkn_item2item_iterator
-    :members:
-    :special-members: __init__
 .. automodule:: recommenders.models.deeprec.io.nextitnet_iterator
     :members:
     :special-members: __init__
@@ -60,21 +54,30 @@ Utilities
 
 DKN
 ******************************
-.. automodule:: recommenders.models.deeprec.models.dkn
+.. automodule:: recommenders.models.deeprec.models.pytorch.dkn
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.deeprec.io.dkn_dataset
     :members:
     :special-members: __init__
 
 
 DKN item-to-item
 ******************************
-.. automodule:: recommenders.models.deeprec.models.dkn_item2item
+.. automodule:: recommenders.models.deeprec.models.pytorch.dkn_item2item
     :members:
     :special-members: __init__
 
 
 xDeepFM
 ******************************
-.. automodule:: recommenders.models.deeprec.models.xDeepFM
+.. automodule:: recommenders.models.deeprec.models.pytorch.xdeepfm
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.pytorch.fcn_net
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.deeprec.io.ffm_dataset
     :members:
     :special-members: __init__
 
@@ -98,6 +101,9 @@ Caser
 .. automodule:: recommenders.models.deeprec.models.sequential.caser
     :members:
     :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.caser
+    :members:
+    :special-members: __init__
 
 
 GRU
@@ -114,13 +120,6 @@ NextItNet
     :special-members: __init__
 
 
-RNN Cells
-******************************
-.. automodule:: recommenders.models.deeprec.models.sequential.rnn_cell_implement
-    :members:
-    :special-members: __init__
-
-
 SUM
 ******************************
 .. automodule:: recommenders.models.deeprec.models.sequential.sum
@@ -133,7 +132,13 @@ SUM
 
 SLIRec
 ******************************
-.. automodule:: recommenders.models.deeprec.models.sequential.sli_rec
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.sli_rec
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.sequential_base
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.deeprec.models.sequential.pytorch.rnn_cell
     :members:
     :special-members: __init__
 
@@ -183,12 +188,9 @@ Base model
     :members:
     :special-members: __init__
 
-Iterators
+Dataset
 ==============================
-.. automodule:: recommenders.models.newsrec.io.mind_iterator
-    :members:
-    :special-members: __init__
-.. automodule:: recommenders.models.newsrec.io.mind_all_iterator
+.. automodule:: recommenders.models.newsrec.io.mind_dataset
     :members:
     :special-members: __init__
 
@@ -302,6 +304,21 @@ Surprise utilities
 TF-IDF utilities
 ******************************
 .. automodule:: recommenders.models.tfidf.tfidf_utils
+    :members:
+
+
+Two-Tower
+******************************
+.. automodule:: recommenders.models.two_tower.data_loader
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.model
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.training_utils
+    :members:
+    :special-members: __init__
+.. automodule:: recommenders.models.two_tower.utils
     :members:
 
 

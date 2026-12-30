@@ -16,24 +16,22 @@ ARG COMPUTE="cpu"
 # Choose an appropriate CPU compute image
 #####################################################################
 # * [buildpack-deps:24.04](https://github.com/docker-library/buildpack-deps/blob/master/ubuntu/noble/Dockerfile)
-#   + [Created on 2024-08-17](https://hub.docker.com/layers/library/buildpack-deps/noble/images/sha256-dbfee7e7ee2340b0d6567efd3a8a9281ce45ee78598485b4d7a7f09fe641811a)
-FROM buildpack-deps@sha256:dbfee7e7ee2340b0d6567efd3a8a9281ce45ee78598485b4d7a7f09fe641811a AS cpu
+#   + [Created on 2026-04-19](https://hub.docker.com/layers/library/buildpack-deps/24.04/images/sha256-6ddc88f2b2d1972421e7ed175f105b4d18785751fd896edd7f435922852e9673)
+FROM buildpack-deps:24.04@sha256:6ddc88f2b2d1972421e7ed175f105b4d18785751fd896edd7f435922852e9673 AS cpu
 
 
 #####################################################################
 # Compute Stage - GPU
 # Choose an appropriate GPU compute image
 #####################################################################
-# * [nvidia/cuda:12.6.1-devel-ubuntu24.04](https://gitlab.com/nvidia/container-images/cuda/-/blob/master/dist/12.6.1/ubuntu2404/devel/Dockerfile)
-#   + [Created on 2024-09-13](https://hub.docker.com/layers/nvidia/cuda/12.6.1-devel-ubuntu24.04/images/sha256-bfc293f21611f3c47a3442cf6516ebfe99d529926a4bef4bc389ef02fd038800)
-# * See also [AML GPU Base Image](https://github.com/Azure/AzureML-Containers/blob/master/base/gpu/openmpi4.1.0-cuda11.8-cudnn8-ubuntu22.04)
-FROM nvcr.io/nvidia/cuda:12.6.1-devel-ubuntu24.04@sha256:bfc293f21611f3c47a3442cf6516ebfe99d529926a4bef4bc389ef02fd038800 AS gpu
-
-RUN apt-get update && \
-    DEBIAN_FRONTEND=noninteractive \
-    apt-get install -y wget git && \
-    apt-get clean -y && \
-    rm -rf /var/lib/apt/lists/*
+# * The CUDA toolkit installed in the image **MUST** be compatible
+#   with the TensorFlow in setup.py
+# * [nvidia/cuda:12.2.2-cudnn8-devel-ubuntu22.04](https://gitlab.com/nvidia/container-images/cuda/-/blob/master/dist/12.2.2/ubuntu2204/devel/cudnn8/Dockerfile)
+#   + [Created on 2023-11-22](https://hub.docker.com/layers/nvidia/cuda/12.2.2-cudnn8-devel-ubuntu22.04/images/sha256-693d4bcb5b05ec381cf815ed0085d4cbc0757d46ccbaa5fab097bb5c250bc69d)
+# * See also
+#   + [Build configuration for tensorflow-2.15.0](https://www.tensorflow.org/install/source#gpu)
+#   + [AML GPU Base Image](https://github.com/Azure/AzureML-Containers/blob/master/base/gpu/openmpi4.1.0-cuda11.8-cudnn8-ubuntu22.04)
+FROM nvidia/cuda:12.2.2-cudnn8-devel-ubuntu22.04@sha256:693d4bcb5b05ec381cf815ed0085d4cbc0757d46ccbaa5fab097bb5c250bc69d AS gpu
 
 
 #####################################################################
@@ -43,77 +41,137 @@ RUN apt-get update && \
 #####################################################################
 FROM ${COMPUTE} AS deps
 
-# Valid versions: 3.8, 3.9, 3.10, 3.11
+ARG COMPUTE
+
+# Extra dependencies: dev, gpu, spark
+ARG EXTRAS=""
+
+# Valid versions: 3.10, 3.11
 ARG PYTHON_VERSION="3.11"
+
+ARG VENV_DIR=/root/.venvs/Recommenders
+
+# HTTPS proxy certificate if needed
+ARG VM_PROXY_CERTIFICATE=''
 
 ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 
-WORKDIR /root
 USER root:root
 
-SHELL ["/bin/bash", "-c"]
+# uv is in /root/.local/bin and is available after using bash -l
+SHELL ["/bin/bash", "-lc"]
 
-# Install Conda
-RUN wget -qO /tmp/conda.sh "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh" && \
-    bash /tmp/conda.sh -bf -p /root/conda && \
-    /root/conda/bin/conda clean -ay && \
-    rm -rf /root/conda/pkgs && \
-    rm /tmp/conda.sh && \
-    /root/conda/bin/conda init bash && \
-    /root/conda/bin/conda config --set auto_activate_base false 
+# Add HTTPS proxy CA certificate
+# * ca-certificates is required and installed in all base images
+RUN if [[ -n ${VM_PROXY_CERTIFICATE} ]]; then \
+        echo "${VM_PROXY_CERTIFICATE}" > /usr/local/share/ca-certificates/vm_proxy_cert.crt \
+        && update-ca-certificates; \
+    fi
 
-# Accept Conda Terms of Service for required channels
-RUN /root/conda/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main
-RUN /root/conda/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r
+# Upgrade libstdc++ required by cornac
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    apt-get update \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y software-properties-common \
+    && add-apt-repository -y ppa:ubuntu-toolchain-r/test \
+    && apt-get update \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y --only-upgrade libstdc++6
 
-# Create Conda environment
-RUN /root/conda/bin/conda create -n Recommenders -c conda-forge -y python=${PYTHON_VERSION} pip
+# curl, unzip and zip is required by SDKMAN!
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    apt-get update \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y curl git unzip zip
+
+# Install SDKMAN!
+RUN curl -LsSf --retry 5 --retry-delay 10 --retry-all-errors \
+        -o sdkman.sh \
+        "https://get.sdkman.io?ci=true" \
+    && bash sdkman.sh \
+    && rm sdkman.sh
+
+# Install OpenJDK
+# sdk is available after source /root/.sdkman/bin/sdkman-init.sh
+RUN if [[ "${EXTRAS}" =~ spark ]]; then \
+      source /root/.sdkman/bin/sdkman-init.sh \
+      && sdk install java 21.0.2-open \
+      && sdk use java 21.0.2-open; \
+    fi
+
+# Install uv
+RUN curl -LsSf --retry 5 --retry-delay 10 --retry-all-errors \
+        -o uv_install.sh \
+        https://astral.sh/uv/install.sh \
+    && bash uv_install.sh \
+    && rm uv_install.sh
+
+# Install python system-wide to avoid uv downloading from GitHub
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    apt-get update \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y software-properties-common \
+    && add-apt-repository -y ppa:deadsnakes/ppa \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y \
+            python${PYTHON_VERSION}-dev \
+            python${PYTHON_VERSION}-distutils
+
+# Create virtual environment with uv
+ENV UV_LINK_MODE=copy
+ENV UV_PYTHON_CACHE_DIR=/opt/uv-cache/uv/python
+ENV UV_CACHE_DIR=/opt/uv-cache/
+ENV UV_HTTP_TIMEOUT=300
+ARG UV_INSECURE_HOST
+# Use system python
+RUN --mount=type=cache,target=/opt/uv-cache/uv/python \
+    uv venv --no-managed-python --python ${PYTHON_VERSION} ${VENV_DIR}
 
 
 #####################################################################
 # Final Stage
-# Install Recommenders
+# Install Recommenders and its dependencies
 #####################################################################
 FROM deps AS final
-
-# Extra dependencies: dev, gpu, spark
-ARG EXTRAS=""
 
 # Git ref of Recommenders to install: main, staging, etc.
 # Empty value ("") indicates editable installation of current clone
 ARG GIT_REF="main"
 
-ARG JDK_VERSION="21"
+# Use PyPI as the default pip index,
+# otherwise, use the specified.
+ARG VM_PIP_INDEX_URL=''
 
 ARG RECO_DIR="/root/Recommenders"
+
+WORKDIR ${RECO_DIR}
 
 # Copy Recommenders into the image
 COPY ./ ${RECO_DIR}
 
-# Install Recommenders and its dependencies
-RUN source /root/conda/bin/activate && \
-    conda activate Recommenders && \
-    if [[ "${EXTRAS}" =~ spark ]]; then conda install -c conda-forge -y "openjdk>=${JDK_VERSION}"; fi && \
-    if [ -z "${GIT_REF}" ]; then \
-        pip install ${RECO_DIR}${EXTRAS}; \
-    else \
-        pip install recommenders${EXTRAS}@git+https://github.com/recommenders-team/recommenders.git@${GIT_REF}; \
-    fi && \
+# Install Recommenders
+RUN --mount=type=cache,target=/opt/uv-cache/ \
+    source ${VENV_DIR}/bin/activate && \
+    { count=0; \
+      while true; do \
+          if [[ -z ${GIT_REF} ]]; then \
+              uv pip install --index "${VM_PIP_INDEX_URL}" "recommenders${EXTRAS} @ ."; \
+          else \
+              uv pip install --index "${VM_PIP_INDEX_URL}" recommenders${EXTRAS} @ git+https://github.com/recommenders-team/recommenders@${GIT_REF}; \
+          fi \
+          && break \
+          || { ((count++)); if [[ $count -lt 5 ]]; then sleep 5; else exit 1; fi; } \
+      done; \
+    }
+
+# Setup Jupyter notebook
+RUN source ${VENV_DIR}/bin/activate && \
     jupyter notebook --generate-config && \
     echo "c.MultiKernelManager.default_kernel_name = 'Recommenders'" >> /root/.jupyter/jupyter_notebook_config.py && \
     python -m ipykernel install --user --name Recommenders --display-name "Python (Recommenders)"
 
-# Activate Recommenders Conda environment
-ENV PS1='(Recommenders) \[\]\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\u@\h:\w\$ \[\]'
-ENV PATH="/root/conda/envs/Recommenders/bin:/root/conda/condabin:${PATH}"
-ENV CONDA_SHLVL='1'
-ENV CONDA_PROMPT_MODIFIER='(Recommenders) '
-ENV CONDA_PREFIX="/root/conda/envs/Recommenders"
-ENV CONDA_EXE="/root/conda/bin/conda"
-ENV CONDA_PYTHON_EXE="/root/conda/bin/python"
-ENV JAVA_HOME="/root/conda/envs/Recommenders/lib/jvm"
-ENV JAVA_LD_LIBRARY_PATH="${JAVA_HOME}/lib/server"
-
-# Setup Jupyter notebook
 EXPOSE 8888
-CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.allow_origin='*'", "--IdentityProvider.token=''"]
+CMD source /root/.sdkman/bin/sdkman-init.sh && source ${VENV_DIR}/bin/activate && jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.allow_origin='*' --IdentityProvider.token=''

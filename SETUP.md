@@ -21,13 +21,23 @@ In addition to the pip installable package, several extras are provided, includi
 
 Follow the [Getting Started](./README.md#Getting-Started) section in the [README](./README.md) to install the package and run the examples.
 
+Before installing optional extras, make sure the intended virtual environment is active:
+
+```bash
+which python
+python --version
+```
+
+When using the `uv` environment created in the README, prefer `uv pip install ...` so packages are installed into that environment.
+
 ## Setup for GPU
 
 ```bash
-# 1. Make sure CUDA is installed.
+# 1. Make sure CUDA is installed and compatible with the TensorFlow in
+#    setup.py.  See also tools/docker/Dockerfile.
 
-# 2. Follow Steps 1-5 in the Getting Started section in README.md to install the package and Jupyter kernel, adding the gpu extra to the pip install command:
-pip install recommenders[gpu]
+# 2. Follow Steps 1-5 in the Getting Started section in README.md to install the package and Jupyter kernel, adding the gpu extra to the uv pip install command:
+uv pip install "recommenders[gpu]"
 
 # 3. Within VSCode:
 #   a. Open a notebook with a GPU model, e.g., examples/00_quick_start/wide_deep_movielens.ipynb;
@@ -41,8 +51,8 @@ pip install recommenders[gpu]
 # 1. Make sure JDK is installed.  For example, OpenJDK 11 can be installed using the command
 # sudo apt-get install openjdk-11-jdk
 
-# 2. Follow Steps 1-5 in the Getting Started section in README.md to install the package and Jupyter kernel, adding the spark extra to the pip install command:
-pip install recommenders[spark]
+# 2. Follow Steps 1-5 in the Getting Started section in README.md to install the package and Jupyter kernel, adding the spark extra to the uv pip install command:
+uv pip install "recommenders[spark]"
 
 # 3. Within VSCode:
 #   a. Open a notebook with a Spark model, e.g., examples/00_quick_start/als_movielens.ipynb;  
@@ -52,7 +62,10 @@ pip install recommenders[spark]
 
 ## Setup for Databricks
 
-The following instructions were tested on Databricks Runtime 15.4 LTS (Apache Spark version 3.5.0), 14.3 LTS (Apache Spark version 3.5.0), 13.3 LTS (Apache Spark version 3.4.1), and 12.2 LTS (Apache Spark version 3.3.2). We have tested the runtime on python 3.9,3.10 and 3.11. 
+The following instructions were tested on Databricks Runtime 15.4 LTS
+(Apache Spark version 3.5.0), 14.3 LTS (Apache Spark version 3.5.0),
+13.3 LTS (Apache Spark version 3.4.1), and 12.2 LTS (Apache Spark
+version 3.3.2). We have tested the runtime on python 3.10 and 3.11.
 
 After an Databricks cluster is provisioned:
 ```bash
@@ -61,8 +74,7 @@ After an Databricks cluster is provisioned:
 # 3. In the popup window, select "PyPI" as the library source. Enter "recommenders[examples]" as the package name. Click "Install" to install the package.
 # 4. Now, repeat the step 3 for below packages:
 #   a. numpy<2.0.0
-#   b. pandera<=0.18.3
-#   c. scipy<=1.13.1
+#   b. scipy<=1.13.1
 ```
 
 ### Prepare Azure Databricks for Operationalization
@@ -111,7 +123,7 @@ Additionally, you must install the [spark-cosmosdb connector](https://docs.datab
 
 
 ## Setup for Experimental 
-<!-- FIXME FIXME 23/04/01 move to experimental. Have not tested -->
+<!-- FIXME 23/04/01 move to experimental. Have not tested -->
 The `xlearn` package has dependency on `cmake`. If one uses the `xlearn` related notebooks or scripts, make sure `cmake` is installed in the system. The easiest way to install on Linux is with apt-get: `sudo apt-get install -y build-essential cmake`. Detailed instructions for installing `cmake` from source can be found [here](https://cmake.org/install/). 
 
 ## Windows-Specific Instructions
@@ -120,9 +132,14 @@ For Spark features to work, make sure Java and Spark are installed and respectiv
 
 ## MacOS-Specific Instructions
 
-We recommend using [Homebrew](https://brew.sh/) to install the dependencies on macOS, including conda (please remember to add conda's path to `$PATH`). One may also need to install lightgbm using Homebrew before pip install the package.
+We recommend using [Homebrew](https://brew.sh/) to install system dependencies on macOS. One may also need to install lightgbm using Homebrew before pip install the package.
 
-If zsh is used, one will need to use `pip install 'recommenders[<extras>]'` to install \<extras\>.
+To install uv on macOS:
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+If zsh is used, one will need to use `uv pip install 'recommenders[<extras>]'` to install \<extras\>.
 
 For Spark features to work, make sure Java and Spark are installed first. Also make sure environment variables `PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` are set to the the same python executable.
 <!-- TO DO: Pytorch m1 mac GPU suppoort -->
@@ -224,7 +241,7 @@ $\to$ Create codespaces on the branch.
 
 [Dockerfile](./tools/docker/Dockerfile) is used in 3 places:
 * Dev containers on VS Code and GitHub Codespaces
-* [Testing workflows on AzureML](./tests/README.md)
+* [Testing workflows on GitHub Actions](./tests/README.md)
 * [Jupyter notebook examples on Docker](./tools/docker/README.md)
 
 </details>
@@ -242,7 +259,7 @@ Another way is to build a docker image and use the functions inside a [docker co
 
 The process of making a new release and publishing it to [PyPI](https://pypi.org/project/recommenders/) is as follows:
 
-First make sure that the tag that you want to add, e.g. `0.6.0`, is added in [`recommenders.py/__init__.py`](recommenders.py/__init__.py). Follow the [contribution guideline](CONTRIBUTING.md) to add the change.
+First make sure that the tag that you want to add, e.g. `0.6.0`, is added in [`recommenders/__init__.py`](recommenders/__init__.py). Follow the [contribution guideline](CONTRIBUTING.md) to add the change.
 
 1. Make sure that the code in main passes all the tests (unit and nightly tests).
 1. Create a tag with the version number: e.g. `git tag -a 0.6.0 -m "Recommenders 0.6.0"`.
@@ -252,4 +269,3 @@ First make sure that the tag that you want to add, e.g. `0.6.0`, is added in [`r
 1. Download the wheel and tar.gz locally, these files shouldn't have any bug, since they passed all the tests.
 1. Install twine: `pip install twine`
 1. Publish the wheel and tar.gz to PyPI: `twine upload recommenders*`
-

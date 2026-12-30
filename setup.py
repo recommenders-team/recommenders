@@ -28,35 +28,28 @@ if HASH is not None:
 
 install_requires = [
     "category-encoders>=2.6.0,<3",  # requires packaging
-    "cornac>=1.15.2,<=2.2.2;python_version<='3.8'",
-    "cornac>=2.3.0,<3;python_version>='3.9'",  # requires packaging, tqdm
+    "cornac>=2.3.0,<3",  # requires packaging, tqdm
     "hyperopt>=0.2.7,<1",
     "lightgbm>=4.0.0,<5",
     "locust>=2.12.2,<3",  # requires jinja2
     "memory-profiler>=0.61.0,<1",
     "nltk>=3.8.1,<4",  # requires tqdm
     "notebook>=6.5.5,<8",  # requires ipykernel, jinja2, jupyter, nbconvert, nbformat, packaging, requests
-    "numba>=0.57.0,<1",
     "numpy<2.0.0",  # See https://github.com/recommenders-team/recommenders/issues/2224
     "pandas>2.0.0,<3.0.0",  # requires numpy
-    "pandera[strategies]>=0.6.5,<0.18;python_version<='3.8'",  # For generating fake datasets
-    "pandera[strategies]>=0.15.0;python_version>='3.9'",
+    "pyarrow>=10.0.1,<26.0.0",  # <26.0.0 can be removed when numpy>2.0
     "retrying>=1.3.4,<2",
     "scikit-learn>=1.2.0,<2",  # requires scipy, and introduce breaking change affects feature_extraction.text.TfidfVectorizer.min_df
     "seaborn>=0.13.0,<1",  # requires matplotlib, packaging
-    "statsmodels<=0.14.1;python_version<='3.8'",
-    "statsmodels>=0.14.4;python_version>='3.9'",
-    "transformers>=4.27.0,<5",  # requires packaging, pyyaml, requests, tqdm
+    "transformers>=4.27.0,<6",  # requires packaging, pyyaml, requests, tqdm
+    "vowpalwabbit>=9.9.0,<10",
 ]
 
 # shared dependencies
 extras_require = {
     "gpu": [
-        "numpy<1.25.0;python_version<='3.8'",
-        "nvidia-ml-py>=11.525.84",
-        "spacy<=3.7.5;python_version<='3.8'",
+        "protobuf>=3.20,<5",  # Capped at <5 for tensorflow<2.16 (gpu extra) compatibility; will change when #2073 is closed
         "tensorflow>=2.8.4,!=2.9.0.*,!=2.9.1,!=2.9.2,!=2.10.0.*,<2.16",  # Fixed TF due to constant security problems and breaking changes #2073
-        "tf-slim>=1.1.0",  # No python_requires in its setup.py
         "torch>=2.0.1,<3",
     ],
     "spark": [
@@ -65,9 +58,11 @@ extras_require = {
     ],
     "dev": [
         "black>=23.3.0",
-        "pytest>=7.2.1",
+        "pytest>=7.2.1,<9.2",  # pytest-forked cannot serialize pytest 9.2 NodeId reports
         "pytest-cov>=4.1.0",
         "pytest-mock>=3.10.0",  # for access to mock fixtures in pytest
+        # run each test in a new process to completely release GPU memory
+        "pytest-forked>=1.6.0",
     ],
 }
 # For the brave of heart
@@ -77,10 +72,9 @@ extras_require["all"] = list(set(sum([*extras_require.values()], [])))
 extras_require["experimental"] = [
     # xlearn requires cmake to be pre-installed
     "xlearn==0.40a1",
-    # VW C++ binary needs to be installed manually for some code to work
-    "vowpalwabbit>=8.9.0,<9",
     # nni needs to be upgraded
     "nni==1.5",
+    "numba>=0.57.0,<1",  # only used by geoimc and rlrmc, which require pymanopt
     "pymanopt>=0.2.5",
     "lightfm>=1.17,<2",
     "scikit-surprise>=1.1.3",  # Put back in core deps when #2224 is fixed
@@ -111,8 +105,6 @@ setup(
         "Topic :: Scientific/Engineering :: Artificial Intelligence",
         "Topic :: Software Development :: Libraries :: Python Modules",
         "License :: OSI Approved :: MIT License",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Operating System :: POSIX :: Linux",

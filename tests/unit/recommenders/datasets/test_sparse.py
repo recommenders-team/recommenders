@@ -1,6 +1,8 @@
 # Copyright (c) Recommenders contributors.
 # Licensed under the MIT License.
 
+from pathlib import Path
+
 import pandas as pd
 import numpy as np
 import pytest
@@ -132,3 +134,39 @@ def test_sparse_to_df(python_dataset):
         df.rating.values.all()
         == python_dataset.sort_values(by=["userID"]).rating.values.all()
     )
+
+
+def make_matrix(**options):
+    df = pd.DataFrame(
+        {DEFAULT_USER_COL: [7], DEFAULT_ITEM_COL: [19], DEFAULT_RATING_COL: [4]}
+    )
+    return AffinityMatrix(df, **options)
+
+
+def test_affinity_matrix_no_ratings():
+    am = make_matrix(items_list=[19, 22])
+    am.df = am.df.iloc[:0]
+    X, users, items = am.gen_affinity_matrix()
+    assert X.shape == (0, 2)
+    assert users == {}
+    assert items == {19: 0, 22: 1}
+
+
+@pytest.mark.parametrize(
+    "items_list, message", [([19, 19], "unique"), ([1, 2], "items_list")]
+)
+def test_affinity_matrix_invalid_items_list(items_list, message):
+    with pytest.raises(ValueError, match=message):
+        make_matrix(items_list=items_list).gen_affinity_matrix()
+
+
+def test_map_back_sparse_wrong_shape():
+    am = make_matrix()
+    am.gen_affinity_matrix()
+    with pytest.raises(ValueError, match="shape"):
+        am.map_back_sparse(np.ones((1, 2)), "ratings")
+
+
+def test_affinity_matrix_save_path_object(tmp_path: Path):
+    make_matrix(save_path=tmp_path).gen_affinity_matrix()
+    assert (tmp_path / "user_dict.npy").is_file()

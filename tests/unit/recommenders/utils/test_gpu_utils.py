@@ -3,11 +3,13 @@
 
 
 import sys
+from types import SimpleNamespace
 import pytest
 
 try:
     import tensorflow as tf
     import torch
+    import recommenders.utils.gpu_utils as gpu_utils
     from recommenders.utils.gpu_utils import (
         get_cuda_version,
         get_cudnn_version,
@@ -16,6 +18,59 @@ try:
     )
 except ImportError:
     pass  # skip this import if we are in cpu environment
+
+
+def test_get_gpu_info_uses_torch_cuda(monkeypatch):
+    class FakeCuda:
+        @staticmethod
+        def is_available():
+            return True
+
+        @staticmethod
+        def device_count():
+            return 1
+
+        @staticmethod
+        def mem_get_info(device):
+            assert device == 0
+            return 256 * 1048576, 1024 * 1048576
+
+        @staticmethod
+        def get_device_name(device):
+            assert device == 0
+            return "Test GPU"
+
+    monkeypatch.setattr(gpu_utils, "torch", SimpleNamespace(cuda=FakeCuda))
+
+    assert gpu_utils.get_gpu_info() == [
+        {
+            "device_name": "Test GPU",
+            "total_memory": 1024,
+            "free_memory": 256,
+        }
+    ]
+
+
+def test_get_cuda_and_cudnn_version_without_cuda(monkeypatch):
+    fake_torch = SimpleNamespace(
+        version=SimpleNamespace(cuda=None),
+        backends=SimpleNamespace(cudnn=SimpleNamespace(version=lambda: None)),
+    )
+    monkeypatch.setattr(gpu_utils, "torch", fake_torch)
+
+    assert gpu_utils.get_cuda_version() is None
+    assert gpu_utils.get_cudnn_version() is None
+
+
+def test_get_cuda_and_cudnn_version_with_cuda(monkeypatch):
+    fake_torch = SimpleNamespace(
+        version=SimpleNamespace(cuda="12.4"),
+        backends=SimpleNamespace(cudnn=SimpleNamespace(version=lambda: 90100)),
+    )
+    monkeypatch.setattr(gpu_utils, "torch", fake_torch)
+
+    assert gpu_utils.get_cuda_version() == "12.4"
+    assert gpu_utils.get_cudnn_version() == "90100"
 
 
 @pytest.mark.gpu

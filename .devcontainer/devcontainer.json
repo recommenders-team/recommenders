@@ -23,8 +23,8 @@
                 },
                 "isort.args": ["--profile", "black"],
                 "python.analysis.autoImportCompletions": true,
-                // Conda env name *must* align with the one in Dockerfle
-                "python.defaultInterpreterPath": "/root/conda/envs/Recommenders/bin/python",
+                // uv virtual environment path
+                "python.defaultInterpreterPath": "/root/.venvs/Recommenders/bin/python",
                 "python.testing.pytestEnabled": true,
                 // Test directory
                 "python.testing.pytestArgs": ["tests"]
@@ -49,6 +49,6 @@
         }
     },
 
-    // Install Recommenders in development mode after container create
-    "postCreateCommand": "bash -i -c 'conda activate Recommenders && conda install -c conda-forge -y openjdk=21 && pip install -e .[dev,spark]'"
+    // Install Java (Temurin) for Spark support and Recommenders in development mode after container create
+    "postCreateCommand": "bash -c 'source /root/.venvs/Recommenders/bin/activate && uv pip install -e .[dev,spark]'"
 }
