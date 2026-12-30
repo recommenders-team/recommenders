@@ -359,6 +359,7 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df_mock_100__with_custom_param__succeed
     - tests/unit/recommenders/datasets/test_spark_splitter.py::test_stratified_splitter
     - tests/unit/recommenders/datasets/test_spark_splitter.py::test_chrono_splitter
+    - tests/unit/recommenders/datasets/test_spark_splitter.py::test_splitters_keep_boundary_rows
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_user_diversity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_spark_python_match
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_spark_exp_var
