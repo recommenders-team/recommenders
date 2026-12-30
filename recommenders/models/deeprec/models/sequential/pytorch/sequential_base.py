@@ -185,6 +185,9 @@ class SequentialBaseModel(nn.Module, abc.ABC):
     head with the correct RNG order.
     """
 
+    # Data loader. Subclasses that need other batches can set their own.
+    dataset_class = SequentialDataset
+
     def __init__(
         self,
         user_vocab: str,
@@ -228,7 +231,7 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         self.init_value = init_value
         self.min_seq_length = 1
 
-        self.iterator = SequentialDataset(
+        self.iterator = self.dataset_class(
             user_vocab, item_vocab, cate_vocab, max_seq_length
         )
         self._build_embedding()
@@ -329,10 +332,14 @@ class SequentialBaseModel(nn.Module, abc.ABC):
         reg = torch.zeros((), device=self.device)
         if self.embed_l2 > 0 or self.embed_l1 > 0:
             involved_items = torch.unique(
-                torch.cat([batch["item_history"].reshape(-1), batch["items"]])
+                torch.cat(
+                    [batch["item_history"].reshape(-1), batch["items"].reshape(-1)]
+                )
             )
             involved_cates = torch.unique(
-                torch.cat([batch["item_cate_history"].reshape(-1), batch["cates"]])
+                torch.cat(
+                    [batch["item_cate_history"].reshape(-1), batch["cates"].reshape(-1)]
+                )
             )
             item_e = self.item_lookup(involved_items)
             cate_e = self.cate_lookup(involved_cates)
