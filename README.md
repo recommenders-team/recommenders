@@ -5,7 +5,7 @@ Licensed under the MIT License.
 <img src="https://raw.githubusercontent.com/recommenders-team/artwork/main/color/recommenders_color.svg" width="800">
 
 
-[![Documentation status](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml/badge.svg)](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml)
+[![Documentation status](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml/badge.svg?branch=main)](https://github.com/recommenders-team/recommenders/actions/workflows/update_documentation.yml)
 [![License](https://img.shields.io/github/license/recommenders-team/recommenders.svg)](https://github.com/recommenders-team/recommenders/blob/main/LICENSE)
 [![Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 [![PyPI Version](https://img.shields.io/pypi/v/recommenders.svg?logo=pypi&logoColor=white)](https://pypi.org/project/recommenders)
