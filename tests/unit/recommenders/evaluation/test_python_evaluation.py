@@ -822,6 +822,28 @@ def test_diversity_and_serendipity_with_copy_on_write(diversity_data):
         )
 
 
+@pytest.mark.parametrize("metric, factor", [(diversity, 1.0), (serendipity, 0.5)])
+@pytest.mark.parametrize(
+    "dtype, scale", [(np.bool_, 1), (np.int8, 9), (np.uint8, 16), (np.float16, 256)]
+)
+def test_item_feature_vector_cosine_dtypes(metric, factor, dtype, scale):
+    train = pd.DataFrame({"userID": [1, 2, 2], "itemID": [1, 2, 3]})
+    reco = pd.DataFrame({"userID": [1, 1], "itemID": [2, 3]})
+    a = np.array([scale, scale, 0, 0], dtype=dtype)
+    b = np.full(4, scale, dtype=dtype)
+    features = pd.DataFrame({"itemID": [1, 2, 3], "features": [a, a, b]})
+
+    # The recommendations have cosine 1/sqrt(2). One matches the seen item,
+    # so the mean distance from the user's history is half their distance.
+    actual = metric(
+        train_df=train,
+        reco_df=reco,
+        item_feature_df=features,
+        item_sim_measure="item_feature_vector",
+    )
+    assert actual == pytest.approx(factor * (1 - 1 / np.sqrt(2)))
+
+
 def test_user_diversity_item_feature_vector(diversity_data):
     train_df, reco_df, item_feature_df = diversity_data
     actual = user_diversity(

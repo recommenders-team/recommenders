@@ -227,6 +227,7 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_item_serendipity
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_serendipity
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_serendipity
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_item_feature_vector_cosine_dtypes
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_diversity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_diversity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_item_serendipity_item_feature_vector
