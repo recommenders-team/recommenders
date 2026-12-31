@@ -172,6 +172,7 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_maybe
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_retry
     - tests/unit/recommenders/datasets/test_download_utils.py::test_download_path
+    - tests/unit/recommenders/datasets/test_mind.py::test_extract_mind_next_to_the_zip
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_negative_feedback_sampler_does_not_bias_toward_low_item_ids
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_filter_by
