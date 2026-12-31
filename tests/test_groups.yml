@@ -265,6 +265,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_lightgbm_utils.py
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_init
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_fit
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_fit_with_small_rating_dtype
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict_all_items
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_respects_requested_user_order
