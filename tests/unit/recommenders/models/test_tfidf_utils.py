@@ -5,6 +5,7 @@
 import pytest
 import scipy
 import pandas as pd
+from unittest import mock
 
 from recommenders.models.tfidf.tfidf_utils import TfidfRecommender
 
@@ -208,3 +209,18 @@ def test_get_top_k_recommendations_with_url(url_col, cols_to_keep):
             assert list(df.columns) == ["rank", "similarity_score"] + original_cols
         has_link = '<a href="http://example.com/8">' in result.to_html()
         assert has_link == (url_col in df.columns)
+
+
+@pytest.mark.parametrize("tokenization_method", ["bert", "scibert"])
+@pytest.mark.parametrize("index", [[2, 5], [1, 0], ["a", "b"]])
+def test_tokenize_text_with_any_index(tokenization_method, index):
+    df_clean = pd.DataFrame({CLEAN_COL: ["first text", "second text"]}, index=index)
+    model = TfidfRecommender(id_col="cord_uid", tokenization_method=tokenization_method)
+    with mock.patch("recommenders.models.tfidf.tfidf_utils.BertTokenizer") as tokenizer:
+        tokenizer.from_pretrained.return_value.tokenize = lambda text: [
+            token.upper() for token in text.split()
+        ]
+        _, vectors_tokenized = model.tokenize_text(df_clean)
+
+    expected = pd.Series(["FIRST TEXT", "SECOND TEXT"], index=index, name=CLEAN_COL)
+    pd.testing.assert_series_equal(vectors_tokenized, expected)
