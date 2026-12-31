@@ -1202,30 +1202,23 @@ def _get_item_feature_similarity(
 
     The item indexes in the result are such that i1 <= i2.
     """
-    df1 = item_feature_df[[col_item, col_item_features]]
-    df1.columns = ["i1", "f1"]
-    df1["key"] = 0
-    df2 = item_feature_df[[col_item, col_item_features]]
-    df2.columns = ["i2", "f2"]
-    df2["key"] = 0
+    df = item_feature_df[[col_item, col_item_features]].dropna(subset=[col_item])
+    df = df.sort_values(col_item, kind="stable")
+    items = df[col_item].array
 
-    df = pd.merge(df1, df2, on="key", how="outer").drop("key", axis=1)
-    df_item_feature_pair = df[(df["i1"] <= df["i2"])].reset_index(drop=True)
+    features = np.stack(df[col_item_features].to_numpy()).astype(np.float64)
+    norms = np.linalg.norm(features, axis=1, keepdims=True)
+    # Vectors with zero norm stay at zero, so their similarity to any item is 0.
+    features = np.divide(features, norms, out=np.zeros_like(features), where=norms != 0)
 
-    def _cosine_sim(x):
-        norm_f1 = np.linalg.norm(x.f1, 2)
-        norm_f2 = np.linalg.norm(x.f2, 2)
-        if norm_f1 == 0 or norm_f2 == 0:
-            return 0.0
-        return float(x.f1.dot(x.f2)) / float(norm_f1 * norm_f2)
-
-    df_item_feature_pair[col_sim] = df_item_feature_pair.apply(
-        _cosine_sim,
-        axis=1,
-    )
-
-    df_cosine_similarity = df_item_feature_pair[["i1", "i2", col_sim]].sort_values(
-        ["i1", "i2"]
+    # Items are sorted, so the upper triangle holds the pairs with i1 <= i2.
+    i1, i2 = np.triu_indices(len(items))
+    df_cosine_similarity = pd.DataFrame(
+        {
+            "i1": items.take(i1),
+            "i2": items.take(i2),
+            col_sim: (features @ features.T)[i1, i2],
+        }
     )
 
     return df_cosine_similarity
