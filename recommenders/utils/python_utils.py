@@ -223,7 +223,14 @@ def get_top_k_scored_items(scores, top_k, sort_top_k=False):
     top_scores = scores[test_user_idx, top_items]
 
     if sort_top_k:
-        sort_ind = np.argsort(-top_scores)
+        # Bitwise complement reverses the order of fixed-width integers and
+        # booleans without negation overflow or a lossy floating-point cast.
+        sort_key = (
+            np.bitwise_not(top_scores)
+            if top_scores.dtype.kind in "iub"
+            else -top_scores
+        )
+        sort_ind = np.argsort(sort_key)
         top_items = top_items[test_user_idx, sort_ind]
         top_scores = top_scores[test_user_idx, sort_ind]
 
