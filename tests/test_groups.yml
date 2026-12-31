@@ -240,6 +240,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_clean_dataframe
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_fit
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_tokenize_text
+    - tests/unit/recommenders/models/test_tfidf_utils.py::test_tokenize_text_with_any_index
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_get_tokens
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_get_stop_words
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_recommend_top_k_items
