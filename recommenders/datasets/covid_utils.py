@@ -118,7 +118,10 @@ def retrieve_text(
     """
 
     try:
-        filename = entry["pdf_json_files"] or entry["pmc_json_files"]
+        # Articles without a parsed PDF have NaN here, which is truthy
+        filename = entry["pdf_json_files"]
+        if pd.isna(filename) or not filename:
+            filename = entry["pmc_json_files"]
 
         # Extract text
         uri = "https://{acct}.blob.core.windows.net/{container}/{filename}{sas}".format(
