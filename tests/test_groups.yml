@@ -9,6 +9,8 @@ nightly:
   group_cpu_001:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_download_and_extract_movielens
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_item_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_user_info
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df
     - tests/data_validation/recommenders/datasets/test_mind.py::test_mind_url
     - tests/data_validation/recommenders/datasets/test_mind.py::test_download_mind_demo
@@ -69,6 +71,10 @@ nightly:
     - tests/unit/recommenders/models/test_embdotbias_utils.py
     - tests/smoke/examples/test_notebooks_gpu.py::test_embdotbias_smoke
     - tests/functional/examples/test_notebooks_gpu.py::test_embdotbias_functional
+    - tests/unit/recommenders/models/test_two_tower_model.py
+    - tests/unit/recommenders/models/test_two_tower_utils.py
+    - tests/smoke/examples/test_notebooks_gpu.py::test_two_tower_smoke
+    - tests/functional/examples/test_notebooks_gpu.py::test_two_tower_functional
 
   group_gpu_003:
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
@@ -111,6 +117,7 @@ nightly:
 
   group_spark:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df_user_info
     - tests/data_validation/recommenders/datasets/test_criteo.py::test_criteo_load_spark_df_sample
     - tests/data_validation/recommenders/datasets/test_criteo.py::test_criteo_load_spark_df_full
     - tests/smoke/examples/test_notebooks_pyspark.py::test_mmlspark_lightgbm_criteo_smoke
@@ -133,6 +140,11 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_mock_movielens_data__no_name_collision
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_mock_100__with_default_param__succeed
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_mock_100__with_custom_param__succeed
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_fake_files__all_columns__match_the_files
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df_fake_files__without_occupation__keeps_the_other_columns
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_pandas_df_fake_files__user_columns__merged_on_each_rating
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df__no_user_column__returns_none_without_download
+    - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_user_df__size_without_user_info__raises_without_download
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_find_wikidata_id_correct
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_find_wikidata_id_incorrect
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_query_entity_links
@@ -140,6 +152,21 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_query_entity_description
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_search_wikidata_correct
     - tests/data_validation/recommenders/datasets/test_wikidata.py::test_search_wikidata_incorrect
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_reviews_preprocessing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_meta_preprocessing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_preprocessing_does_not_execute_code
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_create_instance
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_processing
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating_no_history_expanding
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_generating_does_not_mix_user_histories
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_create_vocab
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_negative_sampling_offline
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_negative_sampling_offline_not_enough_items
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_get_sampled_data
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_download_and_extract
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_get_review_data
+    - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_preprocessing
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_wrong_bytes
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_maybe
@@ -152,12 +179,17 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_columns
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_has_same_base_dtype
     - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df_preserves_values_and_index
+    - tests/unit/recommenders/datasets/test_pandas_df_utils.py::test_lru_cache_df_accepts_array_cells
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_split_pandas_data
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_split_normalized_ratios_with_rounding_error
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_min_rating_filter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_filter_k_core_custom_columns
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_random_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_chrono_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitter
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_stratified_splitters_preserve_global_random_state
+    - tests/unit/recommenders/datasets/test_python_splitter.py::test_numpy_stratified_splitter_preserves_seeded_allocation
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_int_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_python_splitter.py::test_float_numpy_stratified_splitter
     - tests/unit/recommenders/datasets/test_split_columns.py::test_stratified_split_preserves_all_input_columns
@@ -174,10 +206,14 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_get_top_k_items
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_get_top_k_items_largek
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_counts_users_with_zero_ideal_gain
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_ndcg_exponential_gain_does_not_overflow_integer_ratings
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ndcg_at_k_ignores_users_without_predictions
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_map_vs_map_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_precision_at_k
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_ranking_metrics_by_threshold
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_recall_at_k
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_auc
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_python_logloss
@@ -196,6 +232,10 @@ pr_gate:
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_item_serendipity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_user_serendipity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_serendipity_item_feature_vector
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_item_feature_vector_custom_similarity_column
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_matches_pairwise_count
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_ignores_missing_items
+    - tests/unit/recommenders/evaluation/test_python_evaluation.py::test_cooccurrence_similarity_memory_does_not_scale_with_user_pairs
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_init
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_clean_dataframe
     - tests/unit/recommenders/models/test_tfidf_utils.py::test_fit
@@ -215,21 +255,35 @@ pr_gate:
     - tests/unit/recommenders/models/test_newsrec_model.py::test_train_batches_follow_the_generator
     - tests/unit/recommenders/models/test_newsrec_utils.py::test_word_tokenize_lowercases_and_keeps_punctuation
     - tests/unit/recommenders/models/test_newsrec_utils.py::test_get_mind_data_set
+    - tests/unit/recommenders/models/test_deeprec_utils.py::test_load_dict
+    - tests/unit/recommenders/models/test_deeprec_utils.py::test_cal_metric_logloss_with_ragged_groups
+    - tests/unit/recommenders/models/test_deeprec_utils.py::test_cal_metric_logloss_with_flat_inputs
+    - tests/unit/recommenders/models/test_implicit_cf.py::test_train_loader_with_users_without_positive_ratings
+    - tests/unit/recommenders/models/test_implicit_cf.py::test_train_loader_with_users_only_in_test
     - tests/unit/recommenders/models/test_cornac_utils.py::test_predict
     - tests/unit/recommenders/models/test_cornac_utils.py::test_recommend_k_items
+    - tests/unit/recommenders/models/test_lightgbm_utils.py
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_init
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_fit
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_predict_all_items
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_respects_requested_user_order
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_score_remove_seen_does_not_change_later_scores
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_only_available_candidates
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_with_non_positive_ratings
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_remove_seen_returns_empty_for_fully_seen_catalog
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_remove_seen_is_opt_in
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_sar_item_similarity
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_user_affinity
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_recommend_k_items
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_get_item_based_topk
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_get_popularity_based_topk
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_get_normalized_scores
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_get_normalized_scores_cooccurrence
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_match_similarity_type_from_json_file
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_dataset_with_duplicates
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_get_topk_most_similar_users
+    - tests/unit/recommenders/models/test_sar_singlenode.py::test_top_k_methods_with_integer_ratings
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_item_frequencies
     - tests/unit/recommenders/models/test_sar_singlenode.py::test_user_frequencies
     # - tests/unit/recommenders/models/test_surprise_utils.py::test_predict  # Put back in core deps when #2224 is fixed
@@ -269,6 +323,8 @@ pr_gate:
     - tests/unit/recommenders/utils/test_plot.py::test_line_graph
     - tests/unit/recommenders/utils/test_python_utils.py::test_python_jaccard
     - tests/unit/recommenders/utils/test_python_utils.py::test_python_lift
+    - tests/unit/recommenders/utils/test_python_utils.py::test_similarity_normalization_does_not_overflow_integer_counts
+    - tests/unit/recommenders/utils/test_python_utils.py::test_floating_count_precision_is_unchanged
     - tests/unit/recommenders/utils/test_python_utils.py::test_exponential_decay
     - tests/unit/recommenders/utils/test_python_utils.py::test_get_top_k_scored_items
     - tests/unit/recommenders/utils/test_python_utils.py::test_get_top_k_scored_items_invalid_k
@@ -326,6 +382,7 @@ pr_gate:
     - tests/data_validation/recommenders/datasets/test_movielens.py::test_load_spark_df_mock_100__with_custom_param__succeed
     - tests/unit/recommenders/datasets/test_spark_splitter.py::test_stratified_splitter
     - tests/unit/recommenders/datasets/test_spark_splitter.py::test_chrono_splitter
+    - tests/unit/recommenders/datasets/test_spark_splitter.py::test_splitters_keep_boundary_rows
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_user_diversity_item_feature_vector
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_spark_python_match
     - tests/unit/recommenders/evaluation/test_spark_evaluation.py::test_spark_exp_var
@@ -398,6 +455,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_neumf_save_load
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_regular_save_load
     - tests/unit/recommenders/models/test_ncf_singlenode.py::test_predict
+    - tests/unit/recommenders/models/test_ncf_singlenode.py::test_predict_after_load
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_wide_model
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_deep_model
     - tests/unit/recommenders/models/test_wide_deep_utils.py::test_wide_deep_model
@@ -411,10 +469,14 @@ pr_gate:
     - tests/unit/recommenders/models/test_newsrec_model.py::test_lstur_skips_padded_history_slots
     - tests/unit/recommenders/models/test_newsrec_model.py::test_lstur_rejects_an_unknown_combine
     - tests/unit/recommenders/models/test_newsrec_model.py::test_user_tables_keep_a_row_for_the_last_user
+    - tests/unit/recommenders/models/test_newsrec_model.py::test_model_rejects_a_malicious_dictionary
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_prepare_data # FIXME: it takes too long to run
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_sampler # FIXME: it takes too long to run
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_sasrec # FIXME: it takes too long to run
     # - tests/unit/recommenders/models/test_sasrec_model.py::test_ssept # FIXME: it takes too long to run
+    - tests/unit/recommenders/models/test_sasrec_model.py::test_split_without_test_set
+    - tests/unit/recommenders/models/test_sasrec_model.py::test_split_without_validation_set
+    - tests/unit/recommenders/models/test_sasrec_model.py::test_split_without_holdout
     - tests/unit/recommenders/utils/test_gpu_utils.py::test_get_gpu_info_uses_torch_cuda
     - tests/unit/recommenders/utils/test_gpu_utils.py::test_get_cuda_and_cudnn_version_without_cuda
     - tests/unit/recommenders/utils/test_gpu_utils.py::test_get_cuda_and_cudnn_version_with_cuda
@@ -431,6 +493,10 @@ pr_gate:
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
     - tests/unit/recommenders/models/test_deeprec_model.py::test_nextitnet_component_definition
     - tests/unit/recommenders/models/test_sli_rec.py
+    - tests/unit/recommenders/models/test_sequential_dataset.py
+    - tests/unit/recommenders/models/test_sequential_iterator.py
+    - tests/unit/recommenders/models/test_nextitnet_iterator.py
+    - tests/unit/recommenders/models/test_caser.py
     - tests/unit/recommenders/models/test_xdeepfm.py
     - tests/unit/recommenders/models/test_fcn_net.py
     - tests/unit/recommenders/models/test_ffm_dataset.py
@@ -451,6 +517,7 @@ pr_gate:
     - tests/unit/examples/test_notebooks_gpu.py::test_ncf
     - tests/unit/examples/test_notebooks_gpu.py::test_ncf_deep_dive
     - tests/unit/examples/test_notebooks_gpu.py::test_embdotbias
+    - tests/unit/examples/test_notebooks_gpu.py::test_two_tower
     - tests/unit/examples/test_notebooks_gpu.py::test_gpu_vm  # Always the first test to check the GPU works
     - tests/unit/examples/test_notebooks_gpu.py::test_wide_deep
     - tests/unit/examples/test_notebooks_gpu.py::test_xdeepfm
@@ -464,6 +531,7 @@ experimental:
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_sim_users
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_sim_items
     - tests/unit/recommenders/models/test_lightfm_utils.py::test_prepare_test_df_explicit_mapping_values
+    - tests/unit/recommenders/models/test_lightfm_utils.py::test_similar_entities_exclude_query_with_ties
     - tests/functional/examples/test_notebooks_python.py::test_lightfm_functional
     - tests/unit/recommenders/models/test_geoimc.py::test_imcproblem
     - tests/unit/recommenders/models/test_geoimc.py::test_dataptr
@@ -473,4 +541,8 @@ experimental:
     - tests/unit/recommenders/models/test_geoimc.py::test_imcproblem
     - tests/unit/recommenders/models/test_geoimc.py::test_inferer_init
     - tests/unit/recommenders/models/test_geoimc.py::test_inferer_infer
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_factorized_reference
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_uses_updated_middle_factor
+    - tests/unit/recommenders/models/test_geoimc.py::test_inferer_accepts_direct_embeddings
     - tests/unit/examples/test_notebooks_python.py::test_rlrmc_quickstart_runs
+    - tests/unit/recommenders/models/test_rlrmc.py

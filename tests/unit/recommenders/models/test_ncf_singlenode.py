@@ -173,3 +173,27 @@ def test_predict(dataset_ncf_files_sorted, model_type):
 
     assert type(res) == list
     assert len(res) == len(test)
+
+
+@pytest.mark.gpu
+@pytest.mark.parametrize("model_type", ["NeuMF", "GMF", "MLP"])
+def test_predict_after_load(dataset_ncf_files_sorted, model_type, tmp_path):
+    train_path, test_path, _ = dataset_ncf_files_sorted
+    test = pd.read_csv(test_path)
+    data = Dataset(
+        train_file=train_path, test_file=test_path, n_neg=N_NEG, n_neg_test=N_NEG_TEST
+    )
+    params = dict(
+        n_users=data.n_users, n_items=data.n_items, model_type=model_type, n_epochs=1
+    )
+    model = NCF(**params)
+    model.fit(data)
+    model.save(str(tmp_path))
+
+    loaded = NCF(**params)
+    loaded.load(**{model_type.lower() + "_dir": str(tmp_path)})
+
+    users, items = list(test[DEFAULT_USER_COL]), list(test[DEFAULT_ITEM_COL])
+    assert loaded.predict(users, items, is_list=True) == model.predict(
+        users, items, is_list=True
+    )

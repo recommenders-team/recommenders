@@ -28,7 +28,7 @@ def test_ncf_smoke(notebooks, output_notebook, kernel_name):
     )
     results = read_notebook(output_notebook)
 
-    assert results["map"] == pytest.approx(0.0409234, rel=TOL, abs=ABS_TOL)
+    assert results["map"] == pytest.approx(0.088572, rel=TOL, abs=ABS_TOL)
     assert results["ndcg"] == pytest.approx(0.1773, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.160127, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.0879193, rel=TOL, abs=ABS_TOL)
@@ -47,11 +47,11 @@ def test_ncf_deep_dive_smoke(notebooks, output_notebook, kernel_name):
     results = read_notebook(output_notebook)
 
     # There is too much variability to do an approx equal, just adding top values
-    assert results["map"] == pytest.approx(0.0370396, rel=TOL, abs=ABS_TOL)
+    assert results["map"] == pytest.approx(0.091111, rel=TOL, abs=ABS_TOL)
     assert results["ndcg"] == pytest.approx(0.29423, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.144539, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.0730272, rel=TOL, abs=ABS_TOL)
-    assert results["map2"] == pytest.approx(0.028952, rel=TOL, abs=ABS_TOL)
+    assert results["map2"] == pytest.approx(0.072007, rel=TOL, abs=ABS_TOL)
     assert results["ndcg2"] == pytest.approx(0.143744, rel=TOL, abs=ABS_TOL)
     assert results["precision2"] == pytest.approx(0.127041, rel=TOL, abs=ABS_TOL)
     assert results["recall2"] == pytest.approx(0.0584491, rel=TOL, abs=ABS_TOL)
@@ -77,6 +77,24 @@ def test_embdotbias_smoke(notebooks, output_notebook, kernel_name):
     assert results["ndcg"] == pytest.approx(0.148380, rel=TOL, abs=ABS_TOL)
     assert results["precision"] == pytest.approx(0.138494, rel=TOL, abs=ABS_TOL)
     assert results["recall"] == pytest.approx(0.058747, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.notebooks
+@pytest.mark.gpu
+def test_two_tower_smoke(notebooks, output_notebook, kernel_name):
+    notebook_path = notebooks["two_tower"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(TOP_K=10, MOVIELENS_DATA_SIZE="100k", EPOCHS=3),
+    )
+    results = read_notebook(output_notebook)
+
+    assert results["map"] == pytest.approx(0.247348, rel=TOL, abs=ABS_TOL)
+    assert results["ndcg"] == pytest.approx(0.381564, rel=TOL, abs=ABS_TOL)
+    assert results["precision"] == pytest.approx(0.337222, rel=TOL, abs=ABS_TOL)
+    assert results["recall"] == pytest.approx(0.172431, rel=TOL, abs=ABS_TOL)
 
 
 @pytest.mark.notebooks

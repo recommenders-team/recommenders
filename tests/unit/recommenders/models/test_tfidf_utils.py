@@ -174,3 +174,37 @@ def test_get_top_k_recommendations_scalar_index():
         metadata, query_id="q", verbose=False
     )
     assert list(result["title"]) == ["Second", "Third"]
+
+
+@pytest.mark.parametrize("url_col", ["url", "URL"])
+@pytest.mark.parametrize("cols_to_keep", [[], ["title"], ["title", "url"]])
+def test_get_top_k_recommendations_with_url(url_col, cols_to_keep):
+    ids = [str(i) for i in range(9)]
+    recommender = TfidfRecommender(id_col="cord_uid", tokenization_method="none")
+    recommender.top_k_recommendations = pd.DataFrame(
+        {
+            "cord_uid": ["0"] * 8,
+            "rec_cord_uid": ids[1:],
+            "rec_rank": range(1, 9),
+            "rec_score": [1 - 0.1 * i for i in range(8)],
+        }
+    )
+    metadata = pd.DataFrame(
+        {
+            "cord_uid": ids,
+            "title": [f"title {i}" for i in ids],
+            url_col: [f"http://example.com/{i}" for i in ids],
+        }
+    )
+    cols_to_keep = [url_col if col == "url" else col for col in cols_to_keep]
+    original_cols = list(cols_to_keep)
+
+    for _ in range(2):
+        result = recommender.get_top_k_recommendations(metadata, "0", cols_to_keep)
+        df = result.data
+        assert list(df["title"]) == [f"title {i}" for i in ids[1:]]
+        assert cols_to_keep == original_cols
+        if original_cols:
+            assert list(df.columns) == ["rank", "similarity_score"] + original_cols
+        has_link = '<a href="http://example.com/8">' in result.to_html()
+        assert has_link == (url_col in df.columns)
