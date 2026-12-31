@@ -44,12 +44,12 @@ def to_vw_file(df, output, col_user, col_item, label):
 
     # convert each row to VW input format (https://github.com/VowpalWabbit/vowpal_wabbit/wiki/Input-format)
     # [label] [tag]|[user namespace] [user id feature] |[item namespace] [movie id feature]
-    # label is the true rating, tag is the row index just used to link predictions to truth
+    # label is the true rating, tag is the row position just used to link predictions to truth
     # user and item namespaces separate features to support interaction features through command line options
     lines = (
         label
         + " "
-        + pd.Series(df.index.astype(str), index=df.index)
+        + pd.Series(np.arange(len(df)), index=df.index).astype(str)
         + "|user "
         + df[col_user].astype(str)
         + " |item "
@@ -73,14 +73,15 @@ def score(df, col_user, col_item, col_prediction, params, data_file, prediction_
         prediction_file (str): path of the prediction file vw writes
 
     Returns:
-        pandas.Series: predictions indexed like df
+        numpy.ndarray: predictions in the order of the rows of df
     """
 
     to_vw_file(df, data_file, col_user, col_item, pd.Series("", index=df.index))
     vowpalwabbit.Workspace(params).finish()
-    return pd.read_csv(
+    predictions = pd.read_csv(
         prediction_file, sep=r"\s+", names=[col_prediction], index_col=1
     )[col_prediction]
+    return predictions.reindex(range(len(df))).to_numpy()
 
 
 class VW:
@@ -380,7 +381,7 @@ class VW:
                 self.test_file,
                 self.prediction_file,
             )
-            return df.join(predictions)
+            return df.assign(**{self.col_prediction: predictions})
 
         # every process writes and scores its own chunk with its own copy of the files
         jobs = []
@@ -407,7 +408,7 @@ class VW:
         with ProcessPoolExecutor(max_workers=self.n_jobs) as pool:
             predictions = list(pool.map(score, *zip(*jobs)))
 
-        return df.join(pd.concat(predictions))
+        return df.assign(**{self.col_prediction: np.concatenate(predictions)})
 
     def recommend_k_items(self, test, top_k=10, remove_seen=False):
         """Recommend top K items for all users which are in the test set

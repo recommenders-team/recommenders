@@ -303,6 +303,7 @@ pr_gate:
     - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_multiple_epochs
     - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_n_jobs_is_not_a_vw_option
     - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_predict_in_parallel
+    - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_predict_with_any_index
     - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_save_and_load
     - tests/unit/recommenders/models/test_vowpal_wabbit.py::test_save_outlives_the_model
     - tests/unit/recommenders/tuning/test_ncf_utils.py::test_compute_test_results__return_success
