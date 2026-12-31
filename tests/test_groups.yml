@@ -167,6 +167,7 @@ pr_gate:
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_download_and_extract
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_get_review_data
     - tests/unit/recommenders/datasets/test_amazon_reviews.py::test_data_preprocessing
+    - tests/unit/recommenders/datasets/test_covid_utils.py::test_retrieve_text_falls_back_to_pmc
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_wrong_bytes
     - tests/unit/recommenders/datasets/test_download_utils.py::test_maybe_download_maybe
