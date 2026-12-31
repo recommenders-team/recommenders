@@ -20,6 +20,7 @@ from recommenders.utils.constants import (
 from recommenders.evaluation.python_evaluation import (
     _check_column_dtypes,
     _get_cooccurrence_similarity,
+    _get_item_feature_similarity,
     merge_rating_true_pred,
     merge_ranking_true_pred,
     rmse,
@@ -937,6 +938,63 @@ def test_item_feature_vector_custom_similarity_column(diversity_data, metric, ex
         col_sim="custom_similarity",
         col_relevance="Relevance",
     ) == pytest.approx(expected, TOL)
+
+
+@pytest.mark.parametrize("item_type", ["int64", str])
+def test_item_feature_similarity_matches_pairwise_cosine(item_type):
+    rng = np.random.default_rng(42)
+    items = rng.permutation(12).astype(item_type)
+    vectors = dict(zip(items, rng.normal(size=(12, 5))))
+    vectors[items[0]] = np.zeros(5)
+
+    expected = []
+    for i1, i2 in product(sorted(items), repeat=2):
+        if i1 <= i2:
+            f1, f2 = vectors[i1], vectors[i2]
+            norm = np.linalg.norm(f1) * np.linalg.norm(f2)
+            expected.append((i1, i2, f1 @ f2 / norm if norm > 0 else 0.0))
+
+    item_feature_df = pd.DataFrame(
+        {"ItemId": list(vectors), "features": list(vectors.values())}
+    )
+    actual = _get_item_feature_similarity(
+        item_feature_df, "features", "UserId", "ItemId", "sim"
+    )
+    assert_frame_equal(
+        actual.reset_index(drop=True),
+        pd.DataFrame(expected, columns=["i1", "i2", "sim"]),
+    )
+
+
+def test_item_feature_similarity_ignores_missing_items():
+    item_feature_df = pd.DataFrame(
+        {"ItemId": [2, None, 1], "features": list(np.eye(3))}
+    )
+    actual = _get_item_feature_similarity(
+        item_feature_df, "features", "UserId", "ItemId", "sim"
+    )
+    assert actual.values.tolist() == [[1, 1, 1], [1, 2, 0], [2, 2, 1]]
+
+
+def test_item_feature_similarity_does_not_join_items_in_pandas():
+    # A pandas cross join of the items and their vectors peaks at 39 MB here.
+    n_items = 500
+    item_feature_df = pd.DataFrame(
+        {
+            "ItemId": np.arange(n_items),
+            "features": list(np.random.default_rng(42).random((n_items, 8))),
+        }
+    )
+    tracemalloc.start()
+    try:
+        actual = _get_item_feature_similarity(
+            item_feature_df, "features", "UserId", "ItemId", "sim"
+        )
+        _, peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert len(actual) == n_items * (n_items + 1) / 2
+    assert peak < 15e6
 
 
 @pytest.mark.parametrize("item_type", ["int64", str])
