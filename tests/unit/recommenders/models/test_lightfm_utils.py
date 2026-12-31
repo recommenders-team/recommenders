@@ -15,6 +15,7 @@ try:
         track_model_metrics,
         similar_users,
         similar_items,
+        model_perf_plots,
     )
 except ModuleNotFoundError:
     pass
@@ -260,3 +261,22 @@ def test_similar_entities_exclude_query_with_ties(entity, feature_kind, count):
             reverse=True,
         )[:count]
         np.testing.assert_allclose(scores, expected_scores, rtol=1e-6, atol=1e-7)
+
+
+def test_model_perf_plots_returns_the_grid():
+    """model_perf_plots documents a return value, so it has to produce one."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    perf = pd.DataFrame(
+        {
+            "epoch": [0, 1, 0, 1],
+            "level": ["a", "a", "a", "a"],
+            "value": [0.1, 0.2, 0.3, 0.4],
+            "metric": ["prec", "prec", "recall", "recall"],
+            "stage": ["train", "train", "test", "test"],
+        }
+    )
+    grid = model_perf_plots(perf)
+    assert grid is not None
+    assert hasattr(grid, "axes")
