@@ -258,7 +258,7 @@ def numpy_stratified_split(X, ratio=0.75, seed=42):
 
     for u in range(X.shape[0]):
         # For each user obtain the index of rated movies
-        idx = np.asarray(np.where(Xtr[u] != 0))[0].tolist()
+        idx = np.flatnonzero(Xtr[u])
 
         # extract a random subset of size n from the set of rated movies without repetition
         idx_tst = rng.choice(idx, tst[u], replace=False)

@@ -524,3 +524,12 @@ def test_float_numpy_stratified_splitter(test_specs, python_float_dataset):
     assert Xtst_rated / X_rated == pytest.approx(
         (1 - test_specs["ratio"]), rel=test_specs["fluctuation"]
     )
+
+
+def test_numpy_stratified_splitter_with_user_without_ratings():
+    data = np.array([[1, 2, 3, 4], [0, 0, 0, 0], [5, 0, 4, 0]])
+    train, test = numpy_stratified_split(data, ratio=0.5, seed=42)
+
+    np.testing.assert_array_equal(train + test, data)
+    assert np.count_nonzero(train, axis=1).tolist() == [2, 0, 1]
+    assert np.count_nonzero(test, axis=1).tolist() == [2, 0, 1]
