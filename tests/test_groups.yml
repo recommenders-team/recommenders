@@ -318,6 +318,9 @@ pr_gate:
     - tests/unit/recommenders/tuning/test_nni_utils.py::test_check_metrics_written_timeout
     - tests/unit/recommenders/tuning/test_nni_utils.py::test_get_trials
     - tests/unit/recommenders/tuning/test_sweep.py::test_param_sweep
+    - tests/unit/recommenders/tuning/test_sweep.py::test_param_sweep_fixed_only
+    - tests/unit/recommenders/tuning/test_sweep.py::test_param_sweep_empty_parameters
+    - tests/unit/recommenders/tuning/test_sweep.py::test_param_sweep_empty_choices
     - tests/unit/recommenders/utils/test_general_utils.py::test_invert_dictionary
     - tests/unit/recommenders/utils/test_general_utils.py::test_get_number_processors
     - tests/unit/recommenders/utils/test_plot.py::test_line_graph
