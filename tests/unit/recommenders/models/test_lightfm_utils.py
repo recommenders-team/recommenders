@@ -6,6 +6,7 @@ import pytest
 import itertools
 import numpy as np
 import pandas as pd
+from scipy import sparse
 
 try:
     from lightfm.data import Dataset
@@ -318,3 +319,58 @@ def test_prepare_all_predictions_empty_selection(empty_kind, with_features):
     assert result.empty
     assert result.columns.tolist() == ["userID", "itemID", "prediction"]
     assert result["prediction"].dtype == np.float32
+
+
+@pytest.mark.experimental
+@pytest.mark.parametrize("entity", ["users", "items"])
+@pytest.mark.parametrize("feature_kind", ["shared", "zero", "distinct"])
+@pytest.mark.parametrize("count", [0, 1, 3, 5])
+def test_similar_entities_exclude_query_with_ties(entity, feature_kind, count):
+    """Return other entities even when the query is tied with several candidates."""
+    if feature_kind == "distinct":
+        features = sparse.eye(6, dtype=np.float32, format="csr")
+    elif feature_kind == "shared":
+        features = sparse.csr_matrix(np.ones((6, 1), dtype=np.float32))
+    else:
+        features = sparse.csr_matrix((6, 1), dtype=np.float32)
+
+    training_features = (
+        sparse.csr_matrix(np.ones((6, 1), dtype=np.float32))
+        if feature_kind == "zero"
+        else features
+    )
+    fitted = LightFM(no_components=4, loss="warp", random_state=7).fit(
+        sparse.eye(6, dtype=np.float32, format="coo"),
+        user_features=training_features,
+        item_features=training_features,
+        epochs=1,
+        num_threads=1,
+    )
+    if entity == "users":
+        search = similar_users
+        id_column = "userID"
+        _, representations = fitted.get_user_representations(features)
+    else:
+        search = similar_items
+        id_column = "itemID"
+        _, representations = fitted.get_item_representations(features)
+
+    # Normalize in float64 independently of the helper's ranking implementation.
+    vectors = representations.astype(np.float64)
+    norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+    normalized = vectors / np.where(norms == 0, 1, norms)
+    cosine = normalized @ normalized.T
+    for query in range(6):
+        result = search(query, features, fitted, N=count)
+        ids = result[id_column].to_numpy(dtype=int)
+        scores = result["score"].to_numpy(dtype=float)
+        assert len(result) == count
+        assert len(set(ids)) == count
+        assert query not in ids
+        assert result["score"].is_monotonic_decreasing
+        np.testing.assert_allclose(scores, cosine[query, ids], rtol=1e-6, atol=1e-7)
+        expected_scores = sorted(
+            (cosine[query, other] for other in range(6) if other != query),
+            reverse=True,
+        )[:count]
+        np.testing.assert_allclose(scores, expected_scores, rtol=1e-6, atol=1e-7)

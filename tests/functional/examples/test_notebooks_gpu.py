@@ -45,7 +45,7 @@ def test_tensorflow_gpu_vm():
             "1m",
             10,
             {
-                "map": 0.0255283,
+                "map": 0.077369,
                 "ndcg": 0.15656,
                 "precision": 0.145646,
                 "recall": 0.0557367,
@@ -84,11 +84,11 @@ def test_ncf_functional(
             10,
             512,
             {
-                "map": 0.0435856,
+                "map": 0.095872,
                 "ndcg": 0.37586,
                 "precision": 0.169353,
                 "recall": 0.0923963,
-                "map2": 0.0510391,
+                "map2": 0.106422,
                 "ndcg2": 0.202186,
                 "precision2": 0.179533,
                 "recall2": 0.106434,
@@ -152,6 +152,39 @@ def test_embdotbias_functional(
     notebooks, output_notebook, kernel_name, size, epochs, expected_values
 ):
     notebook_path = notebooks["embdotbias"]
+    execute_notebook(
+        notebook_path,
+        output_notebook,
+        kernel_name=kernel_name,
+        parameters=dict(TOP_K=10, MOVIELENS_DATA_SIZE=size, EPOCHS=epochs),
+    )
+    results = read_notebook(output_notebook)
+
+    for key, value in expected_values.items():
+        assert results[key] == pytest.approx(value, rel=TOL, abs=ABS_TOL)
+
+
+@pytest.mark.gpu
+@pytest.mark.notebooks
+@pytest.mark.parametrize(
+    "size, epochs, expected_values",
+    [
+        (
+            "100k",
+            5,
+            {
+                "map": 0.271784,
+                "ndcg": 0.411537,
+                "precision": 0.368187,
+                "recall": 0.192906,
+            },
+        ),
+    ],
+)
+def test_two_tower_functional(
+    notebooks, output_notebook, kernel_name, size, epochs, expected_values
+):
+    notebook_path = notebooks["two_tower"]
     execute_notebook(
         notebook_path,
         output_notebook,

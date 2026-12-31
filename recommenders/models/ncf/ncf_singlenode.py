@@ -12,6 +12,7 @@ import torch.nn as nn
 
 logger = logging.getLogger(__name__)
 MODEL_CHECKPOINT = "model.pt"
+ID_MAPPINGS = ("user2id", "item2id", "id2user", "id2item")
 
 
 class NCF(nn.Module):
@@ -167,7 +168,7 @@ class NCF(nn.Module):
         return torch.sigmoid(output)
 
     def save(self, dir_name):
-        """Save model parameters in `dir_name`
+        """Save model parameters and, once fitted, the user and item mappings in `dir_name`
 
         Args:
             dir_name (str): directory name, which should be a folder name instead of file name
@@ -175,7 +176,24 @@ class NCF(nn.Module):
         """
         if not os.path.exists(dir_name):
             os.makedirs(dir_name)
-        torch.save(self.state_dict(), os.path.join(dir_name, MODEL_CHECKPOINT))
+        checkpoint = self.state_dict()
+        for name in ID_MAPPINGS:
+            if hasattr(self, name):
+                checkpoint[name] = getattr(self, name)
+        torch.save(checkpoint, os.path.join(dir_name, MODEL_CHECKPOINT))
+
+    def _load_checkpoint(self, dir_name):
+        """Restore the user and item mappings saved in `dir_name`, if any, and
+        return the model parameters
+        """
+        checkpoint = torch.load(
+            os.path.join(dir_name, MODEL_CHECKPOINT),
+            map_location=self.device,
+        )
+        for name in ID_MAPPINGS:
+            if name in checkpoint:
+                setattr(self, name, checkpoint.pop(name))
+        return checkpoint
 
     def load(self, gmf_dir=None, mlp_dir=None, neumf_dir=None, alpha=0.5):
         """Load model parameters for further use.
@@ -197,25 +215,13 @@ class NCF(nn.Module):
         """
 
         if self.model_type == "gmf" and gmf_dir is not None:
-            state_dict = torch.load(
-                os.path.join(gmf_dir, MODEL_CHECKPOINT),
-                map_location=self.device,
-            )
-            self.load_state_dict(state_dict)
+            self.load_state_dict(self._load_checkpoint(gmf_dir))
 
         elif self.model_type == "mlp" and mlp_dir is not None:
-            state_dict = torch.load(
-                os.path.join(mlp_dir, MODEL_CHECKPOINT),
-                map_location=self.device,
-            )
-            self.load_state_dict(state_dict)
+            self.load_state_dict(self._load_checkpoint(mlp_dir))
 
         elif self.model_type == "neumf" and neumf_dir is not None:
-            state_dict = torch.load(
-                os.path.join(neumf_dir, MODEL_CHECKPOINT),
-                map_location=self.device,
-            )
-            self.load_state_dict(state_dict)
+            self.load_state_dict(self._load_checkpoint(neumf_dir))
 
         elif self.model_type == "neumf" and gmf_dir is not None and mlp_dir is not None:
             self._load_neumf(gmf_dir, mlp_dir, alpha)
@@ -227,14 +233,8 @@ class NCF(nn.Module):
         """Load gmf and mlp model parameters for further use in NeuMF.
         NeuMF model --> load parameters in `gmf_dir` and `mlp_dir`
         """
-        gmf_state = torch.load(
-            os.path.join(gmf_dir, MODEL_CHECKPOINT),
-            map_location=self.device,
-        )
-        mlp_state = torch.load(
-            os.path.join(mlp_dir, MODEL_CHECKPOINT),
-            map_location=self.device,
-        )
+        gmf_state = self._load_checkpoint(gmf_dir)
+        mlp_state = self._load_checkpoint(mlp_dir)
 
         # Build a new state dict to load atomically
         new_state = self.state_dict()

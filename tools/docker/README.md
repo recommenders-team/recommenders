@@ -9,7 +9,7 @@ tests included in this repository.  It is also used by
   that can facilitate the development of Recommenders
   (See [Setup Guide](../../SETUP.md)),
 * and
-  [.github/actions/group-test/action.yml](../../.github/actions/group-test/action.yml)
+  [.github/workflows/template.yml](../../.github/workflows/template.yml)
   to create the environment in [the testing workflows of
   Recommenders](../../.github/workflows/) (See
   [Tests](../../tests/README.md)).

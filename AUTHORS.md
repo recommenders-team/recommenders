@@ -132,6 +132,8 @@ To contributors: please add your name to the list when you submit a patch to the
    * Windows test pipelines
 * **[Satyadev Ntv](https://github.com/satyadevntv)**
    * GeoIMC algorithm
+* **[Songyu Qi](https://github.com/SongyuQi-Francisco)**
+   * Caser migration from TensorFlow to PyTorch
 * **[Wook Lee](https://github.com/ds-wook)**
    * LightGBM ranking notebook with MovieLens dataset and LambdaRank documentation
    * LightGBM Ranker integration and unit tests for ranking support
@@ -141,6 +143,8 @@ To contributors: please add your name to the list when you submit a patch to the
    * Diversity metrics evaluation sample notebook
 * **[Yassine Khelifi](https://github.com/datashinobi)**
    * SAR notebook quickstart
+* **[Yershat Kuanysh](https://github.com/Yershat)**
+   * Added Two-Tower (dual-encoder) retrieval model for candidate retrieval
 * **[Zhenhui Xu](https://github.com/motefly)**
    * Reco utils of LightGBM
    * LightGBM notebook quickstart
