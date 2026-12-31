@@ -91,13 +91,13 @@ def extract_mind(
     Args:
         train_zip (str): Path to train zip file
         valid_zip (str): Path to valid zip file
-        train_folder (str): Destination forder for train set
-        valid_folder (str): Destination forder for validation set
+        train_folder (str): Destination folder for train set, next to train_zip
+        valid_folder (str): Destination folder for validation set, next to train_zip
 
     Returns:
         str, str: Train and validation folders
     """
-    root_folder = os.path.basename(train_zip)
+    root_folder = os.path.dirname(train_zip)
     train_path = os.path.join(root_folder, train_folder)
     valid_path = os.path.join(root_folder, valid_folder)
     unzip_file(train_zip, train_path, clean_zip_file=clean_zip_file)
