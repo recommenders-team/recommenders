@@ -917,3 +917,21 @@ def test_get_normalized_scores_repeated_interactions(header):
         ]
     )
     assert np.allclose(expected, actual)
+
+
+@pytest.mark.parametrize("dtype", ["int8", "uint8", "int16"])
+def test_fit_with_small_rating_dtype(header, dtype):
+    # 40,000 users rate item 1, more than any of these dtypes can count
+    n_users = 40_000
+    train = pd.DataFrame(
+        {
+            header["col_user"]: np.append(np.arange(n_users), 0),
+            header["col_item"]: np.append(np.ones(n_users, dtype=int), 2),
+            header["col_rating"]: np.ones(n_users + 1, dtype=dtype),
+        }
+    )
+    model = SAR(similarity_type="jaccard", **header)
+    model.fit(train)
+
+    assert model.item_frequencies.tolist() == [n_users, 1]
+    assert model.item_similarity[0, 1] == pytest.approx(1 / n_users)

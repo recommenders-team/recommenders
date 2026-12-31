@@ -210,7 +210,11 @@ class SARSingleNode:
             item_cooccurrence >= self.threshold
         )
 
-        return item_cooccurrence.astype(df[self.col_rating].dtype)
+        # Counts can be larger than the ratings, so a dtype below 32 bits cannot hold them
+        dtype = df[self.col_rating].dtype
+        if dtype.itemsize < 4:
+            return item_cooccurrence
+        return item_cooccurrence.astype(dtype)
 
     def set_index(self, df):
         """Generate continuous indices for users and items to reduce memory usage.
