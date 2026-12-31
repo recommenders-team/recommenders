@@ -19,6 +19,7 @@ def model_perf_plots(df):
     """
     g = sns.FacetGrid(df, col="metric", hue="stage", col_wrap=2, sharey=False)
     g = g.map(sns.scatterplot, "epoch", "value").add_legend()
+    return g
 
 
 def compare_metric(df_list, metric="prec", stage="test"):
