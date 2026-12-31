@@ -182,6 +182,37 @@ def test_get_top_k_scored_items_empty_axes(shape, sort_top_k):
     assert values.dtype == scores.dtype
 
 
+@pytest.mark.parametrize("dtype", [np.int8, np.int64, np.uint8, np.uint64, np.bool_])
+@pytest.mark.parametrize("sparse_input", [False, True])
+@pytest.mark.parametrize("top_k", [2, 3])
+def test_get_top_k_scored_items_orders_integer_and_boolean_scores(
+    dtype, sparse_input, top_k
+):
+    if dtype is np.bool_:
+        scores = np.array([[False, True, True], [True, False, False]], dtype=dtype)
+    else:
+        bounds = np.iinfo(dtype)
+        scores = np.array(
+            [[bounds.min, bounds.max, 1], [bounds.max - 1, bounds.min, bounds.max]],
+            dtype=dtype,
+        )
+
+    # Use Python's value-based sort as an independent oracle; negating fixed-width
+    # integer arrays can wrap, and a floating cast loses uint64 precision.
+    expected = np.array(
+        [sorted(row.tolist(), reverse=True)[:top_k] for row in scores], dtype=dtype
+    )
+    data = sparse.csr_matrix(scores) if sparse_input else scores.copy()
+    indices, values = get_top_k_scored_items(data, top_k, sort_top_k=True)
+
+    assert values.dtype == scores.dtype
+    np.testing.assert_array_equal(values, expected)
+    np.testing.assert_array_equal(
+        np.take_along_axis(scores, indices, axis=1), expected
+    )
+    np.testing.assert_array_equal(data.toarray() if sparse_input else data, scores)
+
+
 def test_binarize():
     data = np.array([[2, 7, 0], [8, 2, 9], [9, 9, 4]])
     threshold = 3
