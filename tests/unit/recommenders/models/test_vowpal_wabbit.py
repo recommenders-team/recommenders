@@ -224,3 +224,17 @@ def test_predict_in_parallel(n_jobs):
     result = parallel.recommend_k_items(data, top_k=5, remove_seen=True)
 
     pd.testing.assert_frame_equal(result, expected)
+
+
+@pytest.mark.parametrize("n_jobs", [1, 2])
+@pytest.mark.parametrize("index", [[0, 1, 0, 1], ["a b", "c", "a b", "d"]])
+def test_predict_with_any_index(n_jobs, index):
+    data = pd.DataFrame(
+        dict(user=[1, 3, 2, 1], item=[8, 7, 7, 9], rating=[1, 5, 3, 4]),
+    )
+    model = VW(col_user="user", col_item="item", q="ui", n_jobs=n_jobs)
+    model.fit(data)
+    expected = model.predict(data)
+    result = model.predict(data.set_axis(index))
+
+    pd.testing.assert_frame_equal(result, expected.set_axis(index))
