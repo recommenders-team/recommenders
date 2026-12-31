@@ -28,6 +28,11 @@ def generate_param_grid(params):
            {"param1": value2, "param2": value2}
        ]
 
+    Fixed values are included in every combination. If there are no list-valued
+    parameters, return one configuration containing the fixed values (including
+    an empty dictionary if no parameters are provided). An empty list of choices
+    yields no configurations.
+
     Args:
         params (dict): dictionary of parameters and values (in a list).
 
@@ -45,6 +50,8 @@ def generate_param_grid(params):
             param_fixed[key] = value
 
     items = sorted(param_new.items())
+    if not items:
+        return [param_fixed]
     keys, values = zip(*items)
 
     params_exp = []
