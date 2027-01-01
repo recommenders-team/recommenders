@@ -106,3 +106,14 @@ def test_cal_metric_logloss_with_flat_inputs():
     result = cal_metric(labels, preds, ["logloss", "auc", "acc", "f1"])
 
     assert result == {"logloss": 0.145, "auc": 1.0, "acc": 1.0, "f1": 1.0}
+
+
+def test_cal_metric_hit_with_list_groups():
+    labels = [[0, 1, 0], [1, 0]]
+    preds = [[0.2, 0.9, 0.1], [0.3, 0.8]]
+    metrics = ["hit@1;2"]
+
+    result = cal_metric(labels, preds, metrics)
+
+    assert result == {"hit@1": 0.5, "hit@2": 1.0}
+    assert result == cal_metric([np.array(x) for x in labels], preds, metrics)

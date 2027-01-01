@@ -443,7 +443,7 @@ def hit_score(y_true, y_score, k=10):
     Returns:
         np.ndarray: hit score.
     """
-    ground_truth = np.where(y_true == 1)[0]
+    ground_truth = np.where(np.asarray(y_true) == 1)[0]
     argsort = np.argsort(y_score)[::-1][:k]
     for idx in argsort:
         if idx in ground_truth:
